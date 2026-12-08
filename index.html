@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.51">
+<meta name="gs-version" content="2026-12-08.52">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -527,6 +527,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .pguide{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
 .pg{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:2px 6px;padding:8px;border-radius:10px;background:#f6ecd8;border:1px solid #dfcfb4}
 .pg .pc{font-size:30px;line-height:1}.pg b{font-family:var(--hd);font-size:17px}.pg small{grid-column:1/-1;font-size:12.5px;color:#4a3d2e}.pg em{grid-column:1/-1;font-size:11.5px;color:#8a6a3c;font-style:normal;font-weight:800}
+
+.sw-hand{grid-template-columns:repeat(auto-fill,minmax(min(47%,150px),1fr))!important}
+.swc{border-width:5px}.swc-ban{min-height:36px}.swc-ban svg.swi{height:25px;width:auto}.swc-ban .sw-tr svg.swi{height:15px}
+.swc-cost svg.swi{height:20px;width:auto}.swc-nm{font-size:14px;padding:3px 4px 4px}.swc-ch{font-size:11px}
+.sw-tab svg.swi{height:23px;width:auto}.sw-stg svg.swi{height:19px}.sw-built svg.swi{height:21px}.sw-res i svg.swi{height:22px}
+.sw-sl{font-size:15px}
+.swc.c-green .swc-ban{background:linear-gradient(#e3f6e9,#c4e8cf)}
+.sw-nb{font:800 11px Nunito,sans-serif;font-style:normal;color:#fff;background:#1f2d48;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:2px}
+.sw-pickside{max-width:560px;margin:8px auto;padding:12px;border-radius:16px;background:#fffdf8;border:3px solid var(--k);box-shadow:0 10px 24px #0003;text-align:center}
+.sw-pickside p{font-size:14px;color:#3a2e22;margin:0 0 10px}
+.sw-flip{display:inline-flex;border-radius:999px;background:#1f2d48;padding:4px;gap:4px;margin-bottom:10px}.sw-flip button{border:0;border-radius:999px;padding:9px 16px;font:800 15px Nunito,sans-serif;background:transparent;color:#cdd6e8;cursor:pointer}.sw-flip button.on{background:#f4b393;color:#1f2d48}
+.sw-flipcard{perspective:900px;text-align:left}.sw-flipcard.anim .sw-tab{animation:swFlip .5s ease}@keyframes swFlip{0%{transform:rotateY(90deg)}100%{transform:none}}
+.sw-lock{margin-top:12px;width:100%;min-height:50px;font-size:17px}
+.sw-ready{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.sw-ready span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fffdf8;border:1.5px solid #cdb995;font-size:13px;font-weight:700;color:#7a6a56}.sw-ready span i{width:9px;height:9px;border-radius:50%;background:var(--k)}.sw-ready span.ok{color:#1f6b3a;border-color:#2f7a46}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1478,7 +1492,7 @@ const Pictionary={
 };
 /* ================= 7 wonders game module ================= */
 const SWR={W:'Wood',S:'Stone',C:'Clay',O:'Ore',G:'Glass',P:'Papyrus',L:'Cloth'},SWRAW='WSCO',SWMAN='GPL';
-const SWCOL={brown:'#9a6a3c',grey:'#8e96a8',blue:'#3d7fe0',yellow:'#e8b324',red:'#d9483b',green:'#3aa863',purple:'#8d5bd6'};
+const SWCOL={brown:'#9a6a3c',grey:'#8e96a8',blue:'#2f74de',yellow:'#e8a90f',red:'#d9483b',green:'#169a4c',purple:'#8d5bd6'};
 const SWSCI={compass:'⊙',gear:'⚙',tablet:'▭'};
 // name, colour, cost, effect, players-it-appears-at, chain(free if you own)
 const SWCARDS=[[ // Age I
@@ -1627,22 +1641,24 @@ document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="p
 const Wonders={
  min:2,max:7,undo:false,botDelay:900,hidden:true,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c98a1e','#2f6f9f','#b8434f','#4f8a3a','#7a5aa8','#c8582b','#2f7f8f'][i],
- init(n,lv,o){const P=Math.max(3,n),won=shuf([0,1,2,3,4,5,6]).slice(0,P),d=swDeck(1,P),side=o&&o.side==='Night'?'B':'A';
-  return{n,P,level:lv||'Medium',age:1,turn:0,p:won.map(w=>({won:w,side,coins:3,cards:[],stages:[],mil:[],last:''})),hands:Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7)),pick:Array(P).fill(null),discard:[],war:[],over:null,msg:'Age 1 · turn 1 of 6'}},
+ init(n,lv,o){const P=Math.max(3,n),won=shuf([0,1,2,3,4,5,6]).slice(0,P),d=swDeck(1,P),side='A';
+  return{n,P,level:lv||'Medium',age:1,turn:0,p:won.map(w=>({won:w,side,coins:3,cards:[],stages:[],mil:[],last:''})),hands:Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7)),pick:Array(P).fill(null),ready:Array(P).fill(false),discard:[],war:[],over:null,msg:'Choose your wonder board side'}},
  turn:()=>-1,
- anyTurn:(st,a)=>a.t==='pick',
+ anyTurn:(st,a)=>a.t==='pick'||a.t==='flip'||a.t==='sideok',
  apply(st0,a,seat){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0));if(!st.pnames)st.pnames=Array.from({length:st.P},(_,i)=>i<st.n?st.names[i]:'Bot '+(i-st.n+1));
-  const i=a.bot!=null?a.bot:seat;if(i==null||i<0||i>=st.P||st.pick[i])return null;if(a.bot!=null&&i<st.n&&!(st.botSeats||[]).includes(i))return null;
+  const i=a.bot!=null?a.bot:seat;if(i==null||i<0||i>=st.P)return null;if(a.bot!=null&&i<st.n&&!(st.botSeats||[]).includes(i))return null;
+  if(a.t==='flip'||a.t==='sideok'){if(!st.ready||st.ready[i])return null;if(a.t==='flip')st.p[i].side=st.p[i].side==='B'?'A':'B';else st.ready[i]=true;if(st.ready.every(Boolean))st.msg='Age 1 · turn 1 of 6';return st}
+  if(st.ready&&!st.ready.every(Boolean))return null;if(st.pick[i])return null;
   const card=st.hands[i].find(c=>c.id===a.id);if(!card)return null;const o=swOptions(st,i,card);
   if(a.as==='build'){if(!o.build)return null;a={...a,pay:o.build}}else if(a.as==='wonder'){if(!o.wonder)return null;a={...a,pay:o.wonder}}else if(a.as!=='disc')return null;
   st.pick[i]={id:a.id,as:a.as,pay:a.pay};if(st.pick.every(Boolean))swResolve(st);return st},
- auto(st){if(st.over)return null;const now=Date.now();for(let i=0;i<st.P;i++){if(st.pick[i])continue;if(i>=st.n||(st.botSeats||[]).includes(i))return{...swBotPick(st,i,st.level||'Medium'),bot:i,at:now+600+Math.random()*900}}return null},
+ auto(st){if(st.over)return null;const now=Date.now();if(st.ready&&!st.ready.every(Boolean)){for(let i=0;i<st.P;i++)if(!st.ready[i]&&(i>=st.n||(st.botSeats||[]).includes(i)))return{t:'sideok',bot:i,at:now+500+i*250};return null}for(let i=0;i<st.P;i++){if(st.pick[i])continue;if(i>=st.n||(st.botSeats||[]).includes(i))return{...swBotPick(st,i,st.level||'Medium'),bot:i,at:now+600+Math.random()*900}}return null},
  bot(st){return this.auto(st)},
  status(st,ctx){if(st.over){const w=st.over.w,n=w<st.n?st.names[w]:'Bot '+(w-st.n+1);return ctx.solo&&ctx.mine.has(w)?`You win with ${st.over.sc[w].total} points!`:`${n} wins with ${st.over.sc[w].total} points!`}
   const waiting=st.pick.map((x,i)=>x?null:i).filter(x=>x!=null);return `${st.msg} · waiting for ${waiting.length} player${waiting.length>1?'s':''}`},
  ui:{sel:null,pend:null,view:null,shown:'',key:''},
  cardHTML(c,attr='',cls=''){
-  return `<button class="swc ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}</button>`},
+  return `<button class="swc c-${c.col} ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}</button>`},
  tableau(st,i){const p=st.p[i],W=swW(p),res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});
   const order=['brown','grey','yellow','red','blue','green','purple'],cards=p.cards.slice().sort((a,b)=>order.indexOf(a.col)-order.indexOf(b.col));
   return `<div class="sw-tab"><div class="sw-won"><b>${W.n} <small class="sw-side">${p.side==='B'?'☾ Night side':'☀ Day side'}</small></b><span class="sw-stats"><span>${swCoin(p.coins,22)}</span><span>${swShield(22)}${swShields(st,i)}</span><span>${swVP('★',22)}${swScore(st,i).total}</span></span></div>
@@ -1655,17 +1671,23 @@ const Wonders={
   let me=mySeats.find(i=>!st.pick[i]);if(me==null)me=pass?null:mySeats[0];
   const needReveal=pass&&me!=null&&U.shown!==key+'-'+me&&!st.over;
   const nm=i=>i<st.n?st.names[i]:'Bot '+(i-st.n+1);
+  if(st.ready&&!st.ready.every(Boolean)&&!st.over){const s0=mySeats.find(i=>!st.ready[i]),p0=s0!=null?st.p[s0]:null;
+   el.innerHTML=`<div class="sw"><div class="sw-age">Before Age I · choose your wonder board side</div>${p0?`<section class="sw-pickside" style="--k:${this.colorOf(s0)}"><p>${pass&&!ctx.solo?`<b>${esc(nm(s0))}</b>, choose`:'Choose'} which side of your board to play. <b>Day</b> is the standard side; <b>Night</b> has different stages. Flip as often as you like, then lock it in.</p>
+    <div class="sw-flip" role="group"><button class="${p0.side!=='B'?'on':''}" data-flip="A">☀ Day side</button><button class="${p0.side==='B'?'on':''}" data-flip="B">☾ Night side</button></div>
+    <div class="sw-flipcard${U.flipAnim?' anim':''}">${this.tableau(st,s0)}</div><button class="btn sw-lock" data-sideok="1">✓ Lock in the ${p0.side==='B'?'Night':'Day'} side</button></section>`:'<p class="px-wait">Board locked in. Waiting for the others…</p>'}
+    <div class="sw-ready">${st.p.map((_,i)=>`<span class="${st.ready[i]?'ok':''}" style="--k:${this.colorOf(i)}"><i></i>${esc(nm(i))} · ${st.ready[i]?'✓ '+(st.p[i].side==='B'?'Night':'Day'):'choosing…'}</span>`).join('')}</div></div>`;U.flipAnim=false;
+   el.firstChild.onclick=e=>{if(s0==null)return;const f=e.target.closest('[data-flip]');if(f){if((p0.side||'A')!==f.dataset.flip){U.flipAnim=true;ctx.act({t:'flip'},s0)}return}if(e.target.closest('[data-sideok]'))ctx.act({t:'sideok'},s0)};return}
   if(U.view==null||U.view>=st.P)U.view=me!=null?me:0;const showSeat=needReveal?U.view:(me!=null&&U.view===me?me:U.view);
   const tabs=`<div class="opts sw-tabs">${st.p.map((_,i)=>`<button class="opt" data-sv="${i}" aria-pressed="${i===showSeat}" style="--a:${this.colorOf(i)}">${esc(nm(i))}${st.pick[i]?' ✓':''}</button>`).join('')}</div>`;
   let handH='',ctl='';
   if(st.over){const sc=st.over.sc;handH=`<div class="ca-final scroll"><table><thead><tr><th></th>${st.p.map((_,i)=>`<th>${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${[['Military','mil'],['Coins','coin'],['Wonder','won'],['Civilian','civ'],['Commerce','com'],['Guilds','guild'],['Science','sci']].map(([l,k])=>`<tr><td>${l}</td>${sc.map(s=>`<td>${s[k]}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`}
   else if(me==null)handH=`<p class="px-wait">You’ve chosen. Waiting for the others…</p>`;
   else if(needReveal)handH=`<div class="p10rev"><p>Pass the device to <b>${esc(nm(me))}</b>.</p><button class="btn" data-rev="${me}">I’m ${esc(nm(me))} — show my hand</button></div>`;
-  else{const h=st.hands[me];handH=`<p class="sw-hint">${nm(me)==='You'?'Your':esc(nm(me))+'’s'} hand · passes ${st.age===2?'right →':'← left'} after this turn</p><div class="sw-hand">${h.map(c=>{const o=swOptions(st,me,c);return this.cardHTML(c,`data-card="${c.id}"`,(U.sel===c.id?'sel ':'')+(o.build?'':'nobuild'))}).join('')}</div>`;
+  else{const h=st.hands[me];handH=`<p class="sw-hint">${nm(me)==='You'?'Your':esc(nm(me))+'’s'} hand · after this turn it goes ${st.age===2?'right → to <b>'+esc(nm(swN(st,me,'R')))+'</b>':'← left to <b>'+esc(nm(swN(st,me,'L')))+'</b>'}, and you get ${esc(nm(swN(st,me,st.age===2?'L':'R')))}’s</p><div class="sw-hand">${h.map(c=>{const o=swOptions(st,me,c);return this.cardHTML(c,`data-card="${c.id}"`,(U.sel===c.id?'sel ':'')+(o.build?'':'nobuild'))}).join('')}</div>`;
    if(U.sel!=null){const c=h.find(x=>x.id===U.sel),o=c?swOptions(st,me,c):{};const payTxt=p=>p.free?'free (chain)':[p.coins?p.coins+'¢ to bank':'',p.L?p.L+'¢ to '+esc(nm(swN(st,me,'L'))):'',p.R?p.R+'¢ to '+esc(nm(swN(st,me,'R'))):''].filter(Boolean).join(', ')||'free';
     if(U.pend)ctl=doneBar(U.pend.as==='disc'?`Sell ${c.name} for 3 coins?`:U.pend.as==='wonder'?`Build Wonder stage ${st.p[me].stages.length+1} with ${c.name} (pay ${payTxt(o.wonder)})?`:`Build ${c.name} (pay ${payTxt(o.build)})?`);
     else ctl=`<div class="row ca-row">${o.build?`<button class="btn" data-as="build">Build · ${payTxt(o.build)}</button>`:swOwns(st.p[me],c.name)?'<span class="muted">You already have this building.</span>':'<span class="muted">Can’t afford to build.</span>'}${o.wonder?`<button class="btn sec" data-as="wonder">Wonder stage ${st.p[me].stages.length+1} · ${payTxt(o.wonder)}</button>`:''}<button class="btn sec" data-as="disc">Sell for 3¢</button></div>`}}
-  el.innerHTML=`<div class="sw"><div class="sw-age">Age <b>${['','I','II','III'][st.age]}</b> · Turn ${Math.min(6,st.turn+1)}/6${st.war&&st.war.length&&st.turn===0&&st.age>1?` · <span class="muted">Last war: ${esc(st.war.join(', '))}</span>`:''}</div><div class="sw-seats">${st.p.map((_,i)=>{const act=!st.over&&i===me;return `<section class="sw-seat${act?' act':''}${st.pick[i]&&!st.over?' done':''}" style="--k:${this.colorOf(i)}"><div class="sw-sh"><b>${esc(nm(i))}</b><span>${st.over?'':st.pick[i]?'✓ card chosen':act?(pass?'their turn — choose a card':'your turn — choose a card'):'choosing…'}</span></div>${this.tableau(st,i)}</section>`}).join('')}</div>${ctl}${handH}</div>`;
+  el.innerHTML=`<div class="sw"><div class="sw-age">Age <b>${['','I','II','III'][st.age]}</b> · Turn ${Math.min(6,st.turn+1)}/6${st.war&&st.war.length&&st.turn===0&&st.age>1?` · <span class="muted">Last war: ${esc(st.war.join(', '))}</span>`:''}</div><div class="sw-seats">${st.p.map((_,i)=>{const act=!st.over&&i===me,vw=me!=null?me:mySeats[0];return `<section class="sw-seat${act?' act':''}${st.pick[i]&&!st.over?' done':''}" style="--k:${this.colorOf(i)}"><div class="sw-sh"><b>${esc(nm(i))}${vw!=null&&i===vw?' <em class="sw-nb">you</em>':vw!=null&&i===swN(st,vw,'L')?' <em class="sw-nb">◀ your left</em>':vw!=null&&i===swN(st,vw,'R')?' <em class="sw-nb">your right ▶</em>':''}</b><span>${st.over?'':st.pick[i]?'✓ card chosen':act?(pass?'their turn — choose a card':'your turn — choose a card'):'choosing…'}</span></div>${this.tableau(st,i)}</section>`}).join('')}</div>${ctl}${handH}</div>`;
   {const hd=el.querySelector('.sw-hand');if(hd&&me!=null&&st.turn===0){const dk=st.age+':'+st.hands[me].map(c=>c.id).join(',');if(this._dk!==dk){this._dk=dk;dealIn(hd,el.querySelector('.sw-age'),{stagger:110,cls:'swfly'})}}}
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.sv!=null){U.view=+b.dataset.sv;return this.view(el,st,ctx)}
@@ -2050,7 +2072,7 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');i
 /* ================= mode pickers ================= */
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
-function setupHTML(m){const px=G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):G.id==='seven-wonders'?opts('side','Wonder board side (Day is simpler, Night is trickier):',['Day','Night'],'Day'):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
+function setupHTML(m){const px=G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
