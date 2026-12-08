@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.11">
+<meta name="gs-version" content="2026-12-08.12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -172,30 +172,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .tools .btn{min-height:42px;padding:0 16px;font-size:14px}
 .boardwrap{width:min(100%,560px);margin:0 auto 40px}
 .big .boardwrap{width:min(100%,82vh,760px)}
-.cb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--a) 18%,transparent)}
-.sq{position:relative;border:0;padding:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(26px,8.6vw,50px);line-height:1;background:#1a1f33}
+.cb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;border:14px solid #5b3a20;border-image:linear-gradient(135deg,#7a4e2b,#4a2e18 50%,#6b4325) 1;box-shadow:0 14px 34px #000a,inset 0 0 0 1px #0006}
+.sq{position:relative;border:0;padding:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(26px,8.6vw,50px);line-height:1;background:linear-gradient(135deg,#b58863,#a87a55)}
 .big .sq{font-size:clamp(26px,8.6vh,72px)}
-.sq.l{background:#2b3252}
-.sq.last{box-shadow:inset 0 0 0 100px #22e1ff22}
-.sq.sel{box-shadow:inset 0 0 0 3px var(--a),inset 0 0 0 100px #22e1ff30}
-.sq.chk{box-shadow:inset 0 0 0 100px #ff3d9a66}
-.sq.tg::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:var(--a);opacity:.75;box-shadow:0 0 10px var(--a)}
-.sq.tg.cap::after{width:84%;height:84%;background:transparent;border:3px solid var(--a)}
+.sq.l{background:linear-gradient(135deg,#f0d9b5,#e6cda5)}
+.sq.last{box-shadow:inset 0 0 0 100px #f6e05a66}
+.sq.sel{box-shadow:inset 0 0 0 3px #2f7d32,inset 0 0 0 100px #7dc74f66}
+.sq.chk{background:radial-gradient(circle,#ff4b3e 0,#e0352b 40%,transparent 75%)}
+.sq.tg::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#1e5a20;opacity:.45}
+.sq.tg.cap::after{width:88%;height:88%;background:transparent;border:5px solid #1e5a2088;opacity:1}
 .pc{position:relative;z-index:1;pointer-events:none}
-.pc.w{color:#f4f6ff;text-shadow:0 0 1px #000,0 2px 0 #00000080,0 0 10px #22e1ff66}
-.pc.b{color:#0b0c14;text-shadow:0 0 1px #9aa3d9,0 0 2px #9aa3d9,0 0 10px #ff3d9a88}
-.coord{position:absolute;font:600 10px Inter;color:#8d93b899;pointer-events:none}
+.pc.w{color:#fffdf6;-webkit-text-stroke:1.2px #2b1d10;text-shadow:0 3px 3px #0006}
+.pc.b{color:#1b1410;-webkit-text-stroke:.6px #000;text-shadow:0 2px 0 #fff3,0 3px 3px #0007}
+.coord{position:absolute;font:700 10px Inter;color:#6b4a2b;pointer-events:none}.sq.l .coord{color:#a87a55}
 .coord.f{right:3px;bottom:2px}.coord.r{left:3px;top:2px}
 .overlay{text-align:center;padding:14px;margin-top:12px;border-radius:12px;background:var(--p1);border:1px solid var(--a);font-family:var(--hd);font-size:20px}
 .overlay .btn{margin-top:10px;font-family:Inter}
-.lb{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));aspect-ratio:1;gap:1px;padding:1px;border-radius:10px;overflow:hidden;background:#0b0d17;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--a) 18%,transparent)}
-.lc{position:relative;overflow:hidden;min-height:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;background:#1b2036;font-size:clamp(8px,2.2vw,13px);color:#8d93b8}
-.lc.y,.lc.slot{background:color-mix(in srgb,var(--k) 22%,#10131f)}
-.lc.slot::before{content:"";position:absolute;inset:12%;border-radius:50%;border:2px solid color-mix(in srgb,var(--k) 70%,transparent)}
-.lc.hm,.lc.st{background:color-mix(in srgb,var(--k) 55%,#10131f)}
-.lc.ctr{background:#10131f}.lc.ctr.q{background:color-mix(in srgb,var(--k) 70%,#10131f)}
-.lc.ctr.mid{background:conic-gradient(from 225deg,#3dff9a 0 25%,#ffd23d 0 50%,#3db2ff 0 75%,#ff3b5c 0)}
-.tok{position:relative;z-index:1;width:78%;aspect-ratio:1;border-radius:50%;border:2px solid #05060c;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,var(--k) 22%);box-shadow:0 0 8px var(--k);padding:0}
+.lb{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr));aspect-ratio:1;gap:1px;padding:6px;border-radius:12px;overflow:hidden;background:#3a3f4b;border:6px solid #f4efe4;box-shadow:0 14px 34px #000a}
+.lc{position:relative;overflow:hidden;min-height:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;background:#fbf8f1;font-size:clamp(9px,2.6vw,15px);color:#9aa0ad}
+.lc.y{background:var(--k)}.lc.slot{background:#fbf8f1}
+.lc.slot::before{content:"";position:absolute;inset:10%;border-radius:50%;background:color-mix(in srgb,var(--k) 25%,#fff);border:2px solid var(--k)}
+.lc.hm,.lc.st{background:var(--k)}
+.lc.ctr{background:#fbf8f1}.lc.ctr.q{background:var(--k)}
+.lc.ctr.mid{background:conic-gradient(from 225deg,#2e9e44 0 25%,#f4c20d 0 50%,#1e6fd9 0 75%,#e53935 0)}
+.tok{position:relative;z-index:1;width:76%;aspect-ratio:1;border-radius:50% 50% 45% 45%;border:2px solid #fff;background:radial-gradient(circle at 35% 28%,#ffffffcc 0 14%,var(--k) 30%,color-mix(in srgb,var(--k) 70%,#000) 100%);box-shadow:0 3px 0 color-mix(in srgb,var(--k) 55%,#000),0 4px 6px #0007;padding:0}
 .tok.sm{width:46%}
 .tok:disabled{cursor:default}
 .tok.mv{animation:pulse 1s infinite;border-color:#fff}
@@ -465,7 +465,7 @@ const Chess={
 const LT=[];const seg=(r,c,dr,dc,n)=>{for(let k=0;k<n;k++)LT.push([r+dr*k,c+dc*k])};
 seg(6,1,0,1,5);seg(5,6,-1,0,6);seg(0,7,0,1,2);seg(1,8,1,0,5);seg(6,9,0,1,6);seg(7,14,1,0,2);seg(8,13,0,-1,5);seg(9,8,1,0,6);seg(14,7,0,-1,2);seg(13,6,-1,0,5);seg(8,5,0,-1,6);seg(7,0,-1,0,2);
 const hc=(r,c,dr,dc)=>[0,1,2,3,4].map(k=>[r+dr*k,c+dc*k]);
-const LP=[{n:'Red',k:'#ff3b5c',s:0,y:[0,0],h:hc(7,1,0,1)},{n:'Green',k:'#3dff9a',s:13,y:[0,9],h:hc(1,7,1,0)},{n:'Yellow',k:'#ffd23d',s:26,y:[9,9],h:hc(7,13,0,-1)},{n:'Blue',k:'#3db2ff',s:39,y:[9,0],h:hc(13,7,-1,0)}];
+const LP=[{n:'Red',k:'#e53935',s:0,y:[0,0],h:hc(7,1,0,1)},{n:'Green',k:'#2e9e44',s:13,y:[0,9],h:hc(1,7,1,0)},{n:'Yellow',k:'#f4c20d',s:26,y:[9,9],h:hc(7,13,0,-1)},{n:'Blue',k:'#1e6fd9',s:39,y:[9,0],h:hc(13,7,-1,0)}];
 const SAFE=new Set([0,8,13,21,26,34,39,47]);
 const SLOT=[[1,1],[1,4],[4,1],[4,4]];
 const LMAP=n=>n===2?[0,2]:n===3?[0,1,2]:[0,1,2,3];
@@ -607,9 +607,16 @@ const Azul={
    const l=e.target.closest('[data-line]');if(l&&pk){this.pend={src:pk.src,c:pk.c,line:+l.dataset.line};return this.view(el,st,ctx)}}}
 };
 /* ================= cascadia game module ================= */
-const HAB=[{n:'Mountain',c:'#8f94b8'},{n:'Forest',c:'#2f9a5e'},{n:'Prairie',c:'#e2c14d'},{n:'Wetland',c:'#5fc4a8'},{n:'River',c:'#3d8bff'}];
+const HAB=[{n:'Mountain',c:'#9097a6'},{n:'Forest',c:'#2e7d4f'},{n:'Prairie',c:'#d9b84a'},{n:'Wetland',c:'#7cb98f'},{n:'River',c:'#3b82c4'}];
 const ANI=[{n:'Bear',l:'B',c:'#b06a3b'},{n:'Elk',l:'E',c:'#d9b98a'},{n:'Salmon',l:'S',c:'#ff6b8b'},{n:'Hawk',l:'H',c:'#5ab4ff'},{n:'Fox',l:'F',c:'#ff8a2a'}];
 const HD=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const ANIP=[ // simple silhouettes in a 20x20 box
+ '<circle cx="5" cy="5" r="3"/><circle cx="15" cy="5" r="3"/><ellipse cx="10" cy="11.5" rx="7" ry="6.5"/><ellipse cx="10" cy="14" rx="3" ry="2.2" fill="#0005"/>',
+ '<path d="M10 9l-2-3-3-2 1-3M8 6L5 7M10 9l2-3 3-2-1-3M12 6l3 1" stroke="#07080f" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="13" rx="3.6" ry="5"/>',
+ '<path d="M2 10c3-5 9-5 12 0-3 5-9 5-12 0z"/><path d="M14 10l5-4v8z"/><circle cx="5.5" cy="9.2" r="1" fill="#07080f"/>',
+ '<path d="M1 9c3-2 5-2 9 1 4-3 6-3 9-1-3 0-5 2-6 5h-6c-1-3-3-5-6-5z"/><circle cx="10" cy="8" r="2"/>',
+ '<path d="M3 3l4 5h6l4-5-1 8-6 7-6-7z"/><path d="M8 14l2 2 2-2z" fill="#07080f"/>'];
+const aniSvg=(a,cx,cy,r)=>`<g transform="translate(${cx-r} ${cy-r}) scale(${r/10})" fill="#07080f">${ANIP[a]}</g>`;
 const hk=(q,r)=>q+','+r,hp=k=>k.split(',').map(Number);
 function caTiles(){const t=[];let a=0;
  for(let h=0;h<5;h++)for(let i=0;i<5;i++)t.push({e:Array(6).fill(h),w:[(h+i)%5],k:1});
@@ -711,10 +718,10 @@ const Cascadia={
   let g=t.e.map((h,i)=>`<polygon points="${pts(i)}" fill="${HAB[h].c}" stroke="${HAB[h].c}" stroke-width=".6"/>`).join('');
   const hex=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${cx+s*Math.cos(a)},${cy+s*Math.sin(a)}`}).join(' ');
   g+=`<polygon points="${hex}" fill="none" stroke="#07080f" stroke-width="2"/>`;
-  if(t.a!=null)g+=`<circle cx="${cx}" cy="${cy}" r="${s*.46}" fill="${ANI[t.a].c}" stroke="#07080f" stroke-width="2"/><text x="${cx}" y="${cy+s*.17}" text-anchor="middle" font-size="${s*.5}" font-weight="700" fill="#07080f" font-family="Inter,sans-serif">${ANI[t.a].l}</text>`;
+  if(t.a!=null)g+=`<circle cx="${cx}" cy="${cy+1.5}" r="${s*.48}" fill="#0006"/><circle cx="${cx}" cy="${cy}" r="${s*.48}" fill="${ANI[t.a].c}" stroke="#f6efe2" stroke-width="2"/>${aniSvg(t.a,cx,cy,s*.3)}`;
   else{const n=t.w.length,r=s*.22;g+=`<circle cx="${cx}" cy="${cy}" r="${s*(n>2?.5:.42)}" fill="#07080fcc"/>`;
    t.w.forEach((a,i)=>{const ang=n===1?0:Math.PI*2*i/n-Math.PI/2,dx=n===1?0:Math.cos(ang)*s*.24,dy=n===1?0:Math.sin(ang)*s*.24;
-    g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${ANI[a].c}"/><text x="${cx+dx}" y="${cy+dy+r*.38}" text-anchor="middle" font-size="${r*1.05}" font-weight="700" fill="#07080f" font-family="Inter,sans-serif">${ANI[a].l}</text>`});
+    g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${ANI[a].c}"/>${aniSvg(a,cx+dx,cy+dy,r*.7)}`});
    if(t.k)g+=`<circle cx="${cx}" cy="${cy}" r="${s*.5}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/>`}
   return `<g ${extra}>${g}</g>`},
  view(el,st,ctx){
@@ -734,7 +741,7 @@ const Cascadia={
   slots.forEach(k=>{const[x,y]=xy(...hp(k));const sel=U.pos&&hk(...U.pos)===k;if(sel)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
   const sc=st.over?st.over.sc:caScore(st);
   const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const on=U.sel&&(U.sel.ti===i||U.sel.ki===i);
-   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&U.stage==='pick'?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok" style="--c:${a!=null?ANI[a].c:'#333'}">${a!=null?ANI[a].l:''}</span>${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
+   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&U.stage==='pick'?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok" style="--c:${a!=null?ANI[a].c:'#333'}">${a!=null?`<svg viewBox="0 0 20 20" width="20" height="20"><g fill="#07080f">${ANIP[a]}</g></svg>`:''}</span>${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
   const trip=caTriple(st),n=P.nature;
   let ctl='';
   if(me&&U.stage==='pick')ctl=`<p class="az-hint">${U.free?(U.sel&&U.sel.ki==null?'Now tap the pair whose token you want.':'Tap the pair whose tile you want.'):'Tap a tile + token pair.'}</p><div class="row ca-row">${trip>=0&&!st.w3?`<button class="btn sec" data-ca="wipe3">Replace 3 ${ANI[trip].n} tokens</button>`:''}${st.p[st.cur].nature>0?`<button class="btn sec" data-ca="free">${U.free?'Cancel free pick':'Nature token: pick any tile + token'}</button><button class="btn sec" data-ca="nwipe">Nature token: new wildlife</button>`:''}</div>`;
