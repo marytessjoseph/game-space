@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.21">
+<meta name="gs-version" content="2026-12-08.22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -202,6 +202,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .tok.sm{width:46%}
 .tok:disabled{cursor:default}
 .tok.mv{animation:pulse 1s infinite;border-color:#fff}
+.lc.safe{background:radial-gradient(circle,#fff6d6 0 45%,#f6dd8a 100%)}.lstar{position:absolute;inset:0;display:grid;place-items:center;color:#d39b12;font-size:clamp(12px,3.4vw,20px);text-shadow:0 1px 0 #fff;pointer-events:none}.lc.st .lstar{color:#fff;text-shadow:0 1px 2px #0005}
 .ldest{width:42%;aspect-ratio:1;border-radius:50%;background:var(--k);opacity:.75;box-shadow:0 0 0 3px #fff;animation:ldp 1s ease-in-out infinite}@keyframes ldp{50%{transform:scale(.6);opacity:.4}}
 .tok.mv{animation:lhop .7s ease-in-out infinite!important}@keyframes lhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-28%);box-shadow:0 10px 6px #0004}}
 .lsix{text-align:center;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#fff8e6;border:2px solid var(--k);font-family:var(--hd);font-size:19px;color:color-mix(in srgb,var(--k) 75%,#2b1d10);animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.8);opacity:0}}
@@ -270,7 +271,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ca-ok{cursor:pointer;animation:caok 1.1s infinite}@keyframes caok{50%{opacity:.6}}
 .ca-sc{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0;font-size:14px;color:var(--soft)}.ca-sc b{color:var(--ink);font-weight:600}.ca-sc .tot b{color:var(--a)}
 .ca-final table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.ca-final td,.ca-final th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.ca-final td:first-child,.ca-final th:first-child{text-align:left;color:var(--soft)}.ca-final .tot td{font-weight:700;color:var(--a)}
-.ca-help{margin:12px 0 30px;color:var(--soft);font-size:14px}.ca-help ul{margin:8px 0 0;padding-left:18px}.ca-help li{margin:4px 0}.ca-help summary{cursor:pointer;color:var(--ink)}
+.ca-help{margin:12px 0 30px;color:var(--soft);font-size:14px}.ca-gb{display:flex;justify-content:center;margin-top:10px}.ca-gb .btn{min-height:40px;font-size:14px}
+.cag{border-top:1px solid var(--line);padding:12px 0}.cag h4{margin:0;font-family:var(--hd);font-size:20px}.cag-rule{margin:4px 0 8px;color:var(--soft);font-size:14px}
+.cag-ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.cag-ex figure{margin:0;padding:8px;border-radius:12px;background:#fff8e6;border:1px solid var(--line);display:grid;gap:4px;justify-items:center}
+.cag-svg{width:100%;max-height:110px}.cag-ok{font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}.cag-ok.y{background:#dff0d6;color:#2f6b2a}.cag-ok.p{background:#fbecc8;color:#8a5a12}.cag-ok.n{background:#f6dcd8;color:#a3332b}.cag-ex figcaption{font-size:13px;line-height:1.35;text-align:center;color:var(--ink)}
+.ca-help ul{margin:8px 0 0;padding-left:18px}.ca-help li{margin:4px 0}.ca-help summary{cursor:pointer;color:var(--ink)}
 .confirm{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--p1) 94%,transparent);backdrop-filter:blur(8px);border:2px solid var(--a);box-shadow:0 10px 26px #5a3a2040}
 .confirm span{flex:1 1 160px;font-size:14px;color:var(--soft)}.confirm .btn{min-height:44px}.confirm [data-cf=yes]{min-width:110px;font-size:16px}
 .rbox{width:min(100%,560px);max-height:88vh;display:flex;flex-direction:column}.rbody{overflow:auto;margin:10px -4px 0;padding:0 4px}
@@ -337,6 +342,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sw-card b{font-family:var(--hd);font-size:15px;line-height:1.1}.sw-eff{font-size:13px;font-weight:700;color:var(--c);filter:brightness(.8)}.sw-ch{font-size:11px;color:#6d5d43}
 .sw-cost{display:flex;gap:2px;flex-wrap:wrap;min-height:17px}.sw-cost small{font-size:11px;color:#6d5d43}.sw-coin{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8b324;color:#3a2c1c;font-size:10px;font-weight:800}
 .sw-card.sel{box-shadow:0 0 0 3px var(--a),0 8px 18px #000a;transform:translateY(-3px)}.sw-card.nobuild{opacity:.7}
+.lsw.big{margin-top:14px}.lsw.big .lswc{padding:16px 4px;min-height:84px}.lswc:disabled{opacity:.35;cursor:default}
 .lpick{margin-top:14px}.lsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.lswc{display:grid;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid transparent;background:color-mix(in srgb,var(--k) 18%,#fff);text-align:center}.lswc b{color:var(--k);font-family:var(--hd);font-size:16px}.lswc small{font-size:12px;color:var(--soft)}.lswc.on{border-color:var(--k);background:var(--k)}.lswc.on b,.lswc.on small{color:#fff}
 .addbot{margin-top:10px;min-height:40px;font-size:14px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
@@ -524,26 +530,32 @@ const Ludo={
  status(st,ctx){const nm=st.names[st.cur];
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
   if(st.msg)return st.msg;return ctx.mine.has(st.cur)?(ctx.solo?'Your turn. Tap the die.':`${nm}: tap the die.`):`${nm}’s turn`},
- pend:null,ui:{rolling:false,face:1,pendKey:'',timer:null,tick:null},
- view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,occ={},U=this.ui;
+ pend:null,ui:{rolling:false,face:1,timer:null,tick:null,last:null,anim:null},
+ board(st,tok,s,mine,rot,dests,col){const occ={};st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
+  const src=(R,C)=>{let r=R,c=C;for(let i=0;i<rot;i++){const t=r;r=14-c;c=t}return r*15+c};let h='';
+  for(let R=0;R<15;R++)for(let C=0;C<15;C++){const k=src(R,C),b=BG[k]||{c:'ctr'},list=occ[k]||[];
+   h+=`<div class="lc ${b.c}${b.star?' safe':''}" style="${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star?'<span class="lstar">★</span>':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
+    return `<button class="tok${list.length>1?' sm':''}${mv&&this.pend==null&&!this.ui.anim?' mv':''}${pd?' pd':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv&&!this.ui.anim?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
+  return h},
+ view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,U=this.ui;
   if(!mine||!st.rolled||!st.mv.includes(this.pend))this.pend=null;let tok=st.tok;
-  // rotate so the viewer's colour sits bottom-left
   const vSeat=ctx.solo?[...ctx.mine][0]:(ctx.mine.size>1?s:null),vCol=vSeat!=null&&st.pl[vSeat]!=null?st.pl[vSeat]:3,rot=((3-vCol)%4+4)%4;
-  const src=(R,C)=>{let r=R,c=C;for(let i=0;i<rot;i++){const t=r;r=14-c;c=t}return r*15+c};
   if(this.pend!=null){tok=JSON.parse(JSON.stringify(st.tok));const pos=tok[s][this.pend],np=pos<0?0:pos+st.d;victims(st,s,np).forEach(([q,j])=>tok[q][j]=-1);tok[s][this.pend]=np}
-  st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
+  // hop animation: find a token that moved forward since the last frame we showed
+  let hop=null;if(U.last&&U.last.length===tok.length&&!U.anim){for(let q=0;q<tok.length&&!hop;q++)for(let j=0;j<4;j++){const a0=U.last[q][j],b0=tok[q][j];if(b0>a0&&b0-a0<=6&&(a0>=0||b0===0)){hop={q,j,path:a0<0?[0]:Array.from({length:b0-a0},(_,i)=>a0+1+i)};break}}}
+  U.last=JSON.parse(JSON.stringify(tok));
   const dests={};if(mine&&st.rolled&&this.pend==null)st.mv.forEach(j=>{const pos=st.tok[s][j],np=pos<0?0:pos+st.d;dests[lcell(st.pl[s],j,np)]=1});
-  let h='';for(let R=0;R<15;R++)for(let C=0;C<15;C++){const k=src(R,C),b=BG[k]||{c:'ctr'},list=occ[k]||[];
-   h+=`<div class="lc ${b.c}" style="${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star&&!list.length?'★':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
-    return `<button class="tok${list.length>1?' sm':''}${mv&&this.pend==null?' mv':''}${pd?' pd':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
-  const pk=s+'-'+st.d+'-'+this.pend+'-'+JSON.stringify(st.tok[s]);
   const tickMode=mine&&st.rolled&&this.pend!=null;
   const dieFace=U.rolling?U.face:(st.rolled||st.pass?st.d:0);
   const six=st.rolled&&st.d===6&&!st.over?`<div class="lsix" style="--k:${col.k}">Six! ${mine?'Move a token, then roll again.':esc(st.names[s])+' rolls again after this move.'}</div>`:'';
   const btn=tickMode?`<button class="die tick" style="--k:${col.k}" aria-label="Confirm move"><svg viewBox="0 0 100 100"><path d="M24 52l17 17 36-38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="ltick"></small></button>`
    :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
   const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.rolled?'Tap a bouncing token':'';
-  el.innerHTML=`${six}<div class="lb">${h}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
+  el.innerHTML=`${six}<div class="lb">${this.board(st,tok,s,mine,rot,hop?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
+  if(hop){U.anim=true;const frames=hop.path.slice(0,-1);let i=0;const lb=el.querySelector('.lb');
+   const step=()=>{if(i>=frames.length||!document.body.contains(lb)){U.anim=null;if(document.body.contains(lb))lb.innerHTML=this.board(st,tok,s,mine,rot,dests,col);return}
+    const t2=JSON.parse(JSON.stringify(tok));t2[hop.q][hop.j]=frames[i++];lb.innerHTML=this.board(st,t2,s,mine,rot,{},col);setTimeout(step,140)};
+   const t0=JSON.parse(JSON.stringify(tok));t0[hop.q][hop.j]=hop.path[0]-1>=0?hop.path[0]-1:-1;if(frames.length){lb.innerHTML=this.board(st,t0,s,mine,rot,{},col);setTimeout(step,90)}else U.anim=null}
   const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
   clearTimeout(U.timer);clearInterval(U.tick);
   if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
@@ -741,6 +753,39 @@ const DISCBG=[ // painted setting behind each animal
 const aniDisc=(a,cx,cy,r)=>`<circle cx="${cx}" cy="${cy+r*.09}" r="${r}" fill="#0007"/><g filter="url(#acrylic)"><g clip-path="url(#discClip)"><rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="none"/>${DISCBG[a](cx,cy,r)}</g>${aniArt(a,cx,cy,r*1.62)}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f3e6c8" stroke-width="${Math.max(1.2,r*.1)}"/><circle cx="${cx}" cy="${cy}" r="${r*1.04}" fill="none" stroke="${ANI[a].c}" stroke-width="${Math.max(1,r*.07)}"/>`;
 
 document.body.insertAdjacentHTML('beforeend',CA_DEFS);
+/* ---- Cascadia picture scoring guide ---- */
+// each example: cells [q,r,animal|null], ok true/false, caption
+const CAG=(()=>{const B=0,E=1,S=2,H=3,F=4,_=null;return{
+ A:[[{c:[[0,0,B],[1,0,B]],ok:1,t:'Exactly 2 bears touching = a pair. 1 pair 4 · 2 pairs 11 · 3 pairs 19 · 4 pairs 27.'},{c:[[0,0,B],[1,0,B],[2,0,B]],ok:0,t:'3 bears together is not a pair — scores 0.'}],
+  [{c:[[0,0,E],[1,0,E],[2,0,E]],ok:1,t:'Elk in one straight line: length 1 = 2 · 2 = 5 · 3 = 9 · 4 = 13.'},{c:[[0,0,E],[1,0,E],[1,1,E]],ok:2,t:'A bend splits it: a line of 2 (5) plus a single elk (2) = 7, less than a straight 3 (9).'}],
+  [{c:[[0,0,S],[1,0,S],[1,1,S],[2,1,S]],ok:1,t:'A run: each salmon touches at most 2 others. Run of 4 = 11 (up to 26 for 7+).'},{c:[[1,0,S],[0,0,S],[2,0,S],[1,1,S]],ok:0,t:'The middle salmon touches 3 others, so this group does not score.'}],
+  [{c:[[0,0,H],[2,0,H],[1,2,H]],ok:1,t:'Hawks that touch no other hawk: 3 lone hawks = 8.'},{c:[[0,0,H],[1,0,H]],ok:0,t:'Touching hawks do not count.'}],
+  [{c:[[1,1,F],[2,1,B],[1,2,E],[0,2,S],[0,1,B]],ok:1,t:'Each fox scores 1 per different animal next to it: bear, elk, salmon = 3.'}]],
+ B:[[{c:[[0,0,B],[1,0,B],[0,1,B]],ok:1,t:'Groups of exactly 3 bears: 10 points each.'},{c:[[0,0,B],[1,0,B]],ok:0,t:'A group of 2 scores nothing with these cards.'}],
+  [{c:[[0,0,E],[1,0,E],[0,1,E],[1,1,E]],ok:1,t:'Any shape of touching elk: size 1 = 2 · 2 = 5 · 3 = 9 · 4+ = 13.'}],
+  [{c:[[0,0,S],[1,0,S],[2,0,S]],ok:1,t:'Runs score 2 / 4 / 9 / 11 / 17 for 1–5+ salmon (each touches at most 2 others).'}],
+  [{c:[[0,0,H],[1,0,_],[2,0,H]],ok:1,t:'Lone hawks that can “see” another hawk in a straight line, with tiles between: 2 hawks = 5.'},{c:[[0,0,H],[2,1,H]],ok:0,t:'Not in a straight line, so they cannot see each other.'}],
+  [{c:[[1,1,F],[2,1,B],[0,1,B],[1,2,E],[2,0,E]],ok:1,t:'Count kinds of animal that appear at least twice next to the fox: bears ×2 and elk ×2 = 2 kinds = 5.'}]],
+ C:[[{c:[[0,0,B],[2,0,B],[3,0,B],[0,2,B],[1,2,B],[2,2,B]],ok:1,t:'Bear groups of 1 / 2 / 3 score 2 / 5 / 8, plus 3 bonus for having one of each size = 18 here.'}],
+  [{c:[[0,0,E],[1,0,E],[2,0,E],[0,1,E],[1,1,E]],ok:1,t:'Any shape of elk: 2, 4, 7, 10, 14, 18, 23, 28 for size 1–8. Group of 5 = 14.'}],
+  [{c:[[0,0,S],[1,0,S],[2,0,S]],ok:1,t:'Only runs of 3–5 salmon score: 10 / 12 / 15.'},{c:[[0,0,S],[1,0,S]],ok:0,t:'A run of 2 scores nothing with these cards.'}],
+  [{c:[[0,0,H],[1,0,_],[2,0,H]],ok:1,t:'3 points for each pair of hawks that see each other in a straight line.'}],
+  [{c:[[1,1,F],[2,1,B],[0,1,B],[1,2,B],[2,0,E]],ok:1,t:'Each fox scores the count of the most common animal next to it: 3 bears = 3.'}]],
+ D:[[{c:[[0,0,B],[1,0,B],[0,1,B],[1,1,B]],ok:1,t:'Bear groups of 2 / 3 / 4 score 5 / 8 / 13. Group of 4 = 13.'}],
+  [{c:[[0,0,E],[1,0,E],[0,1,E]],ok:1,t:'An elk ring — every elk touches at least 2 others — scores 8 for 3 elk, then 12, 16, 20…'},{c:[[0,0,E],[1,0,E],[2,0,E]],ok:2,t:'A straight line is not a ring, so only 1 point per elk = 3.'}],
+  [{c:[[0,0,S],[1,0,S],[2,0,B],[0,1,E]],ok:1,t:'Each run scores 1 per salmon + 1 per animal touching the run: 2 salmon + bear + elk = 4.'}],
+  [{c:[[0,0,H],[1,0,B],[2,0,E],[3,0,H]],ok:1,t:'Pairs of hawks that see each other score by different animals between them: 1 = 4 · 2 = 7 · 3 = 9. Here bear + elk = 7.'}],
+  [{c:[[1,1,F],[2,1,F],[1,0,B],[2,0,B],[1,2,E],[3,1,E]],ok:1,t:'Two touching foxes form a pair. Count kinds of animal appearing twice around the pair: bears and elk = 2 kinds = 7.'}]]}})();
+function caMini(cells,ok){const s=16,W=Math.sqrt(3)*s,xy=(q,r)=>[W*(q+r/2),1.5*s*r];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ cells.forEach(([q,r])=>{const[x,y]=xy(q,r);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});const pad=s*1.2;
+ const hex=(x,y)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');
+ let g='';cells.forEach(([q,r,a])=>{const[x,y]=xy(q,r);g+=`<polygon points="${hex(x,y)}" fill="#e9dcc0" stroke="#8a7350" stroke-width="1.2"/>`;if(a!=null)g+=aniDisc(a,x,y,s*.62)});
+ return `<svg viewBox="${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}" class="cag-svg">${g}</svg><span class="cag-ok ${ok===2?'p':ok?'y':'n'}">${ok===2?'~ Scores less':ok?'✓ Scores':'✗ Doesn’t score'}</span>`}
+function caGuide(cards){$('modal')?.remove();const m=document.createElement('div');m.id='modal';m.className='modal';
+ m.innerHTML=`<div class="mbox rbox"><h3>Scoring guide · cards ${cards}</h3><p class="muted">How each animal scores in this game. Habitats: 1 point per tile in your biggest area of each habitat, plus a bonus for the biggest at the table. Nature tokens: 1 point each.</p>
+ <div class="rbody">${ANI.map((A,i)=>`<section class="cag"><h4 style="color:${A.c}">${A.n}</h4><p class="cag-rule">${CACARDS[cards][i]}</p><div class="cag-ex">${CAG[cards][i].map(ex=>`<figure>${caMini(ex.c,ex.ok)}<figcaption>${ex.t}</figcaption></figure>`).join('')}</div></section>`).join('')}</div>
+ <div class="row rfoot"><button class="btn" data-x="close">Close</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{if(e.target.closest('[data-x=close]')||e.target===m)m.remove()}}
 const Cascadia={
  min:1,max:4,undo:true,botDelay:900,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#4f8a3a','#2f6f9f','#b8434f','#c98a1e'][i],
@@ -820,9 +865,10 @@ const Cascadia={
   const W5=sc[viewing].w;
   const brk=`<div class="ca-sc">${ANI.map((a,i)=>`<span><b style="color:${a.c}">${a.n}</b> ${W5[i]}</span>`).join('')}<span><b>Habitats</b> ${sc[viewing].hab}${sc[viewing].b?' +'+sc[viewing].b:''}</span><span><b>Nature</b> ${P.nature}</span><span class="tot"><b>Total</b> ${sc[viewing].total}</span></div>`;
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
-  el.innerHTML=`<div class="ca">${st.over?'':`<div class="ca-disp">${disp}</div>${ctl}`}${tabs}<div class="ca-board"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g filter="url(#paint)">${gh}</g>${g}</svg></div>${brk}${fin}
+  el.innerHTML=`<div class="ca">${st.over?'':`<div class="ca-disp">${disp}</div>${ctl}`}<div class="ca-gb"><button class="btn sec" data-guide="1">Scoring guide · cards ${st.cards||'A'}</button></div>${tabs}<div class="ca-board"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g filter="url(#paint)">${gh}</g>${g}</svg></div>${brk}${fin}
    <details class="ca-help" open><summary>How scoring works · cards ${st.cards||'A'}</summary><ul>${ANI.map((a,i)=>`<li><b style="color:${a.c}">${a.n}</b>: ${CACARDS[st.cards||'A'][i]}</li>`).join('')}<li><b>Habitats</b>: 1 point per tile in your largest area of each habitat, plus a bonus for the biggest at the table.</li><li><b>Nature tokens</b>: 1 point each. Earn one by placing wildlife on a single-habitat tile (dashed ring).</li></ul></details></div>`;
   el.firstChild.onclick=e=>{
+   if(e.target.closest('[data-guide]'))return caGuide(st.cards||'A');
    const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;return this.view(el,st,ctx)}
    if(!me)return;const b=e.target.closest('[data-ca]'),pr=e.target.closest('[data-pair]'),sl=e.target.closest('[data-slot]'),to=e.target.closest('[data-tok]');
    if(pr&&U.stage==='pick'){const i=+pr.dataset.pair;if(!st.dT[i]&&!U.free)return;
@@ -1497,13 +1543,18 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)re
  else if(a==='passhost')chooseHost(false);else if(a==='mkhost')transferHost(b.dataset.id,false);else if(a==='lvhost')transferHost(b.dataset.id,true);else if(a==='lvany'){leave();toModes()}else if(a==='closem'){$('modal')?.remove()}else if(a==='again'){if(S.net)hostStart();else startLocal(S.kind,S.cfg)}
  else if(a==='start')hostStart();else if(a==='share')share();else if(a==='copy')copyLink(b);else if(a==='cancel'){leave();toModes()}else if(a==='join')joinFromPanel()});
 
+function ludoPickColours(count,names,done,picked=[]){if(picked.length>=count)return done(picked);$('modal')?.remove();const m=document.createElement('div');m.id='modal';m.className='modal';
+ m.innerHTML=`<div class="mbox"><h3>${esc(names[picked.length])}, choose your colour</h3><p class="muted">${picked.length?'Colours already taken are greyed out.':'Your colour will sit at the bottom-left of your screen.'}</p><div class="lsw big">${['Red','Green','Yellow','Blue'].map((n,c)=>`<button class="lswc" data-c="${c}" style="--k:${LP[c].k}" ${picked.includes(c)?'disabled':''}><b>${n}</b><small>${picked.includes(c)?'Taken':'Choose'}</small></button>`).join('')}</div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled)return;m.remove();ludoPickColours(count,names,done,picked.concat(+b.dataset.c))}}
 function startLocal(kind,cfg){
+ if(G.id==='ludo'&&!cfg.colors){const n=kind==='bot'?(+cfg.n)+1:+cfg.n,people=kind==='bot'?1:n;
+  return ludoPickColours(people,Array.from({length:people},(_,i)=>kind==='bot'?'You':'Player '+(i+1)),picked=>{const rest=[0,1,2,3].filter(c=>!picked.includes(c));
+   cfg.colors=kind==='bot'?[picked[0]].concat(n===2?[(picked[0]+2)%4]:rest.slice(0,n-1)):picked;startLocal(kind,cfg)})}
  const M=MODS[G.id];cfg.level=cfg.level||LEVEL||'Medium';newSession({kind,cfg,net:false,lvl:cfg.level,level:cfg.level});
  let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;if(G.id==='codenames'&&kind==='bot')n=1;
- if(G.id==='ludo'&&kind==='bot'&&cfg.col){const me=['Red','Green','Yellow','Blue'].indexOf(cfg.col),rest=[0,1,2,3].filter(c=>c!==me);cfg.colors=[me].concat(n===2?[(me+2)%4]:rest.slice(0,n-1))}
  const st=M.init(n,cfg.level,cfg);st.level=cfg.level;
- if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?M.seatLabel(i,n)+' bot':n>2?'Bot '+i:'Bot'):'You')}
- else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>M.seatLabel(i,n))}
+ if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?LP[st.pl[i]].n+' bot':n>2?'Bot '+i:'Bot'):'You')}
+ else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>G.id==='ludo'?LP[st.pl[i]].n:M.seatLabel(i,n))}
  st.botSeats=[...S.bots];S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
 
 /* ================= online (Supabase Realtime) ================= */
@@ -1620,7 +1671,7 @@ const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" st
 function setupHTML(m){const px=G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
- if(m==='bot')return `<h3>Play with bot</h3>`+(lu?opts('col','Your colour:',['Red','Green','Yellow','Blue'],'Red'):'')+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
  if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
@@ -1651,7 +1702,7 @@ function goBack(){
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
 function route(){
- leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z-]+)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
+ leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
  if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
