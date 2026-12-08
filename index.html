@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.37">
+<meta name="gs-version" content="2026-12-08.40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -442,6 +442,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .swfly{width:34px;height:50px;border-radius:5px;background:linear-gradient(135deg,#8a5a2e,#c9a86a);border:2px solid #fbf3df;box-shadow:0 2px 6px #0006}
 .azfly{width:26px;height:26px;border-radius:7px;background:conic-gradient(#d8603e 0 25%,#2f6fb8 0 50%,#e8b324 0 75%,#2a9d8f 0);border:2px solid #fff;box-shadow:0 2px 6px #0006}
 .cnfly{width:38px;height:24px;border-radius:4px;background:#e9dcbc;border:1.5px solid #8a7a5a;box-shadow:0 2px 5px #0005}
+
+.sline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px}
+.sl{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fffdf8;border:1.5px solid #cdb995;font-size:13px;line-height:1;box-shadow:0 1px 3px #0002}
+.sl i{width:9px;height:9px;border-radius:50%;background:var(--k)}.sl b{font-weight:800;color:#2b241b;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sl em{font-style:normal;font-weight:800;color:var(--k)}
+.sl.cur{background:#1f2d48;border-color:#1f2d48}.sl.cur b{color:#fbf3e4}.sl.cur em{color:#f4b393}
+.ytoast{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.ytoast span{padding:18px 34px;border-radius:999px;background:linear-gradient(#2c3c5c,#1f2d48);color:#f4b393;font:800 clamp(24px,6vw,40px) var(--hd);box-shadow:0 14px 40px #0007,0 0 0 4px #f4b393;animation:ytIn 1.7s ease both}
+@keyframes ytIn{0%{opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1.06)}22%{transform:scale(1)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96) translateY(-10px)}}
+
+.cn-ins{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fffdf8;border:2px solid var(--k);border-left-width:7px;font-size:14px;line-height:1.45;color:#2b241b}
+.cn-mic{min-height:44px;white-space:nowrap}.cn-mic.on{background:linear-gradient(#c8382b,#9e2a20);animation:azGlow 1s infinite}
+
+/* readable coloured text: thin dark outline so player colours never blend into the background */
+.sl em,.ca-pair em,.sw-age b,.ca-sc b,.px-time,.az-hint,.ca-hint,.p10o b,.px-p b,.hero h2,.lwho b,.lturn,
+[style^="color:"],[style*=";color:"],[style*=" color:"]{text-shadow:-.5px -.5px 0 #2b1d1085,.5px -.5px 0 #2b1d1085,-.5px .5px 0 #2b1d1085,.5px .5px 0 #2b1d1085}
+.sl.cur em{text-shadow:none}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1208,12 +1224,17 @@ const Codenames={
   const teams=[0,1].map(t=>`<div class="cn-t" style="--k:${CNCOL[t]}"><b>${CNTEAM[t]} · ${this.left(st,t)} left</b><small>${st.roles.map((r,i)=>r.team===t?`${r.spy?'◆ ':''}${i<st.n?esc(st.names[i]):'Bot'}`:'').filter(Boolean).join(' · ')}</small></div>`).join('');
   let ctl='';
   if(needReveal)ctl=`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[actSeat])}</b> (${CNTEAM[st.team]} spymaster). Guessers, look away!</p><button class="btn" data-rev="1">I’m the spymaster — show the key</button></div>`;
-  else if(me&&st.phase==='clue'){const sug=cnBotClue(st,'Hard');ctl=`<form class="cn-clue" id="cnf"><input class="field" id="cw" maxlength="20" placeholder="One-word clue" autocomplete="off" value=""><select class="field" id="cn">${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn">Give clue</button></form>
+  else if(me&&st.phase==='clue'){const sug=cnBotClue(st,'Hard'),T=CNTEAM[st.team],O=CNTEAM[1-st.team],mine=Codenames.left(st,st.team);ctl=`<div class="cn-ins" style="--k:${CNCOL[st.team]}"><b>You’re the ${T} spymaster.</b> Give a <b>one-word clue</b> that links as many <b style="color:${CNCOL[st.team]}">${T.toUpperCase()}</b> cards as you can (${mine} left), then pick the number of cards it points to. Stay away from <b style="color:${CNCOL[1-st.team]}">${O}</b> cards, the beige bystanders and above all the <b>black assassin</b>.</div><form class="cn-clue" id="cnf"><input class="field" id="cw" maxlength="20" placeholder="Type a one-word clue" autocomplete="off" value="">${(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn sec cn-mic" id="cnmic" aria-label="Say the clue">🎤 Say it</button>':''}<select class="field" id="cn">${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn">Give clue</button></form>
    <p class="muted cn-sug">Stuck? Try <button class="lnk" data-sug="${sug.w}|${sug.n}">${sug.w} ${sug.n}</button>${st.roles.some(r=>r.bot&&!r.spy&&r.team===st.team)?' — bot guessers understand topic words like this best.':''}</p>`}
   else if(me&&st.phase==='guess'&&U.pend!=null)ctl=doneBar(`Guess “${st.words[U.pend]}”?`);
   else if(me&&st.phase==='guess')ctl=`<div class="row ca-row">${st.guessed>0?'<button class="btn sec" data-endturn="1">End turn</button>':''}<span class="muted">Guesses left: ${st.clue.n+1-st.guessed}</span></div>`;
   const clue=st.clue?`<div class="cn-cl" style="--k:${CNCOL[st.team]}">Clue: <b>${esc(st.clue.w)}</b> · ${st.clue.n}</div>`:'';
   el.innerHTML=`<div class="cn"><div class="cn-ts">${teams}</div>${clue}${ctl}<div class="cn-grid${needReveal?' hide':''}">${cards}</div>${st.log.length?`<details class="ca-help"><summary>Clue history</summary><ul>${st.log.map(l=>`<li style="color:${CNCOL[l.team]}">${CNTEAM[l.team]}: ${esc(l.w)} ${l.n}</li>`).join('')}</ul></details>`:''}</div>`;
+  {const mb=el.querySelector('#cnmic');if(mb)mb.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang=navigator.language||'en-US';r.interimResults=false;r.maxAlternatives=3;
+   mb.textContent='🎙️ Listening…';mb.classList.add('on');const NUM={one:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9};
+   r.onresult=e=>{const txt=e.results[0][0].transcript.trim().toLowerCase().replace(/[.,!?]/g,'');const parts=txt.split(/\s+/);let n=null;const last=parts[parts.length-1];if(/^\d$/.test(last))n=+last;else if(NUM[last])n=NUM[last];const w=(n!=null&&parts.length>1?parts.slice(0,-1):parts).join('');
+    $('cw').value=w.toUpperCase();if(n&&n>=1&&n<=9)$('cn').value=String(n);$('cw').focus()};
+   r.onerror=()=>{mb.textContent='🎤 Try again'};r.onend=()=>{mb.classList.remove('on');if(mb.textContent.includes('Listening'))mb.textContent='🎤 Say it'};try{r.start()}catch(e){mb.textContent='🎤 Say it'}}}
   const f=el.querySelector('#cnf');if(f)f.onsubmit=e=>{e.preventDefault();const w=$('cw').value.trim(),n=+$('cn').value;if(!w||/\s/.test(w)){$('cw').focus();return}if(st.words.includes(w.toUpperCase())){$('cw').value='';$('cw').placeholder='Can’t use a word on the board';return}ctx.act({t:'clue',w,n})};
   {const gr=el.querySelector('.cn-grid');if(gr&&!st.rev.some(Boolean)&&!st.over){const dk=st.words.join();if(this._dk!==dk){this._dk=dk;dealIn(gr,el.querySelector('.cn-ts'),{stagger:45,cls:'cnfly'})}}}
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -1712,7 +1733,25 @@ let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('
 function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
  el.innerHTML=LOGO[id]?`<div class="sc-bg" style="--ac:${ac}"><div class="sc-logo">${LOGO[id]()}</div></div>`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
-for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
+const SCORELINE={
+ chess:st=>[0,1].map(i=>[(st.names&&st.names[i]||(i?'Black':'White')),i?'Black':'White']),
+ ludo:st=>st.pl.map((c,i)=>[st.names[i],st.tok[i].filter(x=>x===56).length+'/4 home',LP[c].k]),
+ azul:st=>st.p.map((p,i)=>[st.names[i],p.score]),
+ cascadia:st=>{const sc=caScore(st);return sc.map((x,i)=>[st.names[i],x.total])},
+ 'seven-wonders':st=>st.p.map((_,i)=>[i<st.n?st.names[i]:'Bot '+(i-st.n+1),swScore(st,i).total]),
+ 'phase-10':st=>st.names.map((n,i)=>[n,'Phase '+Math.min(10,st.phase[i])+' · '+st.score[i]+' pts']),
+ pictionary:st=>st.names.map((n,i)=>[n,st.score[i]]),
+ codenames:st=>[0,1].map(t=>[CNTEAM[t]+' team',Codenames.left(st,t)+' left',CNCOL[t]])};
+function scoreLine(k,M,st){const f=SCORELINE[k];if(!f)return '';let rows;try{rows=f(st)}catch(e){return ''}const t=M.turn?M.turn(st):-1,team=k==='codenames'?st.team:null;
+ return `<div class="sline" aria-label="Scores">${rows.map((r,i)=>{const cur=!st.over&&(team!=null?i===team:i===t);return `<span class="sl${cur?' cur':''}" style="--k:${r[2]||(M.colorOf?M.colorOf(i):'#555')}"><i></i><b>${esc(String(r[0]))}</b><em>${esc(String(r[1]))}</em></span>`}).join('')}</div>`}
+let LTK='',LTG='';
+function turnToast(k,M,st,ctx){if(!M.turn)return;const t=M.turn(st),tk=t>=0?'s'+t+'|'+(st.hand??'')+'|'+(st.round??''):'w'+(st.age||'')+'-'+(st.turn??'');
+ if(LTG!==k){LTG=k;LTK=tk;return}if(st.over||tk===LTK)return;const prev=LTK;LTK=tk;
+ if(t>=0&&!ctx.mine.has(t))return;if(t>=0&&prev.startsWith('s'+t+'|'))return;
+ const msg=t<0?'New turn — choose a card':ctx.mine.size>1&&!ctx.solo?`${st.names[t]}’s turn`:'Your turn!';
+ document.querySelector('.ytoast')?.remove();const d=document.createElement('div');d.className='ytoast';d.innerHTML=`<span>${esc(msg)}</span>`;document.body.appendChild(d);
+ try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}setTimeout(()=>d.remove(),1700)}
+for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);const sl=scoreLine(k,this,st);if(sl)el.insertAdjacentHTML('afterbegin',sl);guideFor(this,st,c);turnToast(k,this,st,c)}}
 
 
 /* ================= session ================= */
