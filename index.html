@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.36">
+<meta name="gs-version" content="2026-12-08.37">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -436,6 +436,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .p10card li.done{color:#9a8a76;text-decoration:line-through}.p10card li.done .pn{background:#cfe5d2;color:#2f7a46;text-decoration:none}
 .p10card .pd{display:flex;gap:3px}.p10card .pd i{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #0003}.p10card p{font-size:12px;margin:8px 0 0}
 .p10need{padding:10px 12px;border-radius:12px;background:#2f7a46;color:#fff;box-shadow:0 4px 10px #0003}.p10need b{color:#fff}
+
+.dealin>*{animation:dealIn .38s both;animation-delay:calc(var(--d0,0ms) + var(--k,0) * var(--st,80ms))}
+@keyframes dealIn{0%{opacity:0;transform:scale(.6) rotateY(90deg)}100%{opacity:1;transform:none}}
+.swfly{width:34px;height:50px;border-radius:5px;background:linear-gradient(135deg,#8a5a2e,#c9a86a);border:2px solid #fbf3df;box-shadow:0 2px 6px #0006}
+.azfly{width:26px;height:26px;border-radius:7px;background:conic-gradient(#d8603e 0 25%,#2f6fb8 0 50%,#e8b324 0 75%,#2a9d8f 0);border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.cnfly{width:38px;height:24px;border-radius:4px;background:#e9dcbc;border:1.5px solid #8a7a5a;box-shadow:0 2px 5px #0005}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -740,6 +746,7 @@ const Azul={
    <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${st.ctr.length||sh.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>${trayH}
    ${hint?`<p class="az-hint">${hint}</p>`:''}${this.pend?doneBar(`${AZN[this.pend.c]} → ${this.pend.line<0?'floor line':'row '+(this.pend.line+1)}. Tap another row to compare.`):''}
    <div class="az-boards">${order.map(board).join('')}</div></div>`;
+  {const fs=el.querySelector('.az-facs');if(fs&&st.fac.every(f=>f.length===4)&&!st.ctr.length){const dk=st.round+':'+JSON.stringify(st.fac);if(this._dk!==dk){this._dk=dk;dealIn(fs,el.querySelector('.az-c'),{stagger:160,cls:'azfly',endScale:1.4})}}}
   el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
    if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;this.tray=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
    const f=e.target.closest('[data-fac]');if(f){const i=+f.dataset.fac;this.pend=null;this.pick=null;this.tray=this.tray===i?null:i;return this.view(el,st,ctx)}
@@ -1046,6 +1053,8 @@ function dealFly(from,targets,o={}){const count=o.count||1,stagger=o.stagger||60
   const an=d.animate([{transform:'translate(-50%,-50%) scale(.9)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.08},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(${o.endScale||.8})`,opacity:1,offset:.88},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(${o.endScale||.8})`,opacity:0}],{duration:dur,delay:k*stagger,easing:'cubic-bezier(.25,.7,.35,1)',fill:'both'});
   an.onfinish=()=>d.remove();k++});
  const total=(k-1)*stagger+dur;DEAL_UNTIL=Math.max(DEAL_UNTIL,Date.now()+total+150);return total}
+function dealIn(box,from,o={}){if(!box||RMOTION())return;const kids=[...box.children],stg=o.stagger||80,dur=420;kids.forEach((c,k)=>c.style.setProperty('--k',k));
+ box.style.setProperty('--st',stg+'ms');box.style.setProperty('--d0',(from?dur-120:0)+'ms');if(from)dealFly(from,kids,{stagger:stg,dur,cls:o.cls||'p10fly',endScale:o.endScale});box.classList.add('dealin');DEAL_UNTIL=Math.max(DEAL_UNTIL,Date.now()+stg*kids.length+dur+200)}
 const Phase10={
  min:2,max:6,undo:false,botDelay:900,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c8582b','#2f6f9f','#4f8a3a','#c98a1e','#7a5aa8','#b8434f'][i],
@@ -1206,6 +1215,7 @@ const Codenames={
   const clue=st.clue?`<div class="cn-cl" style="--k:${CNCOL[st.team]}">Clue: <b>${esc(st.clue.w)}</b> · ${st.clue.n}</div>`:'';
   el.innerHTML=`<div class="cn"><div class="cn-ts">${teams}</div>${clue}${ctl}<div class="cn-grid${needReveal?' hide':''}">${cards}</div>${st.log.length?`<details class="ca-help"><summary>Clue history</summary><ul>${st.log.map(l=>`<li style="color:${CNCOL[l.team]}">${CNTEAM[l.team]}: ${esc(l.w)} ${l.n}</li>`).join('')}</ul></details>`:''}</div>`;
   const f=el.querySelector('#cnf');if(f)f.onsubmit=e=>{e.preventDefault();const w=$('cw').value.trim(),n=+$('cn').value;if(!w||/\s/.test(w)){$('cw').focus();return}if(st.words.includes(w.toUpperCase())){$('cw').value='';$('cw').placeholder='Can’t use a word on the board';return}ctx.act({t:'clue',w,n})};
+  {const gr=el.querySelector('.cn-grid');if(gr&&!st.rev.some(Boolean)&&!st.over){const dk=st.words.join();if(this._dk!==dk){this._dk=dk;dealIn(gr,el.querySelector('.cn-ts'),{stagger:45,cls:'cnfly'})}}}
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
    if(b.dataset.sug){const[w,n]=b.dataset.sug.split('|');$('cw').value=w;$('cn').value=n;return}
@@ -1537,6 +1547,7 @@ const Wonders={
     if(U.pend)ctl=doneBar(U.pend.as==='disc'?`Sell ${c.name} for 3 coins?`:U.pend.as==='wonder'?`Build Wonder stage ${st.p[me].stages.length+1} with ${c.name} (pay ${payTxt(o.wonder)})?`:`Build ${c.name} (pay ${payTxt(o.build)})?`);
     else ctl=`<div class="row ca-row">${o.build?`<button class="btn" data-as="build">Build · ${payTxt(o.build)}</button>`:swOwns(st.p[me],c.name)?'<span class="muted">You already have this building.</span>':'<span class="muted">Can’t afford to build.</span>'}${o.wonder?`<button class="btn sec" data-as="wonder">Wonder stage ${st.p[me].stages.length+1} · ${payTxt(o.wonder)}</button>`:''}<button class="btn sec" data-as="disc">Sell for 3¢</button></div>`}}
   el.innerHTML=`<div class="sw"><div class="sw-age">Age <b>${['','I','II','III'][st.age]}</b> · Turn ${Math.min(6,st.turn+1)}/6${st.war&&st.war.length&&st.turn===0&&st.age>1?` · <span class="muted">Last war: ${esc(st.war.join(', '))}</span>`:''}</div>${tabs}${this.tableau(st,showSeat)}${ctl}${handH}</div>`;
+  {const hd=el.querySelector('.sw-hand');if(hd&&me!=null&&st.turn===0){const dk=st.age+':'+st.hands[me].map(c=>c.id).join(',');if(this._dk!==dk){this._dk=dk;dealIn(hd,el.querySelector('.sw-age'),{stagger:110,cls:'swfly'})}}}
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.sv!=null){U.view=+b.dataset.sv;return this.view(el,st,ctx)}
    if(b.dataset.rev!=null){U.shown=key+'-'+b.dataset.rev;U.view=+b.dataset.rev;return this.view(el,st,ctx)}
