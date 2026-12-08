@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.6">
+<meta name="gs-version" content="2026-12-08.7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -149,6 +149,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <section id="modeSec">
       <div class="hero"><div class="ic" id="gpIcon"></div><div><h2 id="gpName"></h2><p id="gpDesc"></p></div></div>
       <div id="cont"></div>
+      <div class="levels" id="levels"></div>
+      <div id="modeWrap" hidden>
+      <div class="lvlbar" id="lvlbar"></div>
       <div class="modes">
         <button class="mode" data-m="bot" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="13" width="28" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 6v7" stroke="currentColor" stroke-width="2.5"/><circle cx="22" cy="5" r="2.5" fill="currentColor"/><circle cx="16" cy="23" r="3" fill="currentColor"/><circle cx="28" cy="23" r="3" fill="currentColor"/><path d="M16 30h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Play with bot</b><span>Take on the computer</span></button>
         <button class="mode" data-m="room" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 9V5h14v4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 23h14M22 16v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Play in a room</b><span>Make a room, send the link on WhatsApp or Messages</span></button>
@@ -157,6 +160,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
         <button class="mode" data-m="screen" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="6" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 32h12M18 26v6" stroke="currentColor" stroke-width="2.5"/><rect x="32" y="18" width="9" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>Main screen + phones</b><span>This device shows the board, friends join on their phones</span></button>
       </div>
       <div class="panel" id="panel" hidden></div>
+      </div>
     </section>
     <section id="stage" hidden></section>
   </div>
@@ -257,7 +261,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ca-ok{cursor:pointer;animation:caok 1.1s infinite}@keyframes caok{50%{opacity:.6}}
 .ca-sc{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0;font-size:14px;color:var(--soft)}.ca-sc b{color:var(--ink);font-weight:600}.ca-sc .tot b{color:var(--a)}
 .ca-final table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.ca-final td,.ca-final th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.ca-final td:first-child,.ca-final th:first-child{text-align:left;color:var(--soft)}.ca-final .tot td{font-weight:700;color:var(--a)}
-.ca-help{margin:12px 0 30px;color:var(--soft);font-size:14px}.ca-help summary{cursor:pointer;color:var(--ink)}
+.ca-help{margin:12px 0 30px;color:var(--soft);font-size:14px}.ca-help ul{margin:8px 0 0;padding-left:18px}.ca-help li{margin:4px 0}.ca-help summary{cursor:pointer;color:var(--ink)}
 .confirm{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--p2) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--a);box-shadow:0 8px 30px #000a,0 0 18px color-mix(in srgb,var(--a) 25%,transparent)}
 .confirm span{flex:1 1 160px;font-size:14px;color:var(--soft)}.confirm .btn{min-height:44px}.confirm [data-cf=yes]{min-width:110px;font-size:16px}
 .rbox{width:min(100%,560px);max-height:88vh;display:flex;flex-direction:column}.rbody{overflow:auto;margin:10px -4px 0;padding:0 4px}
@@ -266,6 +270,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .guide{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--a) 10%,var(--p1));border:1px solid color-mix(in srgb,var(--a) 55%,transparent)}
 .guide .gh{display:flex;justify-content:space-between;align-items:center}.guide .gh b{font-family:var(--hd);color:var(--a);font-size:15px}.guide .lnk{min-height:30px;font-size:13px;padding:0}.guide p{margin:4px 0 0;font-size:15px;line-height:1.45}
 .arow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arow .btn{width:100%}.af label small{font-weight:400}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:18px 0 30px}
+.levels h3{grid-column:1/-1;font-size:20px;margin:0}
+.lv{--c:#7dff5a;display:grid;gap:4px;text-align:left;padding:16px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--p1)),var(--p1) 70%);border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
+.lv:hover,.lv.on{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.lv b{font-family:var(--hd);font-size:22px;color:var(--c)}.lv span{color:var(--soft);font-size:14px;line-height:1.35}.lv .bars{display:flex;gap:3px;margin-bottom:4px}.lv .bars i{width:16px;height:6px;border-radius:3px;background:#ffffff1a}.lv .bars i.f{background:var(--c);box-shadow:0 0 6px var(--c)}
+.lvlbar{display:flex;align-items:center;gap:10px;padding:16px 0 0;flex-wrap:wrap}.lvlbar .chip2{padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:700;font-size:14px}
+.lvchip{margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:700;font-size:13px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -358,7 +369,7 @@ function nm(s,d,a,b){if(d===0)return(s.t==='w'?1:-1)*ev(s.b);const ms=legal(s);i
  order(s.b,ms);for(const m of ms){const v=-nm(make(s,m),d-1,-b,-a);if(v>a)a=v;if(a>=b)break}return a}
 function bestMove(s,lvl){const ms=legal(s);if(!ms.length)return null;
  if(lvl==='Easy'&&Math.random()<.35)return ms[Math.floor(Math.random()*ms.length)];
- const d=lvl==='Hard'?3:lvl==='Medium'?2:1;order(s.b,ms);let best=-Infinity,c=[];
+ const d=lvl==='Pro'?4:lvl==='Hard'?3:lvl==='Medium'?2:1;order(s.b,ms);let best=-Infinity,c=[];
  for(const m of ms){const v=-nm(make(s,m),d-1,-1e9,1e9);if(v>best){best=v;c=[m]}else if(v===best)c.push(m)}
  return c[Math.floor(Math.random()*c.length)]}
 
@@ -437,9 +448,14 @@ const Ludo={
    if(!extra)st.cur=(s+1)%st.pl.length;return st}
   return null},
  auto:st=>st.pass?{t:'pass'}:null,
- bot(st){if(!st.rolled)return{t:'roll'};const s=st.cur,c=st.pl[s];let best=-1,bi=st.mv[0];
+ bot(st,lvl){if(!st.rolled)return{t:'roll'};const s=st.cur,c=st.pl[s];let best=-1e9,bi=st.mv[0];
+  if(lvl==='Easy')return{t:'mv',i:st.mv[Math.floor(Math.random()*st.mv.length)]};
+  const danger=(np)=>{if(np>50)return 0;const abs=(LP[c].s+np)%52;if(SAFE.has(abs))return 0;let d=0;
+   st.pl.forEach((q,qs)=>{if(qs!==s)st.tok[qs].forEach(x=>{if(x>=0&&x<=50){const qa=(LP[q].s+x)%52,gap=(abs-qa+52)%52;if(gap>=1&&gap<=6)d++}})});return d};
   for(const i of st.mv){const pos=st.tok[s][i],np=pos<0?0:pos+st.d;let sc=np;
-   if(victims(st,s,np).length)sc+=100;if(np===56)sc+=80;if(pos<0)sc+=60;if(np>50&&pos<=50)sc+=30;if(np<=50&&SAFE.has((LP[c].s+np)%52))sc+=20;sc+=Math.random()*3;
+   if(victims(st,s,np).length)sc+=100;if(np===56)sc+=80;if(pos<0)sc+=60;if(np>50&&pos<=50)sc+=30;if(np<=50&&SAFE.has((LP[c].s+np)%52))sc+=20;
+   if(lvl==='Pro'){sc-=danger(np)*35;if(pos>=0)sc+=danger(pos)*25}
+   sc+=Math.random()*(lvl==='Medium'?60:3);
    if(sc>best){best=sc;bi=i}}return{t:'mv',i:bi}},
  status(st,ctx){const nm=st.names[st.cur];
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
@@ -468,6 +484,7 @@ const AZF=[ // original ceramic tile faces (viewBox 0 0 20 20)
 const azTileSvg=(c,cls='')=>c===5?`<svg class="az-t fp ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="#f4efe4"/><text x="10" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#23232b" font-family="Inter,sans-serif">1</text></svg>`
  :`<svg class="az-t ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="${AZC[c]}"/>${AZF[c]}<rect x=".5" y=".5" width="19" height="19" rx="3" fill="url(#azgl)"/><rect x=".5" y=".5" width="19" height="19" rx="3" fill="none" stroke="#0004"/></svg>`;
 const AZPEN=[-1,-1,-2,-2,-2,-3,-3];
+const put0=(L,m,k)=>Math.min(k,m.line+1-L.n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wcol=(r,c)=>(c+r)%5;
 function azDraw(st){for(const f of st.fac){f.length=0;for(let k=0;k<4;k++){if(!st.bag.length){if(!st.lid.length)break;st.bag=shuf(st.lid);st.lid=[]}f.push(st.bag.pop())}}st.fp=true}
@@ -497,12 +514,16 @@ const Azul={
  apply(st0,a){if(st0.over||a.t!=='take')return null;const st=JSON.parse(JSON.stringify(st0));if(!azTake(st,a))return null;
   if(st.fac.every(f=>!f.length)&&!st.ctr.length)azEndRound(st);else st.cur=(st.cur+1)%st.n;return st},
  auto:()=>null,
- bot(st){const p=st.p[st.cur];let best=-1e9,bm=null;
-  for(const m of this.moves(st)){const src=m.src===-1?st.ctr:st.fac[m.src],k=src.filter(t=>t===m.c).length;let sc=0;
+ bot(st,lvl){const p=st.p[st.cur];let best=-1e9,bm=null;const ms=this.moves(st);
+  if(lvl==='Easy'){const ok=ms.filter(m=>m.line>=0);const pool=ok.length?ok:ms;return pool[Math.floor(Math.random()*pool.length)]}
+  const avail=c=>st.fac.flat().concat(st.ctr).filter(t=>t===c).length;
+  for(const m of ms){const src=m.src===-1?st.ctr:st.fac[m.src],k=src.filter(t=>t===m.c).length;let sc=0;
    if(m.line<0)sc=-4*k-6;else{const L=p.lines[m.line],space=m.line+1-L.n,put=Math.min(k,space),of=k-put;
     sc=put*2-of*3+(put===space?6+azAdj(p.wall.map(r=>r.slice()),m.line,wcol(m.line,m.c)):0)-(space-put)*.8-m.line*.3;
     if(p.floor.length+of>=7)sc-=2}
-   if(m.src===-1&&st.fp)sc-=1.5;sc+=Math.random()*.5;if(sc>best){best=sc;bm=m}}return bm},
+   if(m.src===-1&&st.fp)sc-=1.5;
+   if(lvl==='Pro'&&m.line>=0){const L=p.lines[m.line],space=m.line+1-L.n,left=avail(m.c)-k;if(space-k>0&&space-k>left)sc-=4;if(put0(L,m,k)===space)sc+=azAdj(p.wall.map(r=>r.slice()),m.line,wcol(m.line,m.c))}
+   sc+=Math.random()*(lvl==='Medium'?5:.5);if(sc>best){best=sc;bm=m}}return bm},
  status(st,ctx){if(st.over){const w=st.over.w;return ctx.solo?(ctx.mine.has(w)?`You win with ${st.p[w].score}!`:`${st.names[w]} wins with ${st.p[w].score}.`):`${st.names[w]} wins with ${st.p[w].score}!`}
   const me=ctx.mine.has(st.cur);return (st.msg?st.msg+' ':'')+(me?(ctx.solo?'Your turn.':`${st.names[st.cur]}’s turn.`):`${st.names[st.cur]}’s turn.`)},
  pick:null,pend:null,
@@ -556,21 +577,40 @@ function caHab(env){const best=[0,0,0,0,0];
   best[h]=Math.max(best[h],size)}}return best}
 function caGroups(env,an){const seen=new Set(),gs=[];for(const k in env){if(env[k].a!==an||seen.has(k))continue;const g=[],st=[k];seen.add(k);
  while(st.length){const c=st.pop();g.push(c);caNb(env,c).forEach(n=>{if(env[n].a===an&&!seen.has(n)){seen.add(n);st.push(n)}})}gs.push(g)}return gs}
-function caWild(env){const s=[0,0,0,0,0];
- s[0]=[0,4,11,19,27][Math.min(4,caGroups(env,0).filter(g=>g.length===2).length)];
- const elk=new Set(Object.keys(env).filter(k=>env[k].a===1));
- while(elk.size){let best=null;for(const k of elk){const[q,r]=hp(k);for(const d of[0,1,5]){const line=[k];let cq=q,cr=r;while(line.length<4){cq+=HD[d][0];cr+=HD[d][1];const n=hk(cq,cr);if(!elk.has(n))break;line.push(n)}if(!best||line.length>best.length)best=line}}
-  best.forEach(x=>elk.delete(x));s[1]+=[0,2,5,9,13][best.length]}
- caGroups(env,2).forEach(g=>{if(g.every(k=>caNb(env,k).filter(n=>env[n].a===2).length<=2))s[2]+=[0,2,4,7,11,15,20,26][Math.min(7,g.length)]});
- s[3]=[0,2,5,8,11,14,18,22,26][Math.min(8,Object.keys(env).filter(k=>env[k].a===3&&!caNb(env,k).some(n=>env[n].a===3)).length)];
- for(const k in env)if(env[k].a===4)s[4]+=new Set(caNb(env,k).map(n=>env[n].a).filter(a=>a!=null)).size;
+const caTab=(t,n)=>t[Math.min(n,t.length-1)];
+function caLos(env,k){const[q,r]=hp(k),out=[];HD.forEach(([a,b],d)=>{if(d>2)return;let cq=q,cr=r,between=[];for(let i=0;i<14;i++){cq+=a;cr+=b;const n=hk(cq,cr),T=env[n];if(!T)break;if(T.a===3){if(between.length)out.push({to:n,between});break}between.push(T.a)}});return out}
+function caWild(env,cards='A'){const s=[0,0,0,0,0],C=cards,an=a=>Object.keys(env).filter(k=>env[k].a===a);
+ const bears=caGroups(env,0).map(g=>g.length);
+ if(C==='A')s[0]=caTab([0,4,11,19,27],bears.filter(x=>x===2).length);
+ else if(C==='B')s[0]=bears.filter(x=>x===3).length*10;
+ else if(C==='C'){const c=[1,2,3].map(n=>bears.filter(x=>x===n).length);s[0]=c[0]*2+c[1]*5+c[2]*8+(c.every(x=>x>0)?3:0)}
+ else s[0]=bears.reduce((t,x)=>t+({2:5,3:8,4:13}[x]||0),0);
+ if(C==='A'){const elk=new Set(an(1));while(elk.size){let best=null;for(const k of elk){const[q,r]=hp(k);for(const d of[0,1,5]){const line=[k];let cq=q,cr=r;while(line.length<4){cq+=HD[d][0];cr+=HD[d][1];const n=hk(cq,cr);if(!elk.has(n))break;line.push(n)}if(!best||line.length>best.length)best=line}}best.forEach(x=>elk.delete(x));s[1]+=[0,2,5,9,13][best.length]}}
+ else{const gs=caGroups(env,1);
+  if(C==='B')gs.forEach(g=>s[1]+=caTab([0,2,5,9,13],g.length));
+  else if(C==='C')gs.forEach(g=>s[1]+=caTab([0,2,4,7,10,14,18,23,28],g.length));
+  else gs.forEach(g=>{const ring=g.length>=3&&g.every(k=>caNb(env,k).filter(n=>env[n].a===1).length>=2);s[1]+=ring?caTab([0,0,0,8,12,16,20,24],g.length):g.length})}
+ caGroups(env,2).forEach(g=>{if(!g.every(k=>caNb(env,k).filter(n=>env[n].a===2).length<=2))return;const n=g.length;
+  if(C==='A')s[2]+=caTab([0,2,4,7,11,15,20,26],n);else if(C==='B')s[2]+=caTab([0,2,4,9,11,17],n);else if(C==='C')s[2]+=n>=3?caTab([0,0,0,10,12,15],n):0;
+  else{const adj=new Set();g.forEach(k=>caNb(env,k).forEach(x=>{if(env[x].a!=null&&env[x].a!==2)adj.add(x)}));s[2]+=n+adj.size}});
+ const hawks=an(3),lone=hawks.filter(k=>!caNb(env,k).some(n=>env[n].a===3));
+ if(C==='A')s[3]=caTab([0,2,5,8,11,14,18,22,26],lone.length);
+ else if(C==='B')s[3]=caTab([0,0,5,9,12,16,20,24,28],lone.filter(k=>caLos(env,k).length||hawks.some(h=>caLos(env,h).some(l=>l.to===k))).length);
+ else{const pairs=[];hawks.forEach(h=>caLos(env,h).forEach(l=>pairs.push(l)));
+  if(C==='C')s[3]=pairs.length*3;else s[3]=pairs.reduce((t,l)=>{const u=new Set(l.between.filter(x=>x!=null&&x!==3)).size;return t+[0,4,7,9][Math.min(3,u)]},0)}
+ const foxes=an(4),around=k=>caNb(env,k).map(n=>env[n].a).filter(a=>a!=null);
+ if(C==='A')foxes.forEach(k=>s[4]+=new Set(around(k)).size);
+ else if(C==='B')foxes.forEach(k=>{const c={};around(k).forEach(a=>{if(a!==4)c[a]=(c[a]||0)+1});const pairs=Object.values(c).filter(x=>x>=2).length;s[4]+=[0,3,5,7][Math.min(3,pairs)]});
+ else if(C==='C')foxes.forEach(k=>{const c={};around(k).forEach(a=>{if(a!==4)c[a]=(c[a]||0)+1});s[4]+=Math.max(0,...Object.values(c))});
+ else{const used=new Set();foxes.forEach(k=>{if(used.has(k))return;const m=caNb(env,k).find(n=>env[n].a===4&&!used.has(n));if(!m)return;used.add(k);used.add(m);
+  const c={};[...new Set(caNb(env,k).concat(caNb(env,m)))].forEach(n=>{const a=env[n].a;if(a!=null&&a!==4)c[a]=(c[a]||0)+1});const p=Object.values(c).filter(x=>x>=2).length;s[4]+=[0,5,7,9,11][Math.min(4,p)]})}
  return s}
 function caScore(st){const hs=st.p.map(p=>caHab(p.env)),bonus=st.p.map(()=>[0,0,0,0,0]);
  for(let h=0;h<5;h++){const v=hs.map(x=>x[h]),mx=Math.max(...v),top=v.map((x,i)=>x===mx?i:-1).filter(i=>i>=0);
   if(st.n===1){if(mx>=7)bonus[0][h]=2}
   else if(st.n===2){if(top.length===1)bonus[top[0]][h]=2;else top.forEach(i=>bonus[i][h]=1)}
   else{if(top.length===1){bonus[top[0]][h]=3;const rest=v.filter((x,i)=>i!==top[0]),m2=Math.max(...rest);if(m2>0){const sec=v.map((x,i)=>x===m2&&i!==top[0]?i:-1).filter(i=>i>=0);if(sec.length===1)bonus[sec[0]][h]=1}}else top.forEach(i=>bonus[i][h]=2)}}
- return st.p.map((p,i)=>{const w=caWild(p.env),hab=hs[i].reduce((a,b)=>a+b,0),b=bonus[i].reduce((a,c)=>a+c,0);return{w,hab,hs:hs[i],b,nat:p.nature,total:w.reduce((a,c)=>a+c,0)+hab+b+p.nature}})}
+ return st.p.map((p,i)=>{const w=caWild(p.env,st.cards||'A'),hab=hs[i].reduce((a,b)=>a+b,0),b=bonus[i].reduce((a,c)=>a+c,0);return{w,hab,hs:hs[i],b,nat:p.nature,total:w.reduce((a,c)=>a+c,0)+hab+b+p.nature}})}
 function caPlace(env,t,q,r,rot){const e={...env};e[hk(q,r)]={...caRot(t,rot),a:null};return e}
 const caTokOk=(env,k,an)=>env[k]&&env[k].a==null&&env[k].w.includes(an);
 const caTriple=st=>{for(let a=0;a<5;a++)if(st.dA.filter(x=>x===a).length===3)return a;return -1};
@@ -578,7 +618,7 @@ const caTriple=st=>{for(let a=0;a<5;a++)if(st.dA.filter(x=>x===a).length===3)ret
 const Cascadia={
  min:1,max:4,undo:true,botDelay:900,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#7dff5a','#22e1ff','#ff3d9a','#ffb648'][i],
- init(n){const st={n,bag:caTiles(),tb:[],dT:[],dA:[],p:Array.from({length:n},()=>({env:caStarter(),nature:0})),cur:0,turn:0,total:20*n,w3:false,over:null,msg:''};
+ init(n,lv){const st={n,cards:{Easy:'A',Medium:'B',Hard:'C',Pro:'D'}[lv]||'A',bag:caTiles(),tb:[],dT:[],dA:[],p:Array.from({length:n},()=>({env:caStarter(),nature:0})),cur:0,turn:0,total:20*n,w3:false,over:null,msg:''};
   st.dT=[0,1,2,3].map(()=>st.bag.pop());st.dA=[0,1,2,3].map(()=>caTok(st));caOverpop(st);return st},
  turn:st=>st.cur,
  apply(st0,a){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),p=st.p[st.cur],nm=st.names[st.cur];
@@ -597,14 +637,18 @@ const Cascadia={
   if(st.turn>=st.total||!st.dT.some(Boolean)){const sc=caScore(st);let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&s.nat>sc[w].nat))w=i});st.over={w,sc};return st}
   st.cur=(st.cur+1)%st.n;return st},
  auto:()=>null,
- bot(st){const p=st.p[st.cur],slots=caSlots(p.env),base=caScore({...st,p:[p],n:1})[0];let best=-1e9,bm=null;
-  const hab0=caHab(p.env).reduce((a,b)=>a+b,0),wild0=caWild(p.env).reduce((a,b)=>a+b,0);
+ bot(st,lvl){const p=st.p[st.cur],slots=caSlots(p.env);let best=-1e9,bm=null;
+  if(lvl==='Easy'){const ti=[0,1,2,3].filter(i=>st.dT[i]&&st.dA[i]!=null);const i=ti[Math.floor(Math.random()*ti.length)],[q,r]=hp(slots[Math.floor(Math.random()*slots.length)]),rot=Math.floor(Math.random()*6);
+   const env=caPlace(p.env,st.dT[i],q,r,rot),ok=Object.keys(env).filter(k=>caTokOk(env,k,st.dA[i])),tk=ok.length&&Math.random()<.8?ok[Math.floor(Math.random()*ok.length)]:null;
+   return{t:'play',ti:i,ki:i,free:false,q,r,rot,tq:tk?hp(tk)[0]:null,tr:tk?hp(tk)[1]:null}}
+  const noise=lvl==='Medium'?2.5:lvl==='Pro'?0:.2;
+  const hab0=caHab(p.env).reduce((a,b)=>a+b,0),wild0=caWild(p.env,st.cards).reduce((a,b)=>a+b,0);
   for(let ti=0;ti<4;ti++){const t=st.dT[ti],an=st.dA[ti];if(!t||an==null)continue;
    let bt=null;for(const s of slots){const[q,r]=hp(s);for(let rot=0;rot<(t.k?1:6);rot++){const env=caPlace(p.env,t,q,r,rot);
-     const v=caHab(env).reduce((a,b)=>a+b,0)-hab0+(t.w.includes(an)?.3:0)+Math.random()*.2;if(!bt||v>bt.v)bt={v,q,r,rot,env}}}
+     const v=caHab(env).reduce((a,b)=>a+b,0)-hab0+(t.w.includes(an)?.3:0)+Math.random()*noise;if(!bt||v>bt.v)bt={v,q,r,rot,env}}}
    if(!bt)continue;let tv=-.5,tk=null;
    for(const k in bt.env){if(!caTokOk(bt.env,k,an))continue;const e2={...bt.env,[k]:{...bt.env[k],a:an}};
-    let v=caWild(e2).reduce((a,b)=>a+b,0)-wild0+(bt.env[k].k?1:0);
+    let v=caWild(e2,st.cards).reduce((a,b)=>a+b,0)-wild0+(bt.env[k].k?1:0);
     v-=bt.env[k].w.length*.15;if(v>tv){tv=v;tk=k}}
    const total=bt.v+tv+(tk?0:-.3);if(total>best){best=total;bm={t:'play',ti,ki:ti,free:false,q:bt.q,r:bt.r,rot:bt.rot,tq:tk?hp(tk)[0]:null,tr:tk?hp(tk)[1]:null}}}
   return bm},
@@ -649,7 +693,7 @@ const Cascadia={
   const brk=`<div class="ca-sc">${ANI.map((a,i)=>`<span><b style="color:${a.c}">${a.n}</b> ${W5[i]}</span>`).join('')}<span><b>Habitats</b> ${sc[viewing].hab}${sc[viewing].b?' +'+sc[viewing].b:''}</span><span><b>Nature</b> ${P.nature}</span><span class="tot"><b>Total</b> ${sc[viewing].total}</span></div>`;
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
   el.innerHTML=`<div class="ca">${st.over?'':`<div class="ca-disp">${disp}</div>${ctl}`}${tabs}<div class="ca-board"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${g}</svg></div>${brk}${fin}
-   <details class="ca-help"><summary>How scoring works</summary><p>Bears: pairs of exactly 2 bears (4/11/19/27 for 1–4 pairs). Elk: straight lines (2/5/9/13 for length 1–4). Salmon: runs where each salmon touches at most 2 others (2,4,7,11,15,20,26). Hawks: hawks touching no other hawk (2,5,8,11…). Foxes: 1 point per different animal next to each fox. Habitats: 1 point per tile in your largest area of each habitat, plus a bonus for the largest. Nature tokens: 1 point each, earned by placing wildlife on single-habitat tiles (dashed ring).</p></details></div>`;
+   <details class="ca-help" open><summary>How scoring works · cards ${st.cards||'A'}</summary><ul>${ANI.map((a,i)=>`<li><b style="color:${a.c}">${a.n}</b>: ${CACARDS[st.cards||'A'][i]}</li>`).join('')}<li><b>Habitats</b>: 1 point per tile in your largest area of each habitat, plus a bonus for the biggest at the table.</li><li><b>Nature tokens</b>: 1 point each. Earn one by placing wildlife on a single-habitat tile (dashed ring).</li></ul></details></div>`;
   el.firstChild.onclick=e=>{
    const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;return this.view(el,st,ctx)}
    if(!me)return;const b=e.target.closest('[data-ca]'),pr=e.target.closest('[data-pair]'),sl=e.target.closest('[data-slot]'),to=e.target.closest('[data-tok]');
@@ -694,7 +738,7 @@ const RULES={
  cascadia:{goal:'Build the highest-scoring landscape of habitats and wildlife in 20 turns.',sec:[
   ['Your turn','Pick one of the 4 tile + wildlife token pairs. Place the tile next to your tiles (rotate it if you like), then place the token on a tile that shows that animal, or return it. Tap ✓ Done.'],
   ['Habitats','Each tile has one or two habitats: Mountain, Forest, Prairie, Wetland, River. Matching edges join into areas. Your largest area of each habitat scores 1 point per tile, plus a bonus if it’s the biggest at the table.'],
-  ['Wildlife scoring (A cards)','<b>Bears</b>: groups of exactly 2. <b>Elk</b>: straight lines. <b>Salmon</b>: runs where each salmon touches at most 2 others. <b>Hawks</b>: hawks not touching other hawks. <b>Foxes</b>: 1 point for each different animal next to a fox.'],
+  ['Wildlife scoring cards','The level picks the card set: <b>A</b> (Easy), <b>B</b> (Medium), <b>C</b> (Hard), <b>D</b> (Pro). Your game’s exact cards are listed under “How scoring works” below the board.'],
   ['Nature tokens','Placing an animal on a single-habitat tile (dashed ring) earns a nature token. Spend it to pick any tile with any token, or to refresh all 4 tokens. Each unused one is worth 1 point.'],
   ['Too many of one animal','If all 4 tokens match they’re replaced automatically. If 3 match, you may replace those 3 once per turn.']]}
 };
@@ -709,6 +753,11 @@ function rulesOnStart(){if(!S||!G||S.rulesShown)return;S.rulesShown=true;if(stor
 function guideFor(M,st,ctx){const g=$('guide');if(!g)return;if(!S||!S.guide||st.over||!M.tip){g.innerHTML='';return}const t=M.tip(st,ctx);
  g.innerHTML=t?`<div class="guide"><div class="gh"><b>Guide</b><button class="lnk" data-a="guideoff">Hide guide</button></div><p>${t}</p></div>`:''}
 function redrawGuide(){if(S&&S.st&&$('bd'))guideFor(S.M,S.st,ctx())}
+const CACARDS={
+ A:['Groups of exactly 2 bears: 4 / 11 / 19 / 27 for 1–4 pairs.','Straight lines of elk: 2 / 5 / 9 / 13 for length 1–4.','Runs (each salmon touches ≤2 others): 2,4,7,11,15,20,26.','Hawks touching no other hawk: 2,5,8,11,14,18,22,26.','Each fox: 1 point per different animal next to it.'],
+ B:['Groups of exactly 3 bears: 10 each.','Any group of elk: 2 / 5 / 9 / 13 for size 1–4+.','Runs: 2,4,9,11,17 for size 1–5+.','Lone hawks that can see another hawk in a straight line: 5,9,12,16,20,24,28 for 2–8.','Each fox: 3 / 5 / 7 for 1 / 2 / 3 kinds of animal that appear at least twice next to it.'],
+ C:['Bear groups of 1 / 2 / 3: 2 / 5 / 8 each, +3 if you have one of each size.','Any group of elk: 2,4,7,10,14,18,23,28 for size 1–8.','Only runs of 3–5 salmon score: 10 / 12 / 15.','3 points for every pair of hawks that see each other in a straight line.','Each fox: points equal to the most common animal next to it (not foxes).'],
+ D:['Bear groups of 2 / 3 / 4: 5 / 8 / 13 each.','Elk rings (every elk touches 2+ others): 8,12,16,20…; other groups 1 per elk.','Each run: 1 per salmon + 1 per animal token next to the run.','Pairs of hawks that see each other: 4 / 7 / 9 for 1 / 2 / 3 different animals between them.','Pairs of touching foxes: 5 / 7 / 9 / 11 for 1–4 kinds of animal appearing twice around the pair.']};
 const ANIHINT=['Bears score in groups of exactly 2 — try to make separate pairs.','Elk score in straight lines — line them up edge to edge.','Salmon score in a single chain where each touches at most 2 others.','Hawks score when no two hawks touch — spread them out.','Foxes score 1 for each different animal next to them — surround them with variety.'];
 Chess.tip=function(st,ctx){const t=this.turn(st);if(!ctx.mine.has(t))return `Waiting for ${esc(st.names[t])}. Watch their move: is any of your pieces now under attack?`;
  if(this.pend)return 'This is a preview. If you’re happy, tap <b>✓ Done</b>. If not, tap <b>↶ Change</b> and pick something else.';
@@ -729,7 +778,7 @@ Azul.tip=function(st,ctx){if(!ctx.mine.has(st.cur))return `Waiting for ${esc(st.
 Cascadia.tip=function(st,ctx){if(!ctx.mine.has(st.cur))return `Waiting for ${esc(st.names[st.cur])}.`;const U=this.ui;
  if(U.stage==='pick')return 'Pick one of the 4 pairs (a tile and the token below it). Look for a tile whose habitats match your edges, and a token that fits your animal plans.'+(st.p[st.cur].nature?' You have a nature token: you can use it to take any tile with any token.':'');
  if(U.stage==='place')return U.pos?'Rotate the tile so its habitat colours match the tiles next to it — matching edges join into bigger areas, which score more. Then tap <b>Confirm tile</b>.':'Tap a <b>+</b> space next to your tiles to place the new tile there.';
- if(U.stage==='token'){const an=st.dA[U.sel.ki];if(U.pt)return 'Check the preview. Tap <b>✓ Done</b> to end your turn, or tap another glowing tile to compare.';return `Place the <b>${ANI[an].n}</b> on a glowing tile (one that shows that animal). ${ANIHINT[an]} Tiles with a dashed ring give a nature token.`}
+ if(U.stage==='token'){const an=st.dA[U.sel.ki];if(U.pt)return 'Check the preview. Tap <b>✓ Done</b> to end your turn, or tap another glowing tile to compare.';return `Place the <b>${ANI[an].n}</b> on a glowing tile (one that shows that animal). Scoring (cards ${st.cards||'A'}): ${CACARDS[st.cards||'A'][an]} Tiles with a dashed ring give a nature token.`}
  return ''};
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
@@ -750,9 +799,9 @@ function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop
 function shell(){stage.className=S.screen?'big':'';$('modeSec').hidden=true;stage.hidden=false}
 function draw(){
  if(!S||!S.st)return;shell();const c=ctx(),host=S.host,over=!!S.st.over;
- const btns=[!S.net&&S.M.undo?'<button class="btn sec" data-a="undo">Undo</button>':'',(!S.net||host)?`<button class="btn sec" data-a="again">${over?'Play again':'New game'}</button>`:'',S.net&&host&&players().some(p=>p.id!==MYID)?'<button class="btn sec" data-a="passhost">Pass host</button>':'',`<button class="btn sec" data-a="leave">${S.net?'Leave':'Modes'}</button>`,'<button class="btn sec" data-a="rules">Rules</button>'].join('');
+ const btns=[!S.net&&S.M.undo&&S.st.level!=='Pro'?'<button class="btn sec" data-a="undo">Undo</button>':'',(!S.net||host)?`<button class="btn sec" data-a="again">${over?'Play again':'New game'}</button>`:'',S.net&&host&&players().some(p=>p.id!==MYID)?'<button class="btn sec" data-a="passhost">Pass host</button>':'',`<button class="btn sec" data-a="leave">${S.net?'Leave':'Modes'}</button>`,'<button class="btn sec" data-a="rules">Rules</button>'].join('');
  if(!stage.querySelector('#bd')||stage.dataset.v!==String(!!S.net)){stage.dataset.v=String(!!S.net);stage.innerHTML=`<div class="tools"><div class="status" id="st"></div><span id="btns" style="display:contents"></span></div><div class="boardwrap"><div id="guide"></div><div id="bd"></div><div id="ov"></div></div>`}
- $('btns').innerHTML=btns;$('st').textContent=S.M.status(S.st,c);S.M.view($('bd'),S.st,c);
+ $('btns').innerHTML=btns+(S.st.level?`<span class="chip2 lvchip" style="--c:${(LEVELS.find(x=>x.n===S.st.level)||LEVELS[1]).c}">${S.st.level}</span>`:'');$('st').textContent=S.M.status(S.st,c);S.M.view($('bd'),S.st,c);
  if(!S.net)saveGame();
  $('ov').innerHTML=over?`<div class="overlay">${esc(S.M.status(S.st,c))}${S.net&&!host?'<div class="muted" style="font:14px Inter;margin-top:6px">Waiting for the host to start again.</div>':''}</div>`:'';
 }
@@ -763,9 +812,9 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)re
  else if(a==='start')hostStart();else if(a==='share')share();else if(a==='copy')copyLink(b);else if(a==='cancel'){leave();toModes()}else if(a==='join')joinFromPanel()});
 
 function startLocal(kind,cfg){
- const M=MODS[G.id];newSession({kind,cfg,net:false,lvl:cfg.lvl});
+ const M=MODS[G.id];cfg.level=cfg.level||LEVEL||'Medium';newSession({kind,cfg,net:false,lvl:cfg.level,level:cfg.level});
  let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;
- const st=M.init(n);
+ const st=M.init(n,cfg.level);st.level=cfg.level;
  if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?M.seatLabel(i,n)+' bot':n>2?'Bot '+i:'Bot'):'You')}
  else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>M.seatLabel(i,n))}
  S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
@@ -786,7 +835,7 @@ function setupHelp(){return `<div class="setup"><h3>Online play isn’t switched
 async function openRoom(code,role){
  const client=await sb();const ch=client.channel(`gs-${G.id}-${code}`,{config:{broadcast:{self:false},presence:{key:MYID}}});
  S.ch=ch;S.code=code;S.net=true;
- ch.on('broadcast',{event:'state'},({payload})=>{if(S.host)return;S.st=payload.st;S.seatOf=payload.seatOf;S.started=true;
+ ch.on('broadcast',{event:'state'},({payload})=>{if(S.host)return;S.st=payload.st;S.lvl=S.level=payload.st.level;S.seatOf=payload.seatOf;S.started=true;
    S.mine=new Set(payload.seatOf[MYID]!=null?[payload.seatOf[MYID]]:[]);draw();rulesOnStart()});
  ch.on('broadcast',{event:'act'},({payload})=>{if(S.host&&S.st)hostApply(payload.a,S.seatOf[payload.from])});
  ch.on('broadcast',{event:'host'},({payload})=>{if(payload.to!==MYID||!S)return;S.host=true;S.st=payload.st;S.seatOf=payload.seatOf||{};S.started=payload.started;
@@ -817,7 +866,7 @@ function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)ret
 function hostStart(){
  const ps=players().slice(0,S.M.max);if(ps.length<S.M.min)return;
  S.seatOf={};S.mine=new Set();ps.forEach((p,i)=>{S.seatOf[p.id]=i;if(p.id===MYID)S.mine.add(i)});
- const st=S.M.init(ps.length);st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
+ const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv);st.level=lv;S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
 function lobby(){
  shell();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code);
  const list=ps.map((p,i)=>`<li><span class="dot" style="${i<max&&S.M.colorOf?'--k:'+S.M.colorOf(i,Math.max(n,S.M.min)):''}"></span>${esc(p.name)}${p.id===MYID?' (you)':''}<small>${i>=max?'Watching':p.role==='host'?'Host':''}</small>${host&&p.id!==MYID?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}" style="margin-left:${i>=max||p.role==='host'?'8px':'auto'}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
@@ -834,13 +883,13 @@ async function share(){const link=linkFor(S.code);try{await navigator.share({tit
 function copyLink(b){navigator.clipboard?.writeText(linkFor(S.code)).then(()=>{const x=stage.querySelector('[data-a=copy]');if(x){x.textContent='Copied';setTimeout(()=>x.textContent='Copy link',1500)}}).catch(()=>{})}
 function netError(e){panel.hidden=false;panel.innerHTML=e.message==='setup'?setupHelp():`<h3>Couldn’t connect</h3><p>Check your internet connection and try again.</p>`;leave(true);toModes(true)}
 
-async function createRoom(screen){newSession({net:true,host:true,screen});stage.innerHTML='';
+async function createRoom(screen){newSession({net:true,host:true,screen,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
  try{await openRoom(genCode(),screen?'screen':'host');lobby()}catch(e){netError(e)}}
 async function joinRoom(code){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Joining room ${esc(code)}…</h3></div>`;
  try{await openRoom(code,'player');later(()=>{if(S&&!S.seen&&!S.started){stage.innerHTML=`<div class="panel"><h3>Room not found</h3><p>Check the code, or ask your friend to send a new link.</p><div class="row"><button class="btn" data-a="leave">Back</button></div></div>`}},7000)}catch(e){netError(e)}}
-async function quickMatch(size){size=+size||2;newSession({net:true,host:false});shell();
+async function quickMatch(size){size=+size||2;newSession({net:true,host:false,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});shell();
  stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Finding a player…</h3><p>You’ll be matched with ${size>2?size-1+' other players':'the next person'} looking for ${esc(G.name)}.</p><p class="muted" id="mmc"></p><div class="row"><button class="btn sec" data-a="cancel">Cancel</button></div></div>`;
- try{const client=await sb(),lob=client.channel(`gs-lobby-${G.id}-${size}`,{config:{broadcast:{self:false},presence:{key:MYID}}});S.lob=lob;
+ try{const client=await sb(),lob=client.channel(`gs-lobby-${G.id}-${(LEVEL||'Medium').toLowerCase()}-${size}`,{config:{broadcast:{self:false},presence:{key:MYID}}});S.lob=lob;
   const go=async(code,host)=>{if(S.paired)return;S.paired=true;client.removeChannel(lob);S.lob=null;S.host=host;S.auto=host?size:0;await openRoom(code,host?'host':'player')};
   lob.on('broadcast',{event:'pair'},({payload})=>{if(payload.ids.includes(MYID))go(payload.code,false)});
   lob.on('presence',{event:'sync'},()=>{const w=Object.values(lob.presenceState()).map(a=>a[0]).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
@@ -850,11 +899,26 @@ async function quickMatch(size){size=+size||2;newSession({net:true,host:false});
   await lob.track({id:MYID,t:Date.now()})}catch(e){netError(e)}}
 function leave(keepPanel){clearTimers();$('modal')?.remove();if(S){try{if(S.ch)sbClient.removeChannel(S.ch);if(S.lob)sbClient.removeChannel(S.lob)}catch(e){}}S=null}
 
+/* ================= levels ================= */
+const LEVELS=[{n:'Easy',c:'#7dff5a'},{n:'Medium',c:'#22e1ff'},{n:'Hard',c:'#ffb648'},{n:'Pro',c:'#ff3d9a'}];
+const LVDESC={
+ chess:['Bot makes beginner mistakes. Move hints and undo.','Bot thinks 2 moves ahead.','Bot thinks 3 moves ahead.','Bot thinks 4 moves ahead. No undo.'],
+ ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
+ azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
+ cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
+ _:['Gentle start for new players.','A fair challenge.','Smarter opponents.','For experts. No undo.']};
+let LEVEL=null;
+function renderLevels(){const el=$('levels'),d=LVDESC[G.id]||LVDESC._,last=store.get('gs-level-'+G.id,'');
+ el.innerHTML=`<h3>Choose a level</h3>`+LEVELS.map((L,i)=>`<button class="lv${last===L.n?' on':''}" data-lv="${L.n}" style="--c:${L.c}"><span class="bars">${[0,1,2,3].map(k=>`<i class="${k<=i?'f':''}"></i>`).join('')}</span><b>${L.n}</b><span>${esc(d[i])}</span></button>`).join('')}
+function pickLevel(n){LEVEL=n;store.set('gs-level-'+G.id,n);const L=LEVELS.find(x=>x.n===n);$('levels').hidden=true;$('modeWrap').hidden=false;
+ $('lvlbar').innerHTML=`<span class="chip2" style="--c:${L.c}">Level: ${n}</span><button class="lnk" id="chlv">Change level</button>`;$('chlv').onclick=showLevels}
+function showLevels(){LEVEL=null;panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));$('modeWrap').hidden=true;$('levels').hidden=false;renderLevels()}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)pickLevel(b.dataset.lv)});
 /* ================= mode pickers ================= */
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
 function setupHTML(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
- if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):opts('lvl','You play White. Choose a difficulty:',['Easy','Medium','Hard'],'Medium'))+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
  if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
@@ -884,8 +948,9 @@ function route(){
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=icon(g);
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
+ if(g.ready)showLevels();else{$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML=''}
  document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();
- if(jm){pickMode('room');if(online()){$('jc').value=jm[2].toUpperCase();if(store.get('gs-name','')||!isGuest()){joinRoom(jm[2].toUpperCase())}else{$('nm').focus();panel.querySelector('h3').textContent='Join room '+jm[2].toUpperCase()}}}
+ if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';pickMode('room');if(online()){$('jc').value=jm[2].toUpperCase();if(store.get('gs-name','')||!isGuest()){joinRoom(jm[2].toUpperCase())}else{$('nm').focus();panel.querySelector('h3').textContent='Join room '+jm[2].toUpperCase()}}}
 }
 /* ================= accounts + saved progress ================= */
 let USER=null,LOCALGUEST=false;
@@ -912,7 +977,7 @@ async function showContinue(){const el=$('cont');el.innerHTML='';if(!G||!G.ready
  const ago=Math.max(1,Math.round((Date.now()-sv.at)/60000)),when=ago<60?ago+' min ago':ago<1440?Math.round(ago/60)+' h ago':Math.round(ago/1440)+' days ago';
  el.innerHTML=`<div class="cont"><b>Game in progress</b><span>${esc(KIND[sv.kind]||'')}${sv.lvl?' · '+esc(sv.lvl):''} · ${when}</span><button class="btn" id="contGo">Continue</button><button class="btn sec" id="contNo">Discard</button></div>`;
  $('contGo').onclick=()=>resumeGame(sv);$('contNo').onclick=()=>{store.set(saveKey(g),'');pushSave(g,null);el.innerHTML=''}}
-function resumeGame(sv){newSession({kind:sv.kind,cfg:sv.cfg||{},net:false,lvl:sv.lvl});S.mine=new Set(sv.mine);S.bots=new Set(sv.bots);S.st=sv.st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
+function resumeGame(sv){newSession({kind:sv.kind,cfg:sv.cfg||{},net:false,lvl:sv.lvl||sv.st.level,level:sv.st.level});S.mine=new Set(sv.mine);S.bots=new Set(sv.bots);S.st=sv.st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
 
 function acctChip(){const n=displayName(),el=$('acct');
  el.innerHTML=`<div class="who">${esc(n)}<small>${isGuest()?(n==='Guest'?'Not signed in':'Guest'):'Signed in'}</small></div><div class="av" aria-hidden="true">${esc((n[0]||'G').toUpperCase())}</div>${isGuest()&&online()?'<button class="lnk" id="upg">Create account</button>':''}<button class="lnk" id="out">${isGuest()?'Exit':'Sign out'}</button>`;
