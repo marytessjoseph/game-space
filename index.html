@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.13">
+<meta name="gs-version" content="2026-12-08.14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1046,9 +1046,9 @@ const Pictionary={
   if(a.t==='clear'){if(st.phase!=='draw')return null;st.strokes=[];return st}
   if(a.t==='guess'||a.t==='award'){if(st.phase!=='draw'||seat==null||seat===d||st.guessed[seat]!=null)return null;
    if(a.t==='guess'){const g=String(a.g||'').trim().slice(0,40);if(!g)return null;const ok=g.toLowerCase().replace(/[^a-z]/g,'')===st.word.replace(/[^a-z]/g,'');
-    st.chat.push({s:seat,t:ok?'guessed it!':g,ok});if(st.chat.length>40)st.chat.shift();if(!ok){const close=g.length>2&&st.word.includes(g.toLowerCase());if(close)st.chat[st.chat.length-1].close=true;return st}}
+    st.chat.push({s:seat,t:g,ok});if(st.chat.length>40)st.chat.shift();if(!ok){const close=g.length>2&&st.word.includes(g.toLowerCase());if(close)st.chat[st.chat.length-1].close=true;return st}}
    const left=Math.max(0,st.deadline-now)/(st.dur*1000),pts=Math.max(10,Math.round(100*left/10)*10);st.guessed[seat]=pts;st.score[seat]+=pts;st.score[d]+=25;
-   st.msg=`${st.names[seat]} got it! +${pts}`;if(a.t==='award')st.chat.push({s:seat,t:'guessed it!',ok:true});
+   st.msg=`${st.names[seat]} got it! +${pts}`;if(a.t==='award')st.chat.push({s:seat,t:st.word,ok:true});
    if(Object.keys(st.guessed).length>=st.n-1)pxEndDraw(st,'Everyone guessed it!');return st}
   if(a.t==='hint'){if(st.phase!=='draw')return null;const idx=st.word.split('').map((c,i)=>i).filter(i=>!st.shown.includes(i)&&st.word[i]!==' ');if(idx.length>1)st.shown.push(idx[Math.floor(Math.random()*idx.length)]);st.hintN=(st.hintN||0)+1;return st}
   if(a.t==='timeup'){if(st.phase==='draw'&&now>=st.deadline-200){pxEndDraw(st,'Time’s up!');return st}if(st.phase==='reveal'&&now>=st.revealUntil-200){pxNextRound(st);return st}return null}
@@ -1085,7 +1085,7 @@ const Pictionary={
   const reveal=st.phase==='draw'&&meDraw&&pass&&U.shown!==key?`<div class="p10rev"><p>Only <b>${esc(st.names[d])}</b> should look.</p><button class="btn" data-rev="1">Show my word</button></div>`:'';
   const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Type your guess" autocomplete="off"><button class="btn">Guess</button></form>`:'';
   const award=st.phase==='draw'&&pass&&!ctx.solo?`<div class="px-aw"><span class="muted">Guessed out loud? Tap who got it:</span>${st.names.map((n,i)=>i===d||st.guessed[i]!=null?'':`<button class="btn sec" data-aw="${i}">${esc(n)}</button>`).join('')}</div>`:'';
-  const chat=`<div class="px-chat">${st.chat.slice(-8).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?'guessed it! ✓':esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
+  const chat=`<div class="px-chat">${st.chat.slice(-8).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
   el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${st.phase!=='choose'?`<div class="px-bar"><span class="px-word">${word}</span><span class="px-time${secs<=10&&st.phase==='draw'?' low':''}">${st.phase==='draw'?secs+'s':''}</span></div>`:''}${reveal}
    <div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}${guessBox}${award}${chat}</div>`;
   let cv=el.querySelector('#pxc');if(U.cv&&U.cvKey===key&&U.cur){cv.replaceWith(U.cv);cv=U.cv}else{U.cv=cv;U.cvKey=key}const g=cv.getContext('2d');
