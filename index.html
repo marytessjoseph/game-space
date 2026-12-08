@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.23">
+<meta name="gs-version" content="2026-12-08.24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -198,8 +198,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .lc.hm,.lc.st{background:var(--k)}
 .lc.ctr{background:#fbf8f1}.lc.ctr.q{background:var(--k)}
 .lc.ctr.mid{background:conic-gradient(from 225deg,#2e9e44 0 25%,#f4c20d 0 50%,#1e6fd9 0 75%,#e53935 0)}
-.tok{position:relative;z-index:1;width:76%;aspect-ratio:1;border-radius:50% 50% 45% 45%;border:2px solid #fff;background:radial-gradient(circle at 35% 28%,#ffffffcc 0 14%,var(--k) 30%,color-mix(in srgb,var(--k) 70%,#000) 100%);box-shadow:0 3px 0 color-mix(in srgb,var(--k) 55%,#000),0 4px 6px #0007;padding:0}
-.tok.sm{width:46%}
+.tok{position:relative;z-index:2;height:118%;aspect-ratio:3/4;border:0;background:none;padding:0;margin-top:-34%;filter:drop-shadow(0 2px 1.5px #0007);overflow:visible}.tok svg{display:block;width:100%;height:100%;overflow:visible}
+.tok.sm{height:62%;margin-top:-6%}
+.lyard{position:relative;background:var(--k);display:grid;place-items:center;padding:12%;box-shadow:inset 0 0 0 2px #0002}.lyin{width:100%;height:100%;background:#fbf8f1;border-radius:10%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:9%;gap:9%;box-shadow:inset 0 2px 6px #0003}
+.lspot{border-radius:50%;background:color-mix(in srgb,var(--k) 22%,#fff);border:3px solid var(--k);display:grid;place-items:center;min-height:0}.lspot .tok{height:88%;margin-top:-30%}
+.tok.hp{animation:lstep .3s ease-out}@keyframes lstep{0%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-55%) scale(.95,1.05)}85%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
 .tok:disabled{cursor:default}
 .tok.mv{animation:pulse 1s infinite;border-color:#fff}
 .lc.safe{background:radial-gradient(circle,#fff6d6 0 45%,#f6dd8a 100%)}.lstar{position:absolute;inset:0;display:grid;place-items:center;color:#d39b12;font-size:clamp(12px,3.4vw,20px);text-shadow:0 1px 0 #fff;pointer-events:none}.lc.st .lstar{color:#fff;text-shadow:0 1px 2px #0005}
@@ -209,7 +212,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .die.rolling{animation:shake .15s linear infinite}@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .die.tick{position:relative;color:#fff;background:var(--k);border-color:#fff}.die.tick small{position:absolute;bottom:-20px;left:0;right:0;font-size:12px;color:var(--soft);font-weight:700}
 .turn small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:var(--soft)}
-.tok.pd{border-color:#fff;box-shadow:0 0 0 3px #33281d,0 4px 10px #0006;transform:scale(1.12)}
+.tok.pd{filter:drop-shadow(0 0 2px #33281d) drop-shadow(0 0 3px #fff);transform:scale(1.12)}
 @keyframes pulse{50%{transform:scale(1.15);box-shadow:0 0 16px var(--k),0 0 0 3px #ffffff55}}
 .ldock{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
 .die{width:64px;height:64px;border-radius:14px;border:3px solid var(--k,var(--a));background:#fffdf8;box-shadow:0 4px 0 color-mix(in srgb,var(--k) 60%,#000),0 8px 14px #0003;padding:6px;color:var(--k)}
@@ -331,11 +334,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sw-tabs{justify-content:center;margin:0 0 10px}.sw-tabs .opt{min-height:36px;font-size:13px}.sw-tabs .opt[aria-pressed=true]{color:#fff;background:var(--a);border-color:var(--a)}
 .sw-tab{padding:12px;border-radius:14px;background:linear-gradient(160deg,#3a2c1c,#1f1810);border:1px solid #5a4529;color:#f3e7d1}
 .sw-won{display:flex;justify-content:space-between;align-items:center;gap:8px}.sw-won b{font-family:var(--hd);font-size:17px;color:#ffd58a}.sw-won span{display:flex;gap:4px}.sw-won i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;border:1px solid #8a6a3c;color:#a88b5e}.sw-won i.on{background:#ffd58a;color:#3a2c1c;border-color:#ffd58a}
-.sw-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-weight:700}.sw-stats span:empty{display:none}
-.sw-res{display:flex;flex-wrap:wrap;gap:4px}.sw-res i{font-style:normal;font-size:12px;padding:2px 6px;border-radius:6px;background:#0004}
 .sw-res em,.sw-r{font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;color:#fff}
 .rW{background:#6b4a2b}.rS{background:#7c7f86}.rC{background:#b5562e}.rO{background:#3d4450}.rG{background:#3fa3c9}.rP{background:#d8c38a;color:#3a2c1c!important}.rL{background:#8b4fb0}
-.sw-built{display:flex;gap:4px;margin:8px 0 4px}.sw-built span{min-width:26px;height:22px;border-radius:5px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:12px;padding:0 6px}
+.swi{display:inline-block;vertical-align:middle;flex:none}.sw-sl{font-style:normal;font-weight:800;color:#5a4630;margin:0 -1px;font-size:12px}
+.sw-hand{grid-template-columns:repeat(auto-fill,minmax(min(46%,128px),1fr))!important}
+.swc{position:relative;display:flex;flex-direction:column;padding:0;border-radius:9px;border:3px solid var(--c);background:var(--c);color:#2b241b;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000),0 6px 12px #0005;overflow:hidden;aspect-ratio:5/7.4;text-align:center;transition:transform .15s}
+.swc-ban{display:flex;justify-content:center;align-items:center;gap:1px;flex-wrap:wrap;min-height:30px;padding:3px 4px;background:linear-gradient(#fbf3df,#ecdcb9);border-radius:5px 5px 0 0}
+.swc-body{position:relative;flex:1;min-height:0;margin:3px 0;border-radius:4px;overflow:hidden;background:#f6ead0}.swc-art svg{position:absolute;inset:0;width:100%;height:100%}
+.swc-cost{position:absolute;left:2px;top:2px;display:flex;flex-direction:column;gap:1px;padding:2px;border-radius:5px;background:#fbf3dfdd}
+.swc-nm{font-family:var(--hd);font-weight:800;font-size:13px;line-height:1.1;color:#fff;text-shadow:0 1px 2px #0009;padding:1px 3px 3px}
+.swc-ch{font-size:10px;color:#fffd;padding:0 3px 4px;line-height:1.1}.swc-ch b{font-weight:800}
+.swc.sel{box-shadow:0 0 0 3px var(--a),0 10px 18px #000a;transform:translateY(-4px)}.swc.nobuild{filter:saturate(.55) brightness(.9)}
+.sw-tr{display:flex;gap:1px;margin-right:2px}.sw-stats{display:flex;gap:10px;align-items:center;font-weight:800}.sw-stats span{display:flex;align-items:center;gap:3px}
+.sw-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.sw-stg{display:grid;justify-items:center;gap:3px;padding:5px 3px;border-radius:8px;border:1px dashed #8a6a3c;background:#0003}.sw-stg.on{border:1px solid #ffd58a;background:#ffd58a33}.sw-stg em{font-style:normal;font-size:11px;color:#d8c39a}.sw-sc,.sw-se{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.sw-res{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sw-res i{display:flex;align-items:center;gap:1px;background:#0004;padding:2px 4px;border-radius:6px}.sw-res small{font-size:11px;margin-left:2px}
+.sw-built{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}.swb{display:flex;align-items:center;gap:1px;padding:2px 4px;border-radius:5px;background:linear-gradient(#fbf3df,#ecdcb9);border-left:6px solid var(--c);box-shadow:0 1px 3px #0006}
 .sw-hint{text-align:center;color:var(--soft);font-size:14px;margin:12px 0 6px}
 .sw-hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;padding-bottom:28px}
 .sw-card{position:relative;display:grid;gap:4px;align-content:start;text-align:left;min-height:104px;padding:8px 10px 8px 14px;border-radius:10px;border:1px solid #0006;background:linear-gradient(170deg,#f6ecd8,#e2d2b0);color:#2b241b;box-shadow:0 3px 0 #b8a37b,0 6px 12px #0006}
@@ -532,11 +545,16 @@ const Ludo={
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
   if(st.msg)return st.msg;return ctx.mine.has(st.cur)?(ctx.solo?'Your turn. Tap the die.':`${nm}: tap the die.`):`${nm}’s turn`},
  pend:null,ui:{rolling:false,face:1,timer:null,tick:null,last:null,anim:null},
- board(st,tok,s,mine,rot,dests,col){const occ={};st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
+ tokBtn(st,qs,j,s,mine,small){const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend,hp=this.ui.hp&&this.ui.hp.q===qs&&this.ui.hp.j===j;
+  return `<button class="tok${small?' sm':''}${mv&&this.pend==null&&!this.ui.anim?' mv':''}${pd?' pd':''}${hp?' hp':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv&&!this.ui.anim?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"><svg viewBox="0 0 24 32"><ellipse cx="12" cy="30.5" rx="5" ry="1.5" fill="#0004"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0C21 19 12 30.5 12 30.5z" fill="var(--k)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0" fill="none" stroke="#0003" stroke-width="0" /><circle cx="12" cy="11.5" r="4.2" fill="#fff"/><circle cx="12" cy="11.5" r="2.2" fill="var(--k)" opacity=".55"/><ellipse cx="8" cy="7" rx="2" ry="1.3" fill="#fff9" transform="rotate(-30 8 7)"/></svg></button>`},
+ board(st,tok,s,mine,rot,dests,col){const occ={};st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{if(x<0)return;const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
   const src=(R,C)=>{let r=R,c=C;for(let i=0;i<rot;i++){const t=r;r=14-c;c=t}return r*15+c};let h='';
   for(let R=0;R<15;R++)for(let C=0;C<15;C++){const k=src(R,C),b=BG[k]||{c:'ctr'},list=occ[k]||[];
-   h+=`<div class="lc ${b.c}${b.star?' safe':''}" style="${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star?'<span class="lstar">★</span>':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
-    return `<button class="tok${list.length>1?' sm':''}${mv&&this.pend==null&&!this.ui.anim?' mv':''}${pd?' pd':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv&&!this.ui.anim?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
+   if(b.c==='y'||b.c==='slot')continue;
+   h+=`<div class="lc ${b.c}${b.star?' safe':''}" style="grid-area:${R+1}/${C+1};${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star?'<span class="lstar">★</span>':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>this.tokBtn(st,qs,j,s,mine,list.length>1)).join('')}</div>`}
+  for(const[R0,C0]of[[0,0],[0,9],[9,0],[9,9]]){const ci=LP.findIndex(p=>p.k===(BG[src(R0+2,C0+2)]||{}).k),qs=st.pl.indexOf(ci),k=LP[ci].k;
+   const inY=j=>qs>=0&&tok[qs][j]<0,dest0=qs===s&&dests[lcell(ci,0,0)];
+   h+=`<div class="lyard" style="grid-area:${R0+1}/${C0+1}/span 6/span 6;--k:${k}"><div class="lyin">${[0,1,2,3].map(j=>`<div class="lspot">${inY(j)?this.tokBtn(st,qs,j,s,mine,false):''}</div>`).join('')}</div></div>`}
   return h},
  view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,U=this.ui;
   if(!mine||!st.rolled||!st.mv.includes(this.pend))this.pend=null;let tok=st.tok;
@@ -553,10 +571,10 @@ const Ludo={
    :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
   const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.rolled?'Tap a bouncing token':'';
   el.innerHTML=`${six}<div class="lb">${this.board(st,tok,s,mine,rot,hop?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
-  if(hop){U.anim=true;const frames=hop.path.slice(0,-1);let i=0;const lb=el.querySelector('.lb');
-   const step=()=>{if(i>=frames.length||!document.body.contains(lb)){U.anim=null;if(document.body.contains(lb))lb.innerHTML=this.board(st,tok,s,mine,rot,dests,col);return}
-    const t2=JSON.parse(JSON.stringify(tok));t2[hop.q][hop.j]=frames[i++];lb.innerHTML=this.board(st,t2,s,mine,rot,{},col);setTimeout(step,140)};
-   const t0=JSON.parse(JSON.stringify(tok));t0[hop.q][hop.j]=hop.path[0]-1>=0?hop.path[0]-1:-1;if(frames.length){lb.innerHTML=this.board(st,t0,s,mine,rot,{},col);setTimeout(step,90)}else U.anim=null}
+  if(hop){U.anim=true;U.hp={q:hop.q,j:hop.j};const frames=hop.path.slice(0,-1);let i=0;const lb=el.querySelector('.lb');
+   const step=()=>{if(i>=frames.length||!document.body.contains(lb)){U.anim=null;U.hp=null;if(document.body.contains(lb))lb.innerHTML=this.board(st,tok,s,mine,rot,dests,col);return}
+    const t2=JSON.parse(JSON.stringify(tok));t2[hop.q][hop.j]=frames[i++];lb.innerHTML=this.board(st,t2,s,mine,rot,{},col);setTimeout(step,300)};
+   const t0=JSON.parse(JSON.stringify(tok));t0[hop.q][hop.j]=hop.path[0]-1>=0?hop.path[0]-1:-1;if(frames.length){lb.innerHTML=this.board(st,t0,s,mine,rot,{},col);setTimeout(step,120)}else{U.anim=null;U.hp=null}}
   const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
   clearTimeout(U.timer);clearInterval(U.tick);
   if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
@@ -1318,6 +1336,60 @@ function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];if(lvl==='Easy'){cons
   if(o.wonder){const e=SWWON[p.won].st[p.stages.length][1],cost=o.wonder.coins+o.wonder.L+o.wonder.R;consider({t:'pick',id:c.id,as:'wonder',pay:o.wonder},(e.vp||0)+(e.coins||0)/3+(e.sh||0)*1.5+(e.sci?4:0)+(e.prodw?3:0)-cost*.4+(st.age===3?1:0))}
   consider({t:'pick',id:c.id,as:'disc'},1+(p.coins<2?1.5:0)-(lvl==='Pro'&&h.length<=2?0:0))});
  const {v,...a}=best;return a}
+/* ---- 7 Wonders card art: real-game style symbols + building pictures ---- */
+const SWI_BG={W:'#e6cda3',S:'#dcdcdc',C:'#efc3a5',O:'#c3c8d0',G:'#d2ebf4',P:'#f1e6c4',L:'#e6d2f0'};
+const SWI={
+W:'<rect x="3" y="8" width="16" height="9" rx="4.5" fill="#8a5a2e"/><path d="M5 11h9M6 14h8" stroke="#5e3b1c" stroke-width=".9"/><ellipse cx="18" cy="12.5" rx="3" ry="4.5" fill="#e0b47a" stroke="#6b4423" stroke-width="1"/><circle cx="18" cy="12.5" r="1.5" fill="none" stroke="#a0703c" stroke-width=".8"/>',
+S:'<path d="M3 19l2-6h7l1 6z" fill="#8f949c"/><path d="M11 19l1-8h8l1 8z" fill="#a7acb3"/><path d="M6 13l2-6h6l1 6z" fill="#c9cdd2"/><path d="M3 19h18" stroke="#5f646b" stroke-width="1.2"/>',
+C:'<g stroke="#7a3216" stroke-width=".9"><rect x="3" y="13" width="8.5" height="5" fill="#c4603a"/><rect x="11.5" y="13" width="9" height="5" fill="#b5532f"/><rect x="6.5" y="8" width="9" height="5" fill="#d47750"/></g>',
+O:'<path d="M3.5 19l3-9 5-3.5 6.5 4.5 2.5 8z" fill="#474d58"/><path d="M8 11.5l3 2-2.2 2.2zM14.5 10l2.2 3.2h-3.4zM11 16l2 1.5-2 1z" fill="#d5dde8"/><path d="M3.5 19h17" stroke="#262a31" stroke-width="1.2"/>',
+G:'<path d="M10 3.5h4v4.5l4.2 6.2c1.2 3-.8 6.3-4.2 6.3h-4c-3.4 0-5.4-3.3-4.2-6.3L10 8z" fill="#5ab4d8" stroke="#24708f" stroke-width="1"/><path d="M8.5 15c2.3 1.2 4.7 1.2 7 0" stroke="#e2f6fd" stroke-width="1.3" fill="none" stroke-linecap="round"/><rect x="9.5" y="2.5" width="5" height="2" rx="1" fill="#24708f"/>',
+P:'<rect x="5.5" y="6" width="13" height="12" fill="#f4e6bb" stroke="#9c8250" stroke-width=".9"/><rect x="3" y="5" width="3.4" height="14" rx="1.7" fill="#c9a96a" stroke="#86693a" stroke-width=".8"/><rect x="17.6" y="5" width="3.4" height="14" rx="1.7" fill="#c9a96a" stroke="#86693a" stroke-width=".8"/><path d="M8 10h8M8 12.8h8M8 15.6h5" stroke="#8c7240" stroke-width=".9"/>',
+L:'<path d="M4 6.5c3-2 13-2 16 0v11c-3 2-13 2-16 0z" fill="#8b4fb0" stroke="#4f2368" stroke-width=".8"/><path d="M4 10.5c3 2 13 2 16 0M4 14c3 2 13 2 16 0" stroke="#d3a8ea" stroke-width="1.1" fill="none"/>'};
+const swSv=(w,h,b,vb='0 0 24 24')=>`<svg class="swi" width="${w}" height="${h}" viewBox="${vb}">${b}</svg>`;
+const swR=(r,s=18)=>swSv(s,s,`<rect x=".8" y=".8" width="22.4" height="22.4" rx="5" fill="${SWI_BG[r]}" stroke="#5a4630" stroke-width="1.1"/>${SWI[r]}`);
+const swCoin=(n,s=18)=>swSv(s,s,`<circle cx="12" cy="12" r="10.6" fill="#e8b324" stroke="#8f650c" stroke-width="1.4"/><circle cx="12" cy="12" r="8" fill="none" stroke="#f8dc7c" stroke-width="1"/><text x="12" y="16.2" text-anchor="middle" font-size="12" font-weight="900" font-family="Georgia,serif" fill="#4f3504">${n}</text>`);
+const SW_LAUREL=(()=>{let g='';for(let k=0;k<6;k++){const a=(118+k*26)*Math.PI/180,x=12+9*Math.cos(a),y=12+9*Math.sin(a),d=(118+k*26)+90;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.6" ry="3.2" transform="rotate(${d} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;const a2=(62-k*26)*Math.PI/180,x2=12+9*Math.cos(a2),y2=12+9*Math.sin(a2);g+=`<ellipse cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" rx="1.6" ry="3.2" transform="rotate(${(62-k*26)+90} ${x2.toFixed(1)} ${y2.toFixed(1)})"/>`}return g})();
+const swVP=(n,s=20)=>swSv(s,s,`<circle cx="12" cy="12" r="11.2" fill="#fbf3dc" stroke="#a88a3c" stroke-width="1"/><g fill="#5d8f37">${SW_LAUREL}</g><text x="12" y="16" text-anchor="middle" font-size="${String(n).length>1?9.5:11.5}" font-weight="900" font-family="Georgia,serif" fill="#2f2410">${n}</text>`);
+const swShield=(s=18)=>swSv(s,s,`<path d="M12 1.8L20.8 5v6.6c0 5.6-3.8 9.3-8.8 11.2-5-1.9-8.8-5.6-8.8-11.2V5z" fill="#c8362b" stroke="#4f120c" stroke-width="1.3"/><path d="M12 5.5v13.5M7 10.5h10" stroke="#f3d7a8" stroke-width="1.8"/>`);
+const SWSCIICO={
+ compass:'<circle cx="12" cy="12" r="11" fill="#e3f2e3" stroke="#2e7d4f" stroke-width="1.2"/><path d="M12 5L7 19M12 5l5 14M8.8 13.5h6.4" stroke="#24502f" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="5" r="1.8" fill="#24502f"/>',
+ gear:'<circle cx="12" cy="12" r="11" fill="#e3f2e3" stroke="#2e7d4f" stroke-width="1.2"/><g fill="#24502f">'+[0,45,90,135].map(d=>`<rect x="10.4" y="4" width="3.2" height="16" rx=".8" transform="rotate(${d} 12 12)"/>`).join('')+'<circle cx="12" cy="12" r="5.6"/></g><circle cx="12" cy="12" r="2.2" fill="#e3f2e3"/>',
+ tablet:'<circle cx="12" cy="12" r="11" fill="#e3f2e3" stroke="#2e7d4f" stroke-width="1.2"/><path d="M7.5 19V9a4.5 4.5 0 019 0v10z" fill="#24502f"/><path d="M9.5 11h5M9.5 13.5h5M9.5 16h5" stroke="#e3f2e3" stroke-width="1"/>'};
+const swSciI=(k,s=18)=>swSv(s,s,SWSCIICO[k]);
+const swArr=d=>swSv(9,18,d==='L'?'<path d="M10 5L2 12l8 7z" fill="#4a3a26"/>':'<path d="M2 5l8 7-8 7z" fill="#4a3a26"/>','0 0 12 24');
+const swChip=(col,s=18)=>col==='wonder'?swSv(s,s,'<path d="M2 20L12 4l10 16z" fill="#d6b56d" stroke="#7a5e26" stroke-width="1.1"/><path d="M6 14h12M8.5 10h7" stroke="#7a5e26" stroke-width="1"/>'):col==='defeat'?swSv(s,s,'<circle cx="12" cy="12" r="10.5" fill="#3a2a22" stroke="#c8362b" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#f3d7a8">-1</text>'):swSv(s*.7,s,`<rect x="2.5" y="1.5" width="11" height="21" rx="2" fill="${SWCOL[col]}" stroke="#0007" stroke-width="1.2"/><rect x="4.5" y="4" width="7" height="4" rx="1" fill="#fff6"/>`,'0 0 16 24');
+const SWSL='<i class="sw-sl">/</i>';
+function swEff(e){
+ if(e.prod)return e.prod.map(o=>o.map(r=>swR(r)).join(SWSL)).join('');
+ if(e.prodw)return e.prodw.map(r=>swR(r)).join(SWSL);
+ if(e.flex)return e.flex.map(r=>swR(r)).join(SWSL);
+ if(e.trade){const rs=(e.kind==='raw'?'WSCO':'GPL').split('').map(r=>swR(r,13)).join('');return `<span class="sw-tr">${rs}</span>${e.trade!=='R'?swArr('L'):''}${swCoin(1)}${e.trade!=='L'?swArr('R'):''}`}
+ if(e.guild){const c=swChip(e.guild);return `${swArr('L')}${c}${swArr('R')}${e.vp?swVP(e.vp):''}`}
+ if(e.ship)return swChip('brown')+swChip('grey')+swChip('purple')+swVP(1);
+ if(e.per){const c=swChip(e.per);return `${e.who==='all'?swArr('L')+c+swArr('R'):c}${swCoin(e.coins)}${e.vpper?swVP(e.vpper):''}`}
+ let o='';if(e.sh)o+=swShield().repeat(e.sh);if(e.coins)o+=swCoin(e.coins);if(e.sci)o+=e.sci==='any'?['compass','gear','tablet'].map(k=>swSciI(k)).join(SWSL):swSciI(e.sci);if(e.vp)o+=swVP(e.vp);return o}
+const swCostIcons=(cost,s=15)=>cost?cost.split('').map(r=>r==='$'?swCoin(1,s):swR(r,s)).join(''):'';
+const swHash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const SWGROUND='<path d="M0 54Q30 48 60 52T100 52V70H0z" fill="#c9a86a"/><path d="M0 60Q40 56 100 60" stroke="#b08e52" stroke-width="1.5" fill="none"/>';
+function swArt(c){const h=swHash(c.name),e=c.eff,col=c.col,r=(e.prod&&e.prod[0][0])||(e.flex&&e.flex[0])||'W';let s='';
+ if(col==='brown'){const res=e.prod.map(o=>o).flat();const k=res[0];
+  if(k==='W')s=`${SWGROUND}${[12,30,48,70,86].map((x,i)=>`<path d="M${x} ${20+(h>>i&3)*3}l9 16h-5l7 12h-22l7-12h-5z" fill="${i%2?'#2f6b3a':'#3d7d46'}"/><rect x="${x-1.5}" y="${48}" width="3" height="5" fill="#5a3a1c"/>`).join('')}<g fill="#8a5a2e" stroke="#5e3b1c" stroke-width=".8"><rect x="34" y="52" width="30" height="5" rx="2.5"/><rect x="38" y="47" width="24" height="5" rx="2.5"/></g>`;
+  else if(k==='S')s=`${SWGROUND}<path d="M0 54V22l20-6 18 8 22-10 24 6 16 4v30z" fill="#a3a7ad"/><path d="M8 28h24v8H8zM40 26h26v10H40zM70 24h22v12H70zM14 40h30v8H14zM52 40h32v8H52z" fill="#c4c8cd" stroke="#7d828a" stroke-width=".8"/><rect x="40" y="52" width="14" height="7" fill="#d2d5d9" stroke="#7d828a" stroke-width=".8"/>`;
+  else if(k==='C')s=`${SWGROUND}<ellipse cx="50" cy="56" rx="38" ry="9" fill="#a8532f"/><ellipse cx="50" cy="56" rx="28" ry="5" fill="#8c4224"/>${[0,1,2].map(i=>`<g stroke="#7a3216" stroke-width=".7"><rect x="${10+i*7}" y="${42-i*5}" width="14" height="5" fill="#cd6a42"/></g>`).join('')}<g stroke="#7a3216" stroke-width=".7" fill="#c25d37"><rect x="70" y="42" width="14" height="5"/><rect x="76" y="37" width="14" height="5"/></g>`;
+  else s=`${SWGROUND}<path d="M0 54L20 20 42 30 60 12 86 26 100 22V54z" fill="#5d6470"/><path d="M38 54V36h22v18" fill="#1f2228"/><path d="M36 54V34h26v20" fill="none" stroke="#7a5230" stroke-width="3.5"/><path d="M34 34h30" stroke="#7a5230" stroke-width="4"/><path d="M66 50h14l-2 6H68z" fill="#6b4a2b"/><circle cx="69" cy="57" r="2" fill="#333"/><circle cx="77" cy="57" r="2" fill="#333"/><path d="M68 49l3-3 4 2 3-2" stroke="#c9d3e0" stroke-width="2" fill="none"/>`;
+  if(res.length>1&&res[1]!==k)s+=`<g transform="translate(78 4) scale(.8)"><rect x=".8" y=".8" width="22.4" height="22.4" rx="5" fill="${SWI_BG[res[1]]}" stroke="#5a4630"/>${SWI[res[1]]}</g>`}
+ else if(col==='grey'){const k=e.prod[0][0];
+  if(k==='G')s=`${SWGROUND}<path d="M28 54V34a22 22 0 0144 0v20z" fill="#b5764a" stroke="#6b4423" stroke-width="1.2"/><path d="M42 54V42a8 8 0 0116 0v12z" fill="#ffb03a"/><path d="M45 54V45a5 5 0 0110 0v9z" fill="#fff0a8"/><rect x="46" y="12" width="8" height="12" fill="#8a5a3a"/>${[12,20,80,88].map((x,i)=>`<path d="M${x-3} 54v-7l2-4v-3h2v3l2 4v7z" fill="${['#5ab4d8','#7bc8a5','#4f9ad0','#9fd3e8'][i]}" stroke="#24708f" stroke-width=".6"/>`).join('')}`;
+  else if(k==='P')s=`<rect y="44" width="100" height="26" fill="#5f9ccf"/><path d="M0 50q12-3 24 0t24 0 24 0 28 0" stroke="#9fcbee" stroke-width="1.5" fill="none"/>${[8,16,24,70,80,90].map((x,i)=>`<path d="M${x} 58V${22+(i%3)*5}" stroke="#4d7a2f" stroke-width="2"/><path d="M${x} ${22+(i%3)*5}l-6-4M${x} ${22+(i%3)*5}l6-4M${x} ${22+(i%3)*5}l0-7" stroke="#7aa645" stroke-width="1.6"/>`).join('')}<g transform="translate(36 22)"><rect x="3" y="2" width="22" height="18" fill="#f4e6bb" stroke="#9c8250"/><rect x="0" y="0" width="4" height="22" rx="2" fill="#c9a96a" stroke="#86693a"/><rect x="24" y="0" width="4" height="22" rx="2" fill="#c9a96a" stroke="#86693a"/><path d="M7 7h14M7 11h14M7 15h9" stroke="#8c7240"/></g>`;
+  else s=`${SWGROUND}<path d="M26 54V14M74 54V14M22 14h56M22 52h56" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${32+i*4.5} 16V34" stroke="#d9c7a6" stroke-width="1"/>`).join('')}<path d="M30 34h40v14H30z" fill="#8b4fb0"/><path d="M30 38h40M30 42h40M30 46h40" stroke="#c99be0" stroke-width="1"/><path d="M82 54c0-8 4-12 8-12s6 4 6 12z" fill="#8b4fb0"/>`}
+ else if(col==='blue'){const n=4+(h%3);const w=56,x0=50-w/2;s=`<path d="M${x0-6} 54h${w+12}v4H${x0-6}zM${x0-3} 50h${w+6}v4H${x0-3}z" fill="#e8dcc0" stroke="#a89670" stroke-width=".7"/>${Array.from({length:n},(_,i)=>{const x=x0+3+i*(w-6)/(n-1);return `<rect x="${x-2.6}" y="26" width="5.2" height="24" fill="#f5ecd6" stroke="#a89670" stroke-width=".6"/><path d="M${x-1} 28v20M${x+1} 28v20" stroke="#d8cbaa" stroke-width=".5"/>`}).join('')}<rect x="${x0-2}" y="21" width="${w+4}" height="5" fill="#efe3c6" stroke="#a89670" stroke-width=".7"/><path d="M${x0-4} 21L50 ${8+(h>>3)%4}L${x0+w+4} 21z" fill="#f5ecd6" stroke="#a89670" stroke-width=".8"/><path d="M${x0} 23.5h${w}" stroke="#3d7fe0" stroke-width="1.2" stroke-dasharray="3 2"/>`+SWGROUND.replace('M0 54','M0 58')}
+ else if(col==='yellow'){s=`${SWGROUND}<rect x="20" y="30" width="60" height="24" fill="#c99a5c" stroke="#7a5a2e"/><path d="M14 30l8-12h56l8 12z" fill="#e8b324"/>${[0,1,2,3,4,5].map(i=>`<path d="M${22+i*12} 18l-${i<3?2:-2} 12h6l${i<3?1:-1}-12z" fill="#c8362b"/>`).join('')}<path d="M14 30q6 4 12 0t12 0 12 0 12 0 12 0 12 0" fill="#e8b324" stroke="#b07f10" stroke-width=".8"/><rect x="24" y="38" width="52" height="4" fill="#8a6430"/>${[30,40,60,70].map((x,i)=>`<path d="M${x-3} 38c-2-4 0-8 3-8s5 4 3 8z" fill="${['#b5532f','#5ab4d8','#8b4fb0','#7aa645'][i]}"/>`).join('')}<g>${[0,1,2].map(i=>`<ellipse cx="${50}" cy="${50-i*2.5}" rx="6" ry="2.2" fill="#e8b324" stroke="#8f650c" stroke-width=".7"/>`).join('')}</g>`}
+ else if(col==='red'){const two=h%2;s=`${SWGROUND}<path d="M6 54V36h88v18z" fill="#b39b74" stroke="#6e5a3a" stroke-width=".8"/>${Array.from({length:11},(_,i)=>`<rect x="${6+i*8}" y="32" width="5" height="5" fill="#b39b74" stroke="#6e5a3a" stroke-width=".6"/>`).join('')}${(two?[28,72]:[50]).map(x=>`<rect x="${x-9}" y="18" width="18" height="36" fill="#c4ac84" stroke="#6e5a3a" stroke-width=".8"/>${[0,1,2].map(j=>`<rect x="${x-9+j*7}" y="14" width="4.5" height="5" fill="#c4ac84" stroke="#6e5a3a" stroke-width=".6"/>`).join('')}<path d="M${x-3} 54V44a3 3 0 016 0v10z" fill="#3a2a1a"/><path d="M${x} 14V2" stroke="#4a3a26" stroke-width="1.2"/><path d="M${x} 2l11 3-11 4z" fill="#c8362b"/>`).join('')}`}
+ else if(col==='green'){const k=e.sci==='any'?'compass':e.sci;s=`${SWGROUND}<rect x="22" y="30" width="56" height="24" fill="#e9dcc0" stroke="#8f7e5a" stroke-width=".8"/><path d="M34 30a16 16 0 0132 0z" fill="#5f9a6e" stroke="#2e5a3a" stroke-width=".8"/>${[28,40,60,72].map(x=>`<rect x="${x-2}" y="34" width="4" height="20" fill="#f5ecd6" stroke="#a89670" stroke-width=".5"/>`).join('')}<path d="M46 54V42a4 4 0 018 0v12z" fill="#4a3a26"/><g transform="translate(40 4) scale(.85)">${SWSCIICO[k]}</g>`}
+ else s=`${SWGROUND}<rect x="18" y="26" width="64" height="28" fill="#d8c8a8" stroke="#7a6a4a" stroke-width=".8"/><path d="M14 26L50 8l36 18z" fill="#6a3f8f" stroke="#3a1f52" stroke-width=".8"/>${[28,44,56,72].map((x,i)=>`<path d="M${x-5} 30h10v14l-5-4-5 4z" fill="${i%2?'#8d5bd6':'#6a3f8f'}" stroke="#3a1f52" stroke-width=".6"/><circle cx="${x}" cy="35" r="2" fill="#e8b324"/>`).join('')}<path d="M45 54V46a5 5 0 0110 0v8z" fill="#3a2a1a"/>`;
+ return `<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><rect width="100" height="70" fill="url(#swSky)"/>${s}</svg>`}
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="swSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset=".6" stop-color="#f9ead0"/><stop offset="1" stop-color="#efe0c2"/></linearGradient></defs></svg>');
 const Wonders={
  min:2,max:7,undo:false,botDelay:900,hidden:true,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c98a1e','#2f6f9f','#b8434f','#4f8a3a','#7a5aa8','#c8582b','#2f7f8f'][i],
@@ -1335,14 +1407,15 @@ const Wonders={
  status(st,ctx){if(st.over){const w=st.over.w,n=w<st.n?st.names[w]:'Bot '+(w-st.n+1);return ctx.solo&&ctx.mine.has(w)?`You win with ${st.over.sc[w].total} points!`:`${n} wins with ${st.over.sc[w].total} points!`}
   const waiting=st.pick.map((x,i)=>x?null:i).filter(x=>x!=null);return `${st.msg} · waiting for ${waiting.length} player${waiting.length>1?'s':''}`},
  ui:{sel:null,pend:null,view:null,shown:'',key:''},
- cardHTML(c,attr='',cls=''){const e=c.eff,eff=e.prod?e.prod.map(o=>o.join('/')).join(' + '):e.flex?e.flex.join('/')+' (own use)':e.vp&&c.col==='blue'?e.vp+' ★':e.sh?'⚔'.repeat(e.sh):e.sci?(e.sci==='any'?'any science':SWSCI[e.sci]+' '+e.sci):e.trade?'trade 1 coin '+(e.trade==='B'?'↔':e.trade==='L'?'←':'→'):e.guild?`${e.vp}★ per ${e.guild}`:e.ship?'1★ per brown/grey/purple':e.per?`${e.coins}¢${e.vpper?' +'+e.vpper+'★':''} per ${e.per}`:e.coins?e.coins+' coins':'';
-  const cost=c.cost?c.cost.split('').map(r=>r==='$'?'<i class="sw-coin">1</i>':`<i class="sw-r r${r}">${r}</i>`).join(''):'<small>free</small>';
-  return `<button class="sw-card ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="sw-cost">${cost}</span><b>${c.name}</b><span class="sw-eff">${eff}</span>${c.chain?`<small class="sw-ch">free with ${c.chain}</small>`:''}</button>`},
- tableau(st,i){const p=st.p[i],W=SWWON[p.won],by={};p.cards.forEach(c=>(by[c.col]=by[c.col]||[]).push(c.name));const res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});
-  return `<div class="sw-tab"><div class="sw-won"><b>${W.n}</b><span>${W.st.map((s,k)=>`<i class="${k<p.stages.length?'on':''}" title="${s[0]}">${k+1}</i>`).join('')}</span></div>
-   <div class="sw-stats"><span>¢ ${p.coins}</span><span>⚔ ${swShields(st,i)}</span><span>★ ${swScore(st,i).total}</span><span>${p.mil.length?'Wars '+p.mil.map(x=>x>0?'+'+x:x).join(' '):''}</span></div>
-   <div class="sw-res">${Object.entries(res).map(([k,n])=>`<i>${k.split('/').map(r=>`<em class="r${r}">${r}</em>`).join('/')}${n>1?'×'+n:''}</i>`).join('')}</div>
-   <div class="sw-built">${Object.entries(by).map(([col,ns])=>`<span style="--c:${SWCOL[col]}" title="${ns.join(', ')}">${ns.length}</span>`).join('')}</div>${p.last?`<small class="muted">Last: ${p.last}</small>`:''}</div>`},
+ cardHTML(c,attr='',cls=''){
+  return `<button class="swc ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}</button>`},
+ tableau(st,i){const p=st.p[i],W=SWWON[p.won],res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});
+  const order=['brown','grey','yellow','red','blue','green','purple'],cards=p.cards.slice().sort((a,b)=>order.indexOf(a.col)-order.indexOf(b.col));
+  return `<div class="sw-tab"><div class="sw-won"><b>${W.n}</b><span class="sw-stats"><span>${swCoin(p.coins,22)}</span><span>${swShield(22)}${swShields(st,i)}</span><span>${swVP('★',22)}${swScore(st,i).total}</span></span></div>
+   <div class="sw-stages">${W.st.map((sg,k)=>`<div class="sw-stg${k<p.stages.length?' on':''}"><span class="sw-sc">${swCostIcons(sg[0],13)}</span><span class="sw-se">${swEff(sg[1])}</span><em>${k<p.stages.length?'✓ built':'Stage '+(k+1)}</em></div>`).join('')}</div>
+   <div class="sw-res">${swR(W.r,20)}${Object.entries(res).filter(([k])=>k!==W.r||res[k]>1).map(([k,n])=>`<i>${k.split('/').map(r=>swR(r,18)).join(SWSL)}${n>1?'<small>×'+(k===W.r?n-1:n)+'</small>':''}</i>`).join('')}</div>
+   ${cards.length?`<div class="sw-built">${cards.map(c=>`<span class="swb" style="--c:${SWCOL[c.col]}" title="${c.name}">${swEff(c.eff)}</span>`).join('')}</div>`:''}
+   ${p.mil.length?`<small class="muted">Wars: ${p.mil.map(x=>x>0?'+'+x:x).join(' ')}</small> `:''}${p.last?`<small class="muted">Last: ${p.last}</small>`:''}</div>`},
  view(el,st,ctx){const U=this.ui,key=st.age+'-'+st.turn;if(U.key!==key){U.key=key;U.sel=null;U.pend=null}
   const mySeats=[...ctx.mine].filter(i=>i<st.n);const pass=ctx.mine.size>1;
   let me=mySeats.find(i=>!st.pick[i]);if(me==null)me=pass?null:mySeats[0];
@@ -1509,12 +1582,16 @@ const SCENE={
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
 function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary'];
- const mini=(id,x,y,sz,r)=>LOGO[id]().replace('<svg viewBox="0 0 100 100">',`<svg x="${x}" y="${y}" width="${sz}" height="${sz}" viewBox="0 0 100 100" transform="rotate(${r} ${x+sz/2} ${y+sz/2})">`).replace(/filter="url\(#paint\)"/g,'');
- let tiles='';const pos=[[10,12,-8],[86,54,7],[166,8,-4],[236,64,10],[30,120,6],[114,160,-9],[196,128,5],[270,176,-6]];
- pos.forEach(([x,y,r],i)=>tiles+=mini(ids[i],x,y,54,r));const W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
- return [W,H,`<rect width="${W}" height="${H}" fill="#ecd9b8"/><defs><pattern id="wall" width="330" height="250" patternUnits="userSpaceOnUse"><rect width="330" height="250" fill="#ecd9b8"/><g opacity=".32">${tiles}</g><circle cx="120" cy="80" r="2" fill="#1f2f4f" opacity=".25"/><circle cx="40" cy="160" r="2.5" fill="#f4b393" opacity=".6"/></pattern><radialGradient id="wallV" cx=".5" cy=".3" r=".8"><stop offset=".55" stop-color="#ecd9b8" stop-opacity="0"/><stop offset="1" stop-color="#1f2f4f" stop-opacity=".22"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#wall)"/><rect width="${W}" height="${H}" fill="url(#wallV)"/>`]}
+ const BGC='#f6cfb2',sz=30,gap=58,PW=gap*4,PH=gap*2;
+ let cn=0,clips='';const mini=(id,x,y)=>{const c='dc'+(cn++);clips+=`<clipPath id="${c}"><circle cx="${x}" cy="${y}" r="${sz/2}"/></clipPath>`;return `<circle cx="${x}" cy="${y}" r="${sz/2+2.5}" fill="#fff4e8"/><g clip-path="url(#${c})">${LOGO[id]().replace('<svg viewBox="0 0 100 100">',`<svg x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" viewBox="6 6 88 88">`).replace(/filter="url\(#paint\)"/g,'')}</g>`};
+ let dots='';ids.forEach((id,i)=>{const row=i>>2,col=i%4;dots+=mini(id,gap/2+col*gap+(row?gap/2:0)-(row&&col===3?PW:0),gap/2+row*gap)});
+ // repeat the wrapped logo on the right edge so the pattern tiles seamlessly
+ dots+=mini(ids[7],gap/2+3*gap+gap/2,gap/2+gap);
+ let tiny='';for(let i=0;i<4;i++)for(let r=0;r<2;r++)tiny+=`<circle cx="${i*gap+(r?0:gap/2)+ (r?gap/2:0)-gap/2+gap}" cy="${r*gap+gap}" r="2.2" fill="#1f2f4f" opacity=".22"/>`;
+ const W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
+ return [W,H,`<defs>${clips}<pattern id="wall" width="${PW}" height="${PH}" patternUnits="userSpaceOnUse"><rect width="${PW}" height="${PH}" fill="${BGC}"/>${tiny}<g opacity=".9">${dots}</g></pattern></defs><rect width="${W}" height="${H}" fill="url(#wall)"/>`]}
 let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('home')});
-function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#ecd9b8');return}const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
+function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
