@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.4">
+<meta name="gs-version" content="2026-12-08.5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -917,7 +917,7 @@ function acctChip(){const n=displayName(),el=$('acct');
  el.innerHTML=`<div class="who">${esc(n)}<small>${isGuest()?(n==='Guest'?'Not signed in':'Guest'):'Signed in'}</small></div><div class="av" aria-hidden="true">${esc((n[0]||'G').toUpperCase())}</div>${isGuest()&&online()?'<button class="lnk" id="upg">Create account</button>':''}<button class="lnk" id="out">${isGuest()?'Exit':'Sign out'}</button>`;
  $('out').onclick=signOut;if($('upg'))$('upg').onclick=()=>showAuth('create',true)}
 function showApp(){$('auth').hidden=true;acctChip();route()}
-let authTab='in',upgrade=false,phoneStep=0,phoneNo='';
+let authTab='in',upgrade=false,phoneStep=0,phoneNo='',authId='',authPw='';
 function showAuth(tab,up){leave();authTab=tab||'in';upgrade=!!up;phoneStep=0;$('home').hidden=true;$('gp').hidden=true;$('auth').hidden=false;renderAuth()}
 const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
@@ -928,14 +928,17 @@ function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
    :`<label for="ph">Phone number with country code</label><input class="field" id="ph" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"><button class="btn" data-x="psend">Send code</button>`;
  else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password"><button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
  else f=`<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password</label><input class="field" id="ap" type="password" autocomplete="current-password"><button class="btn" data-x="signin">Sign in</button>`;
- b.innerHTML=`${tabs}<form class="af" id="af">${f}<p class="amsg" id="amsg" role="status"></p></form>${upgrade?'':`${CFG.google||CFG.phone?`<div class="div">or</div><div class="af">${CFG.google?`<button class="gbtn" data-x="google">${GSVG}Continue with Google</button>`:''}${CFG.phone?`<button class="lnk" data-x="${authTab==='phone'?'email':'phone'}">${authTab==='phone'?'Use email or username instead':'Use phone number instead'}</button>`:''}</div>`:''}`}`}
-const amsg=(t,ok)=>{const m=$('amsg');if(m){m.textContent=t;m.className='amsg'+(ok?' ok':'')}};
+ b.innerHTML=`${tabs}<form class="af" id="af">${f}<p class="amsg" id="amsg" role="status"></p></form>${upgrade?'':`${CFG.google||CFG.phone?`<div class="div">or</div><div class="af">${CFG.google?`<button class="gbtn" data-x="google">${GSVG}Continue with Google</button>`:''}${CFG.phone?`<button class="lnk" data-x="${authTab==='phone'?'email':'phone'}">${authTab==='phone'?'Use email or username instead':'Use phone number instead'}</button>`:''}</div>`:''}`}`;keepAuth()}
+const amsg=(t,ok,html)=>{const m=$('amsg');if(m){if(html)m.innerHTML=t;else m.textContent=t;m.className='amsg'+(ok?' ok':'')}};
+function keepAuth(){const i=$('ai'),p=$('ap');if(i)i.value=authId;if(p)p.value=authPw;if(authTab==='create'&&authId&&$('an')&&!$('an').value)setTimeout(()=>$('an')?.focus(),0)}
+$('authBody').addEventListener('input',e=>{if(e.target.id==='ai')authId=e.target.value;if(e.target.id==='ap')authPw=e.target.value});
 $('authBody').addEventListener('submit',e=>e.preventDefault());
 $('authBody').addEventListener('click',async e=>{
  const t=e.target.closest('[data-t]');if(t){authTab=t.dataset.t;renderAuth();return}
  const x=e.target.closest('[data-x]');if(!x)return;e.preventDefault();const a=x.dataset.x,v=id=>($(id)?.value||'').trim();
  if(a==='phone'||a==='email'){authTab=a==='phone'?'phone':'in';phoneStep=0;renderAuth();return}
  if(a==='back'){upgrade=false;showApp();return}
+ if(a==='tocreate'){authTab='create';renderAuth();amsg('Your details are filled in. Add a display name and tap Create account.',true);return}
  x.disabled=true;const done=()=>{x.disabled=false};
  try{const au=sbClient.auth;let r;
   if(a==='google'){r=await au.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
@@ -947,7 +950,7 @@ $('authBody').addEventListener('click',async e=>{
    if(!r.error&&upgrade){USER=r.data.user;upgrade=false;store.set('gs-name',name);showApp();return}}
   else if(a==='psend'){phoneNo=v('ph').replace(/[\s()-]/g,'');if(!/^\+\d{8,15}$/.test(phoneNo))return amsg('Use the full number with + and country code.'),done();r=await au.signInWithOtp({phone:phoneNo});if(!r.error){phoneStep=1;renderAuth();amsg('Code sent.',true);return}}
   else if(a==='pverify'){r=await au.verifyOtp({phone:phoneNo,token:v('pc'),type:'sms'})}
-  if(r&&r.error)amsg(friendly(r.error.message))}catch(err){amsg('Couldn’t reach the server. Check your connection.')}
+  if(r&&r.error){if(a==='signin'&&/invalid login/i.test(r.error.message)){amsg('No account matches that email/username and password. <button class="lnk" data-x="tocreate">Create account with these details</button>',false,true)}else amsg(friendly(r.error.message))}}catch(err){amsg('Couldn’t reach the server. Check your connection.')}
  done()});
 const friendly=m=>/email not confirmed/i.test(m)?'This account was made while email confirmation was on. Create a new account, or delete this one in Supabase → Authentication → Users.':/invalid login/i.test(m)?'That email/username or password doesn’t match.':/already registered/i.test(m)?'That account already exists. Try signing in.':/provider is not enabled|unsupported provider/i.test(m)?'This sign-in option isn’t switched on yet.':m;
 $('guestBtn').onclick=async()=>{const b=$('guestBtn');b.disabled=true;
