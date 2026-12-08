@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.9">
+<meta name="gs-version" content="2026-12-08.10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -303,6 +303,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .cn-c.sp.k0{box-shadow:inset 0 0 0 4px #e0453a,0 3px 0 #b3a079}.cn-c.sp.k1{box-shadow:inset 0 0 0 4px #2f7de1,0 3px 0 #b3a079}.cn-c.sp.k3{background:#3a3a44;color:#fff}.cn-c.sp.k2{opacity:.8}
 .cn-c.rv{color:#fff}.cn-c.rv.k0{background:linear-gradient(160deg,#e0453a,#a52a20)}.cn-c.rv.k1{background:linear-gradient(160deg,#2f7de1,#1c4f97)}.cn-c.rv.k2{background:linear-gradient(160deg,#c9b48a,#9d8862);color:#2b241b}.cn-c.rv.k3{background:#0b0b10;box-shadow:0 0 0 2px #ff3d9a}
 .cn-clue{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.cn-clue #cw{flex:1 1 160px;text-transform:uppercase}.cn-clue select{width:76px}.cn-sug{text-align:center;font-size:13px;margin-top:6px}
+.px-sb{display:flex;flex-wrap:wrap;gap:6px}.px-p{position:relative;flex:1 1 90px;padding:6px 10px;border-radius:10px;background:var(--p1);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}.px-p b{color:var(--k);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.px-p span{font-family:var(--hd)}.px-p i{position:absolute;top:-8px;right:-4px;font-style:normal;background:var(--k);color:#07080f;border-radius:999px;padding:0 6px;font-size:12px}.px-p.dr{border-color:var(--k)}.px-p.ok{background:color-mix(in srgb,#7dff5a 12%,var(--p1))}
+.px-bar{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px}.px-word{font-family:var(--hd);font-size:clamp(20px,6vw,30px);letter-spacing:.12em;color:var(--ink)}.px-time{font-family:var(--hd);font-size:22px;color:var(--a);min-width:56px;text-align:right}.px-time.low{color:#ff3d9a;animation:pulse 1s infinite}
+.px-cv{border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #f4efe4,0 10px 30px #0008;background:#fff;touch-action:none}.px-cv canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:crosshair}.px-cv.dim{opacity:.35}
+.px-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-col{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff22;background:var(--c);color:#555;font-weight:700}.px-col.on{border-color:var(--a);box-shadow:0 0 10px var(--a)}.px-sz{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink)}.px-sz.on{border-color:var(--a);color:var(--a)}.px-tools .btn{min-height:36px;padding:0 12px;font-size:13px}
+.px-g{display:flex;gap:8px;margin:10px 0}.px-g .field{flex:1;width:auto}
+.px-aw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-aw .btn{min-height:38px;font-size:14px}
+.px-chat{margin:8px 0 30px;padding:10px 12px;border-radius:12px;background:var(--p1);border:1px solid var(--line);font-size:14px;display:grid;gap:3px}.px-chat .ok{color:#7dff5a}.px-chat i{color:#ffb648;font-style:normal}
+.px-choose{text-align:center;padding:16px;border-radius:14px;background:var(--p1);border:1px solid var(--a);margin:10px 0}.px-choose p{margin:0 0 10px}.px-choose .btn{margin:4px;text-transform:capitalize}.px-wait{text-align:center;color:var(--soft);padding:14px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -316,6 +324,7 @@ const IC={
  ludo:'<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="13" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="13" cy="27" r="3"/><circle cx="27" cy="27" r="3"/></g></svg>',
  cascadia:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 4l12 7v14l-12 7-12-7V11z"/><path d="M14 22l4-6 3 4 2-2 4 4" stroke-linejoin="round"/></svg>',
  wonders:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 34L20 6l14 28z"/><path d="M12 22h16M9 28h22"/></svg>',
+ pict:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="22" rx="3"/><path d="M11 23c3-6 6-8 9-4s5 1 9-6"/><path d="M14 34l6-5 6 5"/></svg>',
  phase:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="9" width="17" height="24" rx="3" transform="rotate(-10 14 21)"/><rect x="17" y="7" width="17" height="24" rx="3" transform="rotate(8 25 19)" fill="#07080f"/><text x="25" y="24" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter,sans-serif" transform="rotate(8 25 19)">10</text></svg>',
  codes:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="5" width="12" height="12" rx="2"/><rect x="23" y="5" width="12" height="12" rx="2" fill="currentColor"/><rect x="5" y="23" width="12" height="12" rx="2" fill="currentColor" opacity=".5"/><rect x="23" y="23" width="12" height="12" rx="2"/></svg>',
  azul:'<svg viewBox="0 0 40 40" fill="currentColor"><rect x="5" y="5" width="13" height="13" rx="2"/><rect x="22" y="5" width="13" height="13" rx="2" opacity=".55"/><rect x="5" y="22" width="13" height="13" rx="2" opacity=".55"/><rect x="22" y="22" width="13" height="13" rx="2"/><circle cx="28.5" cy="28.5" r="3" fill="#07080f"/></svg>'
@@ -327,6 +336,7 @@ const GAMES=[
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:true,ic:'cascadia'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players',a:'#ffb648',ready:false,ic:'wonders'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:true,ic:'phase'},
+ {id:'pictionary',name:'Pictionary',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#ffb648',ready:true,ic:'pict'},
  {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#3db2ff',ready:true,ic:'codes'}
 ];
 const $=id=>document.getElementById(id);
@@ -931,7 +941,148 @@ const Codenames={
    if(b.dataset.endturn)return ctx.act({t:'end'});
    if(b.dataset.g!=null&&st.phase==='guess'){U.pend=+b.dataset.g;return this.view(el,st,ctx)}}}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10,codenames:Codenames};
+/* ================= pictionary game module ================= */
+const PXW={Easy:'sun cat house tree fish car star moon heart apple cup ball boat flower snowman clock key ladder kite cake book bird hat egg door'.split(' '),
+ Medium:'umbrella rainbow balloon cloud lightbulb pizza glasses mountain candle rocket spider envelope bicycle guitar castle robot camera dragon anchor bridge crown whale tent volcano'.split(' '),
+ Hard:'lighthouse skateboard telescope parachute waterfall jellyfish scarecrow sandcastle submarine helicopter treasure fireworks snowstorm compass hourglass octopus windmill'.split(' '),
+ Pro:'gravity echo nightmare celebration friendship jealousy freedom electricity vacation shadow invisible teamwork homework traffic recycle midnight'.split(' ')};
+const PXT={Easy:90,Medium:75,Hard:60,Pro:50};
+// --- bot sketch library (strokes in 0..1 space) ---
+const pxC=(cx,cy,r,n=18,a0=0,a1=Math.PI*2)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
+const pxE=(cx,cy,rx,ry,n=18)=>Array.from({length:n+1},(_,i)=>{const a=Math.PI*2*i/n;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
+const pxP=(...p)=>p;const pxR=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
+const PXD={
+ sun:()=>[pxC(.5,.5,.18),...Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return[[.5+Math.cos(a)*.24,.5+Math.sin(a)*.24],[.5+Math.cos(a)*.36,.5+Math.sin(a)*.36]]})],
+ cat:()=>[pxC(.5,.42,.17),pxP([.37,.32],[.36,.16],[.46,.27]),pxP([.54,.27],[.64,.16],[.63,.32]),pxC(.44,.4,.02,6),pxC(.56,.4,.02,6),pxP([.47,.48],[.5,.5],[.53,.48]),pxP([.33,.47],[.2,.45]),pxP([.33,.5],[.2,.53]),pxP([.67,.47],[.8,.45]),pxP([.67,.5],[.8,.53]),pxE(.5,.78,.2,.17)],
+ house:()=>[pxR(.25,.45,.5,.38),pxP([.2,.47],[.5,.18],[.8,.47]),pxR(.44,.62,.12,.21),pxR(.31,.52,.1,.09),pxR(.59,.52,.1,.09)],
+ tree:()=>[pxR(.45,.6,.1,.3),pxC(.5,.42,.2),pxC(.38,.5,.12,12),pxC(.62,.5,.12,12)],
+ fish:()=>[pxE(.46,.5,.24,.13),pxP([.7,.5],[.86,.38],[.86,.62],[.7,.5]),pxC(.33,.47,.02,6),pxP([.42,.42],[.46,.5],[.42,.58])],
+ car:()=>[pxP([.15,.62],[.15,.5],[.3,.48],[.38,.36],[.62,.36],[.72,.48],[.85,.5],[.85,.62],[.15,.62]),pxC(.32,.64,.07,12),pxC(.68,.64,.07,12),pxP([.41,.39],[.41,.48]),pxP([.59,.39],[.59,.48])],
+ star:()=>[Array.from({length:11},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?.15:.36;return[.5+Math.cos(a)*r,.52+Math.sin(a)*r]})],
+ moon:()=>[pxC(.5,.5,.3,20,Math.PI*.35,Math.PI*1.65),pxC(.62,.5,.24,16,Math.PI*.55,Math.PI*1.45)],
+ heart:()=>[[[.5,.8],[.22,.5],[.2,.35],[.28,.24],[.4,.23],[.5,.34],[.6,.23],[.72,.24],[.8,.35],[.78,.5],[.5,.8]]],
+ apple:()=>[pxC(.5,.56,.25),pxP([.5,.32],[.52,.18]),pxE(.6,.24,.08,.04,10)],
+ cup:()=>[pxP([.3,.3],[.34,.75],[.62,.75],[.66,.3],[.3,.3]),pxC(.68,.52,.1,10,-Math.PI/2,Math.PI/2),pxP([.42,.22],[.45,.12]),pxP([.52,.22],[.55,.12])],
+ ball:()=>[pxC(.5,.5,.3),pxC(.5,.5,.3,12,Math.PI*.15,Math.PI*.85).map(([x,y])=>[x,y-.2]),pxP([.2,.5],[.8,.5])],
+ boat:()=>[pxP([.15,.6],[.85,.6],[.72,.76],[.28,.76],[.15,.6]),pxP([.5,.6],[.5,.18]),pxP([.5,.2],[.75,.55],[.5,.55])],
+ flower:()=>[pxC(.5,.38,.07,10),...[0,1,2,3,4].map(i=>{const a=i*Math.PI*2/5;return pxC(.5+Math.cos(a)*.14,.38+Math.sin(a)*.14,.07,10)}),pxP([.5,.45],[.5,.88]),pxE(.58,.7,.07,.03,10)],
+ snowman:()=>[pxC(.5,.7,.18),pxC(.5,.4,.12),pxC(.5,.22,.08,12),pxP([.38,.42],[.2,.32]),pxP([.62,.42],[.8,.32]),pxP([.5,.22],[.58,.24])],
+ clock:()=>[pxC(.5,.5,.3),pxP([.5,.5],[.5,.3]),pxP([.5,.5],[.64,.56]),...[0,1,2,3].map(i=>{const a=i*Math.PI/2;return[[.5+Math.cos(a)*.25,.5+Math.sin(a)*.25],[.5+Math.cos(a)*.29,.5+Math.sin(a)*.29]]})],
+ key:()=>[pxC(.3,.5,.1),pxP([.4,.5],[.82,.5]),pxP([.7,.5],[.7,.6]),pxP([.78,.5],[.78,.58])],
+ ladder:()=>[pxP([.38,.12],[.38,.88]),pxP([.62,.12],[.62,.88]),...[.22,.36,.5,.64,.78].map(y=>[[.38,y],[.62,y]])],
+ kite:()=>[pxP([.5,.12],[.7,.35],[.5,.62],[.3,.35],[.5,.12]),pxP([.5,.12],[.5,.62]),pxP([.3,.35],[.7,.35]),pxP([.5,.62],[.45,.72],[.55,.8],[.48,.9])],
+ cake:()=>[pxR(.25,.5,.5,.3),pxP([.25,.62],[.75,.62]),pxP([.5,.5],[.5,.35]),pxE(.5,.3,.02,.04,8)],
+ book:()=>[pxP([.2,.3],[.5,.36],[.8,.3],[.8,.72],[.5,.78],[.2,.72],[.2,.3]),pxP([.5,.36],[.5,.78])],
+ bird:()=>[pxE(.48,.52,.18,.12),pxC(.66,.42,.07,10),pxP([.72,.42],[.8,.44],[.72,.46]),pxP([.4,.5],[.5,.38],[.56,.5]),pxP([.45,.64],[.43,.74]),pxP([.52,.64],[.53,.74])],
+ hat:()=>[pxP([.15,.65],[.85,.65]),pxP([.3,.65],[.32,.3],[.68,.3],[.7,.65]),pxP([.31,.55],[.69,.55])],
+ egg:()=>[pxE(.5,.52,.18,.26)],
+ door:()=>[pxR(.33,.15,.34,.7),pxC(.6,.52,.02,6)],
+ umbrella:()=>[pxC(.5,.45,.3,16,Math.PI,Math.PI*2),pxP([.2,.45],[.8,.45]),pxP([.5,.45],[.5,.8],[.44,.84],[.4,.8])],
+ rainbow:()=>[pxC(.5,.7,.36,18,Math.PI,Math.PI*2),pxC(.5,.7,.29,16,Math.PI,Math.PI*2),pxC(.5,.7,.22,14,Math.PI,Math.PI*2),pxC(.5,.7,.15,12,Math.PI,Math.PI*2)],
+ balloon:()=>[pxE(.5,.38,.18,.22),pxP([.48,.6],[.5,.63],[.52,.6]),pxP([.5,.63],[.46,.72],[.54,.8],[.5,.9])],
+ cloud:()=>[[...pxC(.35,.55,.12,10,Math.PI*.5,Math.PI*1.5),...pxC(.5,.42,.16,12,Math.PI,Math.PI*2),...pxC(.67,.55,.12,10,-Math.PI*.5,Math.PI*.5),[.35,.67]]],
+ lightbulb:()=>[pxC(.5,.38,.2,16,Math.PI*.75,Math.PI*2.25),pxP([.37,.53],[.42,.66],[.58,.66],[.63,.53]),pxR(.42,.66,.16,.1),pxP([.46,.4],[.5,.32],[.54,.4])],
+ pizza:()=>[pxP([.5,.85],[.22,.25],[.78,.25],[.5,.85]),pxP([.22,.25],[.35,.17],[.5,.15],[.65,.17],[.78,.25]),pxC(.45,.4,.04,8),pxC(.57,.45,.04,8),pxC(.5,.6,.04,8)],
+ glasses:()=>[pxC(.32,.5,.13),pxC(.68,.5,.13),pxP([.45,.5],[.55,.5]),pxP([.19,.48],[.1,.42]),pxP([.81,.48],[.9,.42])],
+ mountain:()=>[pxP([.1,.8],[.38,.3],[.55,.55],[.68,.4],[.9,.8],[.1,.8]),pxP([.31,.42],[.38,.48],[.45,.42])],
+ candle:()=>[pxR(.42,.4,.16,.45),pxP([.5,.4],[.5,.33]),pxE(.5,.26,.04,.07,10)],
+ rocket:()=>[pxP([.5,.1],[.62,.3],[.62,.68],[.38,.68],[.38,.3],[.5,.1]),pxC(.5,.38,.05,8),pxP([.38,.55],[.28,.72],[.38,.68]),pxP([.62,.55],[.72,.72],[.62,.68]),pxP([.45,.72],[.5,.88],[.55,.72])],
+ spider:()=>[pxC(.5,.55,.1),pxC(.5,.4,.06,8),...[-1,1].flatMap(s=>[.48,.53,.58,.63].map((y,i)=>[[.5+s*.08,y],[.5+s*(.2+i*.02),y-.08],[.5+s*(.3+i*.02),y+.06]]))],
+ envelope:()=>[pxR(.2,.3,.6,.4),pxP([.2,.3],[.5,.52],[.8,.3])],
+ bicycle:()=>[pxC(.27,.62,.14),pxC(.73,.62,.14),pxP([.27,.62],[.42,.42],[.6,.42],[.73,.62]),pxP([.42,.42],[.5,.62],[.6,.42]),pxP([.4,.35],[.46,.35]),pxP([.6,.42],[.6,.32],[.66,.3])],
+ guitar:()=>[pxC(.42,.66,.14),pxC(.55,.5,.1,14),pxP([.6,.45],[.82,.2]),pxC(.42,.66,.03,6)],
+ castle:()=>[pxP([.2,.85],[.2,.35],[.27,.35],[.27,.42],[.34,.42],[.34,.35],[.41,.35],[.41,.42],[.59,.42],[.59,.35],[.66,.35],[.66,.42],[.73,.42],[.73,.35],[.8,.35],[.8,.85],[.2,.85]),pxC(.5,.75,.08,10,Math.PI,Math.PI*2).concat([[.58,.85],[.42,.85],[.42,.75]])],
+ robot:()=>[pxR(.36,.18,.28,.22),pxR(.3,.44,.4,.34),pxC(.44,.28,.03,6),pxC(.56,.28,.03,6),pxP([.5,.18],[.5,.1]),pxP([.3,.5],[.18,.62]),pxP([.7,.5],[.82,.62]),pxP([.4,.78],[.4,.9]),pxP([.6,.78],[.6,.9])],
+ camera:()=>[pxR(.2,.35,.6,.38),pxC(.5,.54,.12),pxR(.28,.28,.12,.07)],
+ dragon:()=>[pxP([.15,.6],[.3,.5],[.5,.55],[.65,.45],[.78,.35],[.86,.38],[.8,.45],[.68,.55],[.5,.66],[.3,.66],[.15,.6]),pxP([.45,.55],[.4,.3],[.58,.48]),pxP([.86,.38],[.94,.32])],
+ anchor:()=>[pxC(.5,.2,.05,8),pxP([.5,.25],[.5,.8]),pxP([.38,.36],[.62,.36]),pxC(.5,.62,.22,14,Math.PI*.15,Math.PI*.85)],
+ bridge:()=>[pxP([.1,.6],[.9,.6]),pxC(.5,.6,.38,16,Math.PI,Math.PI*2),...[.25,.38,.5,.62,.75].map(x=>[[x,.6],[x,.6-Math.sqrt(Math.max(0,.38*.38-(x-.5)**2))]])],
+ crown:()=>[pxP([.2,.7],[.2,.35],[.35,.52],[.5,.3],[.65,.52],[.8,.35],[.8,.7],[.2,.7])],
+ whale:()=>[pxP([.15,.55],[.25,.38],[.5,.35],[.68,.45],[.72,.58],[.6,.68],[.3,.68],[.15,.55]),pxP([.72,.58],[.86,.48],[.9,.6],[.72,.58]),pxC(.3,.5,.02,6),pxP([.42,.35],[.42,.25],[.36,.2]),pxP([.42,.25],[.48,.2])],
+ tent:()=>[pxP([.15,.78],[.5,.22],[.85,.78],[.15,.78]),pxP([.5,.22],[.42,.78]),pxP([.5,.22],[.58,.78])],
+ volcano:()=>[pxP([.12,.85],[.38,.35],[.62,.35],[.88,.85]),pxE(.5,.35,.12,.03,10),pxP([.44,.3],[.38,.15]),pxP([.5,.3],[.5,.1]),pxP([.56,.3],[.64,.15])]
+};
+const pxDrawable=w=>!!PXD[w];
+const pxHint=(w,shown)=>w.split('').map((ch,i)=>shown.includes(i)?ch:'_').join(' ');
+function pxBotPlan(st){const now=Date.now(),T=st.dur*1000;st.bplan={};st.botSeats.forEach(s=>{if(s===st.drawer)return;
+ const skill={Easy:.35,Medium:.55,Hard:.75,Pro:.9}[st.level]||.55;const knows=Math.random()<skill;st.bplan[s]={at:now+T*(knows?.25+Math.random()*.5:.4+Math.random()*.4),ok:knows}})}
+function pxNextRound(st){st.turns++;if(st.turns>=st.n*st.rounds){let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w};st.phase='over';st.msg=`Game over! ${st.names[w]} wins.`;return}
+ st.drawer=st.turns%st.n;st.phase='choose';const pool=st.botSeats.includes(st.drawer)?PXW[st.level].filter(pxDrawable).concat(PXW.Easy.filter(pxDrawable)):PXW[st.level];
+ st.choices=shuf(pool.filter(w=>!st.used.includes(w))).slice(0,3);if(st.choices.length<3)st.choices=shuf(pool.slice()).slice(0,3);st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.deadline=0;st.bstep=0}
+function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+4000}
+const Pictionary={
+ min:2,max:8,undo:false,botDelay:1200,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>['#ffb648','#22e1ff','#ff3d9a','#7dff5a','#a28bff','#ff6b3d','#3db2ff','#f2b705'][i],
+ init(n,lv){const st={n,level:lv||'Medium',dur:PXT[lv]||75,rounds:n<=3?3:2,turns:-1,drawer:0,phase:'choose',choices:[],word:null,strokes:[],guessed:{},shown:[],score:Array(n).fill(0),used:[],chat:[],botSeats:[],over:null,msg:''};pxNextRound(st);return st},
+ turn:st=>st.drawer,
+ anyTurn:(st,a)=>a.t==='guess'||a.t==='award',
+ apply(st0,a,seat){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),d=st.drawer,now=Date.now();
+  if(a.t==='choose'){if(st.phase!=='choose'||!st.choices.includes(a.w))return null;st.word=a.w;st.used.push(a.w);st.phase='draw';st.deadline=now+st.dur*1000;st.msg=`${st.names[d]} is drawing!`;pxBotPlan(st);return st}
+  if(a.t==='stroke'){if(st.phase!=='draw'||!Array.isArray(a.s)||a.s.length>400)return null;st.strokes.push({c:String(a.c||'#111').slice(0,9),w:+a.w||4,p:a.s.map(([x,y])=>[Math.round(x*1000)/1000,Math.round(y*1000)/1000])});if(st.strokes.length>300)st.strokes.shift();return st}
+  if(a.t==='undo'){if(st.phase!=='draw'||!st.strokes.length)return null;st.strokes.pop();return st}
+  if(a.t==='clear'){if(st.phase!=='draw')return null;st.strokes=[];return st}
+  if(a.t==='guess'||a.t==='award'){if(st.phase!=='draw'||seat==null||seat===d||st.guessed[seat]!=null)return null;
+   if(a.t==='guess'){const g=String(a.g||'').trim().slice(0,40);if(!g)return null;const ok=g.toLowerCase().replace(/[^a-z]/g,'')===st.word.replace(/[^a-z]/g,'');
+    st.chat.push({s:seat,t:ok?'guessed it!':g,ok});if(st.chat.length>40)st.chat.shift();if(!ok){const close=g.length>2&&st.word.includes(g.toLowerCase());if(close)st.chat[st.chat.length-1].close=true;return st}}
+   const left=Math.max(0,st.deadline-now)/(st.dur*1000),pts=Math.max(10,Math.round(100*left/10)*10);st.guessed[seat]=pts;st.score[seat]+=pts;st.score[d]+=25;
+   st.msg=`${st.names[seat]} got it! +${pts}`;if(a.t==='award')st.chat.push({s:seat,t:'guessed it!',ok:true});
+   if(Object.keys(st.guessed).length>=st.n-1)pxEndDraw(st,'Everyone guessed it!');return st}
+  if(a.t==='hint'){if(st.phase!=='draw')return null;const idx=st.word.split('').map((c,i)=>i).filter(i=>!st.shown.includes(i)&&st.word[i]!==' ');if(idx.length>1)st.shown.push(idx[Math.floor(Math.random()*idx.length)]);st.hintN=(st.hintN||0)+1;return st}
+  if(a.t==='timeup'){if(st.phase==='draw'&&now>=st.deadline-200){pxEndDraw(st,'Time’s up!');return st}if(st.phase==='reveal'&&now>=st.revealUntil-200){pxNextRound(st);return st}return null}
+  if(a.t==='botguess'){const p=st.bplan&&st.bplan[a.s];if(st.phase!=='draw'||!p||st.guessed[a.s]!=null)return null;delete st.bplan[a.s];
+   if(p.ok)return this.apply(st,{t:'award'},a.s);const pat=st.word.length,cands=Object.values(PXW).flat().filter(w=>w.length===pat&&w!==st.word&&st.shown.every(i=>w[i]===st.word[i]));
+   st.chat.push({s:a.s,t:cands.length?cands[Math.floor(Math.random()*cands.length)]:'hmm…'});if(Math.random()<.5)st.bplan[a.s]={at:now+4000+Math.random()*8000,ok:Math.random()<.5};return st}
+  if(a.t==='botdraw'){if(st.phase!=='draw')return null;const strokes=(PXD[st.word]||PXD.star)();if(st.bstep>=strokes.length)return null;
+   const p=strokes[st.bstep++].map(([x,y])=>[x+(Math.random()-.5)*.012,y+(Math.random()-.5)*.012]);st.strokes.push({c:'#1b1b22',w:5,p});return st}
+  return null},
+ auto(st){const now=Date.now();if(st.over)return null;
+  if(st.phase==='reveal')return{t:'timeup',at:st.revealUntil};
+  if(st.phase==='choose')return st.botSeats.includes(st.drawer)?{t:'choose',w:st.choices.find(pxDrawable)||st.choices[0],at:now+1500}:null;
+  if(st.phase!=='draw')return null;
+  const evs=[{t:'timeup',at:st.deadline}];const T=st.dur*1000,hints=[.5,.75].filter((f,i)=>(st.hintN||0)<=i);if(hints.length)evs.push({t:'hint',at:st.deadline-T*(1-hints[0])});
+  if(st.botSeats.includes(st.drawer)){const n=(PXD[st.word]||PXD.star)().length;if(st.bstep<n)evs.push({t:'botdraw',at:st.deadline-T+1200+st.bstep*1400})}
+  for(const s in st.bplan||{})evs.push({t:'botguess',s:+s,at:st.bplan[s].at});
+  evs.sort((a,b)=>a.at-b.at);return evs[0]},
+ bot(st){return this.auto(st)},
+ status(st,ctx){if(st.over)return st.msg;const d=st.drawer,me=ctx.mine.has(d),nm=st.names[d];
+  if(st.phase==='choose')return me&&ctx.solo?'Your turn to draw — pick a word.':`${nm} is choosing a word…`;
+  if(st.phase==='reveal')return st.msg;return me&&ctx.solo?'You’re drawing!':`${nm} is drawing. ${st.msg&&st.msg.includes('got it')?st.msg:''}`},
+ ui:{col:'#1b1b22',w:5,cur:null,shown:'',tick:null},
+ view(el,st,ctx){const U=this.ui,d=st.drawer,pass=ctx.mine.size>1,meDraw=ctx.mine.has(d)&&!st.over,key=st.turns;
+  const canSee=meDraw&&(!pass||U.shown===key);
+  const myGuesser=ctx.solo&&!meDraw?[...ctx.mine][0]:null;
+  const secs=st.phase==='draw'?Math.max(0,Math.ceil((st.deadline-Date.now())/1000)):0;
+  const word=st.phase==='draw'||st.phase==='reveal'?(canSee||st.phase==='reveal'?st.word.toUpperCase():pxHint(st.word,st.shown)):'';
+  const sb=st.names.map((n,i)=>`<div class="px-p${i===d?' dr':''}${st.guessed[i]!=null?' ok':''}" style="--k:${this.colorOf(i)}"><b>${esc(n)}</b><span>${st.score[i]}</span>${i===d?'<i>✎</i>':st.guessed[i]!=null?'<i>✓</i>':''}</div>`).join('');
+  let top='';
+  if(st.phase==='choose'&&meDraw)top=pass&&U.shown!==key?`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[d])}</b>. Everyone else, look away!</p><button class="btn" data-rev="1">I’m ${esc(st.names[d])} — show my words</button></div>`
+   :`<div class="px-choose"><p>Choose a word to draw:</p>${st.choices.map(w=>`<button class="btn sec" data-w="${w}">${w}</button>`).join('')}</div>`;
+  else if(st.phase==='choose')top=`<div class="px-wait">${esc(st.names[d])} is choosing a word…</div>`;
+  const tools=st.phase==='draw'&&canSee?`<div class="px-tools">${['#1b1b22','#e5383b','#2f6fe0','#25a35a','#f2b705','#8a5a3b','#ffffff'].map(c=>`<button class="px-col${U.col===c?' on':''}" data-col="${c}" style="--c:${c}" aria-label="${c==='#ffffff'?'Eraser':'Colour'}">${c==='#ffffff'?'⌫':''}</button>`).join('')}<button class="px-sz${U.w===5?' on':''}" data-sz="5">•</button><button class="px-sz${U.w===14?' on':''}" data-sz="14">●</button><button class="btn sec" data-pu="1">Undo</button><button class="btn sec" data-pc="1">Clear</button></div>`:'';
+  const reveal=st.phase==='draw'&&meDraw&&pass&&U.shown!==key?`<div class="p10rev"><p>Only <b>${esc(st.names[d])}</b> should look.</p><button class="btn" data-rev="1">Show my word</button></div>`:'';
+  const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Type your guess" autocomplete="off"><button class="btn">Guess</button></form>`:'';
+  const award=st.phase==='draw'&&pass&&!ctx.solo?`<div class="px-aw"><span class="muted">Guessed out loud? Tap who got it:</span>${st.names.map((n,i)=>i===d||st.guessed[i]!=null?'':`<button class="btn sec" data-aw="${i}">${esc(n)}</button>`).join('')}</div>`:'';
+  const chat=`<div class="px-chat">${st.chat.slice(-8).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?'guessed it! ✓':esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
+  el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${st.phase!=='choose'?`<div class="px-bar"><span class="px-word">${word}</span><span class="px-time${secs<=10&&st.phase==='draw'?' low':''}">${st.phase==='draw'?secs+'s':''}</span></div>`:''}${reveal}
+   <div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}${guessBox}${award}${chat}</div>`;
+  let cv=el.querySelector('#pxc');if(U.cv&&U.cvKey===key&&U.cur){cv.replaceWith(U.cv);cv=U.cv}else{U.cv=cv;U.cvKey=key}const g=cv.getContext('2d');
+  const paint=()=>{g.fillStyle='#fff';g.fillRect(0,0,800,600);const all=st.strokes.concat(U.cur?[U.cur]:[]);all.forEach(s=>{g.strokeStyle=s.c;g.lineWidth=s.w*(800/600)*1.2;g.lineCap='round';g.lineJoin='round';g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x*800,y*600):g.moveTo(x*800,y*600));if(s.p.length===1)g.lineTo(s.p[0][0]*800+.1,s.p[0][1]*600);g.stroke()})};paint();
+  if(st.phase==='draw'&&canSee){const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);U.cur={c:U.col,w:U.col==='#ffffff'?22:U.w,p:[pos(e)]};paint()};
+   cv.onpointermove=e=>{if(!U.cur)return;const p=pos(e),l=U.cur.p[U.cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.006){U.cur.p.push(p);paint()}};
+   cv.onpointerup=cv.onpointercancel=()=>{if(!U.cur)return;const s=U.cur;U.cur=null;let pts=s.p;if(pts.length>300){const k=Math.ceil(pts.length/300);pts=pts.filter((_,i)=>i%k===0||i===pts.length-1)}ctx.act({t:'stroke',c:s.c,w:s.w,s:pts})}}
+  clearInterval(U.tick);if(st.phase==='draw'){U.tick=setInterval(()=>{const t=el.querySelector('.px-time');if(!t||!document.body.contains(t)){clearInterval(U.tick);return}const v=Math.max(0,Math.ceil((st.deadline-Date.now())/1000));t.textContent=v+'s';t.classList.toggle('low',v<=10)},500)}
+  const f=el.querySelector('#pxg');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('pxi').value.trim();if(!v)return;$('pxi').value='';ctx.act({t:'guess',g:v})};
+  el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
+   if(b.dataset.aw!=null)return ctx.act({t:'award'},+b.dataset.aw);
+   if(!meDraw)return;
+   if(b.dataset.w)return ctx.act({t:'choose',w:b.dataset.w});
+   if(b.dataset.col){U.col=b.dataset.col;return this.view(el,st,ctx)}
+   if(b.dataset.sz){U.w=+b.dataset.sz;return this.view(el,st,ctx)}
+   if(b.dataset.pu)return ctx.act({t:'undo'});if(b.dataset.pc)return ctx.act({t:'clear'})}}
+};
+const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
 /* ================= rules + guide ================= */
 const RULES={
  chess:{goal:'Checkmate the other king: attack it so it has no safe square left.',sec:[
@@ -954,6 +1105,13 @@ const RULES={
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
   ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.']]},
+ pictionary:{goal:'Score the most points by drawing well and guessing fast.',sec:[
+  ['Taking turns','Each round one player is the artist. They pick one of 3 secret words and draw it. Everyone else types guesses.'],
+  ['Drawing','Use the colours, the eraser, Undo and Clear. No letters or numbers in your drawing!'],
+  ['Guessing','Type your guess and tap Guess. Close guesses are marked “close!”. Letter hints appear as time runs down.'],
+  ['Points','Faster correct guesses score more (up to 100). The artist gets 25 for every player who guesses right.'],
+  ['Playing together in one room','On a shared device or main screen, players can shout guesses. The artist taps the name of whoever got it.'],
+  ['Bots','Bots draw sketches from their own picture library. When you draw, bots guess using the letter hints and their own luck.']]},
  codenames:{goal:'Two teams race to find all their secret agents on the 5×5 board first.',sec:[
   ['Teams and roles','Red and Blue each have a <b>spymaster</b>, who sees which words are their agents, and <b>guessers</b>, who don’t. Bots fill any empty roles.'],
   ['Giving a clue','The spymaster gives <b>one word</b> and a <b>number</b>, e.g. “FRUIT 3” means three of our words relate to fruit. The clue can’t be a word on the board.'],
@@ -1022,19 +1180,28 @@ Codenames.tip=function(st,ctx){const a=this.actor(st),seat=a<st.n?a:-1;if(!ctx.m
  if(st.phase==='clue')return `You’re the ${CNTEAM[st.team]} spymaster. Coloured words are yours. Find a topic that links several of them but <b>not</b> the black assassin or the other team’s words. Type one word and a number, e.g. “OCEAN 2”.`;
  if(this.ui.pend!=null)return 'Check your guess, then tap <b>✓ Done</b>. If it’s not your agent, your turn ends.';
  return `The clue is <b>${esc(st.clue.w)} ${st.clue.n}</b>. Tap the word you think links to it most strongly. You can make up to ${st.clue.n+1} guesses; stop early with End turn if you’re unsure.`};
+Pictionary.tip=function(st,ctx){const d=st.drawer,meD=ctx.mine.has(d);
+ if(st.phase==='choose')return meD?'Pick one of the 3 words. Choose one you can draw quickly with simple shapes.':`${esc(st.names[d])} is picking a word.`;
+ if(st.phase==='reveal')return 'Next round starts in a moment.';
+ if(meD)return 'Draw your word with your finger or mouse. Start with the big shape, then add details. Don’t write letters! Use Undo if a line goes wrong.';
+ return 'Look at the drawing and type what you think it is. Each _ is a letter. Guess as often as you like; quicker answers score more.'};
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
 
 /* ================= session ================= */
 let S=null;
 function newSession(o){leave();S=Object.assign({M:MODS[G.id],host:true,mine:new Set(),bots:new Set(),seatOf:{},hist:[],st:null,ch:null,peers:[],started:false},o);return S}
-function ctx(){return{mine:S.mine,solo:S.mine.size===1,act:a=>act(a)}}
-function act(a){const t=S.M.turn(S.st);if(!S.mine.has(t))return;if(S.host)hostApply(a,t);else S.ch&&S.ch.send({type:'broadcast',event:'act',payload:{from:MYID,a}})}
-function hostApply(a,seat){if(!S||!S.st)return;if(seat!==S.M.turn(S.st))return;const n=S.M.apply(S.st,a);if(!n)return;
+function ctx(){return{mine:S.mine,solo:S.mine.size===1,act:(a,s)=>act(a,s)}}
+function act(a,seat){const t=S.M.turn(S.st),any=S.M.anyTurn&&S.M.anyTurn(S.st,a);let s=t;
+ if(any){s=seat!=null?seat:[...S.mine][0];if(!S.mine.has(s))return}else if(!S.mine.has(t))return;
+ if(S.host)hostApply(a,s);else S.ch&&S.ch.send({type:'broadcast',event:'act',payload:{from:MYID,a}})}
+function hostApply(a,seat){if(!S||!S.st||!a)return;const any=S.M.anyTurn&&S.M.anyTurn(S.st,a);if(!any&&seat!==S.M.turn(S.st))return;if(any&&seat==null)return;const n=S.M.apply(S.st,a,seat);if(!n)return;
  if(!S.net)S.hist.push(S.st);S.st=n;publish();draw();loop()}
 function publish(){if(S.ch&&S.host)S.ch.send({type:'broadcast',event:'state',payload:{st:S.st,seatOf:S.seatOf}})}
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
+function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}S.st=n;publish();draw();loop()}
 function loop(){clearTimers();if(!S.host||!S.st||S.st.over)return;const t=S.M.turn(S.st),au=S.M.auto(S.st);
+ if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
 function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop()}while(S.hist.length&&!S.mine.has(S.M.turn(S.st)));draw();loop()}
 
@@ -1059,7 +1226,7 @@ function startLocal(kind,cfg){
  const st=M.init(n,cfg.level,cfg);st.level=cfg.level;
  if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?M.seatLabel(i,n)+' bot':n>2?'Bot '+i:'Bot'):'You')}
  else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>M.seatLabel(i,n))}
- S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
+ st.botSeats=[...S.bots];S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
 
 /* ================= online (Supabase Realtime) ================= */
 const CFG=window.GS_CONFIG||{};
@@ -1108,7 +1275,7 @@ function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)ret
 function hostStart(){
  const ps=players().slice(0,S.M.max);if(ps.length<S.M.min)return;
  S.seatOf={};S.mine=new Set();ps.forEach((p,i)=>{S.seatOf[p.id]=i;if(p.id===MYID)S.mine.add(i)});
- const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv);st.level=lv;S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
+ const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv);st.level=lv;st.botSeats=[];S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
 function lobby(){
  shell();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code);
  const list=ps.map((p,i)=>`<li><span class="dot" style="${i<max&&S.M.colorOf?'--k:'+S.M.colorOf(i,Math.max(n,S.M.min)):''}"></span>${esc(p.name)}${p.id===MYID?' (you)':''}<small>${i>=max?'Watching':p.role==='host'?'Host':''}</small>${host&&p.id!==MYID?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}" style="margin-left:${i>=max||p.role==='host'?'8px':'auto'}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
@@ -1148,6 +1315,7 @@ const LVDESC={
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
+ pictionary:['Simple words like “cat” and “sun”. 90 seconds. Bots guess slowly.','Everyday objects. 75 seconds.','Tricky things like “lighthouse”. 60 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 50 seconds.'],
  codenames:['Bot spymasters give safe 1–2 word clues; bot guessers sometimes slip.','Clues for up to 3 words.','Clues for up to 4 words; sharp guessers.','Clues for up to 5 words; perfect guessers.'],
  'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
  _:['Gentle start for new players.','A fair challenge.','Smarter opponents.','For experts. No undo.']};
