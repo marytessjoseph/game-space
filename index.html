@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.42">
+<meta name="gs-version" content="2026-12-08.43">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -469,6 +469,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .lc>.tok.mv{animation:lbob 1s ease-in-out infinite}@keyframes lbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%)}}
 .lc>.tok.hp{animation:lstep .3s ease-out}
 .lc .lstar{position:absolute;inset:0;display:grid;place-items:center;z-index:0}
+
+.az-t.ghost{filter:saturate(.75) brightness(1.08);opacity:.55}
+.az-fb .az-b{border:0;background:none;padding:0;cursor:pointer;border-radius:6px;transition:transform .12s}.az-fb .az-b:not(:disabled):hover{transform:scale(1.12)}
+.az-cb .az-b{border:0;background:none;padding:0;cursor:pointer}
+.az-fb:hover{transform:none}
+@media (min-width:900px){.boardwrap:has(.az){width:min(100%,1080px)}.az-table,.az-hint,.az-tray,.az .confirm{max-width:600px;margin-left:auto;margin-right:auto}.az-boards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
+@media (max-width:899px){.az-boards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(88%,380px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.az-boards>*{scroll-snap-align:start}}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -751,16 +758,16 @@ const Azul={
   let sh=st;if(this.pend){const c=JSON.parse(JSON.stringify(st));if(azTake(c,this.pend))sh=c;else this.pend=null}
   const pk=this.pick,p=st.p[st.cur];
   const T=this.tray;
-  const facH=st.fac.map((f,i)=>{const out=T===i;return `<button class="az-f az-fb${out?' out':''}" data-fac="${i}" ${me&&f.length?'':'disabled'} aria-label="Factory ${i+1}">${out?'<span class="az-moved">in tray ↓</span>':(i===this.pend?.src?sh.fac[i]:f).map(c=>azTileSvg(c)).join('')}</button>`}).join('');
+  const facH=st.fac.map((f,i)=>{const out=T===i;return `<div class="az-f az-fb${out?' out':''}" aria-label="Factory ${i+1}">${out?'<span class="az-moved">in tray ↓</span>':f.map(c=>`<button class="az-b" data-src="${i}" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c)}</button>`).join('')}</div>`}).join('');
   const ctrTiles=T===-1?[]:[...sh.ctr].sort();
-  const ctrH=`<button class="az-cb${T===-1?' out':''}" data-fac="-1" ${me&&st.ctr.length?'':'disabled'} aria-label="Centre">${T===-1?'<span class="az-moved">in tray ↓</span>':ctrTiles.map(c=>azTileSvg(c)).join('')+(sh.fp?azTileSvg(5):'')}</button>`;
+  const ctrH=`<div class="az-cb${T===-1?' out':''}" aria-label="Centre">${T===-1?'<span class="az-moved">in tray ↓</span>':ctrTiles.map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c)}</button>`).join('')+(sh.fp?azTileSvg(5):'')}</div>`;
   let trayH='';if(me&&T!=null){const src=T===-1?st.ctr:st.fac[T],grp={};src.forEach(c=>grp[c]=(grp[c]||0)+1);
    trayH=`<div class="az-tray"><div class="az-th"><b>${T===-1?'From the centre':'From factory '+(T+1)}</b><button class="az-x" data-tx="1" aria-label="Put back">✕ Put back</button></div>
     <div class="az-tg">${Object.keys(grp).map(c=>{c=+c;const on=pk&&pk.c===c;return `<button class="az-tc${on?' on':''}${pk&&!on?' dim':''}" data-tc="${c}">${Array.from({length:grp[c]},()=>azTileSvg(c)).join('')}<small>${grp[c]} ${AZN[c]}</small></button>`}).join('')}</div>
-    <p class="az-tn">${pk?(T===-1?`You take every ${AZN[pk.c]} tile${st.fp?' and the first-player token (it goes on your floor line)':''}.`:`You take the ${AZN[pk.c]} tiles; the rest slide to the centre.`)+' Now tap a glowing row below.':'Tap the colour you want to take.'+(T===-1?'':' The other tiles go to the centre.')}</p></div>`}
+    <p class="az-tn">${pk?(T===-1?`You take every ${AZN[pk.c]} tile${st.fp?' and the first-player token (it goes on your floor line)':''}.`:`You take the ${AZN[pk.c]} tiles; the rest slide to the centre.`)+' They’re placed on your board — tap another glowing row to move them, or another colour to switch.':'Tap the colour you want to take.'+(T===-1?'':' The other tiles go to the centre.')}</p></div>`}
   const order=[...Array(st.n).keys()];const first=ctx.solo?[...ctx.mine][0]:st.cur;order.sort((a,b)=>(b===first)-(a===first));
-  const board=i=>{const q=sh.p[i],act=i===st.cur&&me&&pk,orig=st.p[i];
-   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,pk.c),chosen=this.pend&&i===st.cur&&this.pend.line===r;
+  const board=i=>{const q=sh.p[i],act=i===st.cur&&me&&(pk||this.pend),orig=st.p[i];
+   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,(pk||this.pend).c),chosen=this.pend&&i===st.cur&&this.pend.line===r;
     return `<div class="az-pl${ok?' ok':''}${chosen?' ch':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?azTileSvg(L.c):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
    const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?azTileSvg(c):azTileSvg(c,'ghost')}).join('')).join('');
    const fl=AZPEN.map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTileSvg(q.floor[k]):'<span class="az-s"></span>'}</div>`).join('');
@@ -768,7 +775,7 @@ const Azul={
    return `<div class="az-pb${i===st.cur&&!st.over?' cur':''}" style="--k:${Azul.colorOf(i)}"><div class="az-h"><b>${esc(st.names[i])}</b><span class="az-score">${q.score}${q.bonus?` <small>(+${q.bonus} bonus)</small>`:''}</span></div>
     <div class="az-bd"><div class="az-lines">${lines}</div><div class="az-arrow" aria-hidden="true">›</div><div class="az-wall">${wall}</div></div>
     <div class="az-fl${act?' ok':''}${chosenF?' ch':''}" ${act?'data-line="-1"':''}>${fl}</div></div>`};
-  const hint=me?(this.pend?'':pk?`Tap a glowing row, or the floor line, for the ${AZN[pk.c]} tiles.`:T!=null?'':'Tap a factory (or the centre) to lift its tiles into the tray.'):'';
+  const hint=me?(this.pend?'':pk?`Tap a glowing row, or the floor line, for the ${AZN[pk.c]} tiles.`:T!=null?'':'Tap a tile in a factory or the centre to take that colour.'):'';
   el.innerHTML=`<div class="az"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
    <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${st.ctr.length||sh.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>${trayH}
    ${hint?`<p class="az-hint">${hint}</p>`:''}${this.pend?doneBar(`${AZN[this.pend.c]} → ${this.pend.line<0?'floor line':'row '+(this.pend.line+1)}. Tap another row to compare.`):''}
@@ -776,9 +783,10 @@ const Azul={
   {const fs=el.querySelector('.az-facs');if(fs&&st.fac.every(f=>f.length===4)&&!st.ctr.length){const dk=st.round+':'+JSON.stringify(st.fac);if(this._dk!==dk){this._dk=dk;dealIn(fs,el.querySelector('.az-c'),{stagger:160,cls:'azfly',endScale:1.4})}}}
   el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
    if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;this.tray=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
-   const f=e.target.closest('[data-fac]');if(f){const i=+f.dataset.fac;this.pend=null;this.pick=null;this.tray=this.tray===i?null:i;return this.view(el,st,ctx)}
+   const best=(src,c)=>{const n=(src===-1?st.ctr:st.fac[src]).filter(x=>x===c).length;let b=-1,bs=1e9;for(let r=0;r<5;r++){if(!azCan(p,r,c))continue;const L=p.lines[r],sp=r+1-L.n,sc=(sp===n?0:sp>n?sp-n:20+(n-sp))-(L.n?.5:0);if(sc<bs){bs=sc;b=r}}return b};
+   const ab=e.target.closest('.az-b');if(ab){const src=+ab.dataset.src,c=+ab.dataset.c;this.tray=src;this.pick={src,c};this.pend={src,c,line:best(src,c)};return this.view(el,st,ctx)}
    if(e.target.closest('[data-tx]')){this.tray=null;this.pick=null;this.pend=null;return this.view(el,st,ctx)}
-   const tc=e.target.closest('[data-tc]');if(tc&&this.tray!=null){const c=+tc.dataset.tc;this.pend=null;this.pick=pk&&pk.c===c?null:{src:this.tray,c};return this.view(el,st,ctx)}
+   const tc=e.target.closest('[data-tc]');if(tc&&this.tray!=null){const c=+tc.dataset.tc,src=this.tray;this.pick={src,c};this.pend={src,c,line:best(src,c)};return this.view(el,st,ctx)}
    const l=e.target.closest('[data-line]');if(l&&pk){this.pend={src:pk.src,c:pk.c,line:+l.dataset.line};return this.view(el,st,ctx)}}}
 };
 /* ================= cascadia game module ================= */
