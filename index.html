@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.2">
+<meta name="gs-version" content="2026-12-08.3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -195,6 +195,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .tok.sm{width:46%}
 .tok:disabled{cursor:default}
 .tok.mv{animation:pulse 1s infinite;border-color:#fff}
+.tok.pd{border-color:#fff;box-shadow:0 0 0 3px #fff,0 0 18px var(--k);transform:scale(1.1)}
 @keyframes pulse{50%{transform:scale(1.15);box-shadow:0 0 16px var(--k),0 0 0 3px #ffffff55}}
 .ldock{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
 .die{width:64px;height:64px;border-radius:14px;border:2px solid var(--k,var(--a));background:var(--p1);box-shadow:0 0 18px var(--k,var(--a));padding:6px;color:var(--k)}
@@ -214,29 +215,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .modal{position:fixed;inset:0;z-index:20;background:#03040acc;display:grid;place-items:center;padding:16px}
 .mbox{width:min(100%,400px);padding:20px;border-radius:16px;background:var(--p1);border:1px solid var(--a);box-shadow:0 0 40px color-mix(in srgb,var(--a) 25%,transparent)}
 .mbox h3{font-size:22px;margin-bottom:6px}.mlist{display:grid;gap:8px;margin-top:14px}
-.az-mk{display:grid;gap:10px}
-.az-fs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.az-f{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#232a45,#141829);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,26px);grid-auto-rows:26px;gap:4px;place-content:center}
-.az-c{padding:10px 12px;border-radius:14px;background:var(--p1);border:1px dashed var(--line);display:flex;align-items:center;gap:10px;min-height:52px}
-.az-c>div{display:flex;flex-wrap:wrap;gap:4px}
-.az-b{border:0;padding:0;background:none;border-radius:6px}.az-b:disabled{cursor:default}
-.az-t{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12px;color:#05060c;background:var(--c);box-shadow:inset 0 -3px 0 #0005,0 0 6px color-mix(in srgb,var(--c) 60%,transparent);font-weight:700}
-.az-t.on{outline:3px solid #fff;outline-offset:1px;transform:translateY(-2px)}
-.az-t.fp{background:#eef0ff;border-radius:50%}
-.az-s{width:26px;height:26px;border-radius:6px;background:#1b2036;border:1px solid #2a3150;display:grid;place-items:center;color:var(--soft);font-size:10px}
-.az-s.gh{background:color-mix(in srgb,var(--c) 10%,#141829);color:color-mix(in srgb,var(--c) 45%,transparent);border-color:color-mix(in srgb,var(--c) 25%,transparent);font-size:12px}
+.az{--wood1:#5a3a22;--wood2:#3b2414;--stone:#efe5d2;--stone2:#dccdb2}
+.az-table{padding:16px 12px;border-radius:18px;background:repeating-linear-gradient(92deg,#0000 0 22px,#ffffff06 22px 24px),radial-gradient(120% 90% at 50% 0%,var(--wood1),var(--wood2));box-shadow:inset 0 2px 0 #ffffff14,0 10px 30px #0008;border:1px solid #2a1a0e}
+.az-mk{display:grid;gap:12px}
+.az-facs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.az-f{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fbf6ec,#e2d6bf 70%,#cbbb9c);box-shadow:0 4px 0 #b9a683,0 8px 14px #0007,inset 0 0 0 4px #f6efe2,inset 0 0 0 5px #c9b896;display:grid;grid-template-columns:repeat(2,28px);grid-auto-rows:28px;gap:4px;place-content:center}
+.az-c{min-height:56px;padding:10px;border-radius:40px;background:#00000030;box-shadow:inset 0 2px 8px #0008;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
+.az-empty{color:#e9d9bf88;font-size:13px}
+.az-b{border:0;padding:0;background:none;border-radius:5px;line-height:0}.az-b:disabled{cursor:default}
+.az-t{width:28px;height:28px;display:block;filter:drop-shadow(0 2px 1px #0007)}
+.az-t.on{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 4px #fff) drop-shadow(0 4px 3px #000a)}
+.az-t.ghost{filter:saturate(.35) brightness(1.35);opacity:.32}
+.az-s{width:28px;height:28px;border-radius:4px;display:block;background:#cdbd9f;box-shadow:inset 0 2px 3px #0005,inset 0 -1px 0 #fff6}
 .az-hint{min-height:22px;text-align:center;color:var(--a);font-size:14px;margin:10px 0}
-.az-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.az-pb{padding:12px;border-radius:14px;background:var(--p1);border:1px solid var(--line)}
-.az-pb.cur{border-color:var(--k);box-shadow:0 0 18px color-mix(in srgb,var(--k) 25%,transparent)}
-.az-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.az-h b{font-family:var(--hd);font-size:17px;color:var(--k)}.az-h span{font-family:var(--hd);font-size:20px}.az-h small{font-size:12px;color:var(--soft)}
-.az-bd{display:flex;gap:10px;justify-content:center}
-.az-lines{display:grid;gap:3px}.az-pl{display:flex;justify-content:flex-end;gap:3px;border-radius:7px}
-.az-pl.ok,.az-fl.ok{cursor:pointer;outline:2px solid var(--a);outline-offset:2px;box-shadow:0 0 12px color-mix(in srgb,var(--a) 40%,transparent)}
-.az-wall{display:grid;grid-template-columns:repeat(5,26px);gap:3px}
-.az-fl{display:flex;gap:3px;margin-top:8px;align-items:center;border-radius:7px;justify-content:center}.az-fl em{font-style:normal;font-size:12px;color:var(--a);margin-left:4px}
-.big .az-f{width:96px;height:96px;grid-template-columns:repeat(2,32px);grid-auto-rows:32px}.big .az-t,.big .az-s{width:32px;height:32px}.big .az-wall{grid-template-columns:repeat(5,32px)}
-@media(max-width:380px){.az-t,.az-s{width:22px;height:22px;font-size:10px}.az-wall{grid-template-columns:repeat(5,22px)}.az-f{width:66px;height:66px;grid-template-columns:repeat(2,22px);grid-auto-rows:22px}}
+.az-boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:6px}
+.az-pb{padding:12px;border-radius:14px;background:linear-gradient(160deg,var(--stone),var(--stone2));color:#2b241b;box-shadow:0 6px 0 #a8977a,0 12px 24px #0008;border:2px solid transparent}
+.az-pb.cur{border-color:var(--k);box-shadow:0 6px 0 #a8977a,0 0 0 3px color-mix(in srgb,var(--k) 40%,transparent),0 12px 24px #0008}
+.az-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.az-h b{font-family:var(--hd);font-size:17px}
+.az-score{font-family:var(--hd);font-size:20px;min-width:44px;text-align:center;padding:2px 10px;border-radius:999px;background:#2b241b;color:#f4efe4}.az-score small{font-size:11px;color:#cbbd9f}
+.az-bd{display:flex;gap:6px;justify-content:center;align-items:center}
+.az-lines{display:grid;gap:3px}.az-pl{display:flex;justify-content:flex-end;gap:3px;border-radius:6px;padding:1px}
+.az-arrow{color:#8c7a5c;font-size:20px}
+.az-pl.ok,.az-fl.ok{cursor:pointer;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--a),0 0 14px var(--a)}
+.az-pl.ch,.az-fl.ch{box-shadow:0 0 0 3px #2b241b,0 0 0 5px #7dff5a!important}
+.az-wall{display:grid;grid-template-columns:repeat(5,28px);gap:3px;padding:4px;border-radius:8px;background:#d3c3a5;box-shadow:inset 0 2px 4px #0003}
+.az-fl{display:flex;gap:3px;margin-top:10px;justify-content:center;border-radius:8px;padding:2px}
+.az-fs{display:grid;justify-items:center;gap:1px}.az-fs small{font-size:10px;font-weight:700;color:#8a3f2f}
+.big .az-f{width:104px;height:104px;grid-template-columns:repeat(2,34px);grid-auto-rows:34px}.big .az-t,.big .az-s{width:34px;height:34px}.big .az-wall{grid-template-columns:repeat(5,34px)}
+@media(max-width:400px){.az-t,.az-s{width:23px;height:23px}.az-wall{grid-template-columns:repeat(5,23px)}.az-f{width:70px;height:70px;grid-template-columns:repeat(2,23px);grid-auto-rows:23px}}
+.ca-disp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ca-pair{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(170deg,#1d2a22,#121a15)}
+.ca-pair.on{border-color:var(--a);box-shadow:0 0 16px color-mix(in srgb,var(--a) 35%,transparent)}.ca-pair:disabled{cursor:default}
+.ca-pair em{position:absolute;top:4px;left:6px;font-size:10px;font-style:normal;color:var(--a)}
+.ca-mini{width:min(72px,100%);height:auto}
+.ca-tok{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#07080f;background:radial-gradient(circle at 35% 30%,#fff7 0 15%,var(--c) 30%);box-shadow:0 2px 0 #0006,inset 0 -2px 0 #0003}
+.ca-row{justify-content:center}.ca-row .btn{min-height:42px;font-size:14px}
+.ca-tabs{justify-content:center;margin-top:12px}.ca-tabs .opt{min-height:38px;font-size:13px}
+.ca-board{margin-top:10px;border-radius:16px;background:radial-gradient(120% 100% at 50% 30%,#1f2f26,#0d1511);border:1px solid #23362b;padding:6px;min-height:240px}
+.ca-board svg{width:100%;height:auto;max-height:70vh;display:block}
+.ca-slot{cursor:pointer}.ca-slot:hover polygon{fill:#7dff5a22}
+.ca-ok{cursor:pointer;animation:caok 1.1s infinite}@keyframes caok{50%{opacity:.6}}
+.ca-sc{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0;font-size:14px;color:var(--soft)}.ca-sc b{color:var(--ink);font-weight:600}.ca-sc .tot b{color:var(--a)}
+.ca-final table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.ca-final td,.ca-final th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.ca-final td:first-child,.ca-final th:first-child{text-align:left;color:var(--soft)}.ca-final .tot td{font-weight:700;color:var(--a)}
+.ca-help{margin:12px 0 30px;color:var(--soft);font-size:14px}.ca-help summary{cursor:pointer;color:var(--ink)}
+.confirm{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--p2) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--a);box-shadow:0 8px 30px #000a,0 0 18px color-mix(in srgb,var(--a) 25%,transparent)}
+.confirm span{flex:1 1 160px;font-size:14px;color:var(--soft)}.confirm .btn{min-height:44px}.confirm [data-cf=yes]{min-width:110px;font-size:16px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -258,7 +281,7 @@ const GAMES=[
  {id:'chess',name:'Chess',desc:'The classic two-player strategy game.',pl:'2 players',a:'#22e1ff',ready:true},
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#ff3d9a',ready:true},
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#a28bff',ready:true},
- {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:false,ic:'cascadia'},
+ {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:true,ic:'cascadia'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players',a:'#ffb648',ready:false,ic:'wonders'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:false,ic:'phase'},
  {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'4+ players, in teams',a:'#3db2ff',ready:false,ic:'codes'}
@@ -333,6 +356,8 @@ function bestMove(s,lvl){const ms=legal(s);if(!ms.length)return null;
  for(const m of ms){const v=-nm(make(s,m),d-1,-1e9,1e9);if(v>best){best=v;c=[m]}else if(v===best)c.push(m)}
  return c[Math.floor(Math.random()*c.length)]}
 
+/* ================= shared: confirm bar ================= */
+const doneBar=txt=>`<div class="confirm"><span>${txt}</span><button class="btn sec" data-cf="no">↶ Change</button><button class="btn" data-cf="yes">✓ Done</button></div>`;
 /* ================= chess game module ================= */
 const GLY={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const SIDE=['White','Black'];
@@ -350,16 +375,20 @@ const Chess={
   const t=this.turn(st),ck=inCheck(st)?' · Check!':'';
   if(ctx.solo&&ctx.mine.has(t))return 'Your move'+ck;
   return `${nm(t)}${nm(t)===SIDE[t]?'':' ('+SIDE[t]+')'} to move`+ck},
- sel:-1,tg:[],
+ sel:-1,tg:[],pend:null,
  view(el,st,ctx){
-  const me=ctx.mine.has(this.turn(st))&&!st.over;if(!me){this.sel=-1;this.tg=[]}
-  const flip=ctx.mine.has(1)&&!ctx.mine.has(0),ck=inCheck(st)?kingAt(st,st.t):-1;let h='';
-  for(let d=0;d<64;d++){const i=flip?63-d:d,r=i>>3,c=i&7,p=st.b[i],t=this.tg.find(x=>x.t===i),dr=d>>3,dc=d&7;
-   const cls=['sq',(r+c)%2?'':'l',i===this.sel?'sel':'',st.last&&(i===st.last.f||i===st.last.t)?'last':'',i===ck?'chk':'',t?'tg':'',t&&(p!=='.'||t.x==='e')?'cap':''].join(' ');
+  const me=ctx.mine.has(this.turn(st))&&!st.over;if(!me){this.sel=-1;this.tg=[];this.pend=null}
+  const pm=this.pend?legal(st).find(x=>x.f===this.pend.f&&x.t===this.pend.to):null;if(this.pend&&!pm)this.pend=null;
+  const sh=pm?{...make(st,pm),last:{f:pm.f,t:pm.t}}:st;
+  const flip=ctx.mine.has(1)&&!ctx.mine.has(0),ck=inCheck(sh)?kingAt(sh,sh.t):-1;let h='';
+  for(let d=0;d<64;d++){const i=flip?63-d:d,r=i>>3,c=i&7,p=sh.b[i],t=pm?null:this.tg.find(x=>x.t===i),dr=d>>3,dc=d&7;
+   const cls=['sq',(r+c)%2?'':'l',!pm&&i===this.sel?'sel':'',sh.last&&(i===sh.last.f||i===sh.last.t)?'last':'',i===ck?'chk':'',t?'tg':'',t&&(p!=='.'||t.x==='e')?'cap':''].join(' ');
    h+=`<button class="${cls}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8-r}">${p!=='.'?`<span class="pc ${cl(p)}">${GLY[p.toLowerCase()]}</span>`:''}${dr===7?`<span class="coord f">${'abcdefgh'[c]}</span>`:''}${dc===0?`<span class="coord r">${8-r}</span>`:''}</button>`}
-  el.innerHTML=`<div class="cb">${h}</div>`;
-  el.firstChild.onclick=e=>{const q=e.target.closest('.sq');if(!q||!me)return;const i=+q.dataset.i,m=this.tg.find(x=>x.t===i);
-   if(m){this.sel=-1;this.tg=[];return ctx.act({t:'mv',f:m.f,to:m.t})}
+  el.innerHTML=`<div><div class="cb">${h}</div>${pm?doneBar(`Move ${'abcdefgh'[pm.f&7]}${8-(pm.f>>3)} → ${'abcdefgh'[pm.t&7]}${8-(pm.t>>3)}?`):''}</div>`;
+  el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
+   if(cf){const m=this.pend;this.pend=null;this.sel=-1;this.tg=[];if(cf.dataset.cf==='yes'&&m)return ctx.act({t:'mv',f:m.f,to:m.to});return this.view(el,st,ctx)}
+   const q=e.target.closest('.sq');if(!q)return;if(this.pend){this.pend=null;this.sel=-1;this.tg=[]}const i=+q.dataset.i,m=this.tg.find(x=>x.t===i);
+   if(m){this.pend={f:m.f,to:m.t};return this.view(el,st,ctx)}
    if(cl(st.b[i])===st.t&&i!==this.sel){this.sel=i;this.tg=legal(st).filter(x=>x.f===i)}else{this.sel=-1;this.tg=[]}this.view(el,st,ctx)}}
 };
 
@@ -409,17 +438,29 @@ const Ludo={
  status(st,ctx){const nm=st.names[st.cur];
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
   if(st.msg)return st.msg;return ctx.mine.has(st.cur)?(ctx.solo?'Your turn. Tap the die.':`${nm}: tap the die.`):`${nm}’s turn`},
+ pend:null,
  view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,occ={};
-  st.pl.forEach((c,qs)=>st.tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
+  if(!mine||!st.rolled||!st.mv.includes(this.pend))this.pend=null;let tok=st.tok;
+  if(this.pend!=null){tok=JSON.parse(JSON.stringify(st.tok));const pos=tok[s][this.pend],np=pos<0?0:pos+st.d;victims(st,s,np).forEach(([q,j])=>tok[q][j]=-1);tok[s][this.pend]=np}
+  st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
   let h='';for(let k=0;k<225;k++){const b=BG[k]||{c:'ctr'},list=occ[k]||[];
-   h+=`<div class="lc ${b.c}" style="${b.k?'--k:'+b.k:''}">${b.star&&!list.length?'★':''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j);
-    return `<button class="tok${list.length>1?' sm':''}${mv?' mv':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
-  el.innerHTML=`<div class="lb">${h}</div><div class="ldock"><button class="die" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass?'':'disabled'}>${dieSvg(st.rolled||st.pass?st.d:0)}</button><div class="turn"><span style="color:${col.k}">${esc(st.names[s])}</span>${st.over?'':'’s turn'}</div></div>`;
+   h+=`<div class="lc ${b.c}" style="${b.k?'--k:'+b.k:''}">${b.star&&!list.length?'★':''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
+    return `<button class="tok${list.length>1?' sm':''}${mv&&this.pend==null?' mv':''}${pd?' pd':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
+  el.innerHTML=`<div class="lb">${h}</div><div class="ldock"><button class="die" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass?'':'disabled'}>${dieSvg(st.rolled||st.pass?st.d:0)}</button><div class="turn"><span style="color:${col.k}">${esc(st.names[s])}</span>${st.over?'':'’s turn'}</div></div>${this.pend!=null?doneBar('Move this token? Tap another glowing token to compare.'):''}`;
   el.querySelector('.die').onclick=()=>ctx.act({t:'roll'});
-  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled)ctx.act({t:'mv',i:+t.dataset.i})}}
+  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){this.pend=+t.dataset.i;this.view(el,st,ctx)}};
+  const cf=el.querySelector('.confirm');if(cf)cf.onclick=e=>{const b=e.target.closest('[data-cf]');if(!b)return;const i=this.pend;this.pend=null;if(b.dataset.cf==='yes')ctx.act({t:'mv',i});else this.view(el,st,ctx)}}
 };
 /* ================= azul game module ================= */
-const AZC=['#22e1ff','#ff3d9a','#ffb648','#7dff5a','#a28bff'],AZG=['●','▲','■','◆','✚'],AZN=['Cyan','Pink','Amber','Lime','Violet'];
+const AZC=['#1f56b8','#f0b429','#c4472f','#23232b','#1f9e83'],AZN=['Cobalt','Saffron','Terracotta','Onyx','Jade'];
+const AZF=[ // original ceramic tile faces (viewBox 0 0 20 20)
+ '<path d="M10 3.2l1.6 5.2 5.2 1.6-5.2 1.6L10 16.8l-1.6-5.2L3.2 10l5.2-1.6z" fill="#e9f0ff"/><circle cx="10" cy="10" r="1.6" fill="#1f56b8"/>',
+ '<path d="M10 3l7 7-7 7-7-7z" fill="none" stroke="#8a3f0a" stroke-width="1.4"/><path d="M10 6.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="#8a3f0a"/>',
+ '<circle cx="10" cy="10" r="5.6" fill="none" stroke="#f6dcc7" stroke-width="1.5"/><circle cx="10" cy="10" r="2.2" fill="#f6dcc7"/><g fill="#f6dcc7"><circle cx="3.6" cy="3.6" r="1"/><circle cx="16.4" cy="3.6" r="1"/><circle cx="3.6" cy="16.4" r="1"/><circle cx="16.4" cy="16.4" r="1"/></g>',
+ '<path d="M4 4l12 12M16 4L4 16" stroke="#3fd0c0" stroke-width="1.3"/><rect x="7.5" y="7.5" width="5" height="5" transform="rotate(45 10 10)" fill="#23232b" stroke="#3fd0c0" stroke-width="1.2"/>',
+ '<path d="M3 7c2.3-2 4.6 2 7 0s4.7-2 7 0M3 11c2.3-2 4.6 2 7 0s4.7-2 7 0M3 15c2.3-2 4.6 2 7 0s4.7-2 7 0" fill="none" stroke="#e8fff8" stroke-width="1.3"/>'];
+const azTileSvg=(c,cls='')=>c===5?`<svg class="az-t fp ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="#f4efe4"/><text x="10" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#23232b" font-family="Inter,sans-serif">1</text></svg>`
+ :`<svg class="az-t ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="${AZC[c]}"/>${AZF[c]}<rect x=".5" y=".5" width="19" height="19" rx="3" fill="url(#azgl)"/><rect x=".5" y=".5" width="19" height="19" rx="3" fill="none" stroke="#0004"/></svg>`;
 const AZPEN=[-1,-1,-2,-2,-2,-3,-3];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wcol=(r,c)=>(c+r)%5;
@@ -427,6 +468,13 @@ function azDraw(st){for(const f of st.fac){f.length=0;for(let k=0;k<4;k++){if(!s
 function azAdj(w,r,j){let h=1,v=1;for(let x=j-1;x>=0&&w[r][x];x--)h++;for(let x=j+1;x<5&&w[r][x];x++)h++;for(let y=r-1;y>=0&&w[y][j];y--)v++;for(let y=r+1;y<5&&w[y][j];y++)v++;
  return h===1&&v===1?1:(h>1?h:0)+(v>1?v:0)}
 function azCan(p,line,c){if(line<0)return true;const L=p.lines[line];return(L.n===0||L.c===c)&&L.n<line+1&&!p.wall[line][wcol(line,c)]}
+function azTake(st,a){const p=st.p[st.cur],src=a.src===-1?st.ctr:st.fac[a.src];
+ if(!src||!src.includes(a.c)||!azCan(p,a.line,a.c))return false;
+ const k=src.filter(t=>t===a.c).length,rest=src.filter(t=>t!==a.c);
+ if(a.src===-1){st.ctr=rest;if(st.fp){st.fp=false;st.next=st.cur;p.floor.push(5)}}else{st.fac[a.src]=[];st.ctr.push(...rest)}
+ let over=k;if(a.line>=0){const L=p.lines[a.line],put=Math.min(k,a.line+1-L.n);L.c=a.c;L.n+=put;over=k-put}
+ for(let i=0;i<over;i++){if(p.floor.length<7)p.floor.push(a.c);else st.lid.push(a.c)}
+ st.msg=`${st.names[st.cur]} took ${k} ${AZN[a.c]}${a.line<0?' to the floor':''}.`;return true}
 function azEndRound(st){let done=false;
  st.p.forEach(p=>{for(let r=0;r<5;r++){const L=p.lines[r];if(L.n===r+1){const j=wcol(r,L.c);p.wall[r][j]=1;p.score+=azAdj(p.wall,r,j);for(let k=0;k<r;k++)st.lid.push(L.c);p.lines[r]={c:-1,n:0}}}
   p.floor.forEach((t,i)=>{p.score+=AZPEN[i];if(t<5)st.lid.push(t)});p.floor=[];p.score=Math.max(0,p.score);if(p.wall.some(row=>row.every(Boolean)))done=true});
@@ -440,13 +488,7 @@ const Azul={
   p:Array.from({length:n},()=>({score:0,lines:Array.from({length:5},()=>({c:-1,n:0})),wall:Array.from({length:5},()=>[0,0,0,0,0]),floor:[]})),cur:0,next:0,round:1,over:null,msg:''};azDraw(st);return st},
  turn:st=>st.cur,
  moves(st){const out=[],p=st.p[st.cur];[...st.fac.map((f,i)=>[i,f]),[-1,st.ctr]].forEach(([src,ts])=>{new Set(ts).forEach(c=>{for(let l=-1;l<5;l++)if(azCan(p,l,c))out.push({t:'take',src,c,line:l})})});return out},
- apply(st0,a){if(st0.over||a.t!=='take')return null;const st=JSON.parse(JSON.stringify(st0)),p=st.p[st.cur],src=a.src===-1?st.ctr:st.fac[a.src];
-  if(!src||!src.includes(a.c)||!azCan(p,a.line,a.c))return null;
-  const k=src.filter(t=>t===a.c).length,rest=src.filter(t=>t!==a.c);
-  if(a.src===-1){st.ctr=rest;if(st.fp){st.fp=false;st.next=st.cur;p.floor.push(5)}}else{st.fac[a.src]=[];st.ctr.push(...rest)}
-  let over=k;if(a.line>=0){const L=p.lines[a.line],put=Math.min(k,a.line+1-L.n);L.c=a.c;L.n+=put;over=k-put}
-  for(let i=0;i<over;i++){if(p.floor.length<7)p.floor.push(a.c);else st.lid.push(a.c)}
-  st.msg=`${st.names[st.cur]} took ${k} ${AZN[a.c]}${a.line<0?' to the floor':''}.`;
+ apply(st0,a){if(st0.over||a.t!=='take')return null;const st=JSON.parse(JSON.stringify(st0));if(!azTake(st,a))return null;
   if(st.fac.every(f=>!f.length)&&!st.ctr.length)azEndRound(st);else st.cur=(st.cur+1)%st.n;return st},
  auto:()=>null,
  bot(st){const p=st.p[st.cur];let best=-1e9,bm=null;
@@ -457,28 +499,171 @@ const Azul={
    if(m.src===-1&&st.fp)sc-=1.5;sc+=Math.random()*.5;if(sc>best){best=sc;bm=m}}return bm},
  status(st,ctx){if(st.over){const w=st.over.w;return ctx.solo?(ctx.mine.has(w)?`You win with ${st.p[w].score}!`:`${st.names[w]} wins with ${st.p[w].score}.`):`${st.names[w]} wins with ${st.p[w].score}!`}
   const me=ctx.mine.has(st.cur);return (st.msg?st.msg+' ':'')+(me?(ctx.solo?'Your turn.':`${st.names[st.cur]}’s turn.`):`${st.names[st.cur]}’s turn.`)},
- pick:null,
+ pick:null,pend:null,
  view(el,st,ctx){
-  const me=ctx.mine.has(st.cur)&&!st.over;if(!me)this.pick=null;const pk=this.pick,p=st.p[st.cur];
-  const tile=(c,attrs='',cls='')=>`<span class="az-t ${cls}" style="--c:${c===5?'#eef0ff':AZC[c]}" ${attrs}>${c===5?'1':AZG[c]}</span>`;
-  const facH=st.fac.map((f,i)=>`<div class="az-f">${f.map(c=>`<button class="az-b" data-src="${i}" data-c="${c}" ${me?'':'disabled'}>${tile(c,'',pk&&pk.src===i&&pk.c===c?'on':'')}</button>`).join('')}</div>`).join('');
-  const ctrH=[...st.ctr].sort().map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${tile(c,'',pk&&pk.src===-1&&pk.c===c?'on':'')}</button>`).join('')+(st.fp?tile(5,'title="First player marker"','fp'):'');
+  const me=ctx.mine.has(st.cur)&&!st.over;if(!me){this.pick=null;this.pend=null}
+  let sh=st;if(this.pend){const c=JSON.parse(JSON.stringify(st));if(azTake(c,this.pend))sh=c;else this.pend=null}
+  const pk=this.pick,p=st.p[st.cur];
+  const facH=sh.fac.map((f,i)=>`<div class="az-f">${f.map(c=>`<button class="az-b" data-src="${i}" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c,pk&&pk.src===i&&pk.c===c?'on':'')}</button>`).join('')}</div>`).join('');
+  const ctrH=[...sh.ctr].sort().map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c,pk&&pk.src===-1&&pk.c===c?'on':'')}</button>`).join('')+(sh.fp?azTileSvg(5):'');
   const order=[...Array(st.n).keys()];const first=ctx.solo?[...ctx.mine][0]:st.cur;order.sort((a,b)=>(b===first)-(a===first));
-  const board=i=>{const q=st.p[i],act=i===st.cur&&me&&pk;
-   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(q,r,pk.c);return `<div class="az-pl${ok?' ok':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?tile(L.c):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
-   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?tile(c):`<span class="az-s gh" style="--c:${AZC[c]}">${AZG[c]}</span>`}).join('')).join('');
-   const fl=AZPEN.map((n,k)=>k<q.floor.length?tile(q.floor[k]):`<span class="az-s"><small>${n}</small></span>`).join('');
-   return `<div class="az-pb${i===st.cur&&!st.over?' cur':''}" style="--k:${Azul.colorOf(i)}"><div class="az-h"><b>${esc(st.names[i])}</b><span>${q.score}${q.bonus?` <small>(+${q.bonus} bonus)</small>`:''}</span></div>
-    <div class="az-bd"><div class="az-lines">${lines}</div><div class="az-wall">${wall}</div></div>
-    <div class="az-fl${act?' ok':''}" ${act?'data-line="-1"':''}>${fl}${act?'<em>Floor</em>':''}</div></div>`};
-  el.innerHTML=`<div class="az"><div class="az-mk"><div class="az-fs">${facH}</div><div class="az-c"><span class="muted">Centre</span><div>${ctrH||'<span class="muted">empty</span>'}</div></div></div>
-   <p class="az-hint">${me?(pk?`Now tap a glowing row on your board, or the floor, for the ${AZN[pk.c]} tiles.`:'Tap a tile colour in a factory or the centre.'):''}</p>
+  const board=i=>{const q=sh.p[i],act=i===st.cur&&me&&pk,orig=st.p[i];
+   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,pk.c),chosen=this.pend&&i===st.cur&&this.pend.line===r;
+    return `<div class="az-pl${ok?' ok':''}${chosen?' ch':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?azTileSvg(L.c):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
+   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?azTileSvg(c):azTileSvg(c,'ghost')}).join('')).join('');
+   const fl=AZPEN.map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTileSvg(q.floor[k]):'<span class="az-s"></span>'}</div>`).join('');
+   const chosenF=this.pend&&i===st.cur&&this.pend.line===-1;
+   return `<div class="az-pb${i===st.cur&&!st.over?' cur':''}" style="--k:${Azul.colorOf(i)}"><div class="az-h"><b>${esc(st.names[i])}</b><span class="az-score">${q.score}${q.bonus?` <small>(+${q.bonus} bonus)</small>`:''}</span></div>
+    <div class="az-bd"><div class="az-lines">${lines}</div><div class="az-arrow" aria-hidden="true">›</div><div class="az-wall">${wall}</div></div>
+    <div class="az-fl${act?' ok':''}${chosenF?' ch':''}" ${act?'data-line="-1"':''}>${fl}</div></div>`};
+  const hint=me?(this.pend?'':pk?`Tap a glowing row, or the floor line, for the ${AZN[pk.c]} tiles.`:'Tap a tile colour in a factory or the centre.'):'';
+  el.innerHTML=`<div class="az"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+   <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${ctrH||'<span class="az-empty">Centre</span>'}</div></div></div>
+   ${hint?`<p class="az-hint">${hint}</p>`:''}${this.pend?doneBar(`${AZN[this.pend.c]} → ${this.pend.line<0?'floor line':'row '+(this.pend.line+1)}. Tap another row to compare.`):''}
    <div class="az-boards">${order.map(board).join('')}</div></div>`;
-  el.firstChild.onclick=e=>{if(!me)return;const b=e.target.closest('.az-b');
-   if(b){const src=+b.dataset.src,c=+b.dataset.c;this.pick=pk&&pk.src===src&&pk.c===c?null:{src,c};return this.view(el,st,ctx)}
-   const l=e.target.closest('[data-line]');if(l&&pk){this.pick=null;ctx.act({t:'take',src:pk.src,c:pk.c,line:+l.dataset.line})}}}
+  el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
+   if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
+   const b=e.target.closest('.az-b');
+   if(b){const src=+b.dataset.src,c=+b.dataset.c;this.pend=null;this.pick=pk&&pk.src===src&&pk.c===c?null:{src,c};return this.view(el,st,ctx)}
+   const l=e.target.closest('[data-line]');if(l&&pk){this.pend={src:pk.src,c:pk.c,line:+l.dataset.line};return this.view(el,st,ctx)}}}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul};
+/* ================= cascadia game module ================= */
+const HAB=[{n:'Mountain',c:'#8f94b8'},{n:'Forest',c:'#2f9a5e'},{n:'Prairie',c:'#e2c14d'},{n:'Wetland',c:'#5fc4a8'},{n:'River',c:'#3d8bff'}];
+const ANI=[{n:'Bear',l:'B',c:'#b06a3b'},{n:'Elk',l:'E',c:'#d9b98a'},{n:'Salmon',l:'S',c:'#ff6b8b'},{n:'Hawk',l:'H',c:'#5ab4ff'},{n:'Fox',l:'F',c:'#ff8a2a'}];
+const HD=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const hk=(q,r)=>q+','+r,hp=k=>k.split(',').map(Number);
+function caTiles(){const t=[];let a=0;
+ for(let h=0;h<5;h++)for(let i=0;i<5;i++)t.push({e:Array(6).fill(h),w:[(h+i)%5],k:1});
+ for(let h1=0;h1<5;h1++)for(let h2=h1+1;h2<5;h2++)for(let i=0;i<6;i++){const n=i%3===0?3:2,w=[];while(w.length<n){const x=a++%5;if(!w.includes(x))w.push(x);else a++}t.push({e:[h1,h1,h1,h2,h2,h2],w:w.sort(),k:0})}
+ return shuf(t)}
+function caStarter(){const k=Math.floor(Math.random()*5),o=[(k+1)%5,(k+2)%5,(k+3)%5,(k+4)%5];
+ const d=(a,b,w,rot)=>caRot({e:[a,a,a,b,b,b],w,k:0},rot);
+ return{[hk(0,0)]:{e:Array(6).fill(k),w:[Math.floor(Math.random()*5)],k:1,a:null},[hk(0,1)]:{...d(o[0],o[1],[0,2,4].slice(0,2+(k%2)),4),a:null},[hk(1,0)]:{...d(o[2],o[3],[1,3],1),a:null}}}
+const caRot=(t,rot)=>({...t,e:t.e.map((_,i)=>t.e[(i-rot+6)%6])});
+function caTok(st){if(!st.tb.length)st.tb=shuf([].concat(...[0,1,2,3,4].map(x=>Array(20).fill(x))));return st.tb.pop()}
+function caOverpop(st){let g=0;while(st.dA.every(a=>a!=null&&a===st.dA[0])&&g++<20){st.tb.push(...st.dA);shuf(st.tb);st.dA=st.dA.map(()=>caTok(st))}}
+const caNb=(env,k)=>{const[q,r]=hp(k);return HD.map(([a,b])=>hk(q+a,r+b)).filter(x=>env[x])};
+function caSlots(env){const s=new Set();for(const k in env){const[q,r]=hp(k);HD.forEach(([a,b])=>{const n=hk(q+a,r+b);if(!env[n])s.add(n)})}return[...s]}
+function caHab(env){const best=[0,0,0,0,0];
+ for(let h=0;h<5;h++){const seen=new Set();for(const k in env){if(seen.has(k)||!env[k].e.includes(h))continue;let size=0;const st=[k];seen.add(k);
+  while(st.length){const c=st.pop();size++;const[q,r]=hp(c);HD.forEach(([a,b],i)=>{const n=hk(q+a,r+b),T=env[n];if(T&&!seen.has(n)&&env[c].e[i]===h&&T.e[(i+3)%6]===h){seen.add(n);st.push(n)}})}
+  best[h]=Math.max(best[h],size)}}return best}
+function caGroups(env,an){const seen=new Set(),gs=[];for(const k in env){if(env[k].a!==an||seen.has(k))continue;const g=[],st=[k];seen.add(k);
+ while(st.length){const c=st.pop();g.push(c);caNb(env,c).forEach(n=>{if(env[n].a===an&&!seen.has(n)){seen.add(n);st.push(n)}})}gs.push(g)}return gs}
+function caWild(env){const s=[0,0,0,0,0];
+ s[0]=[0,4,11,19,27][Math.min(4,caGroups(env,0).filter(g=>g.length===2).length)];
+ const elk=new Set(Object.keys(env).filter(k=>env[k].a===1));
+ while(elk.size){let best=null;for(const k of elk){const[q,r]=hp(k);for(const d of[0,1,5]){const line=[k];let cq=q,cr=r;while(line.length<4){cq+=HD[d][0];cr+=HD[d][1];const n=hk(cq,cr);if(!elk.has(n))break;line.push(n)}if(!best||line.length>best.length)best=line}}
+  best.forEach(x=>elk.delete(x));s[1]+=[0,2,5,9,13][best.length]}
+ caGroups(env,2).forEach(g=>{if(g.every(k=>caNb(env,k).filter(n=>env[n].a===2).length<=2))s[2]+=[0,2,4,7,11,15,20,26][Math.min(7,g.length)]});
+ s[3]=[0,2,5,8,11,14,18,22,26][Math.min(8,Object.keys(env).filter(k=>env[k].a===3&&!caNb(env,k).some(n=>env[n].a===3)).length)];
+ for(const k in env)if(env[k].a===4)s[4]+=new Set(caNb(env,k).map(n=>env[n].a).filter(a=>a!=null)).size;
+ return s}
+function caScore(st){const hs=st.p.map(p=>caHab(p.env)),bonus=st.p.map(()=>[0,0,0,0,0]);
+ for(let h=0;h<5;h++){const v=hs.map(x=>x[h]),mx=Math.max(...v),top=v.map((x,i)=>x===mx?i:-1).filter(i=>i>=0);
+  if(st.n===1){if(mx>=7)bonus[0][h]=2}
+  else if(st.n===2){if(top.length===1)bonus[top[0]][h]=2;else top.forEach(i=>bonus[i][h]=1)}
+  else{if(top.length===1){bonus[top[0]][h]=3;const rest=v.filter((x,i)=>i!==top[0]),m2=Math.max(...rest);if(m2>0){const sec=v.map((x,i)=>x===m2&&i!==top[0]?i:-1).filter(i=>i>=0);if(sec.length===1)bonus[sec[0]][h]=1}}else top.forEach(i=>bonus[i][h]=2)}}
+ return st.p.map((p,i)=>{const w=caWild(p.env),hab=hs[i].reduce((a,b)=>a+b,0),b=bonus[i].reduce((a,c)=>a+c,0);return{w,hab,hs:hs[i],b,nat:p.nature,total:w.reduce((a,c)=>a+c,0)+hab+b+p.nature}})}
+function caPlace(env,t,q,r,rot){const e={...env};e[hk(q,r)]={...caRot(t,rot),a:null};return e}
+const caTokOk=(env,k,an)=>env[k]&&env[k].a==null&&env[k].w.includes(an);
+const caTriple=st=>{for(let a=0;a<5;a++)if(st.dA.filter(x=>x===a).length===3)return a;return -1};
+
+const Cascadia={
+ min:1,max:4,undo:true,botDelay:900,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>['#7dff5a','#22e1ff','#ff3d9a','#ffb648'][i],
+ init(n){const st={n,bag:caTiles(),tb:[],dT:[],dA:[],p:Array.from({length:n},()=>({env:caStarter(),nature:0})),cur:0,turn:0,total:20*n,w3:false,over:null,msg:''};
+  st.dT=[0,1,2,3].map(()=>st.bag.pop());st.dA=[0,1,2,3].map(()=>caTok(st));caOverpop(st);return st},
+ turn:st=>st.cur,
+ apply(st0,a){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),p=st.p[st.cur],nm=st.names[st.cur];
+  if(a.t==='wipe3'){const x=caTriple(st);if(x<0||st.w3)return null;st.w3=true;st.dA=st.dA.map(v=>{if(v===x){st.tb.push(v);return null}return v});shuf(st.tb);st.dA=st.dA.map(v=>v==null?caTok(st):v);caOverpop(st);st.msg=`${nm} replaced 3 matching tokens.`;return st}
+  if(a.t==='nwipe'){if(p.nature<1)return null;p.nature--;st.tb.push(...st.dA);shuf(st.tb);st.dA=st.dA.map(()=>caTok(st));caOverpop(st);st.msg=`${nm} used a nature token for new wildlife.`;return st}
+  if(a.t!=='play')return null;const ti=a.ti,ki=a.free?a.ki:a.ti;
+  if(a.free&&p.nature<1)return null;const tile=st.dT[ti],an=st.dA[ki];if(!tile||an==null)return null;
+  const k=hk(a.q,a.r);if(p.env[k]||!caSlots(p.env).includes(k)||!(a.rot>=0&&a.rot<6))return null;
+  if(a.free)p.nature--;
+  p.env=caPlace(p.env,tile,a.q,a.r,tile.k?0:a.rot);let placed=false;
+  if(a.tq!=null){const tk=hk(a.tq,a.tr);if(!caTokOk(p.env,tk,an))return null;p.env[tk].a=an;placed=true;if(p.env[tk].k)p.nature++}
+  if(!placed){st.tb.push(an);shuf(st.tb)}
+  st.dT[ti]=st.bag.length?st.bag.pop():null;st.dA[ki]=caTok(st);caOverpop(st);
+  st.msg=`${nm} placed a ${HAB[tile.e[0]].n}${tile.k?'':'/'+HAB[tile.e[3]].n} tile${placed?' and a '+ANI[an].n:''}.`;
+  st.turn++;st.w3=false;
+  if(st.turn>=st.total||!st.dT.some(Boolean)){const sc=caScore(st);let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&s.nat>sc[w].nat))w=i});st.over={w,sc};return st}
+  st.cur=(st.cur+1)%st.n;return st},
+ auto:()=>null,
+ bot(st){const p=st.p[st.cur],slots=caSlots(p.env),base=caScore({...st,p:[p],n:1})[0];let best=-1e9,bm=null;
+  const hab0=caHab(p.env).reduce((a,b)=>a+b,0),wild0=caWild(p.env).reduce((a,b)=>a+b,0);
+  for(let ti=0;ti<4;ti++){const t=st.dT[ti],an=st.dA[ti];if(!t||an==null)continue;
+   let bt=null;for(const s of slots){const[q,r]=hp(s);for(let rot=0;rot<(t.k?1:6);rot++){const env=caPlace(p.env,t,q,r,rot);
+     const v=caHab(env).reduce((a,b)=>a+b,0)-hab0+(t.w.includes(an)?.3:0)+Math.random()*.2;if(!bt||v>bt.v)bt={v,q,r,rot,env}}}
+   if(!bt)continue;let tv=-.5,tk=null;
+   for(const k in bt.env){if(!caTokOk(bt.env,k,an))continue;const e2={...bt.env,[k]:{...bt.env[k],a:an}};
+    let v=caWild(e2).reduce((a,b)=>a+b,0)-wild0+(bt.env[k].k?1:0);
+    v-=bt.env[k].w.length*.15;if(v>tv){tv=v;tk=k}}
+   const total=bt.v+tv+(tk?0:-.3);if(total>best){best=total;bm={t:'play',ti,ki:ti,free:false,q:bt.q,r:bt.r,rot:bt.rot,tq:tk?hp(tk)[0]:null,tr:tk?hp(tk)[1]:null}}}
+  return bm},
+ status(st,ctx){if(st.over){const w=st.over.w,s=st.over.sc[w].total;return ctx.solo?(st.n===1?`Final score: ${s}`:ctx.mine.has(w)?`You win with ${s}!`:`${st.names[w]} wins with ${s}.`):`${st.names[w]} wins with ${s}!`}
+  const left=Math.ceil((st.total-st.turn)/st.n),me=ctx.mine.has(st.cur);return `${st.msg?st.msg+' ':''}${me?(ctx.solo?'Your turn':st.names[st.cur]+'’s turn'):st.names[st.cur]+'’s turn'} · ${left} turn${left>1?'s':''} left`},
+ ui:{stage:'pick',sel:null,pos:null,rot:0,free:false,view:null,turnKey:'',pt:null},
+ hexSvg(t,cx,cy,s,extra=''){const pts=i=>{const a=Math.PI/180*(-60*i-30),b=Math.PI/180*(-60*i+30);return `${cx},${cy} ${cx+s*Math.cos(a)},${cy+s*Math.sin(a)} ${cx+s*Math.cos(b)},${cy+s*Math.sin(b)}`};
+  let g=t.e.map((h,i)=>`<polygon points="${pts(i)}" fill="${HAB[h].c}" stroke="${HAB[h].c}" stroke-width=".6"/>`).join('');
+  const hex=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${cx+s*Math.cos(a)},${cy+s*Math.sin(a)}`}).join(' ');
+  g+=`<polygon points="${hex}" fill="none" stroke="#07080f" stroke-width="2"/>`;
+  if(t.a!=null)g+=`<circle cx="${cx}" cy="${cy}" r="${s*.46}" fill="${ANI[t.a].c}" stroke="#07080f" stroke-width="2"/><text x="${cx}" y="${cy+s*.17}" text-anchor="middle" font-size="${s*.5}" font-weight="700" fill="#07080f" font-family="Inter,sans-serif">${ANI[t.a].l}</text>`;
+  else{const n=t.w.length,r=s*.22;g+=`<circle cx="${cx}" cy="${cy}" r="${s*(n>2?.5:.42)}" fill="#07080fcc"/>`;
+   t.w.forEach((a,i)=>{const ang=n===1?0:Math.PI*2*i/n-Math.PI/2,dx=n===1?0:Math.cos(ang)*s*.24,dy=n===1?0:Math.sin(ang)*s*.24;
+    g+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${ANI[a].c}"/><text x="${cx+dx}" y="${cy+dy+r*.38}" text-anchor="middle" font-size="${r*1.05}" font-weight="700" fill="#07080f" font-family="Inter,sans-serif">${ANI[a].l}</text>`});
+   if(t.k)g+=`<circle cx="${cx}" cy="${cy}" r="${s*.5}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/>`}
+  return `<g ${extra}>${g}</g>`},
+ view(el,st,ctx){
+  const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,tk=st.turn+'-'+st.cur;
+  if(U.turnKey!==tk||!me){U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null}
+  const mySeat=ctx.solo?[...ctx.mine][0]:st.cur;if(U.view==null||U.view>=st.n||(me&&U.stage!=='pick'))U.view=me?st.cur:(U.view??mySeat);
+  const viewing=me&&U.stage!=='pick'?st.cur:U.view,P=st.p[viewing];let env=P.env;
+  const tile=U.sel?st.dT[U.sel.ti]:null,an=U.sel?st.dA[U.sel.ki]:null;
+  if(U.pos&&tile)env=caPlace(env,tile,U.pos[0],U.pos[1],tile.k?0:U.rot);
+  if(U.stage==='token'&&U.pt&&U.pt!=='none'&&env[U.pt])env={...env,[U.pt]:{...env[U.pt],a:an}};
+  const s=30,W=Math.sqrt(3)*s,xy=(q,r)=>[W*(q+r/2),1.5*s*r];
+  const slots=me&&U.stage==='place'?caSlots(P.env):[];
+  const keys=Object.keys(env).concat(slots);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const[x,y]=xy(...hp(k));x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+  const pad=s*1.15,vb=`${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}`;
+  let g='';for(const k in env){const[x,y]=xy(...hp(k));const ok=me&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));
+   g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}" class="ca-ok"`:'');if(U.pos&&k===hk(...U.pos))g+=`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ')}" fill="none" stroke="#fff" stroke-width="3" pointer-events="none"/>`}
+  slots.forEach(k=>{const[x,y]=xy(...hp(k));const sel=U.pos&&hk(...U.pos)===k;if(sel)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
+  const sc=st.over?st.over.sc:caScore(st);
+  const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const on=U.sel&&(U.sel.ti===i||U.sel.ki===i);
+   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&U.stage==='pick'?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok" style="--c:${a!=null?ANI[a].c:'#333'}">${a!=null?ANI[a].l:''}</span>${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
+  const trip=caTriple(st),n=P.nature;
+  let ctl='';
+  if(me&&U.stage==='pick')ctl=`<p class="az-hint">${U.free?(U.sel&&U.sel.ki==null?'Now tap the pair whose token you want.':'Tap the pair whose tile you want.'):'Tap a tile + token pair.'}</p><div class="row ca-row">${trip>=0&&!st.w3?`<button class="btn sec" data-ca="wipe3">Replace 3 ${ANI[trip].n} tokens</button>`:''}${st.p[st.cur].nature>0?`<button class="btn sec" data-ca="free">${U.free?'Cancel free pick':'Nature token: pick any tile + token'}</button><button class="btn sec" data-ca="nwipe">Nature token: new wildlife</button>`:''}</div>`;
+  else if(me&&U.stage==='place')ctl=`<p class="az-hint">${U.pos?'Rotate if you like, then confirm.':'Tap a + space next to your tiles.'}</p><div class="row ca-row">${U.pos&&!tile.k?'<button class="btn sec" data-ca="rl">⟲ Rotate</button><button class="btn sec" data-ca="rr">⟳ Rotate</button>':''}${U.pos?'<button class="btn" data-ca="ok">Confirm tile</button>':''}<button class="btn sec" data-ca="back">Back</button></div>`;
+  else if(me&&U.stage==='token')ctl=U.pt?doneBar(U.pt==='none'?`Return the ${ANI[an].n} and end your turn?`:`Place the ${ANI[an].n} here? Tap another glowing tile to compare.`):`<p class="az-hint">Tap a glowing tile to place the ${ANI[an].n}${Object.keys(env).some(k=>caTokOk(env,k,an))?'':' (no tile can hold it)'}, or return it.</p><div class="row ca-row"><button class="btn sec" data-ca="skip">Return the ${ANI[an].n}</button><button class="btn sec" data-ca="back">Back</button></div>`;
+  const tabs=st.n>1?`<div class="opts ca-tabs">${st.p.map((_,i)=>`<button class="opt" data-view="${i}" aria-pressed="${i===viewing}" style="--a:${this.colorOf(i)}">${esc(st.names[i])} · ${sc[i].total}</button>`).join('')}</div>`:'';
+  const W5=sc[viewing].w;
+  const brk=`<div class="ca-sc">${ANI.map((a,i)=>`<span><b style="color:${a.c}">${a.n}</b> ${W5[i]}</span>`).join('')}<span><b>Habitats</b> ${sc[viewing].hab}${sc[viewing].b?' +'+sc[viewing].b:''}</span><span><b>Nature</b> ${P.nature}</span><span class="tot"><b>Total</b> ${sc[viewing].total}</span></div>`;
+  const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
+  el.innerHTML=`<div class="ca">${st.over?'':`<div class="ca-disp">${disp}</div>${ctl}`}${tabs}<div class="ca-board"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${g}</svg></div>${brk}${fin}
+   <details class="ca-help"><summary>How scoring works</summary><p>Bears: pairs of exactly 2 bears (4/11/19/27 for 1–4 pairs). Elk: straight lines (2/5/9/13 for length 1–4). Salmon: runs where each salmon touches at most 2 others (2,4,7,11,15,20,26). Hawks: hawks touching no other hawk (2,5,8,11…). Foxes: 1 point per different animal next to each fox. Habitats: 1 point per tile in your largest area of each habitat, plus a bonus for the largest. Nature tokens: 1 point each, earned by placing wildlife on single-habitat tiles (dashed ring).</p></details></div>`;
+  el.firstChild.onclick=e=>{
+   const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;return this.view(el,st,ctx)}
+   if(!me)return;const b=e.target.closest('[data-ca]'),pr=e.target.closest('[data-pair]'),sl=e.target.closest('[data-slot]'),to=e.target.closest('[data-tok]');
+   if(pr&&U.stage==='pick'){const i=+pr.dataset.pair;if(!st.dT[i]&&!U.free)return;
+    if(U.free){if(!U.sel){if(!st.dT[i])return;U.sel={ti:i,ki:null};return this.view(el,st,ctx)}U.sel.ki=i}else U.sel={ti:i,ki:i};
+    U.stage='place';U.pos=null;U.rot=0;return this.view(el,st,ctx)}
+   if(sl){U.pos=hp(sl.dataset.slot);return this.view(el,st,ctx)}
+   if(to&&U.stage==='token'){U.pt=to.dataset.tok;return this.view(el,st,ctx)}
+   const cf=e.target.closest('[data-cf]');if(cf){if(cf.dataset.cf==='no'){U.pt=null;return this.view(el,st,ctx)}const pt=U.pt;U.pt=null;const[tq,tr]=pt&&pt!=='none'?hp(pt):[null,null];
+    return ctx.act({t:'play',ti:U.sel.ti,ki:U.sel.ki,free:U.free,q:U.pos[0],r:U.pos[1],rot:tile.k?0:U.rot,tq,tr})}
+   if(!b)return;const c=b.dataset.ca;
+   if(c==='wipe3'||c==='nwipe')return ctx.act({t:c});
+   if(c==='free'){U.free=!U.free;U.sel=null;return this.view(el,st,ctx)}
+   if(c==='rl'||c==='rr'){U.rot=(U.rot+(c==='rr'?1:5))%6;return this.view(el,st,ctx)}
+   if(c==='ok'){U.stage='token';return this.view(el,st,ctx)}
+   if(c==='back'){U.pt=null;if(U.stage==='token')U.stage='place';else{U.stage='pick';U.sel=null;U.pos=null}return this.view(el,st,ctx)}
+   if(c==='skip'){U.pt='none';return this.view(el,st,ctx)}}}
+};
+const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia};
+
 
 /* ================= session ================= */
 let S=null;
@@ -598,16 +783,16 @@ function leave(keepPanel){clearTimers();if(S){try{if(S.ch)sbClient.removeChannel
 /* ================= mode pickers ================= */
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
-function setupHTML(m){const L=G.id==='ludo'||G.id==='azul',isAz=G.id==='azul';
- if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',isAz?'How many bots?':'You play Red. How many bots?',[1,2,3],isAz?1:3):opts('lvl','You play White. Choose a difficulty:',['Easy','Medium','Hard'],'Medium'))+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
- if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n','Everyone shares this device. How many players?',[2,3,4],isAz?2:4):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+function setupHTML(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
+ if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):opts('lvl','You play White. Choose a difficulty:',['Easy','Medium','Hard'],'Medium'))+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
  if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
  if(m==='online'){const mx=MODS[G.id].max;return `<h3>Play online</h3><p>Get matched with people looking for a game right now.</p>${mx>2?opts('size','How many players?',Array.from({length:mx-1},(_,i)=>i+2),2):''}${nameField()}<div class="row"><button class="btn" data-go="match">Find a match</button></div>`}
  if(m==='screen')return `<h3>Main screen + phones</h3><p>This device shows the board for everyone. Friends scan the code or open the link on their phones to play.</p><div class="row"><button class="btn" data-go="screen">Start main screen</button></div>`}
 function pickMode(m){
  modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));panel.hidden=false;
- if(!G.ready){panel.innerHTML=`<h3>${esc(G.name)} is coming soon</h3><p>This game is being built. Chess, Ludo and Azul are ready to play now.</p>`;return}
+ if(!G.ready){panel.innerHTML=`<h3>${esc(G.name)} is coming soon</h3><p>This game is being built. Chess, Ludo, Azul and Cascadia are ready to play now.</p>`;return}
  panel.dataset.m=m;panel.innerHTML=setupHTML(m)}
 modeBtns.forEach(b=>b.addEventListener('click',()=>pickMode(b.dataset.m)));
 function saveName(){const v=$('nm')?.value.trim();if(v)store.set('gs-name',v.slice(0,16));return !!v}

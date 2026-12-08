@@ -13,7 +13,8 @@ An installable web app (PWA). It runs in any browser, and on Android or iPhone y
   - **Main screen + phones**: a laptop, TV or tablet shows the board; friends scan the QR code or open the link to play from their phones
 - Rooms: the host can pass host to anyone (in the lobby or mid-game), and must pick a new host when leaving. If the host's connection drops, the earliest-joined player takes over automatically. Anyone who leaves mid-game has their turns played by the bot.
 - Online matchmaking for Ludo and Azul can be 2, 3 or 4 players.
-- Games: Chess, Ludo and Azul now. Cascadia, 7 Wonders, Phase 10 and Codenames are coming.
+- Every move waits for a ✓ Done tap, so players can try options before ending their turn.
+- Games: Chess, Ludo, Azul and Cascadia now. 7 Wonders, Pictionary, Phase 10 and Codenames are coming.
 
 Bot and Pass the phone work with no setup. Sign-in, saving to the cloud and all online modes need Supabase (free), set up once:
 
