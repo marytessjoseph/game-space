@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.47">
+<meta name="gs-version" content="2026-12-08.48">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -511,6 +511,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 .sw-wimg{height:86px;margin:6px 0 2px;border-radius:10px;background:#d8c7a6 center 35%/cover;filter:sepia(.35) contrast(1.05);box-shadow:inset 0 0 0 2px #0003,inset 0 -20px 30px #0005}
 .credl{text-align:center;margin:10px 0 0}.credl .lnk{font-size:13px}.cred h4{margin:14px 0 4px;font-family:var(--hd)}.cred ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.cred li{margin:4px 0}
+
+.ov-acts{display:grid;gap:8px;margin-top:4px}.ov-acts .btn{width:100%}.ov-main{font-size:17px;min-height:52px}
+.ov-row{display:flex;justify-content:space-between;margin-top:4px}.ov-row .lnk{font-size:14px;font-weight:800;color:#1f2d48;padding:6px}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1815,9 +1818,9 @@ const SCORELINE={
 function scoreLine(k,M,st){const f=SCORELINE[k];if(!f)return '';let rows;try{rows=f(st)}catch(e){return ''}const t=M.turn?M.turn(st):-1,team=k==='codenames'?st.team:null;
  return `<div class="sline" aria-label="Scores">${rows.map((r,i)=>{const cur=!st.over&&(team!=null?i===team:i===t);return `<span class="sl${cur?' cur':''}" style="--k:${r[2]||(M.colorOf?M.colorOf(i):'#555')}"><i></i><b>${esc(String(r[0]))}</b><em>${esc(String(r[1]))}</em></span>`}).join('')}</div>`}
 let LTK='',LTG='';
-function turnToast(k,M,st,ctx){if(!M.turn)return;const t=M.turn(st),tk=t>=0?'s'+t+'|'+(st.hand??'')+'|'+(st.round??''):'w'+(st.age||'')+'-'+(st.turn??'');
+function turnToast(k,M,st,ctx){if(!M.turn)return;const t=M.turn(st);if(t<0&&!M.anyTurn){if(LTG===k)LTK='bot';else{LTG=k;LTK='bot'}return}const tk=t>=0?'s'+t+'|'+(st.hand??'')+'|'+(st.round??''):'w'+(st.age||'')+'-'+(st.turn??'');
  if(LTG!==k){LTG=k;LTK=tk;return}if(st.over||tk===LTK)return;const prev=LTK;LTK=tk;
- if(t>=0&&!ctx.mine.has(t))return;if(t>=0&&prev.startsWith('s'+t+'|'))return;
+ if(t>=0&&!ctx.mine.has(t))return;if(t>=0&&prev.startsWith('s'+t+'|')&&k!=='codenames')return;
  const msg=t<0?'New turn — choose a card':ctx.mine.size>1&&!ctx.solo?`${st.names[t]}’s turn`:'Your turn!';
  document.querySelector('.ytoast')?.remove();const d=document.createElement('div');d.className='ytoast';d.innerHTML=`<span>${esc(msg)}</span>`;document.body.appendChild(d);
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}setTimeout(()=>d.remove(),1700)}
@@ -1843,9 +1846,19 @@ function overPop(k,M,st,ctx){if(!st.over){OVK='';return}const key=k+'|'+JSON.str
  if(k==='ludo'||k==='phase-10')order.sort((a,b)=>(a.i===w?-1:b.i===w?1:0));
  const table=order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
  const galItems=k==='pictionary'&&M.gal?Object.keys(M.gal).sort((a,b)=>a-b).map(x=>M.gal[x]):[];
+ const LV=['Easy','Medium','Hard','Pro'],li=LV.indexOf(LEVEL||st.level),nextLv=li>=0&&li<3?LV[li+1]:null;
  const pop=()=>{$('ovpop')?.remove();const m=document.createElement('div');m.id='ovpop';m.className='modal ovm';
-  m.innerHTML=`<div class="mbox ovbox"><div class="ov-burst">🎉</div><h3>${esc(title)}</h3>${table}<div class="row ov-b">${galItems.length?'<button class="btn sec" data-ov="reel">🎬 Watch drawings</button>':''}<button class="btn sec" data-ov="x">See the board</button>${document.querySelector('[data-a=again]')?'<button class="btn" data-ov="again">Play again</button>':''}</div></div>`;
-  document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-ov]');if(e.target===m||b){m.remove();if(b&&b.dataset.ov==='again')document.querySelector('[data-a=again]')?.click();if(b&&b.dataset.ov==='reel')pxReel(galItems,pop)}};try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}};
+  m.innerHTML=`<div class="mbox ovbox"><div class="ov-burst">🎉</div><h3>${esc(title)}</h3>${table}<div class="ov-acts">${document.querySelector('[data-a=again]')?`<button class="btn ov-main" data-ov="again">↻ Play again${k==='codenames'&&S.cfg&&S.cfg.role?' (swap roles)':''}</button>`:'<p class="muted">Waiting for the host to start a new game…</p>'}
+   ${nextLv&&!S.net?`<button class="btn sec" data-ov="next">Next level: ${nextLv} →</button>`:''}
+   ${!S.net?'<button class="btn sec" data-ov="modes">Change players or mode</button>':''}
+   ${galItems.length?'<button class="btn sec" data-ov="reel">🎬 Watch drawings</button>':''}
+   <div class="ov-row"><button class="lnk" data-ov="x">See the board</button><button class="lnk" data-ov="exit">Exit to home</button></div></div></div>`;
+  document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-ov]');if(e.target===m||b){m.remove();const o=b&&b.dataset.ov;
+   if(o==='again'){if(k==='codenames'&&S.cfg&&S.cfg.role)S.cfg.role=S.cfg.role==='Spymaster'?'Guesser':'Spymaster';document.querySelector('[data-a=again]')?.click()}
+   if(o==='next'){LEVEL=nextLv;store.set('gs-level-'+G.id,nextLv);if(S.cfg)S.cfg.level=nextLv;startLocal(S.kind,S.cfg);document.querySelectorAll('.lvtag,[data-lvtag]').forEach(x=>x.textContent=nextLv)}
+   if(o==='modes'){toModes()}
+   if(o==='exit'){if(S.net)try{leave()}catch(e){}location.hash='#home'}
+   if(o==='reel')pxReel(galItems,pop)}};try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}};
  setTimeout(()=>galItems.length?pxReel(galItems,pop):pop(),700)}
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);const sl=scoreLine(k,this,st);if(sl)el.insertAdjacentHTML('afterbegin',sl);guideFor(this,st,c);turnToast(k,this,st,c);overPop(k,this,st,c)}}
 
