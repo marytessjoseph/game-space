@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.10">
+<meta name="gs-version" content="2026-12-08.11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -311,6 +311,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .px-aw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-aw .btn{min-height:38px;font-size:14px}
 .px-chat{margin:8px 0 30px;padding:10px 12px;border-radius:12px;background:var(--p1);border:1px solid var(--line);font-size:14px;display:grid;gap:3px}.px-chat .ok{color:#7dff5a}.px-chat i{color:#ffb648;font-style:normal}
 .px-choose{text-align:center;padding:16px;border-radius:14px;background:var(--p1);border:1px solid var(--a);margin:10px 0}.px-choose p{margin:0 0 10px}.px-choose .btn{margin:4px;text-transform:capitalize}.px-wait{text-align:center;color:var(--soft);padding:14px}
+.sw-age{text-align:center;color:var(--soft);margin:2px 0 8px}.sw-age b{font-family:var(--hd);color:var(--a);font-size:20px}
+.sw-tabs{justify-content:center;margin:0 0 10px}.sw-tabs .opt{min-height:36px;font-size:13px}
+.sw-tab{padding:12px;border-radius:14px;background:linear-gradient(160deg,#3a2c1c,#1f1810);border:1px solid #5a4529;color:#f3e7d1}
+.sw-won{display:flex;justify-content:space-between;align-items:center;gap:8px}.sw-won b{font-family:var(--hd);font-size:17px;color:#ffd58a}.sw-won span{display:flex;gap:4px}.sw-won i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;border:1px solid #8a6a3c;color:#a88b5e}.sw-won i.on{background:#ffd58a;color:#3a2c1c;border-color:#ffd58a}
+.sw-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-weight:700}.sw-stats span:empty{display:none}
+.sw-res{display:flex;flex-wrap:wrap;gap:4px}.sw-res i{font-style:normal;font-size:12px;padding:2px 6px;border-radius:6px;background:#0004}
+.sw-res em,.sw-r{font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;color:#fff}
+.rW{background:#6b4a2b}.rS{background:#7c7f86}.rC{background:#b5562e}.rO{background:#3d4450}.rG{background:#3fa3c9}.rP{background:#d8c38a;color:#3a2c1c!important}.rL{background:#8b4fb0}
+.sw-built{display:flex;gap:4px;margin:8px 0 4px}.sw-built span{min-width:26px;height:22px;border-radius:5px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:12px;padding:0 6px}
+.sw-hint{text-align:center;color:var(--soft);font-size:14px;margin:12px 0 6px}
+.sw-hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;padding-bottom:28px}
+.sw-card{position:relative;display:grid;gap:4px;align-content:start;text-align:left;min-height:104px;padding:8px 10px 8px 14px;border-radius:10px;border:1px solid #0006;background:linear-gradient(170deg,#f6ecd8,#e2d2b0);color:#2b241b;box-shadow:0 3px 0 #b8a37b,0 6px 12px #0006}
+.sw-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:10px 0 0 10px;background:var(--c)}
+.sw-card b{font-family:var(--hd);font-size:15px;line-height:1.1}.sw-eff{font-size:13px;font-weight:700;color:var(--c);filter:brightness(.8)}.sw-ch{font-size:11px;color:#6d5d43}
+.sw-cost{display:flex;gap:2px;flex-wrap:wrap;min-height:17px}.sw-cost small{font-size:11px;color:#6d5d43}.sw-coin{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8b324;color:#3a2c1c;font-size:10px;font-weight:800}
+.sw-card.sel{box-shadow:0 0 0 3px var(--a),0 8px 18px #000a;transform:translateY(-3px)}.sw-card.nobuild{opacity:.7}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -334,7 +350,7 @@ const GAMES=[
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#ff3d9a',ready:true},
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#a28bff',ready:true},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:true,ic:'cascadia'},
- {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players',a:'#ffb648',ready:false,ic:'wonders'},
+ {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'2–7 players (a bot joins with 2)',a:'#ffb648',ready:true,ic:'wonders'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:true,ic:'phase'},
  {id:'pictionary',name:'Pictionary',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#ffb648',ready:true,ic:'pict'},
  {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#3db2ff',ready:true,ic:'codes'}
@@ -1082,7 +1098,142 @@ const Pictionary={
    if(b.dataset.sz){U.w=+b.dataset.sz;return this.view(el,st,ctx)}
    if(b.dataset.pu)return ctx.act({t:'undo'});if(b.dataset.pc)return ctx.act({t:'clear'})}}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
+/* ================= 7 wonders game module ================= */
+const SWR={W:'Wood',S:'Stone',C:'Clay',O:'Ore',G:'Glass',P:'Papyrus',L:'Cloth'},SWRAW='WSCO',SWMAN='GPL';
+const SWCOL={brown:'#9a6a3c',grey:'#8e96a8',blue:'#3d7fe0',yellow:'#e8b324',red:'#d9483b',green:'#3aa863',purple:'#8d5bd6'};
+const SWSCI={compass:'⊙',gear:'⚙',tablet:'▭'};
+// name, colour, cost, effect, players-it-appears-at, chain(free if you own)
+const SWCARDS=[[ // Age I
+ ['Lumber Yard','brown','',{prod:[['W']]},[3,4]],['Stone Pit','brown','',{prod:[['S']]},[3,5]],['Clay Pool','brown','',{prod:[['C']]},[3,5]],['Ore Vein','brown','',{prod:[['O']]},[3,4]],
+ ['Tree Farm','brown','$',{prod:[['W','C']]},[6]],['Excavation','brown','$',{prod:[['S','C']]},[4]],['Clay Pit','brown','$',{prod:[['C','O']]},[3]],['Timber Yard','brown','$',{prod:[['S','W']]},[3]],['Forest Cave','brown','$',{prod:[['W','O']]},[5]],['Mine','brown','$',{prod:[['S','O']]},[6]],
+ ['Loom','grey','',{prod:[['L']]},[3,6]],['Glassworks','grey','',{prod:[['G']]},[3,6]],['Press','grey','',{prod:[['P']]},[3,6]],
+ ['Pawnshop','blue','',{vp:3},[4,7]],['Baths','blue','S',{vp:3},[3,7]],['Altar','blue','',{vp:2},[3,5]],['Theater','blue','',{vp:2},[3,6]],
+ ['Tavern','yellow','',{coins:5},[4,5,7]],['East Trading Post','yellow','',{trade:'R',kind:'raw'},[3,7]],['West Trading Post','yellow','',{trade:'L',kind:'raw'},[3,7]],['Marketplace','yellow','',{trade:'B',kind:'man'},[3,6]],
+ ['Stockade','red','W',{sh:1},[3,7]],['Barracks','red','O',{sh:1},[3,5]],['Guard Tower','red','C',{sh:1},[3,4]],
+ ['Apothecary','green','L',{sci:'compass'},[3,5]],['Workshop','green','G',{sci:'gear'},[3,7]],['Scriptorium','green','P',{sci:'tablet'},[3,4]]],
+[ // Age II
+ ['Sawmill','brown','$',{prod:[['W'],['W']]},[3,4]],['Quarry','brown','$',{prod:[['S'],['S']]},[3,4]],['Brickyard','brown','$',{prod:[['C'],['C']]},[3,4]],['Foundry','brown','$',{prod:[['O'],['O']]},[3,4]],
+ ['Loom II','grey','',{prod:[['L']]},[3,5]],['Glassworks II','grey','',{prod:[['G']]},[3,5]],['Press II','grey','',{prod:[['P']]},[3,5]],
+ ['Aqueduct','blue','SSS',{vp:5},[3,7],'Baths'],['Temple','blue','WCG',{vp:3},[3,6],'Altar'],['Statue','blue','OOW',{vp:4},[3,7],'Theater'],['Courthouse','blue','CCL',{vp:4},[3,5],'Scriptorium'],
+ ['Forum','yellow','CC',{flex:['G','P','L']},[3,6,7],'East Trading Post'],['Caravansery','yellow','WW',{flex:['W','S','C','O']},[3,5,6],'Marketplace'],['Vineyard','yellow','',{per:'brown',who:'all',coins:1},[3,6]],['Bazar','yellow','',{per:'grey',who:'all',coins:2},[4,7]],
+ ['Walls','red','SSS',{sh:2},[3,7]],['Training Ground','red','OOW',{sh:2},[4,6,7]],['Stables','red','COW',{sh:2},[3,5],'Apothecary'],['Archery Range','red','WWO',{sh:2},[3,6],'Workshop'],
+ ['Dispensary','green','OOG',{sci:'compass'},[3,4],'Apothecary'],['Laboratory','green','CCP',{sci:'gear'},[3,5],'Workshop'],['Library','green','SSL',{sci:'tablet'},[3,6],'Scriptorium'],['School','green','WP',{sci:'tablet'},[3,7]]],
+[ // Age III
+ ['Pantheon','blue','CCOGPL',{vp:7},[3,6],'Temple'],['Gardens','blue','CCW',{vp:5},[3,4],'Statue'],['Town Hall','blue','SSOG',{vp:6},[3,5,6]],['Palace','blue','WSCOGPL',{vp:8},[3,7]],['Senate','blue','WWSO',{vp:6},[3,5],'Library'],
+ ['Haven','yellow','WOL',{per:'brown',who:'self',coins:1,vpper:1},[3,4]],['Lighthouse','yellow','SG',{per:'yellow',who:'self',coins:1,vpper:1},[3,6],'Caravansery'],['Chamber of Commerce','yellow','CCP',{per:'grey',who:'self',coins:2,vpper:2},[4,6]],['Arena','yellow','SSO',{per:'wonder',who:'self',coins:3,vpper:1},[3,5,7],'Dispensary'],
+ ['Fortifications','red','OOOS',{sh:3},[3,7],'Walls'],['Circus','red','SSSO',{sh:3},[4,5,6],'Training Ground'],['Arsenal','red','WWOL',{sh:3},[3,4,7]],['Siege Workshop','red','CCCW',{sh:3},[3,5],'Laboratory'],
+ ['Lodge','green','CCLP',{sci:'compass'},[3,6],'Dispensary'],['Observatory','green','OOGL',{sci:'gear'},[3,7],'Laboratory'],['University','green','WWGP',{sci:'tablet'},[3,4],'Library'],['Academy','green','SSSG',{sci:'compass'},[3,7],'School'],['Study','green','WPL',{sci:'gear'},[3,5],'School']]];
+const SWGUILDS=[['Workers Guild','OOCSW',{guild:'brown',vp:1}],['Craftsmen Guild','OOSS',{guild:'grey',vp:2}],['Traders Guild','LPG',{guild:'yellow',vp:1}],['Philosophers Guild','CCCLP',{guild:'green',vp:1}],['Spies Guild','CCCG',{guild:'red',vp:1}],
+ ['Magistrates Guild','WWWSL',{guild:'blue',vp:1}],['Builders Guild','SSCCG',{guild:'wonder',vp:1,self:1}],['Shipowners Guild','WWWGP',{ship:1}],['Scientists Guild','WWOOP',{sci:'any'}],['Strategists Guild','OOSL',{guild:'defeat',vp:1}]];
+const SWWON=[{n:'Colossus of Rhodes',r:'O',st:[['WW',{vp:3}],['CCC',{sh:2}],['OOOO',{vp:7}]]},{n:'Lighthouse of Alexandria',r:'G',st:[['SS',{vp:3}],['OO',{prodw:['W','S','O','C']}],['GG',{vp:7}]]},
+ {n:'Temple of Artemis',r:'P',st:[['SS',{vp:3}],['WW',{coins:9}],['PP',{vp:7}]]},{n:'Hanging Gardens',r:'C',st:[['CC',{vp:3}],['WWW',{sci:'any'}],['CCCC',{vp:7}]]},
+ {n:'Statue of Zeus',r:'W',st:[['WW',{vp:3}],['SS',{coins:5,vp:2}],['OO',{vp:7}]]},{n:'Mausoleum',r:'L',st:[['CC',{vp:3}],['OOO',{coins:6,vp:1}],['LL',{vp:7}]]},{n:'Pyramids of Giza',r:'S',st:[['SS',{vp:3}],['WWW',{vp:5}],['SSSS',{vp:7}]]}];
+function swDeck(age,n){const P=Math.max(3,n);let d=[];SWCARDS[age-1].forEach(([name,col,cost,eff,ps,chain])=>ps.forEach(p=>{if(p<=P)d.push({name,col,cost,eff,chain})}));
+ if(age===3)shuf(SWGUILDS.slice()).slice(0,P+2).forEach(([name,cost,eff])=>d.push({name,col:'purple',cost,eff}));
+ shuf(d);const need=7*P;while(d.length<need)d.push({...d[Math.floor(Math.random()*d.length)]});return d.slice(0,need).map((c,i)=>({...c,id:age*1000+i}))}
+const swN=(st,i,dir)=>(i+(dir==='L'?st.P-1:1))%st.P;
+function swProd(st,i,forTrade){const p=st.p[i],out=[[SWWON[p.won].r]];p.cards.forEach(c=>{if(c.eff.prod)c.eff.prod.forEach(o=>out.push(o));if(!forTrade&&c.eff.flex)out.push(c.eff.flex)});
+ if(!forTrade)p.stages.forEach((_,k)=>{const e=SWWON[p.won].st[k][1];if(e.prodw)out.push(e.prodw)});return out}
+function swPay(st,i,cost){ // cheapest way to pay; returns {coins,L,R} or null
+ const p=st.p[i];let coin=(cost.match(/\$/g)||[]).length;const need=cost.replace(/\$/g,'').split('').filter(Boolean);if(!need.length)return coin<=p.coins?{coins:coin,L:0,R:0}:null;
+ const own=swProd(st,i,false),nb={L:swProd(st,swN(st,i,'L'),true),R:swProd(st,swN(st,i,'R'),true)};
+ const price=(dir,r)=>{const raw=SWRAW.includes(r);return p.cards.some(c=>c.eff.trade&&(c.eff.trade===dir||c.eff.trade==='B')&&(c.eff.kind===(raw?'raw':'man')))?1:2};
+ let best=null;const used=new Array(own.length).fill(false),uL=new Array(nb.L.length).fill(false),uR=new Array(nb.R.length).fill(false);
+ const dfs=(k,L,R)=>{if(best&&L+R>=best.L+best.R)return;if(k===need.length){best={L,R};return}const r=need[k];
+  for(let j=0;j<own.length;j++)if(!used[j]&&own[j].includes(r)){used[j]=true;dfs(k+1,L,R);used[j]=false;if(best&&best.L+best.R===0)return}
+  for(const[dir,arr,u]of[['L',nb.L,uL],['R',nb.R,uR]])for(let j=0;j<arr.length;j++)if(!u[j]&&arr[j].includes(r)){u[j]=true;const c=price(dir,r);dfs(k+1,L+(dir==='L'?c:0),R+(dir==='R'?c:0));u[j]=false;break}};
+ dfs(0,0,0);if(!best||coin+best.L+best.R>p.coins)return null;return{coins:coin,L:best.L,R:best.R}}
+const swOwns=(p,name)=>p.cards.some(c=>c.name===name);
+function swOptions(st,i,card){const p=st.p[i],o={disc:true};if(!swOwns(p,card.name)){if(card.chain&&swOwns(p,card.chain))o.build={coins:0,L:0,R:0,free:true};else{const pay=swPay(st,i,card.cost);if(pay)o.build=pay}}
+ const k=p.stages.length;if(k<3){const pay=swPay(st,i,SWWON[p.won].st[k][0]);if(pay)o.wonder=pay}return o}
+function swCount(st,i,what){const p=st.p[i];if(what==='wonder')return p.stages.length;if(what==='defeat')return p.mil.filter(x=>x<0).length;return p.cards.filter(c=>c.col===what).length}
+function swSci(p,wonderSt){const c={compass:0,gear:0,tablet:0};let wild=0;p.cards.forEach(x=>{if(x.eff.sci==='any')wild++;else if(x.eff.sci)c[x.eff.sci]++});p.stages.forEach((_,k)=>{if(SWWON[p.won].st[k][1].sci)wild++});
+ const score=(a,b,d)=>a*a+b*b+d*d+7*Math.min(a,b,d);let best=0;const rec=(w,a,b,d)=>{if(!w){best=Math.max(best,score(a,b,d));return}rec(w-1,a+1,b,d);rec(w-1,a,b+1,d);rec(w-1,a,b,d+1)};rec(wild,c.compass,c.gear,c.tablet);return best}
+function swScore(st,i){const p=st.p[i],L=swN(st,i,'L'),R=swN(st,i,'R'),s={mil:p.mil.reduce((a,b)=>a+b,0),coin:Math.floor(p.coins/3),won:0,civ:0,com:0,guild:0,sci:swSci(p)};
+ p.stages.forEach((_,k)=>s.won+=SWWON[p.won].st[k][1].vp||0);
+ p.cards.forEach(c=>{const e=c.eff;if(c.col==='blue')s.civ+=e.vp||0;if(e.vpper)s.com+=e.vpper*swCount(st,i,e.per);
+  if(e.guild){s.guild+=e.vp*((e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild))}if(e.ship)s.guild+=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple')});
+ s.total=s.mil+s.coin+s.won+s.civ+s.com+s.guild+s.sci;return s}
+const swShields=(st,i)=>{const p=st.p[i];let s=0;p.cards.forEach(c=>s+=c.eff.sh||0);p.stages.forEach((_,k)=>s+=SWWON[p.won].st[k][1].sh||0);return s};
+function swResolve(st){ // everyone has picked
+ const P=st.P,picks=st.pick.slice();const coinsGain=Array(P).fill(0);
+ picks.forEach((a,i)=>{const p=st.p[i],h=st.hands[i],card=h.find(c=>c.id===a.id);st.hands[i]=h.filter(c=>c.id!==a.id);
+  if(a.as==='disc'){coinsGain[i]+=3;st.discard.push(card);p.last=`sold a card (+3 coins)`;return}
+  const pay=a.pay||{coins:0,L:0,R:0};p.coins-=pay.coins+pay.L+pay.R;coinsGain[swN(st,i,'L')]+=pay.L;coinsGain[swN(st,i,'R')]+=pay.R;
+  if(a.as==='wonder'){const k=p.stages.length;p.stages.push(card.id);const e=SWWON[p.won].st[k][1];if(e.coins)coinsGain[i]+=e.coins;p.last=`built Wonder stage ${k+1}`;return}
+  p.cards.push(card);const e=card.eff;if(e.coins&&!e.per)coinsGain[i]+=e.coins;
+  if(e.per){const L=swN(st,i,'L'),R=swN(st,i,'R');const n=e.who==='all'?swCount(st,i,e.per)+swCount(st,L,e.per)+swCount(st,R,e.per):swCount(st,i,e.per);coinsGain[i]+=e.coins*n}
+  p.last=`built ${card.name}`});
+ coinsGain.forEach((g,i)=>st.p[i].coins+=g);st.pick=Array(P).fill(null);st.turn++;
+ if(st.turn<6){const dir=st.age===2?'R':'L',old=st.hands.slice();st.hands=old.map((_,i)=>old[dir==='L'?(i+1)%P:(i+P-1)%P]);st.msg=`Age ${st.age} · turn ${st.turn+1} of 6`;return}
+ st.hands.forEach(h=>st.discard.push(...h));
+ const win=[0,1,3,5][st.age],sh=st.p.map((_,i)=>swShields(st,i));const log=[];
+ for(let i=0;i<P;i++){const R=swN(st,i,'R');if(sh[i]>sh[R]){st.p[i].mil.push(win);st.p[R].mil.push(-1);log.push(`${st.pnames[i]} beat ${st.pnames[R]}`)}else if(sh[R]>sh[i]){st.p[R].mil.push(win);st.p[i].mil.push(-1);log.push(`${st.pnames[R]} beat ${st.pnames[i]}`)}}
+ st.war=log;if(st.age===3){const sc=st.p.map((_,i)=>swScore(st,i));let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&st.p[i].coins>st.p[w].coins))w=i});st.over={w,sc};st.msg='Game over!';return}
+ st.age++;st.turn=0;const d=swDeck(st.age,P);st.hands=Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7));st.msg=`Age ${st.age} begins! Wars: ${log.join(', ')||'all peaceful'}.`}
+function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];if(lvl==='Easy'){const c=h[Math.floor(Math.random()*h.length)],o=swOptions(st,i,c);return o.build?{t:'pick',id:c.id,as:'build',pay:o.build}:{t:'pick',id:c.id,as:'disc'}}
+ const L=swN(st,i,'L'),R=swN(st,i,'R'),mySh=swShields(st,i),nbSh=Math.max(swShields(st,L),swShields(st,R));let best=null;
+ const consider=(a,v)=>{v+=lvl==='Medium'?Math.random()*3:Math.random()*.3;if(!best||v>best.v)best={...a,v}};
+ const sciNow=swSci(p);
+ h.forEach(c=>{const o=swOptions(st,i,c);if(o.build){const e=c.eff,cost=o.build.coins+o.build.L+o.build.R;let v=-cost*.4;
+   if(e.prod)v+=(4-st.age)*1.6*e.prod.length;if(e.flex)v+=2.5;if(e.vp&&c.col==='blue')v+=e.vp;if(e.coins&&!e.per)v+=e.coins/3+(p.coins<3?1:0);if(e.per)v+=2+(e.vpper?2:0);if(e.trade)v+=st.age===1?1.5:.5;
+   if(e.sh){const diff=mySh+e.sh-nbSh;v+=(diff>=0&&mySh<=nbSh?[0,1.5,3,5][st.age]:.5)*(lvl==='Pro'?1.4:1)}
+   if(e.sci){const fake={...p,cards:p.cards.concat([c])};v+=(swSci(fake)-sciNow)*(lvl==='Pro'?.9:.7)}
+   if(e.guild){v+=e.vp*(swCount(st,L,e.guild)+swCount(st,R,e.guild)+(e.self?swCount(st,i,e.guild):0))}if(e.ship)v+=swCount(st,i,'brown')+swCount(st,i,'grey');
+   consider({t:'pick',id:c.id,as:'build',pay:o.build},v)}
+  if(o.wonder){const e=SWWON[p.won].st[p.stages.length][1],cost=o.wonder.coins+o.wonder.L+o.wonder.R;consider({t:'pick',id:c.id,as:'wonder',pay:o.wonder},(e.vp||0)+(e.coins||0)/3+(e.sh||0)*1.5+(e.sci?4:0)+(e.prodw?3:0)-cost*.4+(st.age===3?1:0))}
+  consider({t:'pick',id:c.id,as:'disc'},1+(p.coins<2?1.5:0)-(lvl==='Pro'&&h.length<=2?0:0))});
+ const {v,...a}=best;return a}
+const Wonders={
+ min:2,max:7,undo:false,botDelay:900,hidden:true,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>['#ffb648','#22e1ff','#ff3d9a','#7dff5a','#a28bff','#ff6b3d','#3db2ff'][i],
+ init(n,lv){const P=Math.max(3,n),won=shuf([0,1,2,3,4,5,6]).slice(0,P),d=swDeck(1,P);
+  return{n,P,level:lv||'Medium',age:1,turn:0,p:won.map(w=>({won:w,coins:3,cards:[],stages:[],mil:[],last:''})),hands:Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7)),pick:Array(P).fill(null),discard:[],war:[],over:null,msg:'Age 1 · turn 1 of 6'}},
+ turn:()=>-1,
+ anyTurn:(st,a)=>a.t==='pick',
+ apply(st0,a,seat){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0));if(!st.pnames)st.pnames=Array.from({length:st.P},(_,i)=>i<st.n?st.names[i]:'Bot '+(i-st.n+1));
+  const i=a.bot!=null?a.bot:seat;if(i==null||i<0||i>=st.P||st.pick[i])return null;if(a.bot!=null&&i<st.n&&!(st.botSeats||[]).includes(i))return null;
+  const card=st.hands[i].find(c=>c.id===a.id);if(!card)return null;const o=swOptions(st,i,card);
+  if(a.as==='build'){if(!o.build)return null;a={...a,pay:o.build}}else if(a.as==='wonder'){if(!o.wonder)return null;a={...a,pay:o.wonder}}else if(a.as!=='disc')return null;
+  st.pick[i]={id:a.id,as:a.as,pay:a.pay};if(st.pick.every(Boolean))swResolve(st);return st},
+ auto(st){if(st.over)return null;const now=Date.now();for(let i=0;i<st.P;i++){if(st.pick[i])continue;if(i>=st.n||(st.botSeats||[]).includes(i))return{...swBotPick(st,i,st.level||'Medium'),bot:i,at:now+600+Math.random()*900}}return null},
+ bot(st){return this.auto(st)},
+ status(st,ctx){if(st.over){const w=st.over.w,n=w<st.n?st.names[w]:'Bot '+(w-st.n+1);return ctx.solo&&ctx.mine.has(w)?`You win with ${st.over.sc[w].total} points!`:`${n} wins with ${st.over.sc[w].total} points!`}
+  const waiting=st.pick.map((x,i)=>x?null:i).filter(x=>x!=null);return `${st.msg} · waiting for ${waiting.length} player${waiting.length>1?'s':''}`},
+ ui:{sel:null,pend:null,view:null,shown:'',key:''},
+ cardHTML(c,attr='',cls=''){const e=c.eff,eff=e.prod?e.prod.map(o=>o.join('/')).join(' + '):e.flex?e.flex.join('/')+' (own use)':e.vp&&c.col==='blue'?e.vp+' ★':e.sh?'⚔'.repeat(e.sh):e.sci?(e.sci==='any'?'any science':SWSCI[e.sci]+' '+e.sci):e.trade?'trade 1 coin '+(e.trade==='B'?'↔':e.trade==='L'?'←':'→'):e.guild?`${e.vp}★ per ${e.guild}`:e.ship?'1★ per brown/grey/purple':e.per?`${e.coins}¢${e.vpper?' +'+e.vpper+'★':''} per ${e.per}`:e.coins?e.coins+' coins':'';
+  const cost=c.cost?c.cost.split('').map(r=>r==='$'?'<i class="sw-coin">1</i>':`<i class="sw-r r${r}">${r}</i>`).join(''):'<small>free</small>';
+  return `<button class="sw-card ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="sw-cost">${cost}</span><b>${c.name}</b><span class="sw-eff">${eff}</span>${c.chain?`<small class="sw-ch">free with ${c.chain}</small>`:''}</button>`},
+ tableau(st,i){const p=st.p[i],W=SWWON[p.won],by={};p.cards.forEach(c=>(by[c.col]=by[c.col]||[]).push(c.name));const res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});
+  return `<div class="sw-tab"><div class="sw-won"><b>${W.n}</b><span>${W.st.map((s,k)=>`<i class="${k<p.stages.length?'on':''}" title="${s[0]}">${k+1}</i>`).join('')}</span></div>
+   <div class="sw-stats"><span>¢ ${p.coins}</span><span>⚔ ${swShields(st,i)}</span><span>★ ${swScore(st,i).total}</span><span>${p.mil.length?'Wars '+p.mil.map(x=>x>0?'+'+x:x).join(' '):''}</span></div>
+   <div class="sw-res">${Object.entries(res).map(([k,n])=>`<i>${k.split('/').map(r=>`<em class="r${r}">${r}</em>`).join('/')}${n>1?'×'+n:''}</i>`).join('')}</div>
+   <div class="sw-built">${Object.entries(by).map(([col,ns])=>`<span style="--c:${SWCOL[col]}" title="${ns.join(', ')}">${ns.length}</span>`).join('')}</div>${p.last?`<small class="muted">Last: ${p.last}</small>`:''}</div>`},
+ view(el,st,ctx){const U=this.ui,key=st.age+'-'+st.turn;if(U.key!==key){U.key=key;U.sel=null;U.pend=null}
+  const mySeats=[...ctx.mine].filter(i=>i<st.n);const pass=ctx.mine.size>1;
+  let me=mySeats.find(i=>!st.pick[i]);if(me==null)me=pass?null:mySeats[0];
+  const needReveal=pass&&me!=null&&U.shown!==key+'-'+me&&!st.over;
+  const nm=i=>i<st.n?st.names[i]:'Bot '+(i-st.n+1);
+  if(U.view==null||U.view>=st.P)U.view=me!=null?me:0;const showSeat=needReveal?U.view:(me!=null&&U.view===me?me:U.view);
+  const tabs=`<div class="opts sw-tabs">${st.p.map((_,i)=>`<button class="opt" data-sv="${i}" aria-pressed="${i===showSeat}" style="--a:${this.colorOf(i)}">${esc(nm(i))}${st.pick[i]?' ✓':''}</button>`).join('')}</div>`;
+  let handH='',ctl='';
+  if(st.over){const sc=st.over.sc;handH=`<div class="ca-final scroll"><table><thead><tr><th></th>${st.p.map((_,i)=>`<th>${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${[['Military','mil'],['Coins','coin'],['Wonder','won'],['Civilian','civ'],['Commerce','com'],['Guilds','guild'],['Science','sci']].map(([l,k])=>`<tr><td>${l}</td>${sc.map(s=>`<td>${s[k]}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`}
+  else if(me==null)handH=`<p class="px-wait">You’ve chosen. Waiting for the others…</p>`;
+  else if(needReveal)handH=`<div class="p10rev"><p>Pass the device to <b>${esc(nm(me))}</b>.</p><button class="btn" data-rev="${me}">I’m ${esc(nm(me))} — show my hand</button></div>`;
+  else{const h=st.hands[me];handH=`<p class="sw-hint">${nm(me)==='You'?'Your':esc(nm(me))+'’s'} hand · passes ${st.age===2?'right →':'← left'} after this turn</p><div class="sw-hand">${h.map(c=>{const o=swOptions(st,me,c);return this.cardHTML(c,`data-card="${c.id}"`,(U.sel===c.id?'sel ':'')+(o.build?'':'nobuild'))}).join('')}</div>`;
+   if(U.sel!=null){const c=h.find(x=>x.id===U.sel),o=c?swOptions(st,me,c):{};const payTxt=p=>p.free?'free (chain)':[p.coins?p.coins+'¢ to bank':'',p.L?p.L+'¢ to '+esc(nm(swN(st,me,'L'))):'',p.R?p.R+'¢ to '+esc(nm(swN(st,me,'R'))):''].filter(Boolean).join(', ')||'free';
+    if(U.pend)ctl=doneBar(U.pend.as==='disc'?`Sell ${c.name} for 3 coins?`:U.pend.as==='wonder'?`Build Wonder stage ${st.p[me].stages.length+1} with ${c.name} (pay ${payTxt(o.wonder)})?`:`Build ${c.name} (pay ${payTxt(o.build)})?`);
+    else ctl=`<div class="row ca-row">${o.build?`<button class="btn" data-as="build">Build · ${payTxt(o.build)}</button>`:swOwns(st.p[me],c.name)?'<span class="muted">You already have this building.</span>':'<span class="muted">Can’t afford to build.</span>'}${o.wonder?`<button class="btn sec" data-as="wonder">Wonder stage ${st.p[me].stages.length+1} · ${payTxt(o.wonder)}</button>`:''}<button class="btn sec" data-as="disc">Sell for 3¢</button></div>`}}
+  el.innerHTML=`<div class="sw"><div class="sw-age">Age <b>${['','I','II','III'][st.age]}</b> · Turn ${Math.min(6,st.turn+1)}/6${st.war&&st.war.length&&st.turn===0&&st.age>1?` · <span class="muted">Last war: ${esc(st.war.join(', '))}</span>`:''}</div>${tabs}${this.tableau(st,showSeat)}${ctl}${handH}</div>`;
+  el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.sv!=null){U.view=+b.dataset.sv;return this.view(el,st,ctx)}
+   if(b.dataset.rev!=null){U.shown=key+'-'+b.dataset.rev;U.view=+b.dataset.rev;return this.view(el,st,ctx)}
+   if(me==null||needReveal)return;
+   if(b.dataset.cf){const p=U.pend;U.pend=null;if(b.dataset.cf==='yes'&&p){U.sel=null;return ctx.act({t:'pick',id:p.id,as:p.as},me)}return this.view(el,st,ctx)}
+   if(b.dataset.card){const id=+b.dataset.card;U.pend=null;U.sel=U.sel===id?null:id;U.view=me;return this.view(el,st,ctx)}
+   if(b.dataset.as){U.pend={id:U.sel,as:b.dataset.as};return this.view(el,st,ctx)}}}
+};
+const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'seven-wonders':Wonders,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
 /* ================= rules + guide ================= */
 const RULES={
  chess:{goal:'Checkmate the other king: attack it so it has no safe square left.',sec:[
@@ -1105,6 +1256,13 @@ const RULES={
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
   ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.']]},
+ 'seven-wonders':{goal:'Have the most victory points after 3 Ages.',sec:[
+  ['Each turn','Everyone picks one card from their hand at the same time, then hands pass to the next player (left in Ages I and III, right in Age II). Each Age has 6 turns.'],
+  ['What you can do with a card','<b>Build it</b> by paying its cost, <b>use it to build the next stage of your Wonder</b>, or <b>sell it</b> for 3 coins. Tap a card to see your options, then ✓ Done.'],
+  ['Paying costs','Resources come from your brown/grey buildings and your Wonder. Missing ones are bought from your two neighbours for 2 coins each (1 with trading posts). The app finds the cheapest way automatically. Some buildings are free if you own the building named on them.'],
+  ['Card colours','<b>Brown/grey</b>: resources · <b>Blue</b>: points · <b>Yellow</b>: coins and trade · <b>Red</b>: shields · <b>Green</b>: science · <b>Purple</b> (Age III guilds): points for what you and your neighbours built.'],
+  ['War','At the end of each Age, compare shields with each neighbour: win +1 / +3 / +5 (Age I / II / III), lose −1.'],
+  ['Scoring','Military + 1 per 3 coins + Wonder stages + blue cards + yellow and purple bonuses + science (each symbol count squared, plus 7 for every set of all three).']]},
  pictionary:{goal:'Score the most points by drawing well and guessing fast.',sec:[
   ['Taking turns','Each round one player is the artist. They pick one of 3 secret words and draw it. Everyone else types guesses.'],
   ['Drawing','Use the colours, the eraser, Undo and Clear. No letters or numbers in your drawing!'],
@@ -1185,6 +1343,11 @@ Pictionary.tip=function(st,ctx){const d=st.drawer,meD=ctx.mine.has(d);
  if(st.phase==='reveal')return 'Next round starts in a moment.';
  if(meD)return 'Draw your word with your finger or mouse. Start with the big shape, then add details. Don’t write letters! Use Undo if a line goes wrong.';
  return 'Look at the drawing and type what you think it is. Each _ is a letter. Guess as often as you like; quicker answers score more.'};
+Wonders.tip=function(st,ctx){const mine=[...ctx.mine].filter(i=>i<st.n),me=mine.find(i=>!st.pick[i]);if(me==null)return 'Waiting for the other players to choose their cards.';const U=this.ui;
+ if(U.pend)return 'Check the choice and tap <b>✓ Done</b>. Everyone reveals together once all have picked.';
+ if(U.sel!=null)return 'Choose what to do with this card: <b>Build</b> it, put it under your <b>Wonder</b> to build the next stage, or <b>Sell</b> it for 3 coins.';
+ const t=st.turn===0&&st.age===1?' Early on, resource buildings (brown/grey) make later cards cheaper.':st.age===3?' In Age III, points matter most: blue cards, guilds and science sets.':' Keep an eye on your neighbours’ shields — wars happen at the end of each Age.';
+ return 'Tap a card in your hand. Cards you can’t afford are faded, but you can still sell them or use them for your Wonder.'+t};
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
 
@@ -1315,6 +1478,7 @@ const LVDESC={
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
+ 'seven-wonders':['Bots pick cards at random.','Bots build sensibly, with some luck.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
  pictionary:['Simple words like “cat” and “sun”. 90 seconds. Bots guess slowly.','Everyday objects. 75 seconds.','Tricky things like “lighthouse”. 60 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 50 seconds.'],
  codenames:['Bot spymasters give safe 1–2 word clues; bot guessers sometimes slip.','Clues for up to 3 words.','Clues for up to 4 words; sharp guessers.','Clues for up to 5 words; perfect guessers.'],
  'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
