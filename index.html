@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.30">
+<meta name="gs-version" content="2026-12-08.32">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -363,6 +363,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .addbot{margin-top:10px;min-height:40px;font-size:14px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
+
+/* contrast pass: buttons stand out on light pages in every game */
+.btn.sec{background:linear-gradient(#2c3c5c,#1f2d48);color:#fbf3e4;border:0;box-shadow:0 3px 0 #111a2c}
+.btn.sec:hover{background:linear-gradient(#34466b,#24345a)}
+.btn.sec:disabled{opacity:.4}
+.opt,.px-sz{background:#fffdf8;border:2px solid #9c8a72;color:#2b241b}
+.opt[aria-pressed=true],.opt.on,.px-sz.on{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 2px 0 color-mix(in srgb,var(--a) 60%,#000)}
+.mode{background:#fffdf8;border:1.5px solid #cdb995;border-left:6px solid var(--a)}
+.mode svg{background:color-mix(in srgb,var(--a) 14%,#fff);border-radius:12px;padding:6px;box-sizing:border-box}
+.mode[aria-pressed=true]{background:color-mix(in srgb,var(--a) 9%,#fff);border-color:var(--a)}
+.px-choose{background:#fffdf8;border-width:2px}
+.back{background:#fffdf8;border:2px solid #9c8a72;font-weight:800}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
