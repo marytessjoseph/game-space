@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.8">
+<meta name="gs-version" content="2026-12-08.9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -294,6 +294,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .p10hand .pc10.g0{outline:3px solid #7dff5a;outline-offset:2px}.p10hand .pc10.g1{outline:3px solid #a28bff;outline-offset:2px}
 .p10rev{text-align:center;padding:24px;border-radius:14px;background:var(--p1);border:1px solid var(--line);margin-top:10px}
 @media(max-width:420px){.pc10{width:48px;height:70px}.pc10 .big{font-size:24px}}
+.cn-ts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cn-t{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--k) 14%,var(--p1));border:1px solid color-mix(in srgb,var(--k) 50%,transparent)}.cn-t b{display:block;color:var(--k);font-family:var(--hd)}.cn-t small{color:var(--soft);font-size:12px}
+.cn-cl{margin:10px 0;text-align:center;font-size:18px;padding:8px;border-radius:12px;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 12%,var(--p1))}.cn-cl b{font-family:var(--hd);font-size:22px;letter-spacing:.05em}
+.cn-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0;padding:10px;border-radius:16px;background:linear-gradient(160deg,#2b2f3d,#1a1d27)}.cn-grid.hide{filter:blur(10px);pointer-events:none}
+.cn-c{aspect-ratio:1.45;border:0;border-radius:8px;padding:2px;display:grid;place-items:center;background:linear-gradient(180deg,#f1e6cf,#ddcca8);color:#2b241b;box-shadow:0 3px 0 #b3a079,0 5px 8px #0006;font:700 clamp(8px,2.6vw,14px)/1.1 Inter,sans-serif;letter-spacing:.02em;overflow:hidden}
+.cn-c.lw{font-size:clamp(7px,2vw,12px);letter-spacing:0}.cn-c span{display:block;max-width:100%;overflow-wrap:normal;word-break:keep-all;padding:3px 4px;border-top:1px solid #0002;border-bottom:1px solid #0002}
+.cn-c.can{cursor:pointer}.cn-c.can:hover{transform:translateY(-2px)}.cn-c.pd{box-shadow:0 0 0 3px #fff,0 0 16px var(--a)}
+.cn-c.sp.k0{box-shadow:inset 0 0 0 4px #e0453a,0 3px 0 #b3a079}.cn-c.sp.k1{box-shadow:inset 0 0 0 4px #2f7de1,0 3px 0 #b3a079}.cn-c.sp.k3{background:#3a3a44;color:#fff}.cn-c.sp.k2{opacity:.8}
+.cn-c.rv{color:#fff}.cn-c.rv.k0{background:linear-gradient(160deg,#e0453a,#a52a20)}.cn-c.rv.k1{background:linear-gradient(160deg,#2f7de1,#1c4f97)}.cn-c.rv.k2{background:linear-gradient(160deg,#c9b48a,#9d8862);color:#2b241b}.cn-c.rv.k3{background:#0b0b10;box-shadow:0 0 0 2px #ff3d9a}
+.cn-clue{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.cn-clue #cw{flex:1 1 160px;text-transform:uppercase}.cn-clue select{width:76px}.cn-sug{text-align:center;font-size:13px;margin-top:6px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -318,7 +327,7 @@ const GAMES=[
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:true,ic:'cascadia'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players',a:'#ffb648',ready:false,ic:'wonders'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:true,ic:'phase'},
- {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'4+ players, in teams',a:'#3db2ff',ready:false,ic:'codes'}
+ {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#3db2ff',ready:true,ic:'codes'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -836,7 +845,93 @@ const Phase10={
    if(t.dataset.dc){U.pend={t:'disc',id:U.sel[0],target:st.n===2?(i+1)%2:undefined};U.sel=[];return this.view(el,st,ctx)}};
   el.querySelectorAll('[data-hit]').forEach(g=>g.onclick=()=>{if(!me||U.sel.length!==1)return;const[p,gi]=g.dataset.hit.split('-').map(Number);const id=U.sel[0];U.sel=[];ctx.act({t:'hit',id,p,g:gi})})}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10};
+/* ================= codenames game module ================= */
+const CNW=('APPLE:fruit,food,tech|BANANA:fruit,food,yellow|ORANGE:fruit,colour,food|LEMON:fruit,yellow,sour|CHERRY:fruit,red,tree|GRAPE:fruit,wine,food|MANGO:fruit,summer,food|PEACH:fruit,summer,colour|'+
+'WHALE:ocean,animal,big|SHARK:ocean,animal,danger|CORAL:ocean,colour,beach|ANCHOR:ocean,ship,news|WAVE:ocean,beach,hand|PIRATE:ocean,ship,movie|SHELL:beach,ocean,egg|SAND:beach,desert,time|'+
+'ROCKET:space,fire,fast|MOON:space,night,cheese|STAR:space,night,movie|PLANET:space,earth,big|COMET:space,fast,fire|ALIEN:space,movie,strange|ORBIT:space,circle,earth|SATURN:space,ring,planet|'+
+'PIANO:music,keys,instrument|GUITAR:music,instrument,rock|DRUM:music,instrument,beat|OPERA:music,theatre,voice|CHOIR:music,voice,church|BAND:music,ring,group|NOTE:music,paper,money|SONG:music,voice,bird|'+
+'SOCCER:sport,ball,team|TENNIS:sport,ball,court|GOLF:sport,ball,club|BOXING:sport,fight,ring|SKI:sport,winter,snow|HOCKEY:sport,winter,ice|MEDAL:sport,gold,army|COACH:sport,team,bus|'+
+'SNOW:winter,weather,white|ICE:winter,cold,drink|STORM:weather,rain,wind|THUNDER:weather,storm,loud|RAINBOW:weather,colour,rain|CLOUD:weather,sky,tech|FROST:winter,cold,white|BLIZZARD:winter,snow,storm|'+
+'KING:royal,castle,chess|QUEEN:royal,castle,chess|CROWN:royal,gold,head|CASTLE:royal,chess,stone|KNIGHT:royal,chess,night|THRONE:royal,chair,castle|PRINCE:royal,castle,frog|DRAGON:castle,fire,magic|'+
+'TEACHER:school,class,job|PENCIL:school,paper,draw|LIBRARY:school,book,quiet|EXAM:school,paper,doctor|CHALK:school,white,draw|RULER:school,royal,measure|LOCKER:school,sport,key|RECESS:school,play,break|'+
+'BANK:money,river,building|COIN:money,gold,round|WALLET:money,pocket,leather|DOLLAR:money,green,paper|CASH:money,paper,green|SAFE:money,lock,key|PRICE:money,shop,tag|GOLD:money,colour,medal|'+
+'DOCTOR:hospital,job,exam|NURSE:hospital,job,care|PILL:hospital,round,medicine|BANDAGE:hospital,white,cut|SURGEON:hospital,knife,job|FEVER:hospital,hot,weather|AMBULANCE:hospital,car,fast|SYRINGE:hospital,needle,medicine|'+
+'OVEN:kitchen,hot,bread|KNIFE:kitchen,danger,cut|SPOON:kitchen,food,silver|KETTLE:kitchen,tea,hot|FORK:kitchen,road,food|PAN:kitchen,hot,flat|BREAD:food,kitchen,toast|CHEESE:food,moon,yellow|'+
+'FOREST:nature,tree,green|OAK:tree,nature,wood|LEAF:tree,green,nature|ROOT:tree,nature,math|BRANCH:tree,bank,nature|PINE:tree,winter,green|MAPLE:tree,leaf,syrup|BAMBOO:tree,panda,green|'+
+'TORCH:fire,light,night|CANDLE:fire,light,birthday|SMOKE:fire,cloud,grey|ASH:fire,tree,grey|MATCH:fire,sport,pair|LAVA:fire,hot,volcano|VOLCANO:fire,mountain,hot|FLAME:fire,hot,light|'+
+'PASSPORT:travel,paper,country|SUITCASE:travel,bag,clothes|HOTEL:travel,building,bed|TICKET:travel,movie,paper|AIRPORT:travel,plane,building|MAP:travel,paper,country|TRAIN:travel,fast,track|CRUISE:travel,ship,ocean|'+
+'ROBOT:tech,metal,movie|LAPTOP:tech,keys,work|MOUSE:tech,animal,small|SCREEN:tech,movie,glass|VIRUS:tech,hospital,small|CABLE:tech,tv,wire|PIXEL:tech,small,screen|KEYBOARD:tech,keys,music|'+
+'WIZARD:magic,hat,movie|WAND:magic,stick,wizard|SPELL:magic,school,word|POTION:magic,drink,medicine|GHOST:magic,night,white|WITCH:magic,night,hat|CRYSTAL:magic,glass,jewel|UNICORN:magic,horse,white|'+
+'COW:farm,animal,milk|TRACTOR:farm,car,green|BARN:farm,building,red|HORSE:farm,animal,chess|SHEEP:farm,animal,white|HAY:farm,yellow,horse|PIG:farm,animal,pink|ROOSTER:farm,bird,morning|'+
+'TIRE:car,round,rubber|ENGINE:car,train,metal|WHEEL:car,round,ship|BRAKE:car,stop,break|GARAGE:car,building,house|HORN:car,music,animal|TRUCK:car,big,road|TAXI:car,yellow,city|'+
+'DIAMOND:jewel,ring,card|RUBY:jewel,red,stone|PEARL:jewel,ocean,white|EMERALD:jewel,green,stone|NECKLACE:jewel,gold,neck|RING:jewel,circle,phone|BRACELET:jewel,hand,gold|SAPPHIRE:jewel,blue,stone|'+
+'OWL:night,bird,animal|BAT:night,animal,sport|DREAM:night,bed,sleep|PILLOW:night,bed,white|LANTERN:night,light,fire|VAMPIRE:night,movie,blood|MIDNIGHT:night,time,clock|NIGHTMARE:night,dream,horse').split('|').map(x=>{const[w,t]=x.split(':');return{w,t:t.split(',')}});
+const CNTEAM=['Red','Blue'],CNCOL=['#e0453a','#2f7de1'];
+function cnRoles(n){const base=[{team:0,spy:true},{team:1,spy:true},{team:0},{team:1}];let hum;
+ if(n===1)hum=[{team:0}];else if(n===2)hum=[{team:0},{team:1}];else if(n===3)hum=[{team:0},{team:1},{team:0}];
+ else{hum=base.slice();for(let i=4;i<n;i++)hum.push({team:i%2})}
+ const bots=base.filter(b=>!hum.some(h=>h.team===b.team&&!!h.spy===!!b.spy)).map(b=>({...b,bot:true}));return hum.concat(bots)}
+const cnHas=(st,i,clue)=>{const c=clue.toLowerCase().trim(),W=CNW.find(x=>x.w===st.words[i]);return!!W&&(W.t.includes(c)||W.t.some(t=>t+'s'===c||c+'s'===t))};
+function cnBotClue(st,lvl){const T=st.team,cap={Easy:2,Medium:3,Hard:4,Pro:5}[lvl]||3;const tags={};
+ st.words.forEach((w,i)=>{if(st.rev[i])return;CNW.find(x=>x.w===w).t.forEach(t=>{(tags[t]=tags[t]||{our:[],bad:0,ass:0});if(st.key[i]===T)tags[t].our.push(i);else{tags[t].bad++;if(st.key[i]===3)tags[t].ass++}})});
+ let best=null;for(const t in tags){const g=tags[t];if(!g.our.length||g.ass||g.bad)continue;if(st.words.some(w=>w.toLowerCase()===t))continue;const n=Math.min(cap,g.our.length);if(!best||n>best.n)best={w:t.toUpperCase(),n}}
+ if(!best){for(const t in tags){const g=tags[t];if(g.our.length&&!g.ass&&!st.words.some(w=>w.toLowerCase()===t)&&(!best||g.bad<best.bad))best={w:t.toUpperCase(),n:1,bad:g.bad}}}
+ return best?{t:'clue',w:best.w,n:best.n}:{t:'clue',w:'HINT',n:1}}
+function cnBotGuess(st,lvl){const c=st.clue.w,un=st.words.map((_,i)=>i).filter(i=>!st.rev[i]),match=un.filter(i=>cnHas(st,i,c));
+ if(lvl==='Easy'&&Math.random()<.25){const safe=un.filter(i=>st.key[i]!==3);return{t:'guess',i:safe[Math.floor(Math.random()*safe.length)]}}
+ if(lvl==='Medium'&&Math.random()<.1){const safe=un.filter(i=>st.key[i]!==3);return{t:'guess',i:safe[Math.floor(Math.random()*safe.length)]}}
+ if(match.length&&st.guessed<st.clue.n)return{t:'guess',i:match[0]};if(st.guessed===0)return{t:'guess',i:un[Math.floor(Math.random()*un.length)]};return{t:'end'}}
+const Codenames={
+ min:1,max:8,undo:false,botDelay:1200,hidden:true,
+ seatLabel:(i,n)=>{const r=cnRoles(n)[i];return `${CNTEAM[r.team]} ${r.spy?'spymaster':'guesser'}`},colorOf:(i,n)=>CNCOL[cnRoles(n||4)[i]?.team||0],
+ init(n,lv,o){const words=shuf(CNW.slice()).slice(0,25).map(x=>x.w),start=Math.random()<.5?0:1,key=shuf([...Array(start===0?9:8).fill(0),...Array(start===1?9:8).fill(1),...Array(7).fill(2),3]);
+   const roles=n===1&&o&&o.role==='Spymaster'?[{team:0,spy:true},{team:1,spy:true,bot:true},{team:0,bot:true},{team:1,bot:true}]:cnRoles(n);
+  return{n,roles,words,key,rev:Array(25).fill(false),start,team:start,phase:'clue',clue:null,guessed:0,over:null,msg:`${CNTEAM[start]} team starts.`,log:[]}},
+ actor(st){return st.roles.findIndex(r=>r.team===st.team&&!!r.spy===(st.phase==='clue'))},
+ turn(st){const a=this.actor(st);return a<st.n?a:-1},
+ left:(st,t)=>st.key.filter((k,i)=>k===t&&!st.rev[i]).length,
+ apply(st0,a){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),T=st.team;
+  if(a.t==='clue'){if(st.phase!=='clue')return null;const w=String(a.w||'').trim().toUpperCase().slice(0,20),n=+a.n;if(!w||/\s/.test(w)||st.words.includes(w)||!(n>=1&&n<=9))return null;
+   st.clue={w,n};st.phase='guess';st.guessed=0;st.msg=`${CNTEAM[T]} spymaster: “${w}” for ${n}.`;st.log.push({team:T,w,n});return st}
+  if(a.t==='end'){if(st.phase!=='guess'||st.guessed<1)return null;st.team=1-T;st.phase='clue';st.clue=null;st.msg=`${CNTEAM[T]} team ended their turn.`;return st}
+  if(a.t==='guess'){if(st.phase!=='guess'||st.rev[a.i]==null||st.rev[a.i])return null;st.rev[a.i]=true;st.guessed++;const k=st.key[a.i],w=st.words[a.i];
+   if(k===3){st.over={w:1-T,why:'assassin'};st.msg=`${CNTEAM[T]} found the assassin (${w})! ${CNTEAM[1-T]} wins.`;return st}
+   if(this.left(st,0)===0){st.over={w:0};st.msg=`Red found all their agents!`;return st}if(this.left(st,1)===0){st.over={w:1};st.msg=`Blue found all their agents!`;return st}
+   if(k!==T){st.msg=`${w} was ${k===2?'a bystander':CNTEAM[k]+'’s agent'}. Turn passes to ${CNTEAM[1-T]}.`;st.team=1-T;st.phase='clue';st.clue=null;return st}
+   if(st.guessed>=st.clue.n+1){st.msg=`${w} — correct! That was the last guess.`;st.team=1-T;st.phase='clue';st.clue=null;return st}
+   st.msg=`${w} — correct! Keep guessing or end the turn.`;return st}
+  return null},
+ auto(st){if(st.over||this.turn(st)!==-1)return null;return st.phase==='clue'?cnBotClue(st,st.level||'Medium'):cnBotGuess(st,st.level||'Medium')},
+ bot(st,lvl){return st.phase==='clue'?cnBotClue(st,lvl):cnBotGuess(st,lvl)},
+ status(st,ctx){if(st.over)return st.msg;const a=this.actor(st),r=st.roles[a],who=a<st.n?st.names[a]:`${CNTEAM[r.team]} bot`;
+  return `${st.msg} ${st.phase==='clue'?(who==='You'?'Your turn to give a clue.':`Waiting for ${who} to give a clue.`):(who==='You'?'Your turn to guess.':`${who} is guessing.`)} · Red ${this.left(st,0)} left · Blue ${this.left(st,1)} left`},
+ ui:{pend:null,shown:'',key:''},
+ view(el,st,ctx){const U=this.ui,a=this.actor(st),actSeat=a<st.n?a:-1,me=ctx.mine.has(actSeat)&&!st.over,key=st.log.length+'-'+st.phase+'-'+st.guessed;
+  if(U.key!==key){U.key=key;U.pend=null}
+  const viewer=ctx.solo?[...ctx.mine][0]:(ctx.mine.has(actSeat)?actSeat:null),vr=viewer!=null?st.roles[viewer]:null;
+  const pass=ctx.mine.size>1&&!st.over,needReveal=pass&&st.phase==='clue'&&me&&U.shown!==key;
+  const spyView=!!(vr&&vr.spy&&(!pass||st.phase==='clue')&&!needReveal)||st.over;
+  const cards=st.words.map((w,i)=>{const k=st.key[i],rv=st.rev[i];const cls=['cn-c',rv?'rv k'+k:'',spyView&&!rv?'sp k'+k:'',U.pend===i?'pd':'',me&&st.phase==='guess'&&!rv?'can':''].join(' ');
+   return `<button class="${cls}${w.length>=8?' lw':''}" data-g="${i}" ${me&&st.phase==='guess'&&!rv?'':'disabled'}><span>${w}</span></button>`}).join('');
+  const teams=[0,1].map(t=>`<div class="cn-t" style="--k:${CNCOL[t]}"><b>${CNTEAM[t]} · ${this.left(st,t)} left</b><small>${st.roles.map((r,i)=>r.team===t?`${r.spy?'◆ ':''}${i<st.n?esc(st.names[i]):'Bot'}`:'').filter(Boolean).join(' · ')}</small></div>`).join('');
+  let ctl='';
+  if(needReveal)ctl=`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[actSeat])}</b> (${CNTEAM[st.team]} spymaster). Guessers, look away!</p><button class="btn" data-rev="1">I’m the spymaster — show the key</button></div>`;
+  else if(me&&st.phase==='clue'){const sug=cnBotClue(st,'Hard');ctl=`<form class="cn-clue" id="cnf"><input class="field" id="cw" maxlength="20" placeholder="One-word clue" autocomplete="off" value=""><select class="field" id="cn">${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn">Give clue</button></form>
+   <p class="muted cn-sug">Stuck? Try <button class="lnk" data-sug="${sug.w}|${sug.n}">${sug.w} ${sug.n}</button>${st.roles.some(r=>r.bot&&!r.spy&&r.team===st.team)?' — bot guessers understand topic words like this best.':''}</p>`}
+  else if(me&&st.phase==='guess'&&U.pend!=null)ctl=doneBar(`Guess “${st.words[U.pend]}”?`);
+  else if(me&&st.phase==='guess')ctl=`<div class="row ca-row">${st.guessed>0?'<button class="btn sec" data-endturn="1">End turn</button>':''}<span class="muted">Guesses left: ${st.clue.n+1-st.guessed}</span></div>`;
+  const clue=st.clue?`<div class="cn-cl" style="--k:${CNCOL[st.team]}">Clue: <b>${esc(st.clue.w)}</b> · ${st.clue.n}</div>`:'';
+  el.innerHTML=`<div class="cn"><div class="cn-ts">${teams}</div>${clue}${ctl}<div class="cn-grid${needReveal?' hide':''}">${cards}</div>${st.log.length?`<details class="ca-help"><summary>Clue history</summary><ul>${st.log.map(l=>`<li style="color:${CNCOL[l.team]}">${CNTEAM[l.team]}: ${esc(l.w)} ${l.n}</li>`).join('')}</ul></details>`:''}</div>`;
+  const f=el.querySelector('#cnf');if(f)f.onsubmit=e=>{e.preventDefault();const w=$('cw').value.trim(),n=+$('cn').value;if(!w||/\s/.test(w)){$('cw').focus();return}if(st.words.includes(w.toUpperCase())){$('cw').value='';$('cw').placeholder='Can’t use a word on the board';return}ctx.act({t:'clue',w,n})};
+  el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
+   if(b.dataset.sug){const[w,n]=b.dataset.sug.split('|');$('cw').value=w;$('cn').value=n;return}
+   if(!me)return;
+   if(b.dataset.cf){const i=U.pend;U.pend=null;if(b.dataset.cf==='yes'&&i!=null)return ctx.act({t:'guess',i});return this.view(el,st,ctx)}
+   if(b.dataset.endturn)return ctx.act({t:'end'});
+   if(b.dataset.g!=null&&st.phase==='guess'){U.pend=+b.dataset.g;return this.view(el,st,ctx)}}}
+};
+const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10,codenames:Codenames};
 /* ================= rules + guide ================= */
 const RULES={
  chess:{goal:'Checkmate the other king: attack it so it has no safe square left.',sec:[
@@ -859,6 +954,13 @@ const RULES={
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
   ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.']]},
+ codenames:{goal:'Two teams race to find all their secret agents on the 5×5 board first.',sec:[
+  ['Teams and roles','Red and Blue each have a <b>spymaster</b>, who sees which words are their agents, and <b>guessers</b>, who don’t. Bots fill any empty roles.'],
+  ['Giving a clue','The spymaster gives <b>one word</b> and a <b>number</b>, e.g. “FRUIT 3” means three of our words relate to fruit. The clue can’t be a word on the board.'],
+  ['Guessing','Guessers tap a word, check, then ✓ Done. Your agent: keep going (up to the number + 1). A bystander or the other team’s agent: your turn ends. You may end the turn after at least one guess.'],
+  ['The assassin','One word is the assassin. Guess it and your team loses instantly.'],
+  ['Winning','The first team to reveal all their agents wins. The starting team has 9 agents, the other has 8.'],
+  ['Sharing one device','When it’s a spymaster’s turn, the app asks guessers to look away before showing the key.']]},
  'phase-10':{goal:'Be the first to complete all 10 phases. Lowest score breaks ties.',sec:[
   ['Your turn','1. <b>Draw</b> one card from the deck or the top of the discard pile. 2. If you can, <b>lay down</b> your phase. 3. After laying down, you may <b>add cards</b> to any laid-down group. 4. <b>Discard</b> one card and tap ✓ Done.'],
   ['The 10 phases','1: 2 sets of 3 · 2: set of 3 + run of 4 · 3: set of 4 + run of 4 · 4: run of 7 · 5: run of 8 · 6: run of 9 · 7: 2 sets of 4 · 8: 7 cards of one colour · 9: set of 5 + set of 2 · 10: set of 5 + set of 3'],
@@ -916,6 +1018,10 @@ Phase10.tip=function(st,ctx){const i=st.cur;if(!ctx.mine.has(i))return `Waiting 
  if(U.pend)return U.pend.t==='lay'?'Check your groups, then tap <b>✓ Done</b> to lay down your phase.':'Tap <b>✓ Done</b> to discard and end your turn.';
  if(!st.laid[i]){const can=!!p10Solve(st.hands[i],P10P[ph]);return can?`<b>You can complete Phase ${ph}!</b> Select the cards for each group and tap the Group buttons, then <b>Lay down phase</b>.`:`You need <b>${P10TXT[ph]}</b>. You can’t lay it down yet, so select one card you don’t need and tap <b>Discard selected</b>. Keep Wilds — they fit anywhere.`}
  return 'You’ve laid down your phase. Select a card and tap any glowing group to add it, then discard. Get rid of all your cards to end the hand.'};
+Codenames.tip=function(st,ctx){const a=this.actor(st),seat=a<st.n?a:-1;if(!ctx.mine.has(seat))return `Waiting for the ${CNTEAM[st.team]} ${st.phase==='clue'?'spymaster':'guessers'}.`;
+ if(st.phase==='clue')return `You’re the ${CNTEAM[st.team]} spymaster. Coloured words are yours. Find a topic that links several of them but <b>not</b> the black assassin or the other team’s words. Type one word and a number, e.g. “OCEAN 2”.`;
+ if(this.ui.pend!=null)return 'Check your guess, then tap <b>✓ Done</b>. If it’s not your agent, your turn ends.';
+ return `The clue is <b>${esc(st.clue.w)} ${st.clue.n}</b>. Tap the word you think links to it most strongly. You can make up to ${st.clue.n+1} guesses; stop early with End turn if you’re unsure.`};
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
 
@@ -949,8 +1055,8 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)re
 
 function startLocal(kind,cfg){
  const M=MODS[G.id];cfg.level=cfg.level||LEVEL||'Medium';newSession({kind,cfg,net:false,lvl:cfg.level,level:cfg.level});
- let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;
- const st=M.init(n,cfg.level);st.level=cfg.level;
+ let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;if(G.id==='codenames'&&kind==='bot')n=1;
+ const st=M.init(n,cfg.level,cfg);st.level=cfg.level;
  if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?M.seatLabel(i,n)+' bot':n>2?'Bot '+i:'Bot'):'You')}
  else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>M.seatLabel(i,n))}
  S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
@@ -1042,6 +1148,7 @@ const LVDESC={
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
+ codenames:['Bot spymasters give safe 1–2 word clues; bot guessers sometimes slip.','Clues for up to 3 words.','Clues for up to 4 words; sharp guessers.','Clues for up to 5 words; perfect guessers.'],
  'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
  _:['Gentle start for new players.','A fair challenge.','Smarter opponents.','For experts. No undo.']};
 let LEVEL=null;
@@ -1055,6 +1162,7 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');i
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
 function setupHTML(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
+ if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
