@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.35">
+<meta name="gs-version" content="2026-12-08.36">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -412,6 +412,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .az-pl.ok{animation:azGlow 1.1s ease-in-out infinite;cursor:pointer;border-radius:6px}
 @keyframes azGlow{0%,100%{box-shadow:0 0 0 2px #f4b393,0 0 10px #f4b39388}50%{box-shadow:0 0 0 4px #f4b393,0 0 18px #f4b393cc}}
 .az-fl.ok{box-shadow:0 0 0 2px #f4b39399;border-radius:8px;cursor:pointer}
+
+.dfly{position:fixed;z-index:40;pointer-events:none;will-change:transform}
+.p10fly{width:30px;height:44px;border-radius:5px;background:repeating-linear-gradient(45deg,#1f2d48 0 4px,#2c3c5c 4px 8px);border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.p10hand.dealing .pc10{opacity:0}
+.p10hand.deal .pc10{animation:p10in .45s both;animation-delay:calc(var(--d0,0ms) + var(--k,0) * 80ms)}
+@keyframes p10in{0%{opacity:0;transform:translateY(-60px) rotateY(180deg) scale(.7)}60%{opacity:1}100%{opacity:1;transform:none}}
+.p10dw{position:relative;display:inline-flex;flex-direction:column;align-items:center}.p10dw em{position:absolute;top:100%;margin-top:4px;white-space:nowrap;font:800 11px Nunito,sans-serif;font-style:normal;color:#1f2d48;background:#f4b393;padding:2px 8px;border-radius:999px;box-shadow:0 2px 6px #0004}
+.pc10.help{box-shadow:0 0 0 4px #f4b393,0 0 18px #f4b393;animation:azGlow 1.1s ease-in-out infinite}
+.pc10.sol{transform:translateY(-8px)}.pc10.fits{box-shadow:0 0 0 3px #f4b393;transform:translateY(-4px)}
+.p10ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(#2c3c5c,#1f2d48);color:#fbf3e4;box-shadow:0 8px 18px #0005;animation:azIn .25s ease-out}
+.p10ask b{display:block;font-family:var(--hd);font-size:19px}.p10ask span{font-size:13.5px;color:#f4c9b0}.p10ab{display:flex;gap:8px}.p10ask .btn.sec{background:#ffffff22;box-shadow:none}.p10ask .btn{min-height:42px}
+.p10lay2{display:block}.p10card{display:none}
+@media (min-width:1000px){
+ .boardwrap:has(.p10lay2){width:min(100%,1060px)}
+ .p10lay2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+ .p10card{display:block;position:sticky;top:12px;padding:14px 14px 10px;border-radius:16px;background:#fffdf8;border:2px solid #2f7a46;box-shadow:0 6px 16px #2a1f1422}
+}
+.p10card h4{margin:0 0 8px;font-family:var(--hd);font-size:20px;color:#2f7a46}.p10card ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.p10card li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;font-size:13.5px;color:#3a2e22}
+.p10card .pn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:#efe4d0;color:#5a4a36}
+.p10card li.now{background:#2f7a46;color:#fff;font-weight:800}.p10card li.now .pn{background:#fff;color:#2f7a46}
+.p10card li.done{color:#9a8a76;text-decoration:line-through}.p10card li.done .pn{background:#cfe5d2;color:#2f7a46;text-decoration:none}
+.p10card .pd{display:flex;gap:3px}.p10card .pd i{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #0003}.p10card p{font-size:12px;margin:8px 0 0}
+.p10need{padding:10px 12px;border-radius:12px;background:#2f7a46;color:#fff;box-shadow:0 4px 10px #0003}.p10need b{color:#fff}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1013,6 +1037,15 @@ function p10EndHand(st){const w=st.cur;st.hands.forEach((h,i)=>{st.score[i]+=h.r
  st.laid.forEach((l,i)=>{if(l)st.phase[i]++});
  if(fin.length){let b=fin[0];fin.forEach(i=>{if(st.score[i]<st.score[b])b=i});st.over={w:b};st.msg=`${st.names[w]} went out. ${st.names[b]} completed Phase 10!`;return}
  st.msg=`${st.names[w]} went out! Hand ${st.hand} over.`;p10Deal(st)}
+/* ---- dealing animation shared by card/tile games ---- */
+let DEAL_UNTIL=0;const RMOTION=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function dealFly(from,targets,o={}){const count=o.count||1,stagger=o.stagger||60,dur=o.dur||430;if(!from||!targets.length||RMOTION())return 0;
+ const fr=from.getBoundingClientRect(),fx=fr.left+fr.width/2,fy=fr.top+fr.height/2;let k=0;
+ for(let r=0;r<count;r++)targets.forEach((t,ti)=>{const tr=(typeof t==='function'?t(r):t).getBoundingClientRect(),d=document.createElement('div');d.className='dfly '+(o.cls||'');d.innerHTML=typeof o.html==='function'?o.html(r,ti):(o.html||'');
+  d.style.left=fx+'px';d.style.top=fy+'px';document.body.appendChild(d);const dx=tr.left+tr.width/2-fx,dy=tr.top+tr.height/2-fy,rot=(Math.random()-.5)*24;
+  const an=d.animate([{transform:'translate(-50%,-50%) scale(.9)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.08},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(${o.endScale||.8})`,opacity:1,offset:.88},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot}deg) scale(${o.endScale||.8})`,opacity:0}],{duration:dur,delay:k*stagger,easing:'cubic-bezier(.25,.7,.35,1)',fill:'both'});
+  an.onfinish=()=>d.remove();k++});
+ const total=(k-1)*stagger+dur;DEAL_UNTIL=Math.max(DEAL_UNTIL,Date.now()+total+150);return total}
 const Phase10={
  min:2,max:6,undo:false,botDelay:900,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c8582b','#2f6f9f','#4f8a3a','#c98a1e','#7a5aa8','#b8434f'][i],
@@ -1049,7 +1082,7 @@ const Phase10={
   const c=best?best.c:h[0];return{t:'disc',id:c.id,target:c.s?lead():undefined}},
  status(st,ctx){if(st.over){const w=st.over.w;return ctx.solo?(ctx.mine.has(w)?'You win!':`${st.names[w]} wins.`):`${st.names[w]} wins!`}
   const me=ctx.mine.has(st.cur),nm=st.names[st.cur];return `${st.msg?st.msg+' ':''}${me?(ctx.solo?'Your turn':nm+'’s turn'):nm+'’s turn'}${me?(st.step==='draw'?': draw a card.':': play, then discard.'):''}`},
- ui:{sel:[],groups:[],pend:null,shown:null,key:''},
+ ui:{sel:[],groups:[],pend:null,shown:null,key:'',dealt:null,noLay:null},
  card(c,cls='',attr=''){if(c.w)return `<button class="pc10 wild ${cls}" ${attr}><span class="cn">W</span><span class="big">WILD</span><span class="cn b">W</span></button>`;
   if(c.s)return `<button class="pc10 skip ${cls}" ${attr}><span class="cn">S</span><span class="big">⦸</span><span class="cn b">S</span></button>`;
   return `<button class="pc10 ${cls}" style="--c:${P10C[c.c]}" ${attr}><span class="cn">${c.n}</span><span class="big">${c.n}</span><span class="cn b">${c.n}</span></button>`},
@@ -1061,22 +1094,31 @@ const Phase10={
   const inGroup=id=>U.groups.findIndex(g=>g.includes(id));
   const opp=st.hands.map((h,p)=>`<div class="p10o${p===i&&!st.over?' cur':''}" style="--k:${this.colorOf(p)}"><b>${esc(st.names[p])}</b><span>Phase ${Math.min(10,st.phase[p])} · ${h.length} cards · ${st.score[p]} pts${st.skip[p]?' · skipped next':''}</span></div>`).join('');
   const laid=st.laid.map((l,p)=>l?`<div class="p10lay"><small>${esc(st.names[p])} · Phase ${st.phase[p]}</small><div class="p10gs">${l.map((g,gi)=>`<div class="p10g${me&&st.laid[i]&&U.sel.length===1&&p10Fits(g,H.find(c=>c.id===U.sel[0])||{s:1})?' ok':''}" data-hit="${p}-${gi}">${g.cards.map(c=>this.card(c,'sm','disabled')).join('')}</div>`).join('')}</div></div>`:'').join('');
-  const top=st.disc[st.disc.length-1];
+  const top=st.disc[st.disc.length-1],ph=Math.min(10,st.phase[viewer??0]);
+  let helps=false;if(me&&viewer===i&&st.step==='draw'&&top&&!top.s){if(st.laid[i])helps=st.laid.some(l=>l&&l.some(g=>p10Fits(g,top)));else helps=top.w||(!p10Solve(H,req)&&!!p10Solve(H.concat([top]),req))||p10Progress(H.concat([top]),ph)>p10Progress(H,ph)}
+  const sol=me&&viewer===i&&st.step==='play'&&!st.laid[i]&&!U.pend?p10Solve(H,req):null,ask=sol&&U.noLay!==key;
+  const solIds=ask?sol.map(g=>g):null,fitIds=new Set(me&&st.laid[i]&&st.step==='play'?H.filter(c=>st.laid.some(l=>l&&l.some(g=>p10Fits(g,c)))).map(c=>c.id):[]);
   const pile=`<div class="p10pile"><button class="pc10 back${me&&st.step==='draw'?' glow':''}" data-draw="deck" ${me&&st.step==='draw'?'':'disabled'}><span class="big">10</span></button><small>${st.deck.length}</small>
-   ${top?this.card(top,(me&&st.step==='draw'&&!top.s?'glow ':'')+(U.pend&&U.pend.t==='disc'?'dim':''),`data-draw="disc" ${me&&st.step==='draw'&&!top.s?'':'disabled'}`):'<span class="pc10 empty"></span>'}${U.pend&&U.pend.t==='disc'?this.card(H.find(c=>c.id===U.pend.id),'onpile','disabled'):''}</div>`;
+   ${top?`<span class="p10dw${helps?' helps':''}">${this.card(top,(me&&st.step==='draw'&&!top.s?'glow ':'')+(helps?'help ':'')+(U.pend&&U.pend.t==='disc'?'dim':''),`data-draw="disc" ${me&&st.step==='draw'&&!top.s?'':'disabled'}`)}${helps?'<em>Helps your phase!</em>':''}</span>`:'<span class="pc10 empty"></span>'}${U.pend&&U.pend.t==='disc'?this.card(H.find(c=>c.id===U.pend.id),'onpile','disabled'):''}</div>`;
   let ctl='';
   if(me&&!needReveal&&st.step==='play'){
-   if(U.pend)ctl=doneBar(U.pend.t==='disc'?(H.length===1?'Discard your last card and go out?':'Discard this card and end your turn?'):'Lay down your phase?');
+   if(ask&&!U.pend)ctl=`<div class="p10ask"><div><b>You have Phase ${ph}!</b><span>${P10TXT[ph]} — the highlighted cards make it. Lay it down now?</span></div><div class="p10ab"><button class="btn sec" data-nolay="1">✕ Not now</button><button class="btn" data-alay="1">✓ Lay it down</button></div></div>`;
+   else if(U.pend)ctl=doneBar(U.pend.t==='disc'?(H.length===1?'Discard your last card and go out?':'Discard this card and end your turn?'):'Lay down your phase?');
    else{const sel=U.sel.length;ctl=`<div class="row ca-row">${!st.laid[i]?req.map((r,k)=>`<button class="btn sec" data-grp="${k}" ${sel?'':'disabled'}>${U.groups[k]&&U.groups[k].length?'↺ ':''}Group ${k+1}: ${r[0]} of ${r[1]}${U.groups[k]?` (${U.groups[k].length})`:''}</button>`).join('')+(U.groups.filter(g=>g&&g.length).length===req.length?'<button class="btn" data-lay="1">Lay down phase</button>':''):''}
     <button class="btn" data-dc="1" ${sel===1?'':'disabled'}>Discard selected</button>${sel?'<button class="btn sec" data-clr="1">Clear</button>':''}</div>`}}
   const hand=viewer==null?'':needReveal?`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[i])}</b>.</p><button class="btn" data-rev="1">I’m ${esc(st.names[i])} — show my cards</button></div>`
-   :`<div class="p10me"><div class="p10need">Phase ${Math.min(10,st.phase[viewer])}: <b>${P10TXT[Math.min(10,st.phase[viewer])]}</b>${st.laid[viewer]?' ✓ laid down':''}</div><div class="p10hand">${[...H].sort((a,b)=>(a.w?99:a.s?100:a.n)-(b.w?99:b.s?100:b.n)||(a.c||0)-(b.c||0)).filter(c=>!(U.pend&&U.pend.t==='disc'&&U.pend.id===c.id)).map(c=>{const g=inGroup(c.id);return this.card(c,(U.sel.includes(c.id)?'sel ':'')+(g>=0?'g'+g:''),`data-card="${c.id}" ${me&&st.step==='play'?'':'disabled'}`)}).join('')}</div></div>`;
+   :`<div class="p10me"><div class="p10need">Phase ${Math.min(10,st.phase[viewer])}: <b>${P10TXT[Math.min(10,st.phase[viewer])]}</b>${st.laid[viewer]?' ✓ laid down':''}</div><div class="p10hand">${[...H].sort((a,b)=>(a.w?99:a.s?100:a.n)-(b.w?99:b.s?100:b.n)||(a.c||0)-(b.c||0)).filter(c=>!(U.pend&&U.pend.t==='disc'&&U.pend.id===c.id)).map(c=>{const g=inGroup(c.id);const sg=solIds?solIds.findIndex(x=>x.includes(c.id)):-1;return this.card(c,(U.sel.includes(c.id)?'sel ':'')+(g>=0?'g'+g:sg>=0?'g'+sg+' sol':'')+(fitIds.has(c.id)?' fits':''),`data-card="${c.id}" ${me&&st.step==='play'?'':'disabled'}`)}).join('')}</div></div>`;
   const skipPick=U.pend&&U.pend.t==='disc'&&H.find(c=>c.id===U.pend.id)?.s&&st.n>2?`<div class="opts" style="justify-content:center">${st.names.map((n,p)=>p===i?'':`<button class="opt" data-tgt="${p}" aria-pressed="${U.pend.target===p}">Skip ${esc(n)}</button>`).join('')}</div>`:'';
-  el.innerHTML=`<div class="p10"><div class="p10opp">${opp}</div><div class="p10table">${pile}${laid||'<p class="muted" style="text-align:center;margin:6px 0">Laid-down phases appear here.</p>'}</div>${skipPick}${ctl}${hand}</div>`;
-  el.firstChild.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  const pcard=`<aside class="p10card"><h4>Phase card</h4><ol>${P10TXT.slice(1).map((t,k)=>{const n=k+1,mine=viewer!=null?st.phase[viewer]:-1;return `<li class="${n===mine?'now':''}${n<mine?' done':''}"><span class="pn">${n<mine?'✓':n}</span><span class="pt">${t}</span><span class="pd">${st.phase.map((q,p)=>q===n?`<i style="background:${this.colorOf(p)}" title="${esc(st.names[p])}"></i>`:'').join('')}</span></li>`}).join('')}</ol><p class="muted">Dots show which phase each player is on.</p></aside>`;
+  el.innerHTML=`<div class="p10lay2"><div class="p10"><div class="p10opp">${opp}</div><div class="p10table">${pile}${laid||'<p class="muted" style="text-align:center;margin:6px 0">Laid-down phases appear here.</p>'}</div>${skipPick}${ctl}${hand}</div>${pcard}</div>`;
+  if(U.dealt!==st.hand){U.dealt=st.hand;if(st.step==='draw'&&st.hands.every(h=>h.length===10)&&st.disc.length<=1){const deck=el.querySelector('[data-draw=deck]'),opps=[...el.querySelectorAll('.p10o')],hd=el.querySelector('.p10hand');
+    if(hd)hd.classList.add('dealing');const tot=dealFly(deck,opps,{count:10,stagger:Math.max(28,170/opps.length),dur:420,cls:'p10fly'});if(hd){hd.style.setProperty('--d0',tot+'ms');[...hd.children].forEach((c,k)=>c.style.setProperty('--k',k));requestAnimationFrame(()=>hd.classList.add('deal'))}}}
+  el.querySelector('.p10').onclick=e=>{const t=e.target.closest('button');if(!t)return;
    if(t.dataset.rev){U.shown=st.hand+'-'+i+'-'+st.disc.length;return this.view(el,st,ctx)}
    if(!me)return;
    if(t.dataset.cf){const p=U.pend;U.pend=null;if(t.dataset.cf==='yes'&&p){if(p.t==='disc'&&H.find(c=>c.id===p.id)?.s&&st.n>2&&p.target==null){U.pend=p;return this.view(el,st,ctx)}U.sel=[];U.groups=[];return ctx.act(p)}return this.view(el,st,ctx)}
+   if(t.dataset.nolay){U.noLay=key;return this.view(el,st,ctx)}
+   if(t.dataset.alay&&sol){U.sel=[];U.groups=[];return ctx.act({t:'lay',groups:sol})}
    if(t.dataset.tgt!=null){U.pend.target=+t.dataset.tgt;return this.view(el,st,ctx)}
    if(t.dataset.draw)return ctx.act({t:'draw',from:t.dataset.draw});
    if(t.dataset.card){const id=+t.dataset.card;U.pend=null;U.sel=U.sel.includes(id)?U.sel.filter(x=>x!==id):U.sel.concat(id);return this.view(el,st,ctx)}
@@ -1674,7 +1716,7 @@ function hostApply(a,seat){if(!S||!S.st||!a)return;const any=S.M.anyTurn&&S.M.an
 function publish(){if(S.ch&&S.host)S.ch.send({type:'broadcast',event:'state',payload:{st:S.st,seatOf:S.seatOf,bots:[...S.bots]}})}
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
 function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}S.st=n;publish();draw();loop()}
-function loop(){clearTimers();if(!S.host||!S.st||S.st.over)return;const t=S.M.turn(S.st),au=S.M.auto(S.st);
+function loop(){clearTimers();if(!S.host||!S.st||S.st.over)return;if(Date.now()<DEAL_UNTIL){later(loop,DEAL_UNTIL-Date.now()+60);return}const t=S.M.turn(S.st),au=S.M.auto(S.st);
  if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},45000);
  if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
