@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.7">
+<meta name="gs-version" content="2026-12-08.8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -277,6 +277,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .lv b{font-family:var(--hd);font-size:22px;color:var(--c)}.lv span{color:var(--soft);font-size:14px;line-height:1.35}.lv .bars{display:flex;gap:3px;margin-bottom:4px}.lv .bars i{width:16px;height:6px;border-radius:3px;background:#ffffff1a}.lv .bars i.f{background:var(--c);box-shadow:0 0 6px var(--c)}
 .lvlbar{display:flex;align-items:center;gap:10px;padding:16px 0 0;flex-wrap:wrap}.lvlbar .chip2{padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:700;font-size:14px}
 .lvchip{margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:700;font-size:13px}
+.p10opp{display:flex;flex-wrap:wrap;gap:6px}.p10o{flex:1 1 140px;padding:8px 10px;border-radius:10px;background:var(--p1);border:1px solid var(--line);font-size:13px}.p10o b{display:block;color:var(--k);font-family:var(--hd);font-size:15px}.p10o span{color:var(--soft)}.p10o.cur{border-color:var(--k);box-shadow:0 0 12px color-mix(in srgb,var(--k) 30%,transparent)}
+.p10table{margin:10px 0;padding:14px;border-radius:16px;background:radial-gradient(120% 100% at 50% 0%,#1f3a5c,#0e1a2b);border:1px solid #1d3352}
+.p10pile{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}.p10pile small{color:#9fb6d6;margin-left:-6px}
+.pc10{--c:#333;position:relative;width:58px;height:84px;flex:none;border-radius:8px;border:0;padding:0;background:#fff;box-shadow:0 2px 0 #c9ccd6,0 4px 10px #0007;display:grid;place-items:center;color:var(--c);font-family:var(--hd);cursor:pointer;transition:transform .12s}
+.pc10::before{content:"";position:absolute;inset:5px;border-radius:5px;border:2px solid var(--c);opacity:.9}
+.pc10 .big{font-size:30px;font-weight:700;line-height:1}.pc10 .cn{position:absolute;top:6px;left:8px;font-size:12px;font-weight:700}.pc10 .cn.b{top:auto;left:auto;bottom:6px;right:8px;transform:rotate(180deg)}
+.pc10.wild{--c:#14141c;background:conic-gradient(from 45deg,#e5383b 0 25%,#2f6fe0 0 50%,#25a35a 0 75%,#f2b705 0);color:#fff}.pc10.wild::before{background:#14141c;border-color:#fff}.pc10.wild .big{font-size:13px;letter-spacing:.06em;position:relative}
+.pc10.skip{--c:#2f6fe0;background:#e9f0ff}.pc10.back{background:repeating-linear-gradient(45deg,#14213d 0 6px,#1b2b4f 6px 12px);color:#ffb648;--c:#ffb648}.pc10.empty{background:#ffffff10;box-shadow:none;border:2px dashed #ffffff30}
+.pc10.sm{width:34px;height:50px;border-radius:5px}.pc10.sm .big{font-size:17px}.pc10.sm .cn{display:none}.pc10.sm::before{inset:3px;border-width:1.5px}.pc10.sm.wild .big{font-size:8px}
+.pc10.glow{box-shadow:0 0 0 3px var(--a),0 0 16px var(--a)}.pc10.dim{opacity:.4}.pc10.onpile{margin-left:-46px;transform:rotate(8deg)}
+.pc10:disabled{cursor:default}
+.p10lay{margin-top:8px}.p10lay small{color:#9fb6d6}.p10gs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.p10g{display:flex;gap:2px;padding:4px;border-radius:8px;background:#ffffff0d}.p10g.ok{cursor:pointer;box-shadow:0 0 0 2px var(--a),0 0 12px var(--a)}
+.p10me{margin-top:10px}.p10need{text-align:center;color:var(--soft);font-size:14px;margin-bottom:8px}.p10need b{color:var(--ink)}
+.p10hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 0 24px}.p10hand .pc10.sel{transform:translateY(-12px);box-shadow:0 0 0 3px var(--a),0 10px 18px #000a}
+.p10hand .pc10.g0{outline:3px solid #7dff5a;outline-offset:2px}.p10hand .pc10.g1{outline:3px solid #a28bff;outline-offset:2px}
+.p10rev{text-align:center;padding:24px;border-radius:14px;background:var(--p1);border:1px solid var(--line);margin-top:10px}
+@media(max-width:420px){.pc10{width:48px;height:70px}.pc10 .big{font-size:24px}}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
 </style>
@@ -300,7 +317,7 @@ const GAMES=[
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#a28bff',ready:true},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#7dff5a',ready:true,ic:'cascadia'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players',a:'#ffb648',ready:false,ic:'wonders'},
- {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:false,ic:'phase'},
+ {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#ff6b3d',ready:true,ic:'phase'},
  {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'4+ players, in teams',a:'#3db2ff',ready:false,ic:'codes'}
 ];
 const $=id=>document.getElementById(id);
@@ -712,7 +729,114 @@ const Cascadia={
    if(c==='back'){U.pt=null;if(U.stage==='token')U.stage='place';else{U.stage='pick';U.sel=null;U.pos=null}return this.view(el,st,ctx)}
    if(c==='skip'){U.pt='none';return this.view(el,st,ctx)}}}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia};
+/* ================= phase 10 game module ================= */
+const P10C=['#e5383b','#2f6fe0','#25a35a','#f2b705'],P10CN=['red','blue','green','yellow'];
+const P10P=[null,[['set',3],['set',3]],[['set',3],['run',4]],[['set',4],['run',4]],[['run',7]],[['run',8]],[['run',9]],[['set',4],['set',4]],[['color',7]],[['set',5],['set',2]],[['set',5],['set',3]]];
+const P10TXT=[null,'2 sets of 3','1 set of 3 + 1 run of 4','1 set of 4 + 1 run of 4','1 run of 7','1 run of 8','1 run of 9','2 sets of 4','7 cards of one colour','1 set of 5 + 1 set of 2','1 set of 5 + 1 set of 3'];
+const p10Deck=()=>{const d=[];let id=0;for(let c=0;c<4;c++)for(let n=1;n<=12;n++)for(let k=0;k<2;k++)d.push({id:id++,n,c});for(let i=0;i<8;i++)d.push({id:id++,w:1});for(let i=0;i<4;i++)d.push({id:id++,s:1});return shuf(d)};
+const p10Pts=c=>c.s?15:c.w?25:c.n>=10?10:5;
+function p10Run(cards,k){const nat=cards.filter(c=>!c.w),ns=nat.map(c=>c.n);if(cards.length!==k||cards.some(c=>c.s)||!nat.length||new Set(ns).size!==ns.length)return null;
+ const mn=Math.min(...ns),mx=Math.max(...ns);if(mx-mn+1>k)return null;const lo=Math.max(1,mx-k+1),hi=Math.min(mn,13-k);return lo<=hi?lo:null}
+function p10Valid(type,k,cards){if(cards.length!==k||cards.some(c=>c.s))return false;const nat=cards.filter(c=>!c.w);if(!nat.length)return false;
+ if(type==='set')return nat.every(c=>c.n===nat[0].n);if(type==='color')return nat.every(c=>c.c===nat[0].c);return p10Run(cards,k)!=null}
+function p10Group(type,cards){const g={type,cards};if(type==='run')g.s=p10Run(cards,cards.length);if(type==='set')g.v=cards.find(c=>!c.w).n;if(type==='color')g.v=cards.find(c=>!c.w).c;return g}
+function p10Fits(g,c){if(c.s)return false;if(c.w)return g.type!=='run'||g.s>1||g.s+g.cards.length-1<12;
+ if(g.type==='set')return c.n===g.v;if(g.type==='color')return c.c===g.v;return c.n===g.s-1||c.n===g.s+g.cards.length}
+function p10Solve(hand,req){ // find cards for each requirement; returns array of id-lists or null
+ const H=hand.filter(c=>!c.s);
+ const rec=(i,avail)=>{if(i===req.length)return[];const[type,k]=req[i],wilds=avail.filter(c=>c.w),nat=avail.filter(c=>!c.w),cands=[];
+  if(type==='set'){const by={};nat.forEach(c=>(by[c.n]=by[c.n]||[]).push(c));Object.values(by).sort((a,b)=>b.length-a.length).forEach(g=>{const use=g.slice(0,k);const need=k-use.length;if(use.length&&need<=wilds.length)cands.push(use.concat(wilds.slice(0,need)))})}
+  else if(type==='color'){for(let c=0;c<4;c++){const g=nat.filter(x=>x.c===c).slice(0,k),need=k-g.length;if(g.length&&need<=wilds.length)cands.push(g.concat(wilds.slice(0,need)))}}
+  else{for(let s=1;s+k-1<=12;s++){const use=[];for(let n=s;n<s+k;n++){const c=nat.find(x=>x.n===n&&!use.includes(x));if(c)use.push(c)}const need=k-use.length;if(use.length&&need<=wilds.length)cands.push(use.concat(wilds.slice(0,need)))}}
+  for(const g of cands.slice(0,6)){const rest=avail.filter(c=>!g.includes(c));const r=rec(i+1,rest);if(r)return[g.map(c=>c.id)].concat(r)}return null};
+ return rec(0,H)}
+function p10Progress(hand,ph){const req=P10P[ph];let best=0;const H=hand.filter(c=>!c.s),w=H.filter(c=>c.w).length,nat=H.filter(c=>!c.w);
+ req.forEach(([type,k])=>{let b=0;if(type==='set'){const by={};nat.forEach(c=>by[c.n]=(by[c.n]||0)+1);b=Math.max(0,...Object.values(by))}
+  else if(type==='color'){const by={};nat.forEach(c=>by[c.c]=(by[c.c]||0)+1);b=Math.max(0,...Object.values(by))}
+  else{for(let s=1;s+k-1<=12;s++){let x=0;for(let n=s;n<s+k;n++)if(nat.some(c=>c.n===n))x++;b=Math.max(b,x)}}best+=Math.min(k,b)});
+ return best+w*1.5+(p10Solve(hand,req)?20:0)}
+function p10Deal(st){st.deck=p10Deck();st.disc=[];st.hands=st.hands.map(()=>st.deck.splice(0,10));st.disc.push(st.deck.pop());st.laid=st.hands.map(()=>null);st.skip=st.hands.map(()=>false);st.step='draw';st.hand++;
+ st.cur=(st.dealer+1)%st.n;st.dealer=st.cur;if(st.disc[0].s){st.skip[st.cur]=true;st.msg='The first discard is a Skip, so the first player is skipped.';p10Next(st,true)}}
+function p10Next(st,fromDeal){let g=0;do{st.cur=(st.cur+(fromDeal&&g===0?0:1))%st.n;fromDeal=false;if(st.skip[st.cur]){st.skip[st.cur]=false;st.msg=(st.msg?st.msg+' ':'')+`${st.names?st.names[st.cur]:''} is skipped.`;continue}break}while(g++<10);st.step='draw'}
+function p10EndHand(st){const w=st.cur;st.hands.forEach((h,i)=>{st.score[i]+=h.reduce((t,c)=>t+p10Pts(c),0)});
+ const fin=st.laid.map((l,i)=>l&&st.phase[i]===10?i:-1).filter(i=>i>=0);
+ st.laid.forEach((l,i)=>{if(l)st.phase[i]++});
+ if(fin.length){let b=fin[0];fin.forEach(i=>{if(st.score[i]<st.score[b])b=i});st.over={w:b};st.msg=`${st.names[w]} went out. ${st.names[b]} completed Phase 10!`;return}
+ st.msg=`${st.names[w]} went out! Hand ${st.hand} over.`;p10Deal(st)}
+const Phase10={
+ min:2,max:6,undo:false,botDelay:900,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>['#ff6b3d','#22e1ff','#7dff5a','#ffb648','#a28bff','#ff3d9a'][i],
+ hidden:true,
+ init(n){const st={n,deck:[],disc:[],hands:Array.from({length:n},()=>[]),phase:Array(n).fill(1),score:Array(n).fill(0),laid:[],skip:[],cur:0,dealer:n-1,hand:0,step:'draw',over:null,msg:''};p10Deal(st);return st},
+ turn:st=>st.cur,
+ apply(st0,a){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),i=st.cur,h=st.hands[i],nm=st.names[i];const take=id=>{const k=h.findIndex(c=>c.id===id);return k<0?null:h.splice(k,1)[0]};
+  if(a.t==='draw'){if(st.step!=='draw')return null;if(a.from==='disc'){const top=st.disc[st.disc.length-1];if(!top||top.s)return null;st.tookId=top.id;h.push(st.disc.pop());st.dtake=(st.dtake||0)+1;st.msg=`${nm} took from the discard pile.`}
+   else{st.dtake=0;if(!st.deck.length){const top=st.disc.pop();st.deck=shuf(st.disc);st.disc=[top]}h.push(st.deck.pop());st.msg=`${nm} drew a card.`}st.step='play';return st}
+  if(st.step!=='play')return null;
+  if(a.t==='lay'){if(st.laid[i])return null;const req=P10P[st.phase[i]];if(!a.groups||a.groups.length!==req.length)return null;const used=new Set(a.groups.flat());if(used.size!==a.groups.flat().length)return null;
+   const gs=[];for(let k=0;k<req.length;k++){const cards=a.groups[k].map(id=>h.find(c=>c.id===id));if(cards.some(c=>!c)||!p10Valid(req[k][0],req[k][1],cards))return null;gs.push(p10Group(req[k][0],cards))}
+   a.groups.flat().forEach(take);st.laid[i]=gs;st.msg=`${nm} completed Phase ${st.phase[i]}!`;return st}
+  if(a.t==='hit'){if(!st.laid[i]||h.length<2)return null;const g=st.laid[a.p]&&st.laid[a.p][a.g],c=h.find(x=>x.id===a.id);if(!g||!c||!p10Fits(g,c))return null;take(a.id);
+   if(g.type==='run'){if(c.w){if(g.s+g.cards.length-1<12)g.cards.push(c);else{g.s--;g.cards.unshift(c)}}else if(c.n===g.s-1){g.s--;g.cards.unshift(c)}else g.cards.push(c)}else g.cards.push(c);st.msg=`${nm} added a card to ${st.names[a.p]}’s group.`;return st}
+  if(a.t==='disc'){const c=h.find(x=>x.id===a.id);if(!c)return null;if(c.s){const t=a.target;if(st.n>2&&(t==null||t===i||t<0||t>=st.n))return null;st.skip[st.n===2?(i+1)%2:t]=true}
+   take(a.id);st.disc.push(c);st.msg=c.s?`${nm} played a Skip on ${st.names[st.n===2?(i+1)%2:a.target]}.`:`${nm} discarded.`;
+   if(!h.length){p10EndHand(st);return st}p10Next(st);return st}
+  return null},
+ auto:()=>null,
+ bot(st,lvl){const i=st.cur,h=st.hands[i],ph=st.phase[i];
+  if(st.step==='draw'){const top=st.disc[st.disc.length-1];if(lvl!=='Easy'&&top&&!top.s&&(st.dtake||0)<3){
+    if(st.laid[i]){if(h.length>=1&&st.laid.some(l=>l&&l.some(g=>p10Fits(g,top))))return{t:'draw',from:'disc'}}
+    else{const with_=p10Progress(h.concat([top]),ph),without=p10Progress(h,ph);if(with_>=without+1||top.w)return{t:'draw',from:'disc'}}}return{t:'draw',from:'deck'}}
+  if(!st.laid[i]){const sol=p10Solve(h,P10P[ph]);if(sol)return{t:'lay',groups:sol}}
+  if(st.laid[i]&&h.length>1){for(const c of h)for(let p=0;p<st.n;p++)if(st.laid[p])for(let g=0;g<st.laid[p].length;g++)if(p10Fits(st.laid[p][g],c))return{t:'hit',id:c.id,p,g}}
+  const sk=h.find(c=>c.s);const lead=()=>{let b=-1;for(let p=0;p<st.n;p++)if(p!==i&&(b<0||st.phase[p]>st.phase[b]||(st.phase[p]===st.phase[b]&&st.hands[p].length<st.hands[b].length)))b=p;return b};
+  if(sk&&lvl!=='Easy')return{t:'disc',id:sk.id,target:lead()};
+  if(lvl==='Easy'){const pool=h.filter(c=>!c.w);const c=(pool.length?pool:h)[Math.floor(Math.random()*(pool.length?pool:h).length)];return{t:'disc',id:c.id,target:c.s?lead():undefined}}
+  let best=null;for(const c of h){if(c.w&&h.length>1)continue;if(st.dtake&&c.id===st.tookId&&h.length>1)continue;const rest=h.filter(x=>x!==c);let v=(st.laid[i]?0:p10Progress(rest,ph)*10)+p10Pts(c)*.3;
+   if(st.laid[i])v+=p10Pts(c);
+   if(lvl==='Pro')st.laid.forEach((l,p)=>{if(l&&p!==i&&l.some(g=>p10Fits(g,c)))v-=6});
+   if(lvl==='Medium')v+=Math.random()*8;if(!best||v>best.v)best={v,c}}
+  const c=best?best.c:h[0];return{t:'disc',id:c.id,target:c.s?lead():undefined}},
+ status(st,ctx){if(st.over){const w=st.over.w;return ctx.solo?(ctx.mine.has(w)?'You win!':`${st.names[w]} wins.`):`${st.names[w]} wins!`}
+  const me=ctx.mine.has(st.cur),nm=st.names[st.cur];return `${st.msg?st.msg+' ':''}${me?(ctx.solo?'Your turn':nm+'’s turn'):nm+'’s turn'}${me?(st.step==='draw'?': draw a card.':': play, then discard.'):''}`},
+ ui:{sel:[],groups:[],pend:null,shown:null,key:''},
+ card(c,cls='',attr=''){if(c.w)return `<button class="pc10 wild ${cls}" ${attr}><span class="cn">W</span><span class="big">WILD</span><span class="cn b">W</span></button>`;
+  if(c.s)return `<button class="pc10 skip ${cls}" ${attr}><span class="cn">S</span><span class="big">⦸</span><span class="cn b">S</span></button>`;
+  return `<button class="pc10 ${cls}" style="--c:${P10C[c.c]}" ${attr}><span class="cn">${c.n}</span><span class="big">${c.n}</span><span class="cn b">${c.n}</span></button>`},
+ view(el,st,ctx){const U=this.ui,i=st.cur,me=ctx.mine.has(i)&&!st.over,key=st.hand+'-'+i+'-'+st.step;
+  if(U.key!==key){U.key=key;U.sel=[];U.groups=[];U.pend=null}
+  const viewer=ctx.solo?[...ctx.mine][0]:(ctx.mine.has(i)?i:null);
+  const needReveal=ctx.mine.size>1&&!st.over&&U.shown!==st.hand+'-'+i+'-'+st.disc.length;
+  const H=viewer!=null?st.hands[viewer]:[],req=P10P[st.phase[viewer??0]];
+  const inGroup=id=>U.groups.findIndex(g=>g.includes(id));
+  const opp=st.hands.map((h,p)=>`<div class="p10o${p===i&&!st.over?' cur':''}" style="--k:${this.colorOf(p)}"><b>${esc(st.names[p])}</b><span>Phase ${Math.min(10,st.phase[p])} · ${h.length} cards · ${st.score[p]} pts${st.skip[p]?' · skipped next':''}</span></div>`).join('');
+  const laid=st.laid.map((l,p)=>l?`<div class="p10lay"><small>${esc(st.names[p])} · Phase ${st.phase[p]}</small><div class="p10gs">${l.map((g,gi)=>`<div class="p10g${me&&st.laid[i]&&U.sel.length===1&&p10Fits(g,H.find(c=>c.id===U.sel[0])||{s:1})?' ok':''}" data-hit="${p}-${gi}">${g.cards.map(c=>this.card(c,'sm','disabled')).join('')}</div>`).join('')}</div></div>`:'').join('');
+  const top=st.disc[st.disc.length-1];
+  const pile=`<div class="p10pile"><button class="pc10 back${me&&st.step==='draw'?' glow':''}" data-draw="deck" ${me&&st.step==='draw'?'':'disabled'}><span class="big">10</span></button><small>${st.deck.length}</small>
+   ${top?this.card(top,(me&&st.step==='draw'&&!top.s?'glow ':'')+(U.pend&&U.pend.t==='disc'?'dim':''),`data-draw="disc" ${me&&st.step==='draw'&&!top.s?'':'disabled'}`):'<span class="pc10 empty"></span>'}${U.pend&&U.pend.t==='disc'?this.card(H.find(c=>c.id===U.pend.id),'onpile','disabled'):''}</div>`;
+  let ctl='';
+  if(me&&!needReveal&&st.step==='play'){
+   if(U.pend)ctl=doneBar(U.pend.t==='disc'?(H.length===1?'Discard your last card and go out?':'Discard this card and end your turn?'):'Lay down your phase?');
+   else{const sel=U.sel.length;ctl=`<div class="row ca-row">${!st.laid[i]?req.map((r,k)=>`<button class="btn sec" data-grp="${k}" ${sel?'':'disabled'}>${U.groups[k]&&U.groups[k].length?'↺ ':''}Group ${k+1}: ${r[0]} of ${r[1]}${U.groups[k]?` (${U.groups[k].length})`:''}</button>`).join('')+(U.groups.filter(g=>g&&g.length).length===req.length?'<button class="btn" data-lay="1">Lay down phase</button>':''):''}
+    <button class="btn" data-dc="1" ${sel===1?'':'disabled'}>Discard selected</button>${sel?'<button class="btn sec" data-clr="1">Clear</button>':''}</div>`}}
+  const hand=viewer==null?'':needReveal?`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[i])}</b>.</p><button class="btn" data-rev="1">I’m ${esc(st.names[i])} — show my cards</button></div>`
+   :`<div class="p10me"><div class="p10need">Phase ${Math.min(10,st.phase[viewer])}: <b>${P10TXT[Math.min(10,st.phase[viewer])]}</b>${st.laid[viewer]?' ✓ laid down':''}</div><div class="p10hand">${[...H].sort((a,b)=>(a.w?99:a.s?100:a.n)-(b.w?99:b.s?100:b.n)||(a.c||0)-(b.c||0)).filter(c=>!(U.pend&&U.pend.t==='disc'&&U.pend.id===c.id)).map(c=>{const g=inGroup(c.id);return this.card(c,(U.sel.includes(c.id)?'sel ':'')+(g>=0?'g'+g:''),`data-card="${c.id}" ${me&&st.step==='play'?'':'disabled'}`)}).join('')}</div></div>`;
+  const skipPick=U.pend&&U.pend.t==='disc'&&H.find(c=>c.id===U.pend.id)?.s&&st.n>2?`<div class="opts" style="justify-content:center">${st.names.map((n,p)=>p===i?'':`<button class="opt" data-tgt="${p}" aria-pressed="${U.pend.target===p}">Skip ${esc(n)}</button>`).join('')}</div>`:'';
+  el.innerHTML=`<div class="p10"><div class="p10opp">${opp}</div><div class="p10table">${pile}${laid||'<p class="muted" style="text-align:center;margin:6px 0">Laid-down phases appear here.</p>'}</div>${skipPick}${ctl}${hand}</div>`;
+  el.firstChild.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+   if(t.dataset.rev){U.shown=st.hand+'-'+i+'-'+st.disc.length;return this.view(el,st,ctx)}
+   if(!me)return;
+   if(t.dataset.cf){const p=U.pend;U.pend=null;if(t.dataset.cf==='yes'&&p){if(p.t==='disc'&&H.find(c=>c.id===p.id)?.s&&st.n>2&&p.target==null){U.pend=p;return this.view(el,st,ctx)}U.sel=[];U.groups=[];return ctx.act(p)}return this.view(el,st,ctx)}
+   if(t.dataset.tgt!=null){U.pend.target=+t.dataset.tgt;return this.view(el,st,ctx)}
+   if(t.dataset.draw)return ctx.act({t:'draw',from:t.dataset.draw});
+   if(t.dataset.card){const id=+t.dataset.card;U.pend=null;U.sel=U.sel.includes(id)?U.sel.filter(x=>x!==id):U.sel.concat(id);return this.view(el,st,ctx)}
+   if(t.dataset.clr){U.sel=[];U.groups=[];return this.view(el,st,ctx)}
+   if(t.dataset.grp!=null){const k=+t.dataset.grp;U.groups=U.groups.map(g=>g?g.filter(x=>!U.sel.includes(x)):g);U.groups[k]=U.sel.slice();U.sel=[];return this.view(el,st,ctx)}
+   if(t.dataset.lay){U.pend={t:'lay',groups:U.groups.slice(0,req.length)};return this.view(el,st,ctx)}
+   if(t.dataset.dc){U.pend={t:'disc',id:U.sel[0],target:st.n===2?(i+1)%2:undefined};U.sel=[];return this.view(el,st,ctx)}};
+  el.querySelectorAll('[data-hit]').forEach(g=>g.onclick=()=>{if(!me||U.sel.length!==1)return;const[p,gi]=g.dataset.hit.split('-').map(Number);const id=U.sel[0];U.sel=[];ctx.act({t:'hit',id,p,g:gi})})}
+};
+const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'phase-10':Phase10};
 /* ================= rules + guide ================= */
 const RULES={
  chess:{goal:'Checkmate the other king: attack it so it has no safe square left.',sec:[
@@ -735,6 +859,13 @@ const RULES={
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
   ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.']]},
+ 'phase-10':{goal:'Be the first to complete all 10 phases. Lowest score breaks ties.',sec:[
+  ['Your turn','1. <b>Draw</b> one card from the deck or the top of the discard pile. 2. If you can, <b>lay down</b> your phase. 3. After laying down, you may <b>add cards</b> to any laid-down group. 4. <b>Discard</b> one card and tap ✓ Done.'],
+  ['The 10 phases','1: 2 sets of 3 · 2: set of 3 + run of 4 · 3: set of 4 + run of 4 · 4: run of 7 · 5: run of 8 · 6: run of 9 · 7: 2 sets of 4 · 8: 7 cards of one colour · 9: set of 5 + set of 2 · 10: set of 5 + set of 3'],
+  ['Sets, runs, colours','A <b>set</b> is cards with the same number (e.g. 7 7 7). A <b>run</b> is numbers in order, any colours (e.g. 3 4 5 6). A <b>colour</b> group is cards of one colour.'],
+  ['Wild and Skip','A <b>Wild</b> can stand in for any card. A <b>Skip</b> is discarded to make a player miss their next turn.'],
+  ['End of a hand','A hand ends when someone gets rid of all their cards. Everyone who laid down their phase moves to the next phase. Cards left in hand count against you: 1–9 = 5, 10–12 = 10, Skip = 15, Wild = 25.'],
+  ['Winning','The first player to complete Phase 10 wins. If several finish it in the same hand, the lowest score wins.']]},
  cascadia:{goal:'Build the highest-scoring landscape of habitats and wildlife in 20 turns.',sec:[
   ['Your turn','Pick one of the 4 tile + wildlife token pairs. Place the tile next to your tiles (rotate it if you like), then place the token on a tile that shows that animal, or return it. Tap ✓ Done.'],
   ['Habitats','Each tile has one or two habitats: Mountain, Forest, Prairie, Wetland, River. Matching edges join into areas. Your largest area of each habitat scores 1 point per tile, plus a bonus if it’s the biggest at the table.'],
@@ -780,6 +911,11 @@ Cascadia.tip=function(st,ctx){if(!ctx.mine.has(st.cur))return `Waiting for ${esc
  if(U.stage==='place')return U.pos?'Rotate the tile so its habitat colours match the tiles next to it — matching edges join into bigger areas, which score more. Then tap <b>Confirm tile</b>.':'Tap a <b>+</b> space next to your tiles to place the new tile there.';
  if(U.stage==='token'){const an=st.dA[U.sel.ki];if(U.pt)return 'Check the preview. Tap <b>✓ Done</b> to end your turn, or tap another glowing tile to compare.';return `Place the <b>${ANI[an].n}</b> on a glowing tile (one that shows that animal). Scoring (cards ${st.cards||'A'}): ${CACARDS[st.cards||'A'][an]} Tiles with a dashed ring give a nature token.`}
  return ''};
+Phase10.tip=function(st,ctx){const i=st.cur;if(!ctx.mine.has(i))return `Waiting for ${esc(st.names[i])}.`;const U=this.ui,ph=Math.min(10,st.phase[i]);
+ if(st.step==='draw')return `Draw a card: tap the deck, or take the top of the discard pile if it helps your phase (<b>${P10TXT[ph]}</b>).`;
+ if(U.pend)return U.pend.t==='lay'?'Check your groups, then tap <b>✓ Done</b> to lay down your phase.':'Tap <b>✓ Done</b> to discard and end your turn.';
+ if(!st.laid[i]){const can=!!p10Solve(st.hands[i],P10P[ph]);return can?`<b>You can complete Phase ${ph}!</b> Select the cards for each group and tap the Group buttons, then <b>Lay down phase</b>.`:`You need <b>${P10TXT[ph]}</b>. You can’t lay it down yet, so select one card you don’t need and tap <b>Discard selected</b>. Keep Wilds — they fit anywhere.`}
+ return 'You’ve laid down your phase. Select a card and tap any glowing group to add it, then discard. Get rid of all your cards to end the hand.'};
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
 
@@ -906,6 +1042,7 @@ const LVDESC={
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
+ 'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
  _:['Gentle start for new players.','A fair challenge.','Smarter opponents.','For experts. No undo.']};
 let LEVEL=null;
 function renderLevels(){const el=$('levels'),d=LVDESC[G.id]||LVDESC._,last=store.get('gs-level-'+G.id,'');
