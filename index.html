@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.27">
+<meta name="gs-version" content="2026-12-08.29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div id="scene" aria-hidden="true"></div>
 
 <style>
-.home-top{position:relative;margin:14px 0 4px;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(160deg,#f7c3a5,#f0a782);color:#16243f;box-shadow:0 12px 26px #0008}.home-top h1,.home-top .brand h1{color:#16243f!important;text-shadow:none!important}.home-top p{color:#3a3f55!important}
+.home-top{position:relative;margin:14px 0 4px;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(160deg,#22355a,#16243f);color:#fbf3e4;box-shadow:0 12px 26px #14223d40}.home-top p{color:#f4c9b0!important}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 6px #0005)}
 .brand h1{font-size:clamp(34px,6vw,50px);color:#fbf3e4}
@@ -56,6 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .g small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:#0000000d;color:var(--soft)}
 .g .go{color:var(--soft);font-size:26px}
+.rem{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;cursor:pointer;font-weight:700;color:var(--ink)}.rem input{width:20px;height:20px;margin:2px 0 0;accent-color:#1f2f4f;flex:none}.rem small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
 .install{color:#2b3550;font-size:13px;padding:10px 14px;margin-bottom:28px;border-radius:12px;background:#fbf3e4e6}
 </style>
 <style>
@@ -80,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .amsg.ok{color:#3f7d3a}
 .acct{margin-left:auto;display:flex;align-items:center;gap:8px}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#4a2f1a;color:#fff4dc}
-.acct .who{font-size:14px;line-height:1.2;text-align:right}.acct .who small{display:block;color:#5a4a46;font-size:12px}.home-top .lnk{color:#16243f;font-weight:800}.home-top .av{background:#16243f;color:#f7c3a5}
+.acct .who{font-size:14px;line-height:1.2;text-align:right}.acct .who small{display:block;color:#f4c9b0;font-size:12px}.home-top .lnk{color:#f4b393}.home-top .av{background:#f4b393;color:#16243f}
 .acct .lnk{font-size:13px}
 .cont{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding:14px 16px;border-radius:14px;border:2px solid var(--a);background:#fff8e6;box-shadow:0 6px 14px #5a3a2020}
 .cont b{font-family:var(--hd);font-size:18px}.cont span{color:var(--soft);font-size:14px;flex:1 1 180px}
@@ -1586,7 +1587,7 @@ const SCENE={
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
 function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary'];
- const BGC='#16233d',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
+ const BGC='#f6cfb2',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
  let seed=20261208;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
  const pts=[],minD=40,target=Math.round(W*H/2300);let tries=0;
  while(pts.length<target&&tries<target*40){tries++;const x=rnd()*W,y=rnd()*H;if(pts.every(p=>(p.x-x)**2+(p.y-y)**2>minD*minD))pts.push({x,y})}
@@ -1594,10 +1595,10 @@ function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders',
  pts.forEach((p,i)=>{const sz=16+rnd()*8,r=(rnd()-.5)*30;let id=Math.floor(rnd()*ids.length);if(id===last)id=(id+1)%ids.length;last=id;
   clips+=`<clipPath id="dc${i}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(sz/2).toFixed(1)}"/></clipPath>`;
   dots+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(sz/2+2).toFixed(1)}" fill="#fff4e8"/><g clip-path="url(#dc${i})">${LOGO[ids[id]]().replace('<svg viewBox="0 0 100 100">',`<svg x="${(p.x-sz/2).toFixed(1)}" y="${(p.y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" viewBox="6 6 88 88" transform="rotate(${r.toFixed(0)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})">`).replace(/filter="url\(#paint\)"/g,'')}</g>`});
- for(let i=0;i<target*1.4;i++)tiny+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(1.2+rnd()*1.6).toFixed(1)}" fill="${rnd()<.5?'#f4b393':'#fff4e8'}" opacity="${rnd()<.5?.35:.5}"/>`;
- return [W,H,`<defs>${clips}</defs><rect width="${W}" height="${H}" fill="${BGC}"/>${tiny}<g opacity=".8">${dots}</g>`]}
+ for(let i=0;i<target*1.4;i++)tiny+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(1.2+rnd()*1.6).toFixed(1)}" fill="${rnd()<.5?'#1f2f4f':'#fff4e8'}" opacity="${rnd()<.5?.2:.7}"/>`;
+ return [W,H,`<defs>${clips}</defs><rect width="${W}" height="${H}" fill="${BGC}"/>${tiny}<g opacity=".88">${dots}</g>`]}
 let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('home')});
-function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#16233d');return}const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
+function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
@@ -1837,7 +1838,10 @@ function acctChip(){const n=displayName(),el=$('acct');
  el.innerHTML=`<div class="who">${esc(n)}<small>${isGuest()?(n==='Guest'?'Not signed in':'Guest'):'Signed in'}</small></div><div class="av" aria-hidden="true">${esc((n[0]||'G').toUpperCase())}</div>${isGuest()&&online()?'<button class="lnk" id="upg">Create account</button>':''}<button class="lnk" id="out">${isGuest()?'Exit':'Sign out'}</button>`;
  $('out').onclick=signOut;if($('upg'))$('upg').onclick=()=>showAuth('create',true)}
 function showApp(){$('auth').hidden=true;acctChip();route()}
-let authTab='in',upgrade=false,phoneStep=0,phoneNo='',authId='',authPw='',authNew=false,authName='';
+let remember=store.get('gs-remember','1')!=='0',pendId='';
+let authTab='in',upgrade=false,phoneStep=0,phoneNo='',authId=remember?store.get('gs-lastid',''):'',authPw='',authNew=false,authName='';
+const REM=()=>`<label class="rem"><input type="checkbox" id="rem" ${remember?'checked':''}><span>Remember me<small>Keeps you signed in on this device and fills in your username next time</small></span></label>`;
+const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 function showAuth(tab,up){leave();authTab=tab||'in';upgrade=!!up;phoneStep=0;$('home').hidden=true;$('gp').hidden=true;$('auth').hidden=false;renderAuth()}
 const GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
@@ -1846,12 +1850,13 @@ function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
  let f;
  if(authTab==='phone')f=phoneStep?`<label for="pc">Enter the 6-digit code sent to ${esc(phoneNo)}</label><input class="field" id="pc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" data-x="pverify">Verify and sign in</button>`
    :`<label for="ph">Phone number with country code</label><input class="field" id="ph" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"><button class="btn" data-x="psend">Send code</button>`;
- else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password"><button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
- else f=`<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off">${authNew?'<label for="an">Display name <small class="muted">(new players)</small></label><input class="field" id="an" maxlength="16" autocomplete="nickname">':''}<label for="ap">Password</label><input class="field" id="ap" type="password" autocomplete="current-password">${authNew?'<div class="arow"><button class="btn" data-x="create" id="newbtn" disabled>Create account</button><button class="btn sec" data-x="signin">Try sign in again</button></div>':'<button class="btn" data-x="signin">Sign in</button>'}`;
+ else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password">${upgrade?'':REM()}<button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
+ else f=`<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off">${authNew?'<label for="an">Display name <small class="muted">(new players)</small></label><input class="field" id="an" maxlength="16" autocomplete="nickname">':''}<label for="ap">Password</label><input class="field" id="ap" type="password" autocomplete="current-password">${REM()}${authNew?'<div class="arow"><button class="btn" data-x="create" id="newbtn" disabled>Create account</button><button class="btn sec" data-x="signin">Try sign in again</button></div>':'<button class="btn" data-x="signin">Sign in</button>'}`;
  b.innerHTML=`${tabs}<form class="af" id="af">${f}<p class="amsg" id="amsg" role="status"></p></form>${upgrade?'':`${CFG.google||CFG.phone?`<div class="div">or</div><div class="af">${CFG.google?`<button class="gbtn" data-x="google">${GSVG}Continue with Google</button>`:''}${CFG.phone?`<button class="lnk" data-x="${authTab==='phone'?'email':'phone'}">${authTab==='phone'?'Use email or username instead':'Use phone number instead'}</button>`:''}</div>`:''}`}`;keepAuth()}
 const amsg=(t,ok,html)=>{const m=$('amsg');if(m){if(html)m.innerHTML=t;else m.textContent=t;m.className='amsg'+(ok?' ok':'')}};
 function keepAuth(){const i=$('ai'),p=$('ap'),n=$('an');if(i)i.value=authId;if(p)p.value=authPw;if(n){n.value=authName;if($('newbtn'))$('newbtn').disabled=!authName.trim()}if(authTab==='create'&&authId&&$('an')&&!$('an').value)setTimeout(()=>$('an')?.focus(),0)}
 $('authBody').addEventListener('input',e=>{if(e.target.id==='ai'){authId=e.target.value;if(authNew&&authTab==='in'){authNew=false;renderAuth();$('ai').focus()}}if(e.target.id==='ap')authPw=e.target.value;if(e.target.id==='an'){authName=e.target.value;if($('newbtn'))$('newbtn').disabled=!authName.trim()}});
+$('authBody').addEventListener('change',e=>{if(e.target.id==='rem'){remember=e.target.checked;store.set('gs-remember',remember?'1':'0');if(!remember)store.set('gs-lastid','')}});
 $('authBody').addEventListener('submit',e=>e.preventDefault());
 $('authBody').addEventListener('click',async e=>{
  const t=e.target.closest('[data-t]');if(t){authTab=t.dataset.t;authNew=false;renderAuth();return}
@@ -1859,7 +1864,7 @@ $('authBody').addEventListener('click',async e=>{
  if(a==='phone'||a==='email'){authTab=a==='phone'?'phone':'in';phoneStep=0;renderAuth();return}
  if(a==='back'){upgrade=false;showApp();return}
  if(a==='tocreate'){authTab='create';renderAuth();amsg('Your details are filled in. Add a display name and tap Create account.',true);return}
- x.disabled=true;const done=()=>{x.disabled=false};
+ x.disabled=true;const done=()=>{x.disabled=false};if(a==='signin'||a==='create')pendId=v('ai');
  try{const au=sbClient.auth;let r;
   if(a==='google'){r=await au.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
   else if(a==='signin'){if(!v('ai')||!v('ap'))return amsg('Enter your email or username and password.'),done();r=await au.signInWithPassword({email:toEmail(v('ai')),password:$('ap').value})}
@@ -1888,7 +1893,8 @@ function newPassword(){$('modal')?.remove();const m=document.createElement('div'
   const r=await sbClient.auth.updateUser({password:pw});if(r.error){$('npm').textContent=r.error.message;return}m.remove()}}
 async function boot(){
  if(online()){try{await sb();const {data}=await sbClient.auth.getSession();USER=data.session?.user||null;
-   sbClient.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,300);const was=USER;USER=sess?.user||null;if(USER&&(!was||was.id!==USER.id)){LOCALGUEST=false;showApp()}});
+   if(USER&&!USER.is_anonymous){if(!remember&&!ssGet('gs-live')){try{await sbClient.auth.signOut()}catch(e){}USER=null}else ssSet('gs-live','1')}
+   sbClient.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,300);const was=USER;USER=sess?.user||null;if(USER&&(!was||was.id!==USER.id)){LOCALGUEST=false;if(!USER.is_anonymous){ssSet('gs-live','1');if(remember&&pendId)store.set('gs-lastid',pendId)}showApp()}});
   }catch(e){}}
  if(!USER&&store.get('gs-localguest','')==='1')LOCALGUEST=true;
  if(USER||LOCALGUEST)showApp();else showAuth('in');
