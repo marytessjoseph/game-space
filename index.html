@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.19">
+<meta name="gs-version" content="2026-12-08.21">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -26,8 +26,8 @@
    LAYOUT: single column on phones, grid on desktop; board fills width */
 :root{color-scheme:light;--bg:#efe4d2;--p1:#fffaf1;--p2:#f4ead8;--line:#dfcfb4;--ink:#33281d;--soft:#7d6c57;--cyan:#3f6b4a;--a:var(--cyan);--hd:"Alegreya",Georgia,serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg)}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:transparent}
 #scene{position:fixed;inset:0;z-index:-1;pointer-events:none}#scene svg{width:100%;height:100%;display:block}
 main{position:relative}
 h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
@@ -42,10 +42,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div id="scene" aria-hidden="true"></div>
 
 <style>
-.home-top{padding:28px 0 8px}
+.home-top{position:relative;margin:14px 0 4px;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(160deg,#22355a,#16243f);color:#fbf3e4;box-shadow:0 12px 26px #14223d40}.home-top p{color:#f4c9b0!important}
 .brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:46px;height:46px;filter:drop-shadow(0 3px 4px #0003)}
-.brand h1{font-size:clamp(34px,6vw,50px);color:#4a2f1a}
+.brand svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 6px #0005)}
+.brand h1{font-size:clamp(34px,6vw,50px);color:#fbf3e4}
 .home-top p{color:var(--soft);margin:10px 0 0}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;padding:22px 0 40px}
 .g{--a:var(--cyan);position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:16px;background:linear-gradient(160deg,#fffaf1,#f6ecdb);border:1px solid var(--line);border-bottom:4px solid color-mix(in srgb,var(--a) 70%,#5a3a20);text-align:left;transition:transform .15s,box-shadow .15s;min-height:104px;box-shadow:0 6px 14px #5a3a2018}
@@ -56,13 +56,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .g small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:#0000000d;color:var(--soft)}
 .g .go{color:var(--soft);font-size:26px}
-.install{color:var(--soft);font-size:13px;padding-bottom:28px}
+.install{color:#2b3550;font-size:13px;padding:10px 14px;margin-bottom:28px;border-radius:12px;background:#fbf3e4e6}
 </style>
 <style>
 .auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
 .acard{width:min(100%,420px)}
 .acard .brand{justify-content:center;margin-bottom:6px}
-.acard .tag{text-align:center;color:var(--soft);margin:0 0 22px}
+.acard{padding:22px;border-radius:22px;background:#fbf3e4f2;box-shadow:0 16px 40px #14223d33}.acard .brand h1{color:#1f2f4f}.acard .tag{text-align:center;color:var(--soft);margin:0 0 22px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--p1);border:1px solid var(--line);margin-bottom:16px}
 .tabs button{min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:700;color:var(--soft)}
 .tabs button[aria-selected=true]{background:#fff;color:var(--cyan);box-shadow:0 2px 6px #0002}
@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .amsg.ok{color:#3f7d3a}
 .acct{margin-left:auto;display:flex;align-items:center;gap:8px}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#4a2f1a;color:#fff4dc}
-.acct .who{font-size:14px;line-height:1.2;text-align:right}.acct .who small{display:block;color:var(--soft);font-size:12px}
+.acct .who{font-size:14px;line-height:1.2;text-align:right}.acct .who small{display:block;color:#f4c9b0;font-size:12px}.home-top .lnk{color:#f4b393}.home-top .av{background:#f4b393;color:#16243f}
 .acct .lnk{font-size:13px}
 .cont{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding:14px 16px;border-radius:14px;border:2px solid var(--a);background:#fff8e6;box-shadow:0 6px 14px #5a3a2020}
 .cont b{font-family:var(--hd);font-size:18px}.cont span{color:var(--soft);font-size:14px;flex:1 1 180px}
@@ -89,7 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 <main id="auth" class="auth" hidden>
   <div class="acard">
-    <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="5" width="38" height="36" rx="9" fill="#6b4325"/><rect x="3" y="3" width="38" height="36" rx="9" fill="#fbf3e2" stroke="#6b4325" stroke-width="2.5"/><circle cx="14" cy="13" r="3.6" fill="#c8382b"/><circle cx="22" cy="21" r="3.6" fill="#3f7d4e"/><circle cx="30" cy="29" r="3.6" fill="#1f56b8"/></svg><h1>Game Space</h1></div>
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="5" width="58" height="56" rx="14" fill="#14223d"/><rect x="3" y="2" width="58" height="56" rx="14" fill="#f4b393"/><rect x="7" y="6" width="50" height="48" rx="11" fill="#fbf3e4"/><g transform="rotate(-12 24 30)"><rect x="12" y="18" width="24" height="24" rx="6" fill="#1f2f4f"/><circle cx="18.5" cy="24.5" r="2.6" fill="#fbf3e4"/><circle cx="24" cy="30" r="2.6" fill="#f4b393"/><circle cx="29.5" cy="35.5" r="2.6" fill="#fbf3e4"/></g><path d="M44 47h-12c0-6 2-9 4-10-2-1-3-3-3-5 0-3 2-5 5-5s5 2 5 5c0 2-1 4-3 5 2 1 4 4 4 10z" fill="#e2853f" stroke="#1f2f4f" stroke-width="1.6"/><path d="M50 47h-6c0-4 1-6 2-7-1-1-1-2-1-3 0-1.5 1-3 2.5-3s2.5 1.5 2.5 3c0 1-.5 2-1 3 1 1 1 3 1 7z" fill="#3f7d4e" stroke="#1f2f4f" stroke-width="1.3"/></svg><h1>Game Space</h1></div>
     <p class="tag">Sign in once and your games follow you to any device.</p>
     <div id="authBody"></div>
     <button class="guest" id="guestBtn">Continue as guest</button>
@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="wrap">
     <header class="home-top">
       <div class="brand">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="5" width="38" height="36" rx="9" fill="#6b4325"/><rect x="3" y="3" width="38" height="36" rx="9" fill="#fbf3e2" stroke="#6b4325" stroke-width="2.5"/><circle cx="14" cy="13" r="3.6" fill="#c8382b"/><circle cx="22" cy="21" r="3.6" fill="#3f7d4e"/><circle cx="30" cy="29" r="3.6" fill="#1f56b8"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="5" width="58" height="56" rx="14" fill="#14223d"/><rect x="3" y="2" width="58" height="56" rx="14" fill="#f4b393"/><rect x="7" y="6" width="50" height="48" rx="11" fill="#fbf3e4"/><g transform="rotate(-12 24 30)"><rect x="12" y="18" width="24" height="24" rx="6" fill="#1f2f4f"/><circle cx="18.5" cy="24.5" r="2.6" fill="#fbf3e4"/><circle cx="24" cy="30" r="2.6" fill="#f4b393"/><circle cx="29.5" cy="35.5" r="2.6" fill="#fbf3e4"/></g><path d="M44 47h-12c0-6 2-9 4-10-2-1-3-3-3-5 0-3 2-5 5-5s5 2 5 5c0 2-1 4-3 5 2 1 4 4 4 10z" fill="#e2853f" stroke="#1f2f4f" stroke-width="1.6"/><path d="M50 47h-6c0-4 1-6 2-7-1-1-1-2-1-3 0-1.5 1-3 2.5-3s2.5 1.5 2.5 3c0 1-.5 2-1 3 1 1 1 3 1 7z" fill="#3f7d4e" stroke="#1f2f4f" stroke-width="1.3"/></svg>
         <h1>Game Space</h1>
         <div class="acct" id="acct"></div>
       </div>
@@ -202,6 +202,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .tok.sm{width:46%}
 .tok:disabled{cursor:default}
 .tok.mv{animation:pulse 1s infinite;border-color:#fff}
+.ldest{width:42%;aspect-ratio:1;border-radius:50%;background:var(--k);opacity:.75;box-shadow:0 0 0 3px #fff;animation:ldp 1s ease-in-out infinite}@keyframes ldp{50%{transform:scale(.6);opacity:.4}}
+.tok.mv{animation:lhop .7s ease-in-out infinite!important}@keyframes lhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-28%);box-shadow:0 10px 6px #0004}}
+.lsix{text-align:center;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#fff8e6;border:2px solid var(--k);font-family:var(--hd);font-size:19px;color:color-mix(in srgb,var(--k) 75%,#2b1d10);animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.8);opacity:0}}
+.die.rolling{animation:shake .15s linear infinite}@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.die.tick{position:relative;color:#fff;background:var(--k);border-color:#fff}.die.tick small{position:absolute;bottom:-20px;left:0;right:0;font-size:12px;color:var(--soft);font-weight:700}
+.turn small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:var(--soft)}
 .tok.pd{border-color:#fff;box-shadow:0 0 0 3px #33281d,0 4px 10px #0006;transform:scale(1.12)}
 @keyframes pulse{50%{transform:scale(1.15);box-shadow:0 0 16px var(--k),0 0 0 3px #ffffff55}}
 .ldock{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
@@ -331,6 +337,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sw-card b{font-family:var(--hd);font-size:15px;line-height:1.1}.sw-eff{font-size:13px;font-weight:700;color:var(--c);filter:brightness(.8)}.sw-ch{font-size:11px;color:#6d5d43}
 .sw-cost{display:flex;gap:2px;flex-wrap:wrap;min-height:17px}.sw-cost small{font-size:11px;color:#6d5d43}.sw-coin{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8b324;color:#3a2c1c;font-size:10px;font-weight:800}
 .sw-card.sel{box-shadow:0 0 0 3px var(--a),0 8px 18px #000a;transform:translateY(-3px)}.sw-card.nobuild{opacity:.7}
+.lpick{margin-top:14px}.lsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.lswc{display:grid;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid transparent;background:color-mix(in srgb,var(--k) 18%,#fff);text-align:center}.lswc b{color:var(--k);font-family:var(--hd);font-size:16px}.lswc small{font-size:12px;color:var(--soft)}.lswc.on{border-color:var(--k);background:var(--k)}.lswc.on b,.lswc.on small{color:#fff}
 .addbot{margin-top:10px;min-height:40px;font-size:14px}
 .setup ol{margin:10px 0 0;padding-left:20px;color:var(--soft)}.setup code{color:var(--ink);overflow-wrap:anywhere}
 @media(max-width:640px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{width:170px}}
@@ -488,7 +495,7 @@ const Ludo={
  min:2,max:4,undo:false,botDelay:750,
  seatLabel:(i,n)=>LP[LMAP(n)[i]].n,
  colorOf:(i,n)=>LP[LMAP(n)[i]].k,
- init(n){const pl=LMAP(n);return{pl,cur:0,d:0,rolled:false,pass:false,mv:[],tok:pl.map(()=>[-1,-1,-1,-1]),over:null,msg:''}},
+ init(n,lv,o){let pl=LMAP(n);const cs=o&&o.colors;if(Array.isArray(cs)&&cs.length===n&&new Set(cs).size===n&&cs.every(c=>c>=0&&c<4))pl=cs.map(Number);return{pl,cur:0,d:0,rolled:false,pass:false,mv:[],tok:pl.map(()=>[-1,-1,-1,-1]),over:null,msg:''}},
  turn:st=>st.cur,
  apply(st0,a){const st=JSON.parse(JSON.stringify(st0));if(st.over)return null;const s=st.cur,nm=st.names[s];
   if(a.t==='roll'){if(st.rolled||st.pass)return null;st.d=1+Math.floor(Math.random()*6);st.rolled=true;
@@ -517,18 +524,31 @@ const Ludo={
  status(st,ctx){const nm=st.names[st.cur];
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
   if(st.msg)return st.msg;return ctx.mine.has(st.cur)?(ctx.solo?'Your turn. Tap the die.':`${nm}: tap the die.`):`${nm}’s turn`},
- pend:null,
- view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,occ={};
+ pend:null,ui:{rolling:false,face:1,pendKey:'',timer:null,tick:null},
+ view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,occ={},U=this.ui;
   if(!mine||!st.rolled||!st.mv.includes(this.pend))this.pend=null;let tok=st.tok;
+  // rotate so the viewer's colour sits bottom-left
+  const vSeat=ctx.solo?[...ctx.mine][0]:(ctx.mine.size>1?s:null),vCol=vSeat!=null&&st.pl[vSeat]!=null?st.pl[vSeat]:3,rot=((3-vCol)%4+4)%4;
+  const src=(R,C)=>{let r=R,c=C;for(let i=0;i<rot;i++){const t=r;r=14-c;c=t}return r*15+c};
   if(this.pend!=null){tok=JSON.parse(JSON.stringify(st.tok));const pos=tok[s][this.pend],np=pos<0?0:pos+st.d;victims(st,s,np).forEach(([q,j])=>tok[q][j]=-1);tok[s][this.pend]=np}
   st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
-  let h='';for(let k=0;k<225;k++){const b=BG[k]||{c:'ctr'},list=occ[k]||[];
-   h+=`<div class="lc ${b.c}" style="${b.k?'--k:'+b.k:''}">${b.star&&!list.length?'★':''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
+  const dests={};if(mine&&st.rolled&&this.pend==null)st.mv.forEach(j=>{const pos=st.tok[s][j],np=pos<0?0:pos+st.d;dests[lcell(st.pl[s],j,np)]=1});
+  let h='';for(let R=0;R<15;R++)for(let C=0;C<15;C++){const k=src(R,C),b=BG[k]||{c:'ctr'},list=occ[k]||[];
+   h+=`<div class="lc ${b.c}" style="${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star&&!list.length?'★':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>{const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend;
     return `<button class="tok${list.length>1?' sm':''}${mv&&this.pend==null?' mv':''}${pd?' pd':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"></button>`}).join('')}</div>`}
-  el.innerHTML=`<div class="lb">${h}</div><div class="ldock"><button class="die" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass?'':'disabled'}>${dieSvg(st.rolled||st.pass?st.d:0)}</button><div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}</div></div>${this.pend!=null?doneBar('Move this token? Tap another glowing token to compare.'):''}`;
-  el.querySelector('.die').onclick=()=>ctx.act({t:'roll'});
-  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){this.pend=+t.dataset.i;this.view(el,st,ctx)}};
-  const cf=el.querySelector('.confirm');if(cf)cf.onclick=e=>{const b=e.target.closest('[data-cf]');if(!b)return;const i=this.pend;this.pend=null;if(b.dataset.cf==='yes')ctx.act({t:'mv',i});else this.view(el,st,ctx)}}
+  const pk=s+'-'+st.d+'-'+this.pend+'-'+JSON.stringify(st.tok[s]);
+  const tickMode=mine&&st.rolled&&this.pend!=null;
+  const dieFace=U.rolling?U.face:(st.rolled||st.pass?st.d:0);
+  const six=st.rolled&&st.d===6&&!st.over?`<div class="lsix" style="--k:${col.k}">Six! ${mine?'Move a token, then roll again.':esc(st.names[s])+' rolls again after this move.'}</div>`:'';
+  const btn=tickMode?`<button class="die tick" style="--k:${col.k}" aria-label="Confirm move"><svg viewBox="0 0 100 100"><path d="M24 52l17 17 36-38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="ltick"></small></button>`
+   :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
+  const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.rolled?'Tap a bouncing token':'';
+  el.innerHTML=`${six}<div class="lb">${h}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
+  const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
+  clearTimeout(U.timer);clearInterval(U.tick);
+  if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
+  el.querySelector('.die').onclick=()=>{if(tickMode)return confirm();if(U.rolling)return;U.rolling=true;let n=0;const spin=setInterval(()=>{U.face=1+Math.floor(Math.random()*6);const d=el.querySelector('.die');if(d)d.innerHTML=dieSvg(U.face);if(++n>=7){clearInterval(spin);U.rolling=false;ctx.act({t:'roll'})}},75)};
+  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){this.pend=+t.dataset.i;this.view(el,st,ctx)}}}
 };
 /* ================= azul game module ================= */
 const AZC=['#1f56b8','#f0b429','#c4472f','#23232b','#1f9e83'],AZN=['Cobalt','Saffron','Terracotta','Onyx','Jade'];
@@ -1430,7 +1450,13 @@ const SCENE={
  pictionary:`<rect width="400" height="300" fill="#fbf6ec"/><g opacity=".5">${Array.from({length:16},(_,i)=>`<path d="M0 ${18+i*18}h400" stroke="#cfe0ee" stroke-width="1"/>`).join('')}<path d="M40 0v300" stroke="#efb7b7" stroke-width="1.5"/></g><g filter="url(#wash)" opacity=".35" fill="none" stroke-linecap="round"><path d="M260 60c20-30 60-30 70 0s-30 50-60 30" stroke="#e5383b" stroke-width="5"/><path d="M80 220l40-50 30 30 30-20 50 40" stroke="#25a35a" stroke-width="5"/></g>`
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
-function setScene(id){const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
+function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary'];
+ const mini=(id,x,y,sz,r)=>LOGO[id]().replace('<svg viewBox="0 0 100 100">',`<svg x="${x}" y="${y}" width="${sz}" height="${sz}" viewBox="0 0 100 100" transform="rotate(${r} ${x+sz/2} ${y+sz/2})">`).replace(/filter="url\(#paint\)"/g,'');
+ let tiles='';const pos=[[10,12,-8],[86,54,7],[166,8,-4],[236,64,10],[30,120,6],[114,160,-9],[196,128,5],[270,176,-6]];
+ pos.forEach(([x,y,r],i)=>tiles+=mini(ids[i],x,y,54,r));const W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
+ return [W,H,`<rect width="${W}" height="${H}" fill="#ecd9b8"/><defs><pattern id="wall" width="330" height="250" patternUnits="userSpaceOnUse"><rect width="330" height="250" fill="#ecd9b8"/><g opacity=".32">${tiles}</g><circle cx="120" cy="80" r="2" fill="#1f2f4f" opacity=".25"/><circle cx="40" cy="160" r="2.5" fill="#f4b393" opacity=".6"/></pattern><radialGradient id="wallV" cx=".5" cy=".3" r=".8"><stop offset=".55" stop-color="#ecd9b8" stop-opacity="0"/><stop offset="1" stop-color="#1f2f4f" stop-opacity=".22"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#wall)"/><rect width="${W}" height="${H}" fill="url(#wallV)"/>`]}
+let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('home')});
+function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#ecd9b8');return}const el=$('scene');if(!el)return;el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);guideFor(this,st,c)}}
 
@@ -1448,6 +1474,7 @@ function publish(){if(S.ch&&S.host)S.ch.send({type:'broadcast',event:'state',pay
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
 function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}S.st=n;publish();draw();loop()}
 function loop(){clearTimers();if(!S.host||!S.st||S.st.over)return;const t=S.M.turn(S.st),au=S.M.auto(S.st);
+ if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},45000);
  if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
 function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop()}while(S.hist.length&&!S.mine.has(S.M.turn(S.st)));draw();loop()}
@@ -1464,6 +1491,7 @@ function draw(){
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='rules')return showRules(false);if(a==='guideoff'){if(S)S.guide=false;return redrawGuide()}
  if(a==='undo')undo();else if(a==='leave'){if(S&&S.net&&S.host&&players().some(p=>p.id!==MYID))return chooseHost(true);leave();toModes()}
+ else if(a==='lcol'){S.me.color=+b.dataset.c;S.me.pickT=Date.now();S.ch.track(S.me);lobby()}
  else if(a==='addbot'){S.lobBots=(S.lobBots||0)+1;S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
  else if(a==='rmbot'){S.lobBots=Math.max(0,(S.lobBots||0)-1);S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
  else if(a==='passhost')chooseHost(false);else if(a==='mkhost')transferHost(b.dataset.id,false);else if(a==='lvhost')transferHost(b.dataset.id,true);else if(a==='lvany'){leave();toModes()}else if(a==='closem'){$('modal')?.remove()}else if(a==='again'){if(S.net)hostStart();else startLocal(S.kind,S.cfg)}
@@ -1472,6 +1500,7 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)re
 function startLocal(kind,cfg){
  const M=MODS[G.id];cfg.level=cfg.level||LEVEL||'Medium';newSession({kind,cfg,net:false,lvl:cfg.level,level:cfg.level});
  let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;if(G.id==='codenames'&&kind==='bot')n=1;
+ if(G.id==='ludo'&&kind==='bot'&&cfg.col){const me=['Red','Green','Yellow','Blue'].indexOf(cfg.col),rest=[0,1,2,3].filter(c=>c!==me);cfg.colors=[me].concat(n===2?[(me+2)%4]:rest.slice(0,n-1))}
  const st=M.init(n,cfg.level,cfg);st.level=cfg.level;
  if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?M.seatLabel(i,n)+' bot':n>2?'Bot '+i:'Bot'):'You')}
  else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>M.seatLabel(i,n))}
@@ -1526,7 +1555,13 @@ function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)ret
 function hostStart(){
  const ps=players().slice(0,S.M.max);if(ps.length<Math.max(2,S.M.min)&&!S.auto)return;if(ps.length<S.M.min)return;
  S.seatOf={};S.mine=new Set();S.bots=new Set();ps.forEach((p,i)=>{S.seatOf[p.id]=i;if(p.id===MYID)S.mine.add(i);if(p.bot)S.bots.add(i)});
- const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv,S.cfg||{});st.level=lv;st.botSeats=[...S.bots];S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
+ const lv=S.level||LEVEL||'Medium';const cfg0={...(S.cfg||{})};
+ if(G.id==='ludo'){const own=ludoClaims(),n=ps.length,want=ps.map(p=>{const c=p.color;return c!=null&&own[c]&&own[c].id===p.id?c:null});const pool=(n===2?[0,2,1,3]:[0,1,2,3]).filter(c=>!want.includes(c));cfg0.colors=want.map(c=>c!=null?c:pool.shift())}
+ const st=S.M.init(ps.length,lv,cfg0);st.level=lv;st.botSeats=[...S.bots];S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
+const LCN=['Red','Green','Yellow','Blue'];
+function ludoClaims(){const own={};humans().filter(p=>p.color!=null).sort((a,b)=>a.pickT-b.pickT||(a.id<b.id?-1:1)).forEach(p=>{if(own[p.color]==null)own[p.color]=p});return own}
+function ludoPicker(){const own=ludoClaims(),me=S.me||{},mine=me.color;const lost=mine!=null&&own[mine]&&own[mine].id!==MYID;
+ return `<div class="lpick"><p class="muted">Choose your colour:</p><div class="lsw">${LCN.map((n,c)=>{const o=own[c];return `<button class="lswc${o&&o.id===MYID?' on':''}" data-a="lcol" data-c="${c}" style="--k:${LP[c].k}"><b>${n}</b><small>${o?(o.id===MYID?'You':esc(o.name)):'Free'}</small></button>`}).join('')}</div>${lost?`<p class="amsg">${LCN[mine]} was already taken by ${esc(own[mine].name)}. Choose another colour.</p>`:''}</div>`}
 function lobby(){
  shell();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code),friends=humans().length,canStart=ps.length>=Math.max(2,S.M.min)&&(friends>=2||S.screen);
  const list=ps.map((p,i)=>`<li><span class="dot" style="${i<max&&S.M.colorOf?'--k:'+S.M.colorOf(i,Math.max(n,S.M.min)):''}"></span>${esc(p.name)}${p.id===MYID?' (you)':''}<small>${i>=max?'Watching':p.role==='host'?'Host':p.bot?'Bot':''}</small>${host&&p.bot?`<button class="lnk" data-a="rmbot" style="margin-left:8px">Remove</button>`:host&&p.id!==MYID?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}" style="margin-left:${i>=max||p.role==='host'?'8px':'auto'}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
@@ -1535,7 +1570,7 @@ function lobby(){
  stage.innerHTML=`<div class="tools"><div class="status">${host?(S.screen?'Main screen: friends join on their phones':'Your room is ready'):'You’re in the room'}</div></div>
  <div class="lobby"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div><div class="link">${esc(link)}</div>
   <div class="row"><button class="btn sec" data-a="share">Share link</button><a class="btn sec" href="https://wa.me/?text=${encodeURIComponent('Play '+G.name+' with me on Game Space: '+link)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn sec" data-a="copy">Copy link</button></div>
-  <ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
+${G.id==='ludo'?ludoPicker():''}  <ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
   <div class="row">${host?`<button class="btn" data-a="start" ${canStart?'':'disabled'}>Start game</button><span class="or">${friends<2&&!S.screen?'Send the link — at least one friend needs to join.':ps.length<S.M.min?`Need ${S.M.min-ps.length} more player${S.M.min-ps.length>1?'s':''} — invite friends or add a bot.`:`${Math.min(ps.length,max)} player${ps.length>1?'s':''} ready`}</span>`:'<span class="or">Waiting for the host to start…</span>'}<button class="btn sec" data-a="leave">Leave</button></div></div>${qr}</div>`;
  if($('modal'))return;
 }
@@ -1585,7 +1620,7 @@ const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" st
 function setupHTML(m){const px=G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
- if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='bot')return `<h3>Play with bot</h3>`+(lu?opts('col','Your colour:',['Red','Green','Yellow','Blue'],'Red'):'')+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
  if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
@@ -1716,7 +1751,7 @@ window.addEventListener('hashchange',()=>{if(USER||LOCALGUEST)route()});boot();
 try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window){let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60*1000)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()})}}catch(e){}
-window.GS={ca:{aniDisc,aniArt},legal,make,START,Chess,Ludo,LT,hostApply:(a,s)=>hostApply(a,s),get S(){return S}};
+window.GS={act:(a,s)=>act(a,s),ca:{aniDisc,aniArt},legal,make,START,Chess,Ludo,LT,hostApply:(a,s)=>hostApply(a,s),get S(){return S}};
 }
 </script>
 </body>
