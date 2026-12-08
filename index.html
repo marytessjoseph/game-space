@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#07080f">
-<meta name="gs-version" content="2026-12-08.16">
+<meta name="gs-version" content="2026-12-08.17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -307,7 +307,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .px-sb{display:flex;flex-wrap:wrap;gap:6px}.px-p{position:relative;flex:1 1 90px;padding:6px 10px;border-radius:10px;background:var(--p1);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}.px-p b{color:var(--k);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.px-p span{font-family:var(--hd)}.px-p i{position:absolute;top:-8px;right:-4px;font-style:normal;background:var(--k);color:#07080f;border-radius:999px;padding:0 6px;font-size:12px}.px-p.dr{border-color:var(--k)}.px-p.ok{background:color-mix(in srgb,#7dff5a 12%,var(--p1))}
 .px-bar{display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px}.px-word{font-family:var(--hd);font-size:clamp(20px,6vw,30px);letter-spacing:.12em;color:var(--ink)}.px-time{font-family:var(--hd);font-size:22px;color:var(--a);min-width:56px;text-align:right}.px-time.low{color:#ff3d9a;animation:pulse 1s infinite}
 .px-cv{border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #f4efe4,0 10px 30px #0008;background:#fff;touch-action:none}.px-cv canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:crosshair}.px-cv.dim{opacity:.35}
-.px-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-col{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff22;background:var(--c);color:#555;font-weight:700}.px-col.on{border-color:var(--a);box-shadow:0 0 10px var(--a)}.px-sz{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink)}.px-sz.on{border-color:var(--a);color:var(--a)}.px-tools .btn{min-height:36px;padding:0 12px;font-size:13px}
+.px-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-col{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff22;background:var(--c);color:#555;font-weight:700}.px-col.on{border-color:var(--a);box-shadow:0 0 10px var(--a)}.px-er{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font-weight:700;font-size:13px}.px-er.on{border-color:var(--a);color:var(--a);box-shadow:0 0 10px color-mix(in srgb,var(--a) 40%,transparent)}
+.px-sz{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink)}.px-sz.on{border-color:var(--a);color:var(--a)}.px-tools .btn{min-height:36px;padding:0 12px;font-size:13px}
 .px-g{display:flex;gap:8px;margin:10px 0}.px-g .field{flex:1;width:auto}
 .px-aw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:10px 0}.px-aw .btn{min-height:38px;font-size:14px}
 .px-chat{margin:8px 0 30px;padding:10px 12px;border-radius:12px;background:var(--p1);border:1px solid var(--line);font-size:14px;display:grid;gap:3px}.px-chat .ok{color:#7dff5a}.px-chat i{color:#ffb648;font-style:normal}
@@ -1002,7 +1003,7 @@ const PXW={Easy:'sun cat house tree fish car star moon heart apple cup ball boat
  Medium:'umbrella rainbow balloon cloud lightbulb pizza glasses mountain candle rocket spider envelope bicycle guitar castle robot camera dragon anchor bridge crown whale tent volcano'.split(' '),
  Hard:'lighthouse skateboard telescope parachute waterfall jellyfish scarecrow sandcastle submarine helicopter treasure fireworks snowstorm compass hourglass octopus windmill'.split(' '),
  Pro:'gravity echo nightmare celebration friendship jealousy freedom electricity vacation shadow invisible teamwork homework traffic recycle midnight'.split(' ')};
-const PXT={Easy:90,Medium:75,Hard:60,Pro:50};
+const PXT={Easy:60,Medium:45,Hard:35,Pro:25};
 // --- bot sketch library (strokes in 0..1 space) ---
 const pxC=(cx,cy,r,n=18,a0=0,a1=Math.PI*2)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
 const pxE=(cx,cy,rx,ry,n=18)=>Array.from({length:n+1},(_,i)=>{const a=Math.PI*2*i/n;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
@@ -1065,11 +1066,11 @@ function pxBotPlan(st){const now=Date.now(),T=st.dur*1000;st.bplan={};st.botSeat
 function pxNextRound(st){st.turns++;if(st.turns>=st.n*st.rounds){let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w};st.phase='over';st.msg=`Game over! ${st.names[w]} wins.`;return}
  st.drawer=st.turns%st.n;st.phase='choose';const pool=st.botSeats.includes(st.drawer)?PXW[st.level].filter(pxDrawable).concat(PXW.Easy.filter(pxDrawable)):PXW[st.level];
  st.choices=shuf(pool.filter(w=>!st.used.includes(w))).slice(0,3);if(st.choices.length<3)st.choices=shuf(pool.slice()).slice(0,3);st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.deadline=0;st.bstep=0}
-function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+4000}
+function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+3500}
 const Pictionary={
  min:2,max:8,undo:false,botDelay:1200,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#ffb648','#22e1ff','#ff3d9a','#7dff5a','#a28bff','#ff6b3d','#3db2ff','#f2b705'][i],
- init(n,lv){const st={n,level:lv||'Medium',dur:PXT[lv]||75,rounds:n<=3?3:2,turns:-1,drawer:0,phase:'choose',choices:[],word:null,strokes:[],guessed:{},shown:[],score:Array(n).fill(0),used:[],chat:[],botSeats:[],over:null,msg:''};pxNextRound(st);return st},
+ init(n,lv,o){const st={n,level:lv||'Medium',dur:(o&&+o.secs)||PXT[lv]||45,rounds:n<=3?3:2,turns:-1,drawer:0,phase:'choose',choices:[],word:null,strokes:[],guessed:{},shown:[],score:Array(n).fill(0),used:[],chat:[],botSeats:[],over:null,msg:''};pxNextRound(st);return st},
  turn:st=>st.drawer,
  anyTurn:(st,a)=>a.t==='guess'||a.t==='award',
  apply(st0,a,seat){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),d=st.drawer,now=Date.now();
@@ -1082,7 +1083,7 @@ const Pictionary={
     st.chat.push({s:seat,t:g,ok});if(st.chat.length>40)st.chat.shift();if(!ok){const close=g.length>2&&st.word.includes(g.toLowerCase());if(close)st.chat[st.chat.length-1].close=true;return st}}
    const left=Math.max(0,st.deadline-now)/(st.dur*1000),pts=Math.max(10,Math.round(100*left/10)*10);st.guessed[seat]=pts;st.score[seat]+=pts;st.score[d]+=25;
    st.msg=`${st.names[seat]} got it! +${pts}`;if(a.t==='award')st.chat.push({s:seat,t:st.word,ok:true});
-   if(Object.keys(st.guessed).length>=st.n-1)pxEndDraw(st,'Everyone guessed it!');return st}
+   pxEndDraw(st,`${st.names[seat]} guessed it! +${pts} (artist +25).`);return st}
   if(a.t==='hint'){if(st.phase!=='draw')return null;const idx=st.word.split('').map((c,i)=>i).filter(i=>!st.shown.includes(i)&&st.word[i]!==' ');if(idx.length>1)st.shown.push(idx[Math.floor(Math.random()*idx.length)]);st.hintN=(st.hintN||0)+1;return st}
   if(a.t==='timeup'){if(st.phase==='draw'&&now>=st.deadline-200){pxEndDraw(st,'Time’s up!');return st}if(st.phase==='reveal'&&now>=st.revealUntil-200){pxNextRound(st);return st}return null}
   if(a.t==='botguess'){const p=st.bplan&&st.bplan[a.s];if(st.phase!=='draw'||!p||st.guessed[a.s]!=null)return null;delete st.bplan[a.s];
@@ -1114,7 +1115,7 @@ const Pictionary={
   if(st.phase==='choose'&&meDraw)top=pass&&U.shown!==key?`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[d])}</b>. Everyone else, look away!</p><button class="btn" data-rev="1">I’m ${esc(st.names[d])} — show my words</button></div>`
    :`<div class="px-choose"><p>Choose a word to draw:</p>${st.choices.map(w=>`<button class="btn sec" data-w="${w}">${w}</button>`).join('')}</div>`;
   else if(st.phase==='choose')top=`<div class="px-wait">${esc(st.names[d])} is choosing a word…</div>`;
-  const tools=st.phase==='draw'&&canSee?`<div class="px-tools">${['#1b1b22','#e5383b','#2f6fe0','#25a35a','#f2b705','#8a5a3b','#ffffff'].map(c=>`<button class="px-col${U.col===c?' on':''}" data-col="${c}" style="--c:${c}" aria-label="${c==='#ffffff'?'Eraser':'Colour'}">${c==='#ffffff'?'⌫':''}</button>`).join('')}<button class="px-sz${U.w===5?' on':''}" data-sz="5">•</button><button class="px-sz${U.w===14?' on':''}" data-sz="14">●</button><button class="btn sec" data-pu="1">Undo</button><button class="btn sec" data-pc="1">Clear</button></div>`:'';
+  const tools=st.phase==='draw'&&canSee?`<div class="px-tools">${['#1b1b22','#e5383b','#2f6fe0','#25a35a','#f2b705','#8a5a3b'].map(c=>`<button class="px-col${U.col===c?' on':''}" data-col="${c}" style="--c:${c}" aria-label="Colour"></button>`).join('')}<button class="px-er${U.col==='#ffffff'?' on':''}" data-col="#ffffff"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l5 5-11 11H5l-2-2z" fill="#f4a3b4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10l5 5M5 21h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Eraser</button><button class="px-sz${U.w===5?' on':''}" data-sz="5">•</button><button class="px-sz${U.w===14?' on':''}" data-sz="14">●</button><button class="btn sec" data-pu="1">Undo</button><button class="btn sec" data-pc="1">Clear</button></div>`:'';
   const reveal=st.phase==='draw'&&meDraw&&pass&&U.shown!==key?`<div class="p10rev"><p>Only <b>${esc(st.names[d])}</b> should look.</p><button class="btn" data-rev="1">Show my word</button></div>`:'';
   const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Type your guess" autocomplete="off"><button class="btn">Guess</button></form>`:'';
   const award=st.phase==='draw'&&pass&&!ctx.solo?`<div class="px-aw"><span class="muted">Guessed out loud? Tap who got it:</span>${st.names.map((n,i)=>i===d||st.guessed[i]!=null?'':`<button class="btn sec" data-aw="${i}">${esc(n)}</button>`).join('')}</div>`:'';
@@ -1305,9 +1306,9 @@ const RULES={
   ['Scoring','Military + 1 per 3 coins + Wonder stages + blue cards + yellow and purple bonuses + science (each symbol count squared, plus 7 for every set of all three).']]},
  pictionary:{goal:'Score the most points by drawing well and guessing fast.',sec:[
   ['Taking turns','Each round one player is the artist. They pick one of 3 secret words and draw it. Everyone else types guesses.'],
-  ['Drawing','Use the colours, the eraser, Undo and Clear. No letters or numbers in your drawing!'],
+  ['Drawing','Use the colours, the Eraser, Undo and Clear. Pick your time per drawing before the game. No letters or numbers in your drawing!'],
   ['Guessing','Type your guess and tap Guess. Close guesses are marked “close!”. Letter hints appear as time runs down.'],
-  ['Points','Faster correct guesses score more (up to 100). The artist gets 25 for every player who guesses right.'],
+  ['Points','The first correct guess ends the turn. Faster guesses score more (up to 100), and the artist gets 25. Then the next player draws.'],
   ['Playing together in one room','On a shared device or main screen, players can shout guesses. The artist taps the name of whoever got it.'],
   ['Bots','Bots draw sketches from their own picture library. When you draw, bots guess using the letter hints and their own luck.']]},
  codenames:{goal:'Two teams race to find all their secret agents on the 5×5 board first.',sec:[
@@ -1478,7 +1479,7 @@ function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)ret
 function hostStart(){
  const ps=players().slice(0,S.M.max);if(ps.length<S.M.min)return;
  S.seatOf={};S.mine=new Set();ps.forEach((p,i)=>{S.seatOf[p.id]=i;if(p.id===MYID)S.mine.add(i)});
- const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv);st.level=lv;st.botSeats=[];S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
+ const lv=S.level||LEVEL||'Medium';const st=S.M.init(ps.length,lv,S.cfg||{});st.level=lv;st.botSeats=[];S.lvl=lv;st.names=ps.map(p=>p.name);S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();rulesOnStart()}
 function lobby(){
  shell();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code);
  const list=ps.map((p,i)=>`<li><span class="dot" style="${i<max&&S.M.colorOf?'--k:'+S.M.colorOf(i,Math.max(n,S.M.min)):''}"></span>${esc(p.name)}${p.id===MYID?' (you)':''}<small>${i>=max?'Watching':p.role==='host'?'Host':''}</small>${host&&p.id!==MYID?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}" style="margin-left:${i>=max||p.role==='host'?'8px':'auto'}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
@@ -1495,11 +1496,12 @@ async function share(){const link=linkFor(S.code);try{await navigator.share({tit
 function copyLink(b){navigator.clipboard?.writeText(linkFor(S.code)).then(()=>{const x=stage.querySelector('[data-a=copy]');if(x){x.textContent='Copied';setTimeout(()=>x.textContent='Copy link',1500)}}).catch(()=>{})}
 function netError(e){panel.hidden=false;panel.innerHTML=e.message==='setup'?setupHelp():`<h3>Couldn’t connect</h3><p>Check your internet connection and try again.</p>`;leave(true);toModes(true)}
 
-async function createRoom(screen){newSession({net:true,host:true,screen,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
+function panelCfg(){const cfg={};panel.querySelectorAll('.opts').forEach(x=>{const b=x.querySelector('[aria-pressed=true]');if(b)cfg[x.dataset.g]=b.dataset.v});return cfg}
+async function createRoom(screen){const cfg=panelCfg();newSession({net:true,host:true,screen,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
  try{await openRoom(genCode(),screen?'screen':'host');lobby()}catch(e){netError(e)}}
 async function joinRoom(code){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Joining room ${esc(code)}…</h3></div>`;
  try{await openRoom(code,'player');later(()=>{if(S&&!S.seen&&!S.started){stage.innerHTML=`<div class="panel"><h3>Room not found</h3><p>Check the code, or ask your friend to send a new link.</p><div class="row"><button class="btn" data-a="leave">Back</button></div></div>`}},7000)}catch(e){netError(e)}}
-async function quickMatch(size){size=+size||2;newSession({net:true,host:false,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});shell();
+async function quickMatch(size){size=+size||2;const cfg=panelCfg();newSession({net:true,host:false,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});shell();
  stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Finding a player…</h3><p>You’ll be matched with ${size>2?size-1+' other players':'the next person'} looking for ${esc(G.name)}.</p><p class="muted" id="mmc"></p><div class="row"><button class="btn sec" data-a="cancel">Cancel</button></div></div>`;
  try{const client=await sb(),lob=client.channel(`gs-lobby-${G.id}-${(LEVEL||'Medium').toLowerCase()}-${size}`,{config:{broadcast:{self:false},presence:{key:MYID}}});S.lob=lob;
   const go=async(code,host)=>{if(S.paired)return;S.paired=true;client.removeChannel(lob);S.lob=null;S.host=host;S.auto=host?size:0;await openRoom(code,host?'host':'player')};
@@ -1519,7 +1521,7 @@ const LVDESC={
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
  'seven-wonders':['Bots pick cards at random.','Bots build sensibly, with some luck.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
- pictionary:['Simple words like “cat” and “sun”. 90 seconds. Bots guess slowly.','Everyday objects. 75 seconds.','Tricky things like “lighthouse”. 60 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 50 seconds.'],
+ pictionary:['Simple words like “cat” and “sun”. 60 seconds. Bots guess slowly.','Everyday objects. 45 seconds.','Tricky things like “lighthouse”. 35 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 25 seconds.'],
  codenames:['Bot spymasters give safe 1–2 word clues; bot guessers sometimes slip.','Clues for up to 3 words.','Clues for up to 4 words; sharp guessers.','Clues for up to 5 words; perfect guessers.'],
  'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
  _:['Gentle start for new players.','A fair challenge.','Smarter opponents.','For experts. No undo.']};
@@ -1533,7 +1535,8 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');i
 /* ================= mode pickers ================= */
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
-function setupHTML(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
+function setupHTML(m){const px=G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
+function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'You play Red. How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
