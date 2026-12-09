@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.64">
+<meta name="gs-version" content="2026-12-08.65">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -582,7 +582,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
 .hero .ic{overflow:visible;box-shadow:none}.hero .ic svg{border-radius:20px;box-shadow:0 1px 0 #ffffff80 inset,0 6px 0 color-mix(in srgb,var(--a) 55%,#1a0d05),0 10px 0 color-mix(in srgb,var(--a) 40%,#1a0d05),0 16px 26px #2a140855;animation:icFloat 4.2s ease-in-out infinite}
 
-.ca-ok{animation:none}.ca-ghost{animation:caJump 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ca-ok{animation:none}.ca-done{filter:drop-shadow(0 0 4px #22c55e)}.ca-ghost{animation:caJump 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes caJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22%)}60%{transform:translateY(-22%)}}
 .ca-slot polygon{animation:caPulse 1.2s ease-in-out infinite}@keyframes caPulse{50%{stroke:#b7ff8a;fill:#7dff5a26}}
 .ca-pair.on{border:3px solid #f4b393;box-shadow:0 0 0 3px #f4b39366,0 0 22px #f4b393aa;transform:translateY(-6px)}
@@ -1173,7 +1173,7 @@ const Cascadia={
   else{const n=t.w.length,r=n===1?s*.3:n===2?s*.25:s*.22;
    t.w.forEach((a,i)=>{const ang=n===1?0:Math.PI*2*i/n-Math.PI/2,d=n===1?0:s*(n===2?.24:.27),dx=Math.cos(ang)*d,dy=Math.sin(ang)*d;
     top+=aniDisc(a,cx+dx,cy+dy,r)});
-   if(t.k)top+=`<circle cx="${cx}" cy="${cy}" r="${s*.62}" fill="none" stroke="#fff8e6" stroke-width="2" stroke-dasharray="4 3"/>`}
+   if(t.k)top+=`<g pointer-events="none"><circle cx="${cx}" cy="${cy+s*.62}" r="${s*.17}" fill="#1f5f2c" stroke="#fff" stroke-width="1.2"/><path d="M${cx} ${cy+s*.5}l${s*.09} ${s*.12}h${-s*.05}l${s*.07} ${s*.09}h${-s*.22}l${s*.07} ${-s*.09}h${-s*.05}z" fill="#9be38a"/></g>`}
   if(layer==='hab')return `<g ${extra}>${hab}</g>`;if(layer==='top')return `<g ${extra} pointer-events="${extra?'auto':'none'}">${top}</g>`;
   return `<g ${extra}><g>${hab}</g>${top}</g>`},
  view(el,st,ctx){
@@ -1188,8 +1188,12 @@ const Cascadia={
   const slots=me&&U.stage==='place'?caSlots(P.env):[];
   const keys=Object.keys(env).concat(slots);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const[x,y]=xy(...hp(k));x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
   const pad=s*1.15,vb=`${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}`;
-  let gh='',g='';for(const k in env){const[x,y]=xy(...hp(k));const ok=me&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));
-   gh+=this.hexSvg(env[k],x,y,s-1,'','hab');g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}" class="ca-ok"`:'','top');if(ok)g+=`<polygon pointer-events="none" points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ')}" fill="none" stroke="#fff" stroke-width="6.5" stroke-opacity=".95" stroke-linejoin="round"/><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ')}" fill="${ANI[an].c}22" stroke="${ANI[an].c}" stroke-width="3" stroke-dasharray="5 4" data-tok="${k}" class="ca-ok"/><g class="ca-ghost" pointer-events="none" opacity=".75">${aniDisc(an,x,y,(s-1)*.34)}</g>`;if(U.pos&&k===hk(...U.pos))g+=`<polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ')}" fill="#ffffff01" stroke="#fff" stroke-width="3" data-unpos="1" style="cursor:pointer"/>`}
+  let gh='',g='';for(const k in env){const[x,y]=xy(...hp(k));const ok=me&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));const hx=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');const chosen=U.pt&&U.pt!=='none';
+   gh+=this.hexSvg(env[k],x,y,s-1,'','hab');g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}"${chosen?'':' class="ca-ok"'}`:'','top');
+   if(ok&&chosen&&k===U.pt)g+=`<circle pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#fff" stroke-width="5.5"/><circle class="ca-done" pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#22c55e" stroke-width="3.2"/>`;
+   else if(ok&&chosen)g+=`<polygon points="${hx}" fill="#ffffff01" stroke="none" data-tok="${k}" style="cursor:pointer"/>`;
+   else if(ok)g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6.5" stroke-opacity=".95" stroke-linejoin="round"/><polygon points="${hx}" fill="${ANI[an].c}22" stroke="${ANI[an].c}" stroke-width="3" stroke-dasharray="5 4" data-tok="${k}" class="ca-ok"/><g class="ca-ghost" pointer-events="none" opacity=".75">${aniDisc(an,x,y,(s-1)*.34)}</g>`;
+   if(U.pos&&U.stage==='place'&&k===hk(...U.pos))g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polygon class="ca-done" points="${hx}" fill="#ffffff01" stroke="#22c55e" stroke-width="3.2" stroke-linejoin="round" data-unpos="1" style="cursor:pointer"/>`}
   slots.forEach(k=>{const[x,y]=xy(...hp(k));const sel=U.pos&&hk(...U.pos)===k;if(sel)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
   const sc=st.over?st.over.sc:caScore(st);
   const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const on=U.sel&&(U.sel.ti===i||U.sel.ki===i);
@@ -1198,7 +1202,7 @@ const Cascadia={
   let ctl='';
   if(me&&U.stage==='pick')ctl=`<p class="az-hint">${U.free?(U.sel&&U.sel.ki==null?'Now tap the pair whose token you want.':'Tap the pair whose tile you want.'):'Tap a tile + token pair.'}</p><div class="row ca-row">${trip>=0&&!st.w3?`<button class="btn sec" data-ca="wipe3">Replace 3 ${ANI[trip].n} tokens</button>`:''}${st.p[st.cur].nature>0?(U.free?'':`<button class="btn ca-nat-btn${U.ntm?' on':''}" data-ca="ntm">🌲 Use nature token (${st.p[st.cur].nature})</button>`)+(U.ntm&&!U.free?`<div class="ca-ntm"><button class="btn sec" data-ca="free">Pick any tile + any token</button><button class="btn sec" data-ca="nwipe">Swap all 4 wildlife tokens</button></div>`:''):''}</div>`;
   else if(me&&U.stage==='place')ctl=`<p class="az-hint">${U.pos?'Rotate if you like, then tap ✓ Tile.':'Tap a glowing + space next to your tiles.'}</p><div class="row ca-row">${U.pos&&!tile.k?'<button class="btn sec" data-ca="rl">⟲ Rotate</button><button class="btn sec" data-ca="rr">⟳ Rotate</button>':''}${U.pos?'<button class="btn ca-tick" data-ca="ok">✓ Tile</button>':''}<button class="btn sec" data-ca="back">Back</button></div>`;
-  else if(me&&U.stage==='token')ctl=U.pt?doneBar(U.pt==='none'?`Return the ${ANI[an].n} and end your turn?`:`Place the ${ANI[an].n} here? Tap another glowing tile to compare.`).replace('✓ Done',U.pt==='none'?'✓ Done':'✓ Token'):`<p class="az-hint">Tap a glowing tile to place the ${ANI[an].n}${Object.keys(env).some(k=>caTokOk(env,k,an))?'':' (no tile can hold it)'}, or return it.</p><div class="row ca-row"><button class="btn sec" data-ca="skip">Return the ${ANI[an].n}</button><button class="btn sec" data-ca="back">Back</button></div>`;
+  else if(me&&U.stage==='token')ctl=U.pt?doneBar(U.pt==='none'?`Return the ${ANI[an].n} and end your turn?`:`Place the ${ANI[an].n} here? Tap another tile to move it.`).replace('✓ Done',U.pt==='none'?'✓ Done':'✓ Token'):`<p class="az-hint">Tap a glowing tile to place the ${ANI[an].n}${Object.keys(env).some(k=>caTokOk(env,k,an))?'':' (no tile can hold it)'}, or return it.</p><div class="row ca-row"><button class="btn sec" data-ca="skip">Return the ${ANI[an].n}</button><button class="btn sec" data-ca="back">Back</button></div>`;
   const tabs=st.n>1?`<div class="opts ca-tabs">${st.p.map((_,i)=>`<button class="opt" data-view="${i}" aria-pressed="${i===viewing}" style="--a:${this.colorOf(i)}">${esc(st.names[i])} · ${sc[i].total}</button>`).join('')}</div>`:'';
   const W5=sc[viewing].w;
   const brk=`<div class="ca-sc">${ANI.map((a,i)=>`<span><b style="color:${a.c}">${a.n}</b> ${W5[i]}</span>`).join('')}<span><b>Habitats</b> ${sc[viewing].hab}${sc[viewing].b?' +'+sc[viewing].b:''}</span><span class="ca-natc"><b>🌲 Nature</b> ${P.nature}</span><span class="tot"><b>Total</b> ${sc[viewing].total}</span></div>`;
