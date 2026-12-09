@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-09.78">
+<meta name="gs-version" content="2026-12-09.82">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -693,6 +693,15 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 .setrow{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}.setrow:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .seti{font-size:20px;width:28px;text-align:center}.setl{flex:1;display:grid}.setl b{font-size:15.5px}.setl small{font-size:12.5px;opacity:.75}
 .sw{flex:none;width:48px;height:28px;border-radius:999px;background:#9aa3b8;position:relative;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0005}.sw.on{background:#2bb35a}.sw.on i{transform:translateX(20px)}
+.home-top .gear{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));margin:0;z-index:30;box-shadow:0 6px 18px #0006}.home-top .brand{padding-right:58px}@media (max-width:1240px){.home-top .gear{position:absolute;top:16px;right:16px;box-shadow:none}}.home-top .acct{margin-left:auto}
+#gp .bar .wrap{max-width:none;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}#gp .bar #backBtn{order:1}#gp .bar h1{order:2}#gp .bar .homeb{order:3;margin-left:auto;padding:0 12px}#gp .bar .gear{order:4;margin-left:0}
+.home-top .acct{position:absolute;top:18px;right:72px;display:flex;margin:0}.home-top .brand{padding-right:124px!important}
+@media (min-width:1241px){.home-top .acct{right:18px}.home-top .brand{padding-right:70px!important}}
+.avb{width:44px;height:44px;border-radius:50%;border:2px solid #fbf3e4;font-weight:800;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.acwho{display:flex;align-items:center;gap:10px}.acwho .av{width:40px;height:40px;border-radius:50%;background:#f4b393;color:#16243f;display:grid;place-items:center;font-weight:800}.acwho span{display:grid}.acwho small{font-size:12.5px;opacity:.75;font-weight:500}
+.acnote{margin:4px 6px 12px;font-size:14px;opacity:.85}.acgo{width:100%;margin-top:8px;min-height:46px}.setout{margin-top:6px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:0 0 14px 14px}
+#inst{display:none!important}.setgo{font-size:24px;opacity:.6;padding-right:6px}
+@media (max-width:520px){.home-top .brand h1{font-size:28px}}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -2453,9 +2462,16 @@ async function showContinue(){const el=$('cont');el.innerHTML='';if(!G||!G.ready
 function resumeGame(sv){newSession({kind:sv.kind,cfg:sv.cfg||{},net:false,lvl:sv.lvl||sv.st.level,level:sv.st.level});S.mine=new Set(sv.mine);S.bots=new Set(sv.bots);S.st=sv.st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
 
 function acctChip(){const n=displayName(),el=$('acct');
- el.innerHTML=`<div class="who">${esc(n)}<small>${isGuest()?(n==='Guest'?'Not signed in':'Guest'):'Signed in'}</small></div><div class="av" aria-hidden="true">${esc((n[0]||'G').toUpperCase())}</div>${isGuest()&&online()?'<button class="lnk" id="upg">Create account</button>':''}<button class="lnk" id="out">${isGuest()?'Exit':'Sign out'}</button>`;
- $('out').onclick=signOut;if($('upg'))$('upg').onclick=()=>showAuth('create',true)}
-function showApp(){$('auth').hidden=true;acctChip();route()}
+ el.innerHTML=`<button type="button" class="av avb" id="avBtn" aria-label="Account: ${esc(n)}" title="${esc(n)}">${esc((n[0]||'G').toUpperCase())}</button>`;
+ $('avBtn').onclick=acctPop}
+function acctPop(){const old=$('acctpop');if(old){old.remove();return}const n=displayName(),g=isGuest(),d=document.createElement('div');d.id='acctpop';d.className='setpop';
+ d.innerHTML=`<div class="setbox acbox" role="dialog" aria-label="Account"><div class="seth"><span class="acwho"><span class="av">${esc((n[0]||'G').toUpperCase())}</span><span><b>${esc(n)}</b><small>${g?(n==='Guest'?'Playing as a guest':'Guest'):'Signed in'}</small></span></span><button type="button" class="pclose" data-ac="close" aria-label="Close">✕</button></div>
+ ${g&&online()?`<p class="acnote">Create a free account to keep your name and games on any device.</p><button type="button" class="btn acgo" data-ac="create">Create account</button><button type="button" class="btn sec acgo" data-ac="signin">I already have an account</button>`:g?'<p class="acnote">Accounts need an internet connection.</p>':'<p class="acnote">Your games follow you to any device you sign in on.</p>'}</div>`;
+ document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-ac]');if(!b)return;d.remove();const k=b.dataset.ac;if(k==='create')showAuth('create',true);else if(k==='signin')showAuth('in',true)})}
+function showApp(){$('auth').hidden=true;acctChip();route();setTimeout(askInstall,1800)}
+function askInstall(){if(store.get('gs-instask','')||isStandalone()||$('modal')||$('setpop')||$('acctpop'))return;store.set('gs-instask','1');
+ const m=document.createElement('div');m.id='modal';m.className='modal';m.innerHTML=`<div class="mbox ihow"><h3>Add Game Space to your home screen?</h3><p class="muted">It opens full screen like an app, with one tap. You can always do this later from ⚙️ Settings.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="iaYes">Yes, add it</button><button class="btn sec" id="iaNo">Not now</button></div></div>`;
+ document.body.appendChild(m);m.onclick=e=>{if(e.target.id==='iaYes'){m.remove();$('instBtn').click()}else if(e.target===m||e.target.id==='iaNo')m.remove()}}
 let remember=store.get('gs-remember','1')!=='0',pendId='';
 let authTab='in',upgrade=false,phoneStep=0,phoneNo='',authId=remember?store.get('gs-lastid',''):'',authPw='',authNew=false,authName='';
 const REM=()=>`<label class="rem"><input type="checkbox" id="rem" ${remember?'checked':''}><span>Remember me<small>Keeps you signed in on this device and fills in your username next time</small></span></label>`;
@@ -2624,9 +2640,9 @@ const VIBE={on:store.get('gs-vibe','1')!=='0',go(ms){if(this.on&&navigator.vibra
 function settingsPop(){const old=$('setpop');if(old){old.remove();return}const d=document.createElement('div');d.id='setpop';d.className='setpop';const dark=document.documentElement.classList.contains('dark');
  const row=(k,ic,label,on,sub)=>`<button type="button" class="setrow" data-set="${k}" aria-pressed="${on}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sw${on?' on':''}"><i></i></span></button>`;
  d.innerHTML=`<div class="setbox" role="dialog" aria-label="Settings"><div class="seth"><b>Settings</b><button type="button" class="pclose" data-set="close" aria-label="Close">✕</button></div>
- ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}</div>`;
+ ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
  document.body.appendChild(d);
- d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set;if(k==='close')return d.remove();
+ d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set;if(k==='close')return d.remove();if(k==='out'){d.remove();return signOut()}if(k==='inst'){d.remove();return $('instBtn').click()}
   if(k==='theme')setTheme(!document.documentElement.classList.contains('dark'));else if(k==='m'||k==='s')SND.toggle(k);else if(k==='v'){VIBE.on=!VIBE.on;store.set('gs-vibe',VIBE.on?'1':'0');VIBE.go(60)}
   d.remove();settingsPop()})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-settings]'))settingsPop()});
