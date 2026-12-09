@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.61">
+<meta name="gs-version" content="2026-12-08.62">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -595,6 +595,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ca-pair.on{transform:none;animation:caBob 1.1s ease-in-out infinite;z-index:2}
 .ca-pair.on::before{content:"";position:absolute;inset:-5px;border-radius:18px;padding:4px;background:conic-gradient(from var(--cang),#f4b393,#fff6d8,#b7ff8a,#f4b393 60%,#fff6d8,#f4b393);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:caSpin 1.6s linear infinite;pointer-events:none}
 @keyframes caBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes caSpin{to{--cang:360deg}}
+
+.px-chat .ok{color:#17703a;font-weight:800;text-shadow:none}
+.px-main{display:block}
+@media (min-width:820px){.boardwrap:has(.px){width:min(100%,1040px)}.px-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.px-r{position:sticky;top:12px}.px-r .px-g{margin-top:0}.px-r .px-chat{margin-bottom:0;max-height:60vh;overflow:auto}}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1534,7 +1538,7 @@ const Pictionary={
   const award=st.phase==='draw'&&pass&&!ctx.solo?`<div class="px-aw"><span class="muted">Guessed out loud? Tap who got it:</span>${st.names.map((n,i)=>i===d||st.guessed[i]!=null?'':`<button class="btn sec" data-aw="${i}">${esc(n)}</button>`).join('')}</div>`:'';
   const chat=`<div class="px-chat">${st.chat.slice(-8).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
   el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${st.phase!=='choose'?`<div class="px-bar"><span class="px-word">${word}</span><span class="px-time${secs<=10&&st.phase==='draw'?' low':''}">${st.phase==='draw'?secs+'s':''}</span></div>`:''}${reveal}
-   <div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}${guessBox}${award}${chat}</div>`;
+   <div class="px-main"><div class="px-l"><div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}</div><div class="px-r">${guessBox}${award}${chat}</div></div></div>`;
   let cv=el.querySelector('#pxc');if(U.cv&&U.cvKey===key&&U.cur){cv.replaceWith(U.cv);cv=U.cv}else{U.cv=cv;U.cvKey=key}const g=cv.getContext('2d');
   const paint=()=>{g.fillStyle='#fff';g.fillRect(0,0,800,600);const all=st.strokes.concat(U.cur?[U.cur]:[]);all.forEach(s=>{g.strokeStyle=s.c;g.lineWidth=s.w*(800/600)*1.2;g.lineCap='round';g.lineJoin='round';g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x*800,y*600):g.moveTo(x*800,y*600));if(s.p.length===1)g.lineTo(s.p[0][0]*800+.1,s.p[0][1]*600);g.stroke()})};paint();
   if(st.phase==='draw'&&canSee){const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
