@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.65">
+<meta name="gs-version" content="2026-12-08.66">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -279,9 +279,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:400px){.az-t,.az-s{width:23px;height:23px}.az-wall{grid-template-columns:repeat(5,23px)}.az-f{width:70px;height:70px;grid-template-columns:repeat(2,23px);grid-auto-rows:23px}}
 .ca-disp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ca-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:6px 0;font-weight:700;color:var(--soft);font-size:.9rem}.ca-key span{display:flex;align-items:center;gap:5px}
-.ca-pair{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid #5a4529;background:linear-gradient(170deg,#4a3826,#2a1f14)}
+.ca-pair{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid #8b5a2b;background:linear-gradient(170deg,#f7ecd6,#e9d7b4);box-shadow:inset 0 1px 0 #fffaf0}
 .ca-pair.on{border-color:var(--a);box-shadow:0 0 16px color-mix(in srgb,var(--a) 35%,transparent)}.ca-pair:disabled{cursor:default}
-.ca-pair em{position:absolute;top:4px;left:6px;font-size:10px;font-style:normal;color:var(--a)}
+.ca-pair em{position:absolute;top:4px;left:6px;font-size:10px;font-style:normal;font-weight:700;color:#6b3f17}
 .ca-mini{width:min(72px,100%);height:auto}
 .ca-tok{width:40px;height:40px;display:grid;place-items:center}.ca-tok svg{display:block}
 .ca-row{justify-content:center}.ca-row .btn{min-height:42px;font-size:14px}
@@ -585,7 +585,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ca-ok{animation:none}.ca-done{filter:drop-shadow(0 0 4px #22c55e)}.ca-ghost{animation:caJump 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes caJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22%)}60%{transform:translateY(-22%)}}
 .ca-slot polygon{animation:caPulse 1.2s ease-in-out infinite}@keyframes caPulse{50%{stroke:#b7ff8a;fill:#7dff5a26}}
-.ca-pair.on{border:3px solid #f4b393;box-shadow:0 0 0 3px #f4b39366,0 0 22px #f4b393aa;transform:translateY(-6px)}
+.ca-pair.on{border:3px solid #c0612b;box-shadow:0 0 0 3px #f4b39388,0 0 22px #f4b393aa;transform:translateY(-6px)}
 .ca-pair:not(:disabled):hover{transform:translateY(-3px)}
 .ca-tick{min-width:110px;font-size:17px}
 .ca-nat-btn{background:linear-gradient(#2f7a46,#1f5a32);color:#fff;box-shadow:0 3px 0 #123a20}.ca-nat-btn.on{box-shadow:0 0 0 3px #b7ff8a}
