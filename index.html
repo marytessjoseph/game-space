@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-09.82">
+<meta name="gs-version" content="2026-12-09.84">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -702,6 +702,18 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 .acnote{margin:4px 6px 12px;font-size:14px;opacity:.85}.acgo{width:100%;margin-top:8px;min-height:46px}.setout{margin-top:6px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:0 0 14px 14px}
 #inst{display:none!important}.setgo{font-size:24px;opacity:.6;padding-right:6px}
 @media (max-width:520px){.home-top .brand h1{font-size:28px}}
+.accbox{position:relative;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 30px);overflow:auto;text-align:left}
+.accbox h4{margin:20px 0 8px;font-size:17px}.accbox .pclose{position:absolute;top:12px;right:12px}
+.achead{display:flex;gap:16px;align-items:center;padding-right:44px}.achead h3{margin:0 0 4px}.av.big{width:64px;height:64px;font-size:28px;border-radius:50%;background:#f4b393;color:#16243f;display:grid;place-items:center;font-weight:800;flex:none}
+.lvchip2{display:inline-block;padding:2px 10px;border-radius:999px;background:#f2b705;color:#2a1a0e;font-weight:800;font-size:13px}
+.xpbar{width:min(280px,60vw);height:9px;border-radius:6px;background:color-mix(in srgb,currentColor 15%,transparent);margin:8px 0 4px;overflow:hidden}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#2bb35a,#9bd84a)}
+.acstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.acstats div{padding:10px;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent);text-align:center;display:grid}.acstats b{font-size:22px}.acstats span{font-size:12px;opacity:.8}
+.actab{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.actab th,.actab td{padding:7px 8px;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}.actab th{font-size:12.5px;opacity:.75}.actab td:not(:first-child),.actab th:not(:first-child){text-align:right}
+.acbadges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.badge{padding:10px;border-radius:14px;border:1.5px dashed color-mix(in srgb,currentColor 25%,transparent);display:grid;gap:2px;opacity:.6}.badge.got{opacity:1;border:2px solid #f2b705;background:color-mix(in srgb,#f2b705 14%,transparent)}.badge .bi{font-size:26px;filter:grayscale(1)}.badge.got .bi{filter:none}.badge small{font-size:12px;opacity:.85}
+.acform{display:grid;gap:10px}.acform label{display:grid;gap:4px;font-size:14px;font-weight:600}.acform small{font-weight:400;opacity:.75}.acconns{display:flex;flex-wrap:wrap;gap:8px}.acsmall{font-size:12.5px;margin-top:8px}.acmsg{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#2bb35a22;border:1px solid #2bb35a66}
+.lvtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:120;padding:12px 18px;border-radius:999px;background:#1b2133;color:#fff;border:2px solid #f2b705;font-weight:800;box-shadow:0 12px 30px #0008;animation:pxIn .4s cubic-bezier(.2,1.5,.4,1);transition:opacity .4s}.lvtoast.out{opacity:0}
+@media (max-width:520px){.acstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modal{z-index:80}.home-top .gear{z-index:6}@media (min-width:1241px){.home-top .gear{z-index:40}}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -2180,7 +2192,7 @@ function showToss(T,M){if(!T||TOSSSEEN===T.id||Date.now()-T.at>9000)return;TOSSS
  setTimeout(()=>m.remove(),TOSSMS+500);m.onclick=e=>{if(e.target===m&&Date.now()>+T.at+TOSSMS-900)m.remove()}}
 let OVK='';
 function overPop(k,M,st,ctx){if(!st.over){OVK='';return}const key=k+'|'+JSON.stringify(st.over).slice(0,200)+'|'+(st.names||[]).join();if(key===OVK)return;OVK=key;
- {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);setTimeout(()=>SND.play(mine?'win':'lose'),250)}
+ {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);setTimeout(()=>SND.play(mine?'win':'lose'),250);try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}}
  let title=String(M.status(st,ctx)).replace(/<[^>]+>/g,'');let rows=[];try{rows=SCORELINE[k]?SCORELINE[k](st):[]}catch(e){}
  if(!/win|draw|stalemate|tie/i.test(title)&&rows[st.over.w])title=rows[st.over.w][0]==='You'?'You win!':rows[st.over.w][0]+' wins!';
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
@@ -2425,7 +2437,7 @@ function goBack(){
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
 function route(){
- leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
+ $('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
  if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
@@ -2464,10 +2476,55 @@ function resumeGame(sv){newSession({kind:sv.kind,cfg:sv.cfg||{},net:false,lvl:sv
 function acctChip(){const n=displayName(),el=$('acct');
  el.innerHTML=`<button type="button" class="av avb" id="avBtn" aria-label="Account: ${esc(n)}" title="${esc(n)}">${esc((n[0]||'G').toUpperCase())}</button>`;
  $('avBtn').onclick=acctPop}
-function acctPop(){const old=$('acctpop');if(old){old.remove();return}const n=displayName(),g=isGuest(),d=document.createElement('div');d.id='acctpop';d.className='setpop';
- d.innerHTML=`<div class="setbox acbox" role="dialog" aria-label="Account"><div class="seth"><span class="acwho"><span class="av">${esc((n[0]||'G').toUpperCase())}</span><span><b>${esc(n)}</b><small>${g?(n==='Guest'?'Playing as a guest':'Guest'):'Signed in'}</small></span></span><button type="button" class="pclose" data-ac="close" aria-label="Close">✕</button></div>
- ${g&&online()?`<p class="acnote">Create a free account to keep your name and games on any device.</p><button type="button" class="btn acgo" data-ac="create">Create account</button><button type="button" class="btn sec acgo" data-ac="signin">I already have an account</button>`:g?'<p class="acnote">Accounts need an internet connection.</p>':'<p class="acnote">Your games follow you to any device you sign in on.</p>'}</div>`;
- document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-ac]');if(!b)return;d.remove();const k=b.dataset.ac;if(k==='create')showAuth('create',true);else if(k==='signin')showAuth('in',true)})}
+/* ================= profile: stats, levels, badges, account ================= */
+const GCAT={pictionary:'party',codenames:'party',chess:'board',ludo:'board',azul:'board',cascadia:'board','phase-10':'card','seven-wonders':'card'};
+function statsGet(){try{const s=JSON.parse(store.get('gs-stats','{}'));s.g=s.g||{};s.xp=s.xp||0;return s}catch(e){return{g:{},xp:0}}}
+function statsMerge(a,b){const o={g:{},xp:Math.max(a.xp||0,b.xp||0)};new Set([...Object.keys(a.g||{}),...Object.keys(b.g||{})]).forEach(k=>{const x=(a.g||{})[k]||{},y=(b.g||{})[k]||{};o.g[k]={p:Math.max(x.p||0,y.p||0),w:Math.max(x.w||0,y.w||0)}});return o}
+function statsSave(s){store.set('gs-stats',JSON.stringify(s));if(USER&&!isGuest()&&sbClient){clearTimeout(statsSave.t);statsSave.t=setTimeout(()=>sbClient.auth.updateUser({data:{stats:s}}).catch(()=>{}),1500)}}
+function statsSync(){if(!USER)return;const m=(USER.user_metadata||{}).stats;if(m){const s=statsMerge(statsGet(),m);store.set('gs-stats',JSON.stringify(s))}}
+function statsRecord(k,won){const s=statsGet(),g=s.g[k]=s.g[k]||{p:0,w:0};const before=lvlOf(s.xp).lv,bb=badgesOf(s).filter(b=>b.got).map(b=>b.id);g.p++;if(won)g.w++;s.xp+=10+(won?30:0);statsSave(s);
+ const after=lvlOf(s.xp).lv,nb=badgesOf(s).filter(b=>b.got&&!bb.includes(b.id));setTimeout(()=>{if(after>before)natToast(`⭐ Level up! You’re now level ${after} · ${lvlOf(s.xp).title}`);nb.forEach((b,i)=>setTimeout(()=>natToast(`🏅 New badge: ${b.name}`),900*(i+1)))},2600)}
+function natToast(msg){const d=document.createElement('div');d.className='lvtoast';d.textContent=msg;document.body.appendChild(d);SND.play('sparkle');setTimeout(()=>d.classList.add('out'),3200);setTimeout(()=>d.remove(),3700)}
+function lvlOf(xp){const lv=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lv-1)**2,hi=40*lv**2;const title=lv>=20?'Legend':lv>=12?'Pro':lv>=8?'Expert':lv>=5?'Skilled':lv>=3?'Regular':'Rookie';return{lv,lo,hi,title,pct:Math.round(100*(xp-lo)/(hi-lo))}}
+function badgesOf(s){const G=s.g,sum=(f,keys)=>(keys||Object.keys(G)).reduce((t,k)=>t+((G[k]||{})[f]||0),0),cat=c=>Object.keys(GCAT).filter(k=>GCAT[k]===c);
+ const B=[['first','🥇','First win','Win any game',sum('w'),1],['explorer','🧭','Explorer','Play all 8 games',Object.keys(GCAT).filter(k=>(G[k]||{}).p).length,8],['party','🎉','Party star','Win 10 Pictionary or Codenames games',sum('w',cat('party')),10],
+  ['board','♟️','Pro board gamer','Win 15 board games',sum('w',cat('board')),15],['card','🃏','Pro card player','Win 15 card games',sum('w',cat('card')),15],['gm','👑','Grandmaster','Win 10 chess games',(G.chess||{}).w||0,10],
+  ['regular','🎮','Regular','Play 50 games',sum('p'),50],['pro','🏆','Pro player','Reach level 12',lvlOf(s.xp).lv,12]];
+ return B.map(([id,ic,name,how,have,need])=>({id,ic,name,how,have:Math.min(have,need),need,got:have>=need}))}
+function acctPop(){const old=$('acctpop');if(old){old.remove();return}const n=displayName(),g=isGuest(),L=lvlOf(statsGet().xp),d=document.createElement('div');d.id='acctpop';d.className='setpop';
+ const it=(k,ic,t,sub)=>`<button type="button" class="setrow" data-ac="${k}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="setgo" aria-hidden="true">›</span></button>`;
+ d.innerHTML=`<div class="setbox acbox" role="dialog" aria-label="Account menu"><div class="seth"><span class="acwho"><span class="av">${esc((n[0]||'G').toUpperCase())}</span><span><b>${esc(n)}</b><small>Level ${L.lv} · ${L.title}${g?' · guest':''}</small></span></span><button type="button" class="pclose" data-ac="close" aria-label="Close">✕</button></div>
+ ${it('account','👤','Account',g?'Your stats and badges · create an account':'Profile, stats, badges and sign-in details')}${it('settings','⚙️','Settings','Dark mode, music, sound, vibration')}${it('out','🚪',g?'Exit guest mode':'Sign out',g?'Back to the sign-in screen':'')}</div>`;
+ document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-ac]');if(!b)return;d.remove();const k=b.dataset.ac;if(k==='account')accountPage();else if(k==='settings')settingsPop();else if(k==='out')signOut()})}
+function accountPage(msg){$('modal')?.remove();statsSync();const s=statsGet(),L=lvlOf(s.xp),n=displayName(),g=isGuest(),m=(USER&&USER.user_metadata)||{},B=badgesOf(s),tot=Object.values(s.g).reduce((t,x)=>({p:t.p+x.p,w:t.w+x.w}),{p:0,w:0});
+ const em=USER&&USER.email?(USER.email.endsWith(UDOM)?USER.email.slice(0,-UDOM.length):USER.email):'',ids=((USER&&USER.identities)||[]).map(i=>i.provider);
+ const rows=GAMES.map(G=>{const x=s.g[G.id]||{p:0,w:0};return `<tr><td>${esc(G.name)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.p?Math.round(100*x.w/x.p)+'%':'–'}</td></tr>`}).join('');
+ const conn=[['google','Google'],['facebook','Facebook'],['discord','Discord']].map(([p,t])=>`<button type="button" class="btn sec acconn" data-link="${p}" ${ids.includes(p)?'disabled':''}>${ids.includes(p)?'✓ '+t+' connected':'Connect '+t}</button>`).join('');
+ const M=document.createElement('div');M.id='modal';M.className='modal';
+ M.innerHTML=`<div class="mbox accbox"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
+ <div class="achead"><span class="av big">${esc((n[0]||'G').toUpperCase())}</span><div><h3>${esc(n)}</h3><div class="lvchip2">Level ${L.lv} · ${L.title}</div><div class="xpbar"><i style="width:${L.pct}%"></i></div><small class="muted">${s.xp} XP · ${L.hi-s.xp} XP to level ${L.lv+1}</small></div></div>
+ ${msg?`<p class="acmsg">${esc(msg)}</p>`:''}
+ <h4>Stats</h4><div class="acstats"><div><b>${tot.p}</b><span>games played</span></div><div><b>${tot.w}</b><span>wins</span></div><div><b>${tot.p?Math.round(100*tot.w/tot.p)+'%':'–'}</b><span>win rate</span></div><div><b>${B.filter(b=>b.got).length}/${B.length}</b><span>badges</span></div></div>
+ <table class="actab"><thead><tr><th>Game</th><th>Played</th><th>Won</th><th>Win rate</th></tr></thead><tbody>${rows}</tbody></table>
+ <h4>Badges</h4><div class="acbadges">${B.map(b=>`<div class="badge${b.got?' got':''}" title="${esc(b.how)}"><span class="bi">${b.ic}</span><b>${esc(b.name)}</b><small>${b.got?'Earned!':esc(b.how)+` (${b.have}/${b.need})`}</small></div>`).join('')}</div>
+ <p class="muted acsmall">You earn 10 XP for every game you finish and 30 more when you win, against bots or in rooms.</p>
+ ${g||!USER?`<h4>Save your progress</h4><p class="muted">You’re playing as a guest, so your stats only live on this device. Create a free account to keep them everywhere.</p><button type="button" class="btn" data-ac2="create">Create account</button>`
+ :`<h4>Your details</h4><div class="acform">
+  <label>Display name<input class="field" id="acName" maxlength="24" value="${esc(m.name||n)}"></label>
+  <label>Username or email <small>(what you sign in with)</small><input class="field" id="acId" maxlength="80" value="${esc(em)}"></label>
+  <label>Phone <small>(optional)</small><input class="field" id="acPhone" type="tel" maxlength="20" value="${esc(m.phone||'')}" placeholder="+1 555 123 4567"></label>
+  <label>New password <small>(leave empty to keep it)</small><input class="field" id="acPw" type="password" minlength="6" autocomplete="new-password"></label>
+  <button type="button" class="btn" data-ac2="save">Save changes</button></div>
+  <h4>Connected accounts <small class="muted">(optional)</small></h4><div class="acconns">${conn}</div><p class="muted acsmall">Connect another account to sign in with it too.</p>`}</div>`;
+ document.body.appendChild(M);
+ M.addEventListener('click',async e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();const b=e.target.closest('[data-ac2],[data-link]');if(!b)return;
+  if(b.dataset.ac2==='create'){M.remove();return showAuth('create',true)}
+  try{const au=(await sb()).auth;
+   if(b.dataset.link){const r=await au.linkIdentity({provider:b.dataset.link,options:{redirectTo:location.href.split('#')[0]}});if(r.error)throw r.error;return}
+   if(b.dataset.ac2==='save'){b.disabled=true;const name=$('acName').value.trim(),id=$('acId').value.trim(),ph=$('acPhone').value.trim(),pw=$('acPw').value;const up={data:{name:name||n,phone:ph}};
+    if(id&&id!==em)up.email=toEmail(id);if(pw){if(pw.length<6){b.disabled=false;return accountPage('Your new password needs at least 6 characters.')}up.password=pw}
+    const r=await au.updateUser(up);if(r.error)throw r.error;USER=r.data.user;if(name)store.set('gs-name',name);acctChip();accountPage('Saved!')}}
+  catch(err){const t=String(err&&err.message||err);accountPage(/provider is not enabled|not enabled|Unsupported provider|manual linking/i.test(t)?'That sign-in option isn’t switched on for Game Space yet.':/already|registered|exists/i.test(t)?'That username or email is already taken.':'Couldn’t save that: '+t)}})}
 function showApp(){$('auth').hidden=true;acctChip();route();setTimeout(askInstall,1800)}
 function askInstall(){if(store.get('gs-instask','')||isStandalone()||$('modal')||$('setpop')||$('acctpop'))return;store.set('gs-instask','1');
  const m=document.createElement('div');m.id='modal';m.className='modal';m.innerHTML=`<div class="mbox ihow"><h3>Add Game Space to your home screen?</h3><p class="muted">It opens full screen like an app, with one tap. You can always do this later from ⚙️ Settings.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="iaYes">Yes, add it</button><button class="btn sec" id="iaNo">Not now</button></div></div>`;
