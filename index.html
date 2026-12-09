@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.67">
+<meta name="gs-version" content="2026-12-08.68">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1578,7 +1578,7 @@ function pxNextRound(st){st.turns++;st.res=null;if(st.turns>=st.n*st.rounds){let
  if(bot){pool=pool.filter(pxDrawable);if(pool.length<8)pool=[...new Set(pool.concat(['Hard','Medium','Easy'].flatMap(k=>PXW[k].filter(pxDrawable))))]}
  const rec=pxRecent(),fresh=w=>!st.used.includes(w);let c=pool.filter(w=>fresh(w)&&!rec.includes(w));if(c.length<3)c=pool.filter(fresh);
  if(c.length<3)c=[...new Set(c.concat(shuf(Object.values(PXW).flat().filter(w=>fresh(w)&&(!bot||pxDrawable(w))))))];
- st.choices=shuf(c.slice()).slice(0,3);st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
+ st.choices=shuf(c.slice()).slice(0,3);st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.chat=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
 function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+4300}
 function pxAward(st,seat,pts){st.guessed[seat]=pts;st.score[seat]+=pts;st.score[st.drawer]+=25;st.res={who:seat,pts};st.bplan={};pxEndDraw(st,`${st.names[seat]} guessed it! +${pts} (artist +25).`)}
 function pxPop(res,st){document.querySelector('.px-pop')?.remove();const m=document.createElement('div'),ok=res.who>=0;m.className='px-pop';
@@ -1652,7 +1652,7 @@ const Pictionary={
   const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`${asSel}<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Your guess" autocomplete="off" enterkeyhint="send">${SR?'<button type="button" class="btn sec px-mic" id="pxmic" aria-label="Say your guess" title="Say your guess">🎤</button>':''}<button class="btn">Guess</button></form>${SR?'<p class="px-tip muted">Type, or tap 🎤 and say your guess.</p>':''}`:'';
   const sg=st.phase==='draw'&&canSee&&hum.length?`<button class="btn px-sg" data-sg="1">✋ Someone guessed it!</button><p class="px-tip muted">Players guessing out loud? Tap this, then choose who got it.</p>`:'';
   const typing=()=>{if(st.phase!=='draw')return'';const now=Date.now(),ts=Object.entries(st.bplan||{}).filter(([s,p])=>p.at-now<2600&&p.at>now-400).map(([s])=>esc(st.names[s]));return ts.length?`${ts.join(', ')} ${ts.length>1?'are':'is'} typing<span class="px-dots"><i>.</i><i>.</i><i>.</i></span>`:''};
-  const chat=`<div class="px-chat">${st.chat.slice(-8).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
+  const chat=`<div class="px-chat">${st.chat.slice(-12).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
   let jm='';
   if(meDraw&&(st.phase==='judge'||(st.phase==='draw'&&canSee&&U.jOpen===K))){const who=st.phase==='draw'||U.jStep===K;
    jm=`<div class="px-jm"><div class="px-jbox"><h3>${st.phase==='judge'?'⏰ Time’s up!':'✋ Who guessed it?'}</h3><p>The word was <b>${esc(st.word.toUpperCase())}</b>.</p>${who?`<p>Tap the player who guessed it:</p><div class="row">${hum.map(i=>`<button class="btn" data-jw="${i}" style="background:${this.colorOf(i)}">${esc(st.names[i])}</button>`).join('')}</div><div class="row"><button class="btn sec" data-jb="1">${st.phase==='draw'?'Cancel':'Back'}</button></div>`:`<p>Did anyone guess it?</p><div class="row"><button class="btn" data-jy="1">🎉 Yes, someone did</button><button class="btn sec" data-jn="1">😢 Nobody guessed</button></div>`}</div></div>`}
