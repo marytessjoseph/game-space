@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.62">
+<meta name="gs-version" content="2026-12-08.63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -39,6 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem("gs-theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="tsh" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1" dy="2.2" stdDeviation="1.4" flood-color="#0a1530" flood-opacity=".55"/></filter>
 <filter id="bev3d" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
@@ -116,6 +117,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="brand">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="5" width="58" height="56" rx="14" fill="#14223d"/><rect x="3" y="2" width="58" height="56" rx="14" fill="#f4b393"/><rect x="7" y="6" width="50" height="48" rx="11" fill="#fbf3e4"/><g transform="rotate(-12 24 30)"><rect x="12" y="18" width="24" height="24" rx="6" fill="#1f2f4f"/><circle cx="18.5" cy="24.5" r="2.6" fill="#fbf3e4"/><circle cx="24" cy="30" r="2.6" fill="#f4b393"/><circle cx="29.5" cy="35.5" r="2.6" fill="#fbf3e4"/></g><path d="M44 47h-12c0-6 2-9 4-10-2-1-3-3-3-5 0-3 2-5 5-5s5 2 5 5c0 2-1 4-3 5 2 1 4 4 4 10z" fill="#e2853f" stroke="#1f2f4f" stroke-width="1.6"/><path d="M50 47h-6c0-4 1-6 2-7-1-1-1-2-1-3 0-1.5 1-3 2.5-3s2.5 1.5 2.5 3c0 1-.5 2-1 3 1 1 1 3 1 7z" fill="#3f7d4e" stroke="#1f2f4f" stroke-width="1.3"/></svg>
         <h1>Game Space</h1>
+        <button class="thm" type="button" data-theme aria-label="Switch light or dark mode"><span class="thm-k"></span><span class="thm-i">🌙</span><span class="thm-i">☀️</span></button>
         <div class="acct" id="acct"></div>
       </div>
       <p>Pick a game to play.</p>
@@ -161,6 +163,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <button class="back" id="backBtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
     <a class="back homeb" href="#home" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a>
     <h1 id="gpTitle"></h1>
+    <button class="thm" type="button" data-theme aria-label="Switch light or dark mode"><span class="thm-k"></span><span class="thm-i">🌙</span><span class="thm-i">☀️</span></button>
   </div></div>
   <div class="wrap">
     <section id="modeSec">
@@ -599,6 +602,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .px-chat .ok{color:#17703a;font-weight:800;text-shadow:none}
 .px-main{display:block}
 @media (min-width:820px){.boardwrap:has(.px){width:min(100%,1040px)}.px-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.px-r{position:sticky;top:12px}.px-r .px-g{margin-top:0}.px-r .px-chat{margin-bottom:0;max-height:60vh;overflow:auto}}
+
+/* theme switch */
+.thm{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 9px;border-radius:999px;border:1.5px solid #9c8a72;background:#fffdf8;cursor:pointer;flex:none}
+.thm-i{position:relative;z-index:1;font-size:15px;line-height:1;opacity:.55}.thm-k{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#1f2d48;transition:transform .25s}
+html:not(.dark) .thm-k{transform:translateX(30px);background:#f4b393}html.dark .thm-i:first-of-type,html:not(.dark) .thm-i:last-of-type{opacity:1}
+.bar .wrap{display:flex;align-items:center;gap:10px}.home-top .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.home-top .thm{margin-left:auto}
+/* ===== dark mode ===== */
+html.dark{color-scheme:dark;--bg:#141824;--p1:#1d2230;--p2:#232938;--line:#343b4e;--ink:#ece6da;--soft:#a9a397;background:#141824}
+html.dark body{color:var(--ink)}
+html.dark .bar{background:#1a1f2c;border-color:#2e3446}
+html.dark .thm{background:#232938;border-color:#4a5268}
+html.dark .back{background:#232938;border-color:#4a5268;color:#ece6da}
+html.dark .home-top{background:linear-gradient(160deg,#2a3a5e,#1a2742)}
+html.dark .g{background:linear-gradient(160deg,#232938,#1b2030);border-color:#343b4e}
+html.dark .g h2{filter:brightness(1.6) saturate(1.1)}html.dark .g small{color:#b7b0a3}
+html.dark .install{background:linear-gradient(160deg,#2a3a5e,#1a2742)}
+html.dark .credl .lnk{color:#f4b393}
+html.dark .sc-bg{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--ac) 22%,#1b2030),color-mix(in srgb,var(--ac) 12%,#10131c))}html.dark .sc-logo{opacity:.28}
+html.dark .mode,html.dark .opt,html.dark .px-sz,html.dark .panel,html.dark #panel,html.dark .sl,html.dark .px-chat,html.dark .px-p,html.dark .ca-side,html.dark .ca-sbody,html.dark .p10card,html.dark .sw-seat,html.dark .ck-side,html.dark .sw-pickside,html.dark .sw-ready span,html.dark .cn-ins,html.dark .confirm,html.dark .mbox,html.dark .px-choose,html.dark .guide,html.dark .lvl,html.dark .ca-ntm,html.dark .ov-t,html.dark .field,html.dark .pg,html.dark .px-wait,html.dark .p10rev,html.dark .az-hint,html.dark .cag figure{background:#1f2433;color:#ece6da;border-color:#3d4459}
+html.dark .mbox b,html.dark .mbox h3,html.dark .mbox h4,html.dark .rbody,html.dark .rbody p,html.dark .sl b,html.dark .sw-sh b,html.dark .ck-nm,html.dark .p10card li,html.dark .p10card h4,html.dark .cn-ins,html.dark .ov-t td,html.dark .pg b,html.dark .pg small,html.dark .confirm span,html.dark .sw-pickside p,html.dark .px-chat,html.dark .cag-rule,html.dark .muted,html.dark .status,html.dark .sw-hint{color:#ece6da}
+html.dark .muted,html.dark small.muted,html.dark .sw-sh span,html.dark .ck-lost small{color:#a9a397}
+html.dark .ovbox{background:linear-gradient(#232938,#1b2030);border-color:#f4b393}html.dark .ovbox h3{color:#f4b393}html.dark .ov-t td{border-color:#343b4e}
+html.dark .ck-t{background:#2b3245;color:#d8cfbf}html.dark .p10card li.done{color:#7e7a72}html.dark .p10card .pn{background:#2b3245;color:#d8cfbf}
+html.dark .mode svg{background:color-mix(in srgb,var(--a) 25%,#1f2433)}
+html.dark .opt[aria-pressed=true],html.dark .opt.on,html.dark .px-sz.on{background:var(--a);color:#fff;border-color:var(--a)}
+html.dark .px-chat .ok{color:#7ee09a}
+html.dark .sw-tab,html.dark .sw-won{color:#ece6da}
+html.dark .lb,html.dark .cb{filter:none}
+html.dark .ca-key,html.dark .ca-sc,html.dark .ca-sc b{color:#d8cfbf}
+html.dark #gpTitle{filter:brightness(1.75) saturate(1.1)}html.dark .lvtag,html.dark [data-lvtag]{filter:brightness(1.4)}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1910,7 +1943,7 @@ const SCENE={
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
 function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary'];
- const BGC='#f6cfb2',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
+ const DK=document.documentElement.classList.contains('dark'),BGC=DK?'#141a2b':'#f6cfb2',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
  let seed=20261208;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
  const pts=[],minD=40,target=Math.round(W*H/2300);let tries=0;
  while(pts.length<target&&tries<target*40){tries++;const x=rnd()*W,y=rnd()*H;if(pts.every(p=>(p.x-x)**2+(p.y-y)**2>minD*minD))pts.push({x,y})}
@@ -1918,7 +1951,7 @@ function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders',
  pts.forEach((p,i)=>{const sz=16+rnd()*8,r=(rnd()-.5)*30;let id=Math.floor(rnd()*ids.length);if(id===last)id=(id+1)%ids.length;last=id;
   clips+=`<clipPath id="dc${i}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(sz/2).toFixed(1)}"/></clipPath>`;
   dots+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(sz/2+2).toFixed(1)}" fill="#fff4e8"/><g clip-path="url(#dc${i})">${LOGO[ids[id]]().replace('<svg viewBox="0 0 100 100">',`<svg x="${(p.x-sz/2).toFixed(1)}" y="${(p.y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" viewBox="6 6 88 88" transform="rotate(${r.toFixed(0)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})">`).replace(/filter="url\(#(paint|bev3d)\)"/g,'')}</g>`});
- for(let i=0;i<target*1.4;i++)tiny+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(1.2+rnd()*1.6).toFixed(1)}" fill="${rnd()<.5?'#1f2f4f':'#fff4e8'}" opacity="${rnd()<.5?.2:.7}"/>`;
+ for(let i=0;i<target*1.4;i++)tiny+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(1.2+rnd()*1.6).toFixed(1)}" fill="${rnd()<.5?(DK?'#f4b393':'#1f2f4f'):'#fff4e8'}" opacity="${rnd()<.5?(DK?.35:.2):(DK?.25:.7)}"/>`;
  return [W,H,`<defs>${clips}</defs><rect width="${W}" height="${H}" fill="${BGC}"/>${tiny}<g opacity=".88">${dots}</g>`]}
 let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('home')});
 function setScene(id){sceneId=id;if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
@@ -2315,6 +2348,11 @@ function instHow(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)|
 $('credBtn').onclick=showCredits;
 $('instBtn').onclick=async()=>{if(instEvt){instEvt.prompt();try{const c=await instEvt.userChoice;if(c.outcome==='accepted')$('inst').hidden=true}catch(e){}instEvt=null}else instHow()};
 if(isStandalone())$('inst').hidden=true;
+
+/* ---- light / dark mode ---- */
+function setTheme(dark){document.documentElement.classList.toggle('dark',dark);try{localStorage.setItem('gs-theme',dark?'dark':'light')}catch(e){}
+ const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#141824':'#f6cfb2');if(typeof setScene==='function')try{setScene(sceneId)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-theme]'))setTheme(!document.documentElement.classList.contains('dark'))});
 window.addEventListener('hashchange',()=>{if(USER||LOCALGUEST)route()});boot();
 try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window){let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60*1000)}).catch(()=>{});
