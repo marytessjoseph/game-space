@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.68">
+<meta name="gs-version" content="2026-12-08.69">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -528,7 +528,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .credl{text-align:center;margin:10px 0 0}.credl .lnk{font-size:13px}.cred h4{margin:14px 0 4px;font-family:var(--hd)}.cred ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.cred li{margin:4px 0}
 
 .ov-acts{display:grid;gap:8px;margin-top:4px}.ov-acts .btn{width:100%}.ov-main{font-size:17px;min-height:52px}
-.ov-row{display:flex;justify-content:space-between;margin-top:4px}.ov-row .lnk{font-size:14px;font-weight:800;color:#1f2d48;padding:6px}
+.ov-row{display:flex;justify-content:space-between;margin-top:4px}.ov-row .lnk{font-size:14px;font-weight:800;color:#1f2d48;padding:6px}html.dark .ov-row .lnk{color:#f4b393}
 
 .ck-side{display:flex;align-items:center;gap:10px;padding:6px 10px;margin:6px auto;max-width:560px;border-radius:12px;background:#fffdf8;border:1.5px solid #cdb995}
 .ck-side.run{border-color:#1f2d48;box-shadow:0 0 0 2px #1f2d48}
@@ -1493,8 +1493,9 @@ const pxRemember=w=>{const a=pxRecent().filter(x=>x!==w);a.push(w);store.set('gs
 const pxHostSeat=st=>{for(let i=0;i<st.n;i++)if(!(st.botSeats||[]).includes(i))return i;return 0};
 const pxHumans=st=>st.names.map((_,i)=>i).filter(i=>i!==st.drawer&&!(st.botSeats||[]).includes(i)&&st.guessed[i]==null);
 // --- bot sketch library (strokes in 0..1 space) ---
-const pxC=(cx,cy,r,n=18,a0=0,a1=Math.PI*2)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
-const pxE=(cx,cy,rx,ry,n=18)=>Array.from({length:n+1},(_,i)=>{const a=Math.PI*2*i/n;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
+const pxC=(cx,cy,r,n=18,a0=0,a1=Math.PI*2)=>(n=Math.max(n,Math.ceil(44*Math.abs(a1-a0)/(Math.PI*2))),Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}));
+const pxE=(cx,cy,rx,ry,n=18)=>(n=Math.max(n,44),Array.from({length:n+1},(_,i)=>{const a=Math.PI*2*i/n;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]}));
+const PXCOL={sun:'#e8a400',cat:'#c0661c',house:'#b5402f',tree:'#2e8b3a',fish:'#e0731a',car:'#d62f2f',star:'#e8a400',moon:'#c9a227',heart:'#e5383b',apple:'#d62828',cup:'#2f6fe0',ball:'#2f6fe0',boat:'#1f5fa8',flower:'#d6336c',snowman:'#3a7bd5',clock:'#444',key:'#b8860b',ladder:'#8a5a3b',kite:'#d6336c',cake:'#c2185b',book:'#6a4c93',bird:'#1f7fbf',hat:'#222',egg:'#c99700',door:'#8a5a3b',umbrella:'#7b3fbf',rainbow:'#e5383b',balloon:'#e5383b',cloud:'#3a7bd5',lightbulb:'#d4a000',pizza:'#d9761a',glasses:'#222',mountain:'#5b6b7a',candle:'#d9761a',rocket:'#c0392b',spider:'#222',envelope:'#2f6fe0',bicycle:'#1f7a52',guitar:'#a0522d',castle:'#6b6b6b',robot:'#4a6fa5',camera:'#333',dragon:'#2e8b3a',anchor:'#1f3f75',bridge:'#b5402f',crown:'#d4a000',whale:'#1f5fa8',tent:'#2e8b3a',volcano:'#b5402f',lighthouse:'#c0392b',skateboard:'#d9761a',telescope:'#4a4a8a',parachute:'#d6336c',waterfall:'#1f7fbf',jellyfish:'#9b59b6',scarecrow:'#a0522d',sandcastle:'#c99700',submarine:'#d4a000',helicopter:'#2e7d32',treasure:'#a0522d',fireworks:'#d6336c',snowstorm:'#2f6fe0',compass:'#b5402f',hourglass:'#a0522d',octopus:'#c2185b',windmill:'#8a5a3b',trampoline:'#2f6fe0',kangaroo:'#b5651d',astronaut:'#4a6fa5',satellite:'#555',chandelier:'#b8860b'};
 const pxP=(...p)=>p;const pxR=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
 const PXD={
  sun:()=>[pxC(.5,.5,.18),...Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return[[.5+Math.cos(a)*.24,.5+Math.sin(a)*.24],[.5+Math.cos(a)*.36,.5+Math.sin(a)*.36]]})],
@@ -1532,10 +1533,10 @@ const PXD={
  mountain:()=>[pxP([.1,.8],[.38,.3],[.55,.55],[.68,.4],[.9,.8],[.1,.8]),pxP([.31,.42],[.38,.48],[.45,.42])],
  candle:()=>[pxR(.42,.4,.16,.45),pxP([.5,.4],[.5,.33]),pxE(.5,.26,.04,.07,10)],
  rocket:()=>[pxP([.5,.1],[.62,.3],[.62,.68],[.38,.68],[.38,.3],[.5,.1]),pxC(.5,.38,.05,8),pxP([.38,.55],[.28,.72],[.38,.68]),pxP([.62,.55],[.72,.72],[.62,.68]),pxP([.45,.72],[.5,.88],[.55,.72])],
- spider:()=>[pxC(.5,.55,.1),pxC(.5,.4,.06,8),...[-1,1].flatMap(s=>[.48,.53,.58,.63].map((y,i)=>[[.5+s*.08,y],[.5+s*(.2+i*.02),y-.08],[.5+s*(.3+i*.02),y+.06]]))],
+ spider:()=>[pxC(.5,.58,.13),pxC(.5,.38,.08),pxC(.47,.36,.015,8),pxC(.53,.36,.015,8),pxP([.5,.3],[.5,.12]),...[-1,1].flatMap(sd=>[0,1,2,3].map(k=>[[.5+sd*.11,.5+k*.05],[.5+sd*.27,.38+k*.08],[.5+sd*.36,.56+k*.1]]))],
  envelope:()=>[pxR(.2,.3,.6,.4),pxP([.2,.3],[.5,.52],[.8,.3])],
  bicycle:()=>[pxC(.27,.62,.14),pxC(.73,.62,.14),pxP([.27,.62],[.42,.42],[.6,.42],[.73,.62]),pxP([.42,.42],[.5,.62],[.6,.42]),pxP([.4,.35],[.46,.35]),pxP([.6,.42],[.6,.32],[.66,.3])],
- guitar:()=>[pxC(.42,.66,.14),pxC(.55,.5,.1,14),pxP([.6,.45],[.82,.2]),pxC(.42,.66,.03,6)],
+ guitar:()=>[pxC(.4,.66,.17),pxC(.5,.44,.12,30,-Math.PI*.95,Math.PI*.15),pxC(.43,.6,.05),pxP([.56,.36],[.79,.11]),pxP([.61,.4],[.84,.15]),pxP([.79,.11],[.83,.05],[.9,.1],[.84,.15]),pxP([.33,.73],[.43,.79]),pxP([.38,.76],[.82,.13])],
  castle:()=>[pxP([.2,.85],[.2,.35],[.27,.35],[.27,.42],[.34,.42],[.34,.35],[.41,.35],[.41,.42],[.59,.42],[.59,.35],[.66,.35],[.66,.42],[.73,.42],[.73,.35],[.8,.35],[.8,.85],[.2,.85]),pxC(.5,.75,.08,10,Math.PI,Math.PI*2).concat([[.58,.85],[.42,.85],[.42,.75]])],
  robot:()=>[pxR(.36,.18,.28,.22),pxR(.3,.44,.4,.34),pxC(.44,.28,.03,6),pxC(.56,.28,.03,6),pxP([.5,.18],[.5,.1]),pxP([.3,.5],[.18,.62]),pxP([.7,.5],[.82,.62]),pxP([.4,.78],[.4,.9]),pxP([.6,.78],[.6,.9])],
  camera:()=>[pxR(.2,.35,.6,.38),pxC(.5,.54,.12),pxR(.28,.28,.12,.07)],
@@ -1567,13 +1568,13 @@ const PXD={
  astronaut:()=>[pxC(.5,.25,.12,14),pxE(.5,.25,.08,.06,12),pxR(.36,.38,.28,.3),pxP([.36,.42],[.22,.58]),pxP([.64,.42],[.78,.58]),pxP([.42,.68],[.42,.88]),pxP([.58,.68],[.58,.88]),pxR(.44,.46,.12,.08)],
  satellite:()=>[pxR(.42,.42,.16,.16),pxR(.14,.44,.22,.12),pxR(.64,.44,.22,.12),pxP([.36,.5],[.42,.5]),pxP([.58,.5],[.64,.5]),pxP([.5,.42],[.5,.32]),pxC(.5,.28,.05,8,0,Math.PI)],
  chandelier:()=>[pxP([.5,.08],[.5,.3]),pxC(.5,.42,.28,14,0,Math.PI).map(([x,y])=>[x,y-.1]),...[.22,.36,.5,.64,.78].map(x=>pxP([x,.32+Math.sqrt(Math.max(0,.0784-(x-.5)**2))*.0],[x,.42])),...[.22,.36,.5,.64,.78].map(x=>pxE(x,.38,.015,.03,6)),pxP([.5,.3],[.22,.32]),pxP([.5,.3],[.78,.32])],
- volcano:()=>[pxP([.12,.85],[.38,.35],[.62,.35],[.88,.85]),pxE(.5,.35,.12,.03,10),pxP([.44,.3],[.38,.15]),pxP([.5,.3],[.5,.1]),pxP([.56,.3],[.64,.15])]
+ volcano:()=>[pxP([.08,.88],[.38,.42],[.62,.42],[.92,.88],[.08,.88]),pxE(.5,.42,.12,.03),pxC(.48,.27,.06),pxC(.58,.18,.07),pxC(.44,.12,.05),pxP([.43,.44],[.39,.56],[.42,.62]),pxP([.57,.44],[.62,.54],[.6,.6])]
 };
-const pxDrawable=w=>!!PXD[w];
+const PXBAD=['dragon','kangaroo'];const pxDrawable=w=>!!PXD[w]&&!PXBAD.includes(w);
 const pxHint=(w,shown)=>w.split('').map((ch,i)=>shown.includes(i)?ch:'_').join(' ');
 function pxBotPlan(st){const now=Date.now(),T=st.dur*1000;st.bplan={};st.botSeats.forEach(s=>{if(s===st.drawer)return;
  const skill={Easy:.35,Medium:.55,Hard:.75,Pro:.9}[st.level]||.55;const knows=Math.random()<skill;st.bplan[s]={at:now+T*(knows?.25+Math.random()*.5:.4+Math.random()*.4),ok:knows}})}
-function pxNextRound(st){st.turns++;st.res=null;if(st.turns>=st.n*st.rounds){let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w};st.phase='over';st.msg=`Game over! ${st.names[w]} wins.`;return}
+function pxNextRound(st){st.turns++;st.res=null;if(st.turns>=st.n*st.rounds){let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w};st.phase='over';st.msg=`Game over! ${st.names[w]} ${st.names[w]==='You'?'win':'wins'}.`;return}
  st.drawer=(st.turns+(st.off||0))%st.n;st.phase='choose';const bot=(st.botSeats||[]).includes(st.drawer);let pool=(PXW[st.level]||PXW.Medium).slice();
  if(bot){pool=pool.filter(pxDrawable);if(pool.length<8)pool=[...new Set(pool.concat(['Hard','Medium','Easy'].flatMap(k=>PXW[k].filter(pxDrawable))))]}
  const rec=pxRecent(),fresh=w=>!st.used.includes(w);let c=pool.filter(w=>fresh(w)&&!rec.includes(w));if(c.length<3)c=pool.filter(fresh);
@@ -1610,7 +1611,7 @@ const Pictionary={
    if(p.ok)return this.apply(st,{t:'award'},a.s);const pat=st.word.length,cands=Object.values(PXW).flat().filter(w=>w.length===pat&&w!==st.word&&st.shown.every(i=>w[i]===st.word[i]));
    st.chat.push({s:a.s,t:cands.length?cands[Math.floor(Math.random()*cands.length)]:'hmm…'});if(Math.random()<.5)st.bplan[a.s]={at:now+4000+Math.random()*8000,ok:Math.random()<.5};return st}
   if(a.t==='botdraw'){if(st.phase!=='draw')return null;const strokes=(PXD[st.word]||PXD.star)();if(st.bstep>=strokes.length)return null;
-   const p=strokes[st.bstep++].map(([x,y])=>[x+(Math.random()-.5)*.012,y+(Math.random()-.5)*.012]);st.strokes.push({c:'#1b1b22',w:5,p});return st}
+   const ox=(Math.random()-.5)*.006,oy=(Math.random()-.5)*.006,p=strokes[st.bstep++].map(([x,y])=>[+(x+ox).toFixed(4),+(y+oy).toFixed(4)]);st.strokes.push({c:PXCOL[st.word]||'#1b1b22',w:5,p});return st}
   return null},
  auto(st){const now=Date.now();if(st.over||st.phase==='setup')return null;
   if(st.phase==='judge')return{t:'judge',s:-1,at:st.judgeUntil};
@@ -1672,6 +1673,7 @@ const Pictionary={
    r.onresult=ev=>{const alts=[...ev.results[0]].map(x=>x.transcript.trim()).filter(Boolean),W=String(st.word||'').toLowerCase(),best=alts.find(t=>t.toLowerCase().split(/[^a-z]+/).includes(W))||alts[0];if(best)ctx.act({t:'guess',g:best.slice(0,40)},myGuesser)};
    r.onend=r.onerror=()=>{mb.textContent='🎤';mb.classList.remove('on')};r.start()}catch(e){mb.textContent='🎤';mb.classList.remove('on')}};
   if(st.phase==='reveal'&&st.res&&U.celeb!==K){U.celeb=K;pxPop(st.res,st)}
+  if(this.galGid!==st.gid){this.galGid=st.gid;this.gal={}}if((st.phase==='reveal'||st.phase==='judge')&&st.word&&st.strokes.length)this.gal[st.turns]={round:Math.floor(st.turns/st.n)+1,who:st.names[d],word:st.word,strokes:st.strokes.map(x=>({c:x.c,w:x.w,p:x.p.slice()}))};
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
    if(b.dataset.as!=null){U.as=+b.dataset.as;return this.view(el,st,ctx)}
