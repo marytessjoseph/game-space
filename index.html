@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-09.74">
+<meta name="gs-version" content="2026-12-09.75">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -666,6 +666,10 @@ html.dark #gpTitle{filter:brightness(1.75) saturate(1.1)}html.dark .lvtag,html.d
 .sndbar{display:inline-flex;gap:6px;margin-left:auto;flex:none}.sndbar+.thm,.home-top .sndbar+.thm{margin-left:8px}
 .sndb{position:relative;width:34px;height:34px;border-radius:50%;border:1.5px solid #9c8a72;background:#fffdf8;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 html.dark .sndb{background:#232938;border-color:#4a5268}.sndb.off{opacity:.55}.sndb[data-snd=m].off::after{content:'';position:absolute;left:6px;right:6px;top:50%;height:2px;background:#e5383b;transform:rotate(-40deg);border-radius:2px}
+.px-rq{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.px-rq .btn{min-height:36px;padding:0 12px;font-size:13.5px}
+.px-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:#fff4d6;color:#4a3410;border:2px solid #f2b705;animation:pxIn .3s}.px-ask b{color:#4a3410}.px-ask div{display:flex;gap:6px;flex-wrap:wrap}.px-ask .btn{min-height:36px;font-size:13.5px}
+.px-chat .sys{font-style:italic;opacity:.92}
+.gs-paused #stage .boardwrap{filter:blur(3px) saturate(.7);pointer-events:none}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1587,11 +1591,15 @@ function pxHand(pts,xf){const out=[];for(let i=0;i<pts.length-1;i++){const[x0,y0
  const c=Math.cos(xf.a),sn=Math.sin(xf.a);let r=res.map(([x,y])=>{x-=.5;y-=.5;return[+Math.min(1,Math.max(0,.5+xf.dx+(x*c-y*sn)*xf.s)).toFixed(4),+Math.min(1,Math.max(0,.5+xf.dy+(x*sn+y*c)*xf.s)).toFixed(4)]});
  if(r.length>300){const k=Math.ceil(r.length/300);r=r.filter((_,i)=>i%k===0||i===r.length-1)}return r}
 function pxNextRound(st){st.turns++;st.res=null;if(st.turns>=st.n*st.rounds){let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w};st.phase='over';st.msg=`Game over! ${st.names[w]} ${st.names[w]==='You'?'win':'wins'}.`;return}
- st.drawer=(st.turns+(st.off||0))%st.n;st.phase='choose';const bot=(st.botSeats||[]).includes(st.drawer);let pool=(PXW[st.level]||PXW.Medium).slice();
+ st.drawer=(st.turns+(st.off||0))%st.n;st.phase='choose';pxPickChoices(st);st.req={};st.redraws=0;st.skips=0;st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.chat=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
+function pxPickChoices(st){const bot=(st.botSeats||[]).includes(st.drawer);let pool=(PXW[st.level]||PXW.Medium).slice();
  if(bot){pool=pool.filter(pxDrawable);if(pool.length<8)pool=[...new Set(pool.concat(['Hard','Medium','Easy'].flatMap(k=>PXW[k].filter(pxDrawable))))]}
  const rec=pxRecent(),fresh=w=>!st.used.includes(w);let c=pool.filter(w=>fresh(w)&&!rec.includes(w));if(c.length<3)c=pool.filter(fresh);
  if(c.length<3)c=[...new Set(c.concat(shuf(Object.values(PXW).flat().filter(w=>fresh(w)&&(!bot||pxDrawable(w))))))];
- st.choices=shuf(c.slice()).slice(0,3);st.choices.forEach(w=>{if(!st.used.includes(w))st.used.push(w);pxRemember(w)});st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.chat=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
+ st.choices=shuf(c.slice()).slice(0,3);st.choices.forEach(w=>{if(!st.used.includes(w))st.used.push(w);pxRemember(w)})}
+function pxSkipWord(st){const now=Date.now();st.skips=(st.skips||0)+1;st.req={};pxPickChoices(st);st.strokes=[];st.shown=[];st.hintN=0;st.bstep=0;st.bplan={};
+ if((st.botSeats||[]).includes(st.drawer)){const w=st.choices.find(pxDrawable)||st.choices[0];st.word=w;st.deadline=now+st.dur*1000;st.bxf={a:(Math.random()-.5)*.1,s:.95+Math.random()*.1,dx:0,dy:0};st.bnext=now+1200;pxBotPlan(st)}
+ else{st.phase='choose';st.word=null;st.deadline=0}}
 function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+4300}
 function pxAward(st,seat,pts){st.guessed[seat]=pts;st.score[seat]+=pts;st.score[st.drawer]+=25;st.res={who:seat,pts};st.bplan={};pxEndDraw(st,`${st.names[seat]} guessed it! +${pts} (artist +25).`)}
 function pxPop(res,st){SND.play(res.who>=0?'cheer':'sad');document.querySelector('.px-pop')?.remove();const m=document.createElement('div'),ok=res.who>=0;m.className='px-pop';
@@ -1602,8 +1610,15 @@ const Pictionary={
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c98a1e','#2f6f9f','#b8434f','#4f8a3a','#7a5aa8','#c8582b','#2f7f8f','#a8862b'][i],
  init(n,lv,o){lv=PXT[lv]?lv:'Medium';return{n,gid:Date.now()%1e9,level:lv,dur:PXT[lv],rounds:3,turns:-1,drawer:0,phase:'setup',choices:[],word:null,strokes:[],guessed:{},shown:[],score:Array(n).fill(0),used:[],chat:[],botSeats:[],over:null,msg:'',res:null}},
  turn:st=>st.phase==='setup'?pxHostSeat(st):st.drawer,
- anyTurn:(st,a)=>a.t==='guess'||a.t==='award',
+ anyTurn:(st,a)=>a.t==='guess'||a.t==='award'||a.t==='req',
  apply(st0,a,seat){if(st0.over)return null;const st=JSON.parse(JSON.stringify(st0)),d=st.drawer,now=Date.now();
+  if(a.t==='req'){if(st.phase!=='draw'||seat===d||!(a.k==='redraw'||a.k==='skip')||!(seat>=0&&seat<st.n))return null;st.req=st.req||{};if(st.req[seat])return null;st.req[seat]=a.k;
+   st.chat.push({s:seat,t:a.k==='redraw'?'🙋 I can’t tell what it is. Can you draw it again?':'🙋 This one is too hard. Can you try another word?',sys:1});
+   if((st.botSeats||[]).includes(d)){if(a.k==='redraw'&&(st.redraws||0)<2){st.redraws=(st.redraws||0)+1;st.strokes=[];st.bstep=0;st.bxf={a:(Math.random()-.5)*.06,s:1.02+Math.random()*.05,dx:0,dy:0};st.bnext=now+900;st.deadline=Math.max(st.deadline,now+Math.min(st.dur*1000,25000));st.chat.push({s:d,t:'OK! I’ll draw it again, slower and bigger.',sys:1})}
+    else if(a.k==='skip'&&(st.skips||0)<1){pxSkipWord(st);st.chat.push({s:d,t:'OK! Here’s a different word.',sys:1})}
+    else st.chat.push({s:d,t:'Sorry, I can’t change it again. Keep guessing!',sys:1})}
+   return st}
+  if(a.t==='skipword'){if(seat!==d||st.phase!=='draw'||(st.skips||0)>=1)return null;pxSkipWord(st);st.chat.push({s:d,t:'Picking a different word…',sys:1});return st}
   if(a.t==='setup'){if(st.phase!=='setup')return null;const lv=PXT[a.lv]?a.lv:st.level;st.level=lv;st.dur=PXT[lv];st.rounds=Math.min(5,Math.max(1,Math.round(+a.rounds)||3));pxNextRound(st);return st}
   if(a.t==='judge'){if(seat!==d||!(st.phase==='judge'||st.phase==='draw'))return null;const w=+a.s;
    if(w===-1){if(st.phase!=='judge')return null;st.res={who:-1};st.bplan={};pxEndDraw(st,'Nobody guessed it.');return st}
@@ -1629,7 +1644,7 @@ const Pictionary={
    if(!cands.length)cands=PXLOOK.filter(w=>w!==W&&!said.has(w)&&w.length===W.length);if(!cands.length)cands=PXLOOK.filter(w=>w!==W&&!said.has(w));st.chat.push({s:a.s,t:cands.length?cands[Math.floor(Math.random()*cands.length)]:'hmm…'});if(st.chat.length>40)st.chat.shift();
    st.bplan[a.s]={at:now+(3500+Math.random()*5000)*gap};return st}
   if(a.t==='botdraw'){if(st.phase!=='draw')return null;const strokes=(PXD[st.word]||PXD.star)();if(st.bstep>=strokes.length)return null;
-   const p=pxHand(strokes[st.bstep++],st.bxf||{a:0,s:1,dx:0,dy:0});st.strokes.push({c:PXCOL[st.word]||'#1b1b22',w:4+Math.round(Math.random()*2),p,b:1});st.bnext=now+Math.min(2200,500+p.length*9)+Math.random()*700;return st}
+   const p=pxHand(strokes[st.bstep++],st.bxf||{a:0,s:1,dx:0,dy:0});st.strokes.push({c:PXCOL[st.word]||'#1b1b22',w:4+Math.round(Math.random()*2),p,b:1});st.bnext=now+(Math.min(2200,500+p.length*9)+Math.random()*700)*(st.redraws?1.6:1);return st}
   return null},
  auto(st){const now=Date.now();if(st.over||st.phase==='setup')return null;
   if(st.phase==='judge')return{t:'judge',s:-1,at:st.judgeUntil};
@@ -1669,15 +1684,17 @@ const Pictionary={
   const reveal=st.phase==='draw'&&meDraw&&pass&&U.shown!==key?`<div class="p10rev"><p>Only <b>${esc(st.names[d])}</b> should look.</p><button class="btn" data-rev="1">Show my word</button></div>`:'';
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`${asSel}<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Your guess" autocomplete="off" enterkeyhint="send">${SR?'<button type="button" class="btn sec px-mic" id="pxmic" aria-label="Say your guess" title="Say your guess">🎤</button>':''}<button class="btn">Guess</button></form>${SR?'<p class="px-tip muted">Type, or tap 🎤 and say your guess.</p>':''}`:'';
+  const rq=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null&&!(st.req||{})[myGuesser]?`<div class="px-rq">${st.strokes.length?'<button class="btn sec" data-rq="redraw">🔁 Draw it again</button>':''}<button class="btn sec" data-rq="skip">⏭️ Try another word</button></div>`:'';
+  const reqs=Object.entries(st.req||{}),dr=st.phase==='draw'&&canSee&&!botDraw&&reqs.length&&U.rqSeen!==K+':'+reqs.length?`<div class="px-ask"><span>🙋 ${reqs.map(([i,k])=>`<b>${esc(st.names[i])}</b> ${k==='redraw'?'can’t tell what it is':'wants a different word'}`).join(', ')}.</span><div><button class="btn sec" data-ra="clear">🧽 Clear and redraw</button>${(st.skips||0)<1?'<button class="btn sec" data-ra="skip">⏭️ New word</button>':''}<button class="btn sec" data-ra="ok">Keep going</button></div></div>`:'';
   const sg=st.phase==='draw'&&canSee&&hum.length?`<button class="btn px-sg" data-sg="1">✋ Someone guessed it!</button><p class="px-tip muted">Players guessing out loud? Tap this, then choose who got it.</p>`:'';
   const typing=()=>{if(st.phase!=='draw')return'';const now=Date.now(),ts=Object.entries(st.bplan||{}).filter(([s,p])=>p.at-now<2600&&p.at>now-400).map(([s])=>esc(st.names[s]));return ts.length?`${ts.join(', ')} ${ts.length>1?'are':'is'} typing<span class="px-dots"><i>.</i><i>.</i><i>.</i></span>`:''};
-  const chat=`<div class="px-chat">${st.chat.slice(-12).map(m=>`<div class="${m.ok?'ok':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
+  const chat=`<div class="px-chat">${st.chat.slice(-12).map(m=>`<div class="${m.ok?'ok':m.sys?'sys':''}"><b style="color:${this.colorOf(m.s)}">${esc(st.names[m.s])}</b> ${m.ok?((meDraw||st.phase!=='draw'||ctx.mine.has(m.s))?esc(m.t)+' — guessed it! ✓':'guessed it! ✓'):esc(m.t)+(m.close?' <i>(close!)</i>':'')}</div>`).join('')||'<div class="muted">Guesses appear here.</div>'}</div>`;
   let jm='';
   if(meDraw&&(st.phase==='judge'||(st.phase==='draw'&&canSee&&U.jOpen===K))){const who=st.phase==='draw'||U.jStep===K;
    jm=`<div class="px-jm"><div class="px-jbox"><h3>${st.phase==='judge'?'⏰ Time’s up!':'✋ Who guessed it?'}</h3><p>The word was <b>${esc(st.word.toUpperCase())}</b>.</p>${who?`<p>Tap the player who guessed it:</p><div class="row">${hum.map(i=>`<button class="btn" data-jw="${i}" style="background:${this.colorOf(i)}">${esc(st.names[i])}</button>`).join('')}</div><div class="row"><button class="btn sec" data-jb="1">${st.phase==='draw'?'Cancel':'Back'}</button></div>`:`<p>Did anyone guess it?</p><div class="row"><button class="btn" data-jy="1">🎉 Yes, someone did</button><button class="btn sec" data-jn="1">😢 Nobody guessed</button></div>`}</div></div>`}
   const bar=st.phase!=='choose'?`<div class="px-bar"><span class="px-word">${word}</span>${st.phase==='draw'?`<span class="px-time${secs<=10?' low':''}">⏱ ${secs}s</span>`:''}</div>${st.phase==='draw'?`<div class="px-prog${secs<=10?' low':''}"><i style="width:${(100*left/T).toFixed(1)}%"></i></div>`:''}`:'';
-  el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${bar}${reveal}
-   <div class="px-main"><div class="px-l"><div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}</div><div class="px-r">${guessBox}${sg}<div class="px-typing" id="pxty">${typing()}</div>${chat}</div></div>${jm}</div>`;
+  el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${bar}${reveal}${dr}
+   <div class="px-main"><div class="px-l"><div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}</div><div class="px-r">${guessBox}${rq}${sg}<div class="px-typing" id="pxty">${typing()}</div>${chat}</div></div>${jm}</div>`;
   let cv=el.querySelector('#pxc');if(U.cv&&U.cvKey===key&&U.cur){cv.replaceWith(U.cv);cv=U.cv}else{U.cv=cv;U.cvKey=key}const g=cv.getContext('2d');
   const last=st.strokes[st.strokes.length-1],ak=K+':'+st.strokes.length;if(last&&last.b&&U.ak!==ak){U.ak=ak;U.as0=performance.now();U.adur=Math.min(1500,250+last.p.length*7)}
   const paint=()=>{g.fillStyle='#fff';g.fillRect(0,0,800,600);let all=st.strokes.concat(U.cur?[U.cur]:[]);if(U.ak===ak&&last&&last.b){const f=Math.min(1,(performance.now()-U.as0)/U.adur);if(f<1){all=all.slice();all[st.strokes.length-1]={...last,p:last.p.slice(0,Math.max(1,Math.ceil(last.p.length*f)))};requestAnimationFrame(()=>{if(document.body.contains(cv))paint()})}}all.forEach(s=>{g.strokeStyle=s.c;g.lineWidth=s.w*(800/600)*1.2;g.lineCap='round';g.lineJoin='round';g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x*800,y*600):g.moveTo(x*800,y*600));if(s.p.length===1)g.lineTo(s.p[0][0]*800+.1,s.p[0][1]*600);g.stroke()})};paint();
@@ -1685,7 +1702,7 @@ const Pictionary={
    cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);U.cur={c:U.col,w:U.col==='#ffffff'?22:U.w,p:[pos(e)]};paint()};
    cv.onpointermove=e=>{if(!U.cur)return;const p=pos(e),l=U.cur.p[U.cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.006){U.cur.p.push(p);paint()}};
    cv.onpointerup=cv.onpointercancel=()=>{if(!U.cur)return;const s=U.cur;U.cur=null;let pts=s.p;if(pts.length>300){const k=Math.ceil(pts.length/300);pts=pts.filter((_,i)=>i%k===0||i===pts.length-1)}ctx.act({t:'stroke',c:s.c,w:s.w,s:pts})}}
-  clearInterval(U.tick);if(st.phase==='draw'){U.tick=setInterval(()=>{const t=el.querySelector('.px-time');if(!t||!document.body.contains(t)){clearInterval(U.tick);return}const ms=Math.max(0,st.deadline-Date.now()),v=Math.ceil(ms/1000);if(v<=5&&v>0&&U.lastTick!==v){U.lastTick=v;SND.play('tick')}t.textContent='⏱ '+v+'s';t.classList.toggle('low',v<=10);const pg=el.querySelector('.px-prog');if(pg){pg.classList.toggle('low',v<=10);pg.firstChild.style.width=(100*ms/T).toFixed(1)+'%'}const ty=el.querySelector('#pxty');if(ty){const h=typing();if(ty.innerHTML!==h)ty.innerHTML=h}},250)}
+  clearInterval(U.tick);if(st.phase==='draw'){U.tick=setInterval(()=>{const t=el.querySelector('.px-time');if(!t||!document.body.contains(t)){clearInterval(U.tick);return}const ms=Math.max(0,st.deadline-Date.now()),v=Math.ceil(ms/1000);if(!PAUSE&&v<=5&&v>0&&U.lastTick!==v){U.lastTick=v;SND.play('tick')}t.textContent='⏱ '+v+'s';t.classList.toggle('low',v<=10);const pg=el.querySelector('.px-prog');if(pg){pg.classList.toggle('low',v<=10);pg.firstChild.style.width=(100*ms/T).toFixed(1)+'%'}const ty=el.querySelector('#pxty');if(ty){const h=typing();if(ty.innerHTML!==h)ty.innerHTML=h}},250)}
   const pi=el.querySelector('#pxi');if(pi){pi.value=U.gv||'';if(U.gf||U.fk!==K){U.fk=K;try{pi.focus({preventScroll:true})}catch(e){}}}
   const f=el.querySelector('#pxg');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('pxi').value.trim();if(!v)return;$('pxi').value='';U.gv='';ctx.act({t:'guess',g:v},myGuesser)};
   U.say=g=>{if(st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null)ctx.act({t:'guess',g:g.slice(0,40)},myGuesser)};U.sayW=String(st.word||'').toLowerCase();
@@ -1706,7 +1723,9 @@ const Pictionary={
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
    if(b.dataset.as!=null){U.as=+b.dataset.as;return this.view(el,st,ctx)}
+   if(b.dataset.rq&&myGuesser!=null)return ctx.act({t:'req',k:b.dataset.rq},myGuesser);
    if(!meDraw)return;
+   if(b.dataset.ra){U.rqSeen=K+':'+Object.keys(st.req||{}).length;if(b.dataset.ra==='clear')return ctx.act({t:'clear'});if(b.dataset.ra==='skip')return ctx.act({t:'skipword'});return this.view(el,st,ctx)}
    if(b.dataset.sg){U.jOpen=K;return this.view(el,st,ctx)}
    if(b.dataset.jy){U.jStep=K;return this.view(el,st,ctx)}
    if(b.dataset.jb){if(st.phase==='draw')U.jOpen=null;else U.jStep=null;return this.view(el,st,ctx)}
@@ -1984,7 +2003,7 @@ const RULES={
   ['Too many of one animal','If all 4 tokens match they’re replaced automatically. If 3 match, you may replace those 3 once per turn.']]}
 };
 function rulesHTML(id){const R=RULES[id];if(!R)return'<p>Rules coming soon.</p>';return `<p class="rl-goal"><b>Goal:</b> ${R.goal}</p>${R.sec.map(([t,b])=>`<details class="rl"${t.match(/turn/i)?' open':''}><summary>${t}</summary><p>${b}</p></details>`).join('')}`}
-function showRules(first){$('modal')?.remove();if(!G)return;const m=document.createElement('div');m.id='modal';m.className='modal';
+function showRules(first){$('modal')?.remove();if(!G)return;pauseGame();const m=document.createElement('div');m.id='modal';m.className='modal';
  m.innerHTML=`<div class="mbox rbox"><h3>How to play ${esc(G.name)}</h3><div class="rbody">${rulesHTML(G.id)}</div>
   <div class="row rfoot">${first?'<button class="btn sec" data-r="know">I know the rules</button><button class="btn" data-r="guide">Guide me through the game</button>':`<label class="gt"><input type="checkbox" id="gtog" ${S&&S.guide?'checked':''}> Show turn-by-turn guide</label><button class="btn" data-r="close">Close</button>`}</div></div>`;
  document.body.appendChild(m);
@@ -2161,12 +2180,18 @@ function ctx(){return{mine:S.mine,solo:S.mine.size===1,act:(a,s)=>act(a,s)}}
 function act(a,seat){const t=S.M.turn(S.st),any=S.M.anyTurn&&S.M.anyTurn(S.st,a);let s=t;
  if(any){s=seat!=null?seat:[...S.mine][0];if(!S.mine.has(s))return}else if(!S.mine.has(t))return;
  if(S.host)hostApply(a,s);else S.ch&&S.ch.send({type:'broadcast',event:'act',payload:{from:MYID,a}})}
+let PAUSE=null;
+function shiftTimes(st,dt){['deadline','revealUntil','judgeUntil','bnext','ts'].forEach(k=>{if(typeof st[k]==='number'&&st[k]>0)st[k]+=dt});if(st.bplan)for(const k in st.bplan)if(st.bplan[k]&&st.bplan[k].at)st.bplan[k].at+=dt;if(st.toss&&st.toss.at)st.toss.at+=dt}
+function pauseGame(){if(!S||!S.st||S.st.over||S.net||PAUSE)return;PAUSE={at:Date.now(),st:S.st,dl:DEAL_UNTIL};clearTimers();document.body.classList.add('gs-paused');
+ const iv=setInterval(()=>{if(!PAUSE){clearInterval(iv);return}if(!$('modal')&&!document.hidden){clearInterval(iv);unpauseGame()}},200)}
+function unpauseGame(){if(!PAUSE)return;const P=PAUSE,dt=Date.now()-P.at;PAUSE=null;document.body.classList.remove('gs-paused');if(!S||!S.st)return;if(S.st===P.st){shiftTimes(S.st,dt);if(P.dl>P.at)DEAL_UNTIL=P.dl+dt}draw();loop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 function hostApply(a,seat){if(!S||!S.st||!a)return;const any=S.M.anyTurn&&S.M.anyTurn(S.st,a);if(!any&&seat!==S.M.turn(S.st))return;if(any&&seat==null)return;const n=S.M.apply(S.st,a,seat);if(!n)return;
  if(!S.net)S.hist.push(S.st);S.st=n;publish();draw();loop()}
 function publish(){if(S.ch&&S.host)S.ch.send({type:'broadcast',event:'state',payload:{st:S.st,seatOf:S.seatOf,bots:[...S.bots]}})}
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
 function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}S.st=n;publish();draw();loop()}
-function loop(){clearTimers();if(!S.host||!S.st||S.st.over)return;if(Date.now()<DEAL_UNTIL){later(loop,DEAL_UNTIL-Date.now()+60);return}const t=S.M.turn(S.st),au=S.M.auto(S.st);
+function loop(){clearTimers();if(PAUSE||!S.host||!S.st||S.st.over)return;if(Date.now()<DEAL_UNTIL){later(loop,DEAL_UNTIL-Date.now()+60);return}const t=S.M.turn(S.st),au=S.M.auto(S.st);
  if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},45000);
  if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
@@ -2181,9 +2206,9 @@ function draw(){
  if(!S.net)saveGame();
  $('ov').innerHTML=over?`<div class="overlay">${esc(S.M.status(S.st,c))}${S.net&&!host?'<div class="muted" style="font:14px Inter;margin-top:6px">Waiting for the host to start again.</div>':''}</div>`:'';
 }
-function gameMenu(ask){$('modal')?.remove();if(!S||!S.st)return;const host=S.host,over=!!S.st.over,m=document.createElement('div');m.id='modal';m.className='modal gmenu';
+function gameMenu(ask){$('modal')?.remove();if(!S||!S.st)return;pauseGame();const host=S.host,over=!!S.st.over,m=document.createElement('div');m.id='modal';m.className='modal gmenu';
  m.innerHTML=ask?`<div class="mbox"><h3>Start a new game?</h3><p class="muted">The game you are playing now will end.</p><div class="gm-list"><button class="btn" data-a="again">Yes, start a new game</button><button class="btn sec" data-a="menu">No, go back</button></div></div>`
- :`<div class="mbox"><h3>Game menu</h3><div class="gm-list"><button class="btn sec" data-a="closem">▶ Keep playing</button><button class="btn sec" data-a="rules">📖 Rules</button>${(!S.net||host)?`<button class="btn sec" data-a="${over?'again':'againask'}">🔄 ${over?'Play again':'New game'}</button>`:''}${S.net&&host&&players().some(p=>p.id!==MYID)?'<button class="btn sec" data-a="passhost">👑 Pass host</button>':''}<button class="btn sec" data-a="leave">🚪 ${S.net?'Leave the room':'Exit to game modes'}</button></div></div>`;
+ :`<div class="mbox"><h3>${PAUSE?'⏸ Game paused':'Game menu'}</h3><div class="gm-list"><button class="btn sec" data-a="closem">▶ Keep playing</button><button class="btn sec" data-a="rules">📖 Rules</button>${(!S.net||host)?`<button class="btn sec" data-a="${over?'again':'againask'}">🔄 ${over?'Play again':'New game'}</button>`:''}${S.net&&host&&players().some(p=>p.id!==MYID)?'<button class="btn sec" data-a="passhost">👑 Pass host</button>':''}<button class="btn sec" data-a="leave">🚪 ${S.net?'Leave the room':'Exit to game modes'}</button></div></div>`;
  stage.appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.remove()})}
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='menu')return gameMenu(false);if(a==='againask')return gameMenu(true);if(b.closest('.gmenu'))$('modal')?.remove();
