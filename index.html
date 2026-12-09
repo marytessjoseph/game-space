@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-08.69">
+<meta name="gs-version" content="2026-12-08.70">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -661,6 +661,7 @@ html.dark #gpTitle{filter:brightness(1.75) saturate(1.1)}html.dark .lvtag,html.d
 .cf{position:absolute;top:100%;width:10px;height:15px;border-radius:2px;animation:pxCf var(--d) cubic-bezier(.12,.75,.35,1) forwards}
 @keyframes pxCf{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{transform:translate(calc(var(--x)*1.3),calc(var(--y) + 70vh)) rotate(calc(var(--r)*2));opacity:0}}
 .gm-list{display:grid;gap:10px;margin-top:12px}.gm-list .btn{min-height:48px;font-size:16px;justify-content:flex-start;text-align:left}
+.px-l{width:100%;max-width:max(360px,min(100%,calc((100dvh - 370px)*4/3)));margin:0 auto}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1579,7 +1580,7 @@ function pxNextRound(st){st.turns++;st.res=null;if(st.turns>=st.n*st.rounds){let
  if(bot){pool=pool.filter(pxDrawable);if(pool.length<8)pool=[...new Set(pool.concat(['Hard','Medium','Easy'].flatMap(k=>PXW[k].filter(pxDrawable))))]}
  const rec=pxRecent(),fresh=w=>!st.used.includes(w);let c=pool.filter(w=>fresh(w)&&!rec.includes(w));if(c.length<3)c=pool.filter(fresh);
  if(c.length<3)c=[...new Set(c.concat(shuf(Object.values(PXW).flat().filter(w=>fresh(w)&&(!bot||pxDrawable(w))))))];
- st.choices=shuf(c.slice()).slice(0,3);st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.chat=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
+ st.choices=shuf(c.slice()).slice(0,3);st.choices.forEach(w=>{if(!st.used.includes(w))st.used.push(w);pxRemember(w)});st.word=null;st.strokes=[];st.guessed={};st.shown=[];st.chat=[];st.deadline=0;st.bstep=0;st.hintN=0;st.bplan={}}
 function pxEndDraw(st,why){st.phase='reveal';st.msg=`${why} The word was “${st.word}”.`;st.revealUntil=Date.now()+4300}
 function pxAward(st,seat,pts){st.guessed[seat]=pts;st.score[seat]+=pts;st.score[st.drawer]+=25;st.res={who:seat,pts};st.bplan={};pxEndDraw(st,`${st.names[seat]} guessed it! +${pts} (artist +25).`)}
 function pxPop(res,st){document.querySelector('.px-pop')?.remove();const m=document.createElement('div'),ok=res.who>=0;m.className='px-pop';
@@ -2064,7 +2065,7 @@ const SCORELINE={
  'phase-10':st=>st.names.map((n,i)=>[n,'Phase '+Math.min(10,st.phase[i])+' · '+st.score[i]+' pts']),
  pictionary:st=>st.names.map((n,i)=>[n,st.score[i]]),
  codenames:st=>[0,1].map(t=>[CNTEAM[t]+' team',Codenames.left(st,t)+' left',CNCOL[t]])};
-function scoreLine(k,M,st){const f=SCORELINE[k];if(!f)return '';let rows;try{rows=f(st)}catch(e){return ''}const t=M.turn?M.turn(st):-1,team=k==='codenames'?st.team:null;
+function scoreLine(k,M,st){const f=k==='pictionary'?null:SCORELINE[k];if(!f)return '';let rows;try{rows=f(st)}catch(e){return ''}const t=M.turn?M.turn(st):-1,team=k==='codenames'?st.team:null;
  return `<div class="sline" aria-label="Scores">${rows.map((r,i)=>{const cur=!st.over&&(team!=null?i===team:i===t);return `<span class="sl${cur?' cur':''}" style="--k:${r[2]||(M.colorOf?M.colorOf(i):'#555')}"><i></i><b>${esc(String(r[0]))}</b><em>${esc(String(r[1]))}</em></span>`}).join('')}</div>`}
 let LTK='',LTG='',SKIPTOAST=0;
 function bigToast(msg,cls){document.querySelector('.ytoast')?.remove();const d=document.createElement('div');d.className='ytoast '+(cls||'');d.innerHTML=`<span>${esc(msg)}</span>`;document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(cls==='mate'?[80,50,80,50,160]:90)}catch(e){}setTimeout(()=>d.remove(),cls==='mate'?2000:1700)}
