@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.103">
+<meta name="gs-version" content="2026-12-11.105">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -164,6 +164,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <button class="back" id="backBtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
     <a class="back homeb" href="#home" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a>
     <h1 id="gpTitle"></h1>
+    <button class="back roomb" id="roomBtn" type="button" hidden aria-label="Room details" title="Room details">👥<span class="rbl">Room</span></button>
     <button class="gear" type="button" data-settings aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   </div></div>
   <div class="wrap">
@@ -243,6 +244,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .qr{background:#fff;border-radius:12px;padding:10px;width:200px}.qr svg{display:block;width:100%;height:auto}
 .players{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .players li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--p2)}
+.players li.me{outline:2px solid color-mix(in srgb,var(--a) 55%,transparent)}.players li .lnk{margin-left:8px}.lnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lnm i{font-style:normal;color:var(--soft);font-weight:500}
+.lav{position:relative;width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--k);color:#fff;font-size:17px;overflow:hidden;box-shadow:0 0 0 2px var(--p1),0 0 0 4px var(--k)}.lav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lav b{text-shadow:0 1px 2px #0006}
+.ltag{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);white-space:nowrap}.ltag.host{background:#f2b70533}.ltag.ok{background:#2e9d5a33;color:#1f8a4c}.ltag.wait{color:var(--soft)}
+html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}.inv-g{font-family:var(--hd);font-size:clamp(30px,7vw,44px);margin:2px 0 8px;color:var(--a)}.lobby.invite{grid-template-columns:minmax(0,1fr);max-width:620px;margin-inline:auto}
+.btn.big{min-height:52px;padding:0 26px;font-size:17px}.roomb{padding:0 12px;gap:6px}.roomb .rbl{font-size:14px}@media(max-width:520px){.roomb .rbl{display:none}}#gp .bar .roomb{order:3;margin-left:auto}#gp .bar .roomb:not([hidden])~.homeb{margin-left:0}
+.roombox{position:static;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto}.rbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;margin:4px 6px}@media(max-width:560px){.rbody{grid-template-columns:minmax(0,1fr)}}
+.roombox .codebig{font-size:40px;letter-spacing:.1em}.roombox .link{word-break:break-all;font-size:12.5px}.roombox .row{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}.roombox .row .btn{width:auto;flex:0 0 auto}.players.mini li{padding:7px 10px}.players.mini .lav{width:30px;height:30px;font-size:14px}.rejoin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;background:var(--p1);border:1.5px solid var(--a);margin:0 0 12px}.rejoin span{flex:1;min-width:200px}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--k,var(--soft));box-shadow:0 0 8px var(--k,transparent);flex:none}
 .players small{color:var(--soft);margin-left:auto}
 .spin{width:54px;height:54px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--a);animation:sp 1s linear infinite;margin:6px 0 12px}
@@ -2593,7 +2601,7 @@ function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop
 
 function shell(){if(!panel.hidden&&panel.classList.contains('pop'))closePanel();stage.className=S.screen?'big':'';$('modeSec').hidden=true;stage.hidden=false}
 function draw(){
- if(!S||!S.st)return;shell();const c=ctx(),host=S.host,over=!!S.st.over;{const sk=G.id+'|'+(S.st.gid||S.cfgKey||'');if(SNDK===G.id&&SNDP)gameSound(G.id,SNDP,S.st,c);SNDK=G.id;SNDP=S.st}
+ if(!S||!S.st)return;shell();roomBtnSync();const c=ctx(),host=S.host,over=!!S.st.over;{const sk=G.id+'|'+(S.st.gid||S.cfgKey||'');if(SNDK===G.id&&SNDP)gameSound(G.id,SNDP,S.st,c);SNDK=G.id;SNDP=S.st}
  const btns=['<button class="btn sec" data-a="leave">← Back</button>',!S.net&&S.M.undo&&S.st.level!=='Pro'?'<button class="btn sec" data-a="undo">Undo</button>':'','<button class="btn sec" data-a="menu">☰ Menu</button>'].join('');
  if(!stage.querySelector('#bd')||stage.dataset.v!==String(!!S.net)){stage.dataset.v=String(!!S.net);stage.innerHTML=`<div class="tools"><div class="status" id="st"></div><span id="btns" style="display:contents"></span></div><div class="boardwrap"><div id="guide"></div><div id="bd"></div><div id="ov"></div></div>`}
  $('btns').innerHTML=btns+(S.st.level?`<span class="chip2 lvchip" style="--c:${(LEVELS.find(x=>x.n===S.st.level)||LEVELS[1]).c}">${S.st.level}</span>`:'');$('st').textContent=S.M.status(S.st,c);S.M.view($('bd'),S.st,c);
@@ -2607,12 +2615,15 @@ function gameMenu(ask){$('modal')?.remove();if(!S||!S.st)return;pauseGame();cons
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='menu')return gameMenu(false);if(a==='fb'){$('modal')?.remove();return feedbackPage(G&&G.id)}if(a==='againask')return gameMenu(true);if(b.closest('.gmenu'))$('modal')?.remove();
  if(a==='rules')return showRules(false);if(a==='guideoff'){if(S)S.guide=false;return redrawGuide()}
- if(a==='undo')undo();else if(a==='leave'){if(S&&S.net&&S.host&&players().some(p=>p.id!==MYID))return chooseHost(true);leave();toModes()}
+ if(a==='undo')undo();else if(a==='leave'){if(S&&S.net&&S.host&&players().some(p=>p.id!==MYID))return chooseHost(true);roomForget();leave();toModes()}
  else if(a==='lcol'){S.me.color=+b.dataset.c;S.me.pickT=Date.now();S.ch.track(S.me);lobby()}
  else if(a==='addbot'){S.lobBots=(S.lobBots||0)+1;S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
  else if(a==='rmbot'){S.lobBots=Math.max(0,(S.lobBots||0)-1);S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
- else if(a==='passhost')chooseHost(false);else if(a==='mkhost')transferHost(b.dataset.id,false);else if(a==='lvhost')transferHost(b.dataset.id,true);else if(a==='lvany'){leave();toModes()}else if(a==='closem'){$('modal')?.remove()}else if(a==='again'){if(S.net)hostStart();else startLocal(S.kind,S.cfg)}
- else if(a==='start')hostStart();else if(a==='share')share();else if(a==='copy')copyLink(b);else if(a==='cancel'){leave();toModes()}else if(a==='join')joinFromPanel()});
+ else if(a==='passhost')chooseHost(false);else if(a==='mkhost')transferHost(b.dataset.id,false);else if(a==='lvhost')transferHost(b.dataset.id,true);else if(a==='lvany'){roomForget();leave();toModes()}else if(a==='closem'){$('modal')?.remove()}else if(a==='again'){if(S.net)hostStart();else startLocal(S.kind,S.cfg)}
+ else if(a==='start')hostStart();else if(a==='share')share();else if(a==='copy')copyLink(b);else if(a==='cancel'){leave();toModes()}else if(a==='join')joinFromPanel()
+ else if(a==='roomd')roomDetails();
+ else if(a==='ready'&&S&&S.me){S.me.ready=!S.me.ready;S.ch.track(S.me);SND.play&&SND.play('pop');lobby()}
+ else if(a==='joinnow'&&S&&S.me){const v=($('jnm')?.value||'').trim();if(!v){$('jnm').focus();$('jnm').placeholder='Enter your name first';return}store.set('gs-name',v.slice(0,16));S.me.name=v.slice(0,16);S.me.role='player';S.me.ready=false;S.me.t=Date.now();S.ch.track(S.me);roomSave();lobby()}});
 
 function ludoPickColours(count,names,done,picked=[]){if(picked.length>=count)return done(picked);$('modal')?.remove();const m=document.createElement('div');m.id='modal';m.className='modal';
  m.innerHTML=`<div class="mbox"><h3>${esc(names[picked.length])}, choose your colour</h3><p class="muted">${picked.length?'Colours already taken are greyed out.':'Your colour will sit at the bottom-left of your screen.'}</p><div class="lsw big">${['Red','Green','Yellow','Blue'].map((n,c)=>`<button class="lswc" data-c="${c}" style="--k:${LP[c].k}" ${picked.includes(c)?'disabled':''}><b>${n}</b><small>${picked.includes(c)?'Taken':'Choose'}</small></button>`).join('')}</div></div>`;
@@ -2637,6 +2648,7 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 async function sb(){if(!online())throw new Error('setup');if(!window.supabase)await loadScript('vendor/supabase.js');return sbClient||(sbClient=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{realtime:{params:{eventsPerSecond:20}}}))}
 const genCode=()=>Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 const myName=()=>store.get('gs-name','')||displayName()||'Player';
+const myAvatar=()=>{try{const m=(USER&&USER.user_metadata)||{};const u=m.avatar_url||m.picture||'';return /^https:\/\//.test(u)?u:''}catch(e){return ''}};
 const linkFor=code=>location.href.split('#')[0]+'#join-'+G.id+'-'+code;
 function setupHelp(){return `<div class="setup"><h3>Online play isn’t switched on yet</h3><p>Rooms, online matches and main-screen mode need the free Supabase service. To switch them on:</p>
  <ol><li>Sign in at supabase.com and create a new project.</li><li>Open Project Settings → API and copy the Project URL and the anon public key.</li><li>Paste both into <code>config.js</code> in the app folder, then put the app online again.</li></ol>
@@ -2654,13 +2666,14 @@ async function openRoom(code,role){
    S.me.role='host';ch.track(S.me);if(S.started){S.mine=new Set(S.seatOf[MYID]!=null?[S.seatOf[MYID]]:[]);publish();draw();loop()}else lobby()});
  ch.on('presence',{event:'sync'},()=>{S.peers=Object.values(ch.presenceState()).map(a=>a[0]).sort((a,b)=>a.t-b.t);onPeers()});
  await new Promise((ok,no)=>ch.subscribe(st=>{if(st==='SUBSCRIBED')ok();else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')no(new Error(st))}));
- S.me={id:MYID,name:myName(),role,t:Date.now()};await ch.track(S.me);
+ S.me={id:MYID,name:myName(),role,t:Date.now(),av:myAvatar(),ready:false};await ch.track(S.me);
 }
 function humans(){return S.peers.filter(p=>p.role==='host'||p.role==='player')}
 function players(){const b=(S.lobBots||0);return humans().concat(Array.from({length:b},(_,i)=>({id:'bot'+(i+1),name:'Bot '+(i+1),role:'bot',bot:true})))}
 function onPeers(){
  if(!S)return;
- if(S.host){if(S.started){publish();loop();draw()}else if(S.auto&&players().length>=S.auto)hostStart();else lobby();return}
+ if(S.host){const other=S.peers.find(p=>p.role==='host'&&p.id!==MYID);if(other&&other.t<S.me.t){S.host=false;S.me.role='player';S.ch.track(S.me);if(!S.started)lobby();return}
+  if(S.started){publish();loop();draw()}else{S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots||0}});if(S.auto&&players().length>=S.auto)hostStart();else lobby()}return}
  const h=S.peers.some(p=>p.role==='host'||p.role==='screen');if(h){S.seen=true;clearTimeout(S.migT)}
  else if(S.seen){clearTimeout(S.migT);S.migT=setTimeout(()=>{if(!S||S.host||S.peers.some(p=>p.role==='host'||p.role==='screen'))return;
    const next=players()[0];if(next&&next.id===MYID){S.host=true;S.me.role='host';S.ch.track(S.me);if(S.started){publish();loop();draw()}else lobby()}},2500)}
@@ -2674,7 +2687,7 @@ function chooseHost(leaving){const others=players().filter(p=>p.id!==MYID);$('mo
  stage.appendChild(m)}
 function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)return;clearTimers();
  S.ch.send({type:'broadcast',event:'host',payload:{to:id,st:S.st,seatOf:S.seatOf,started:S.started,bots:[...S.bots],lobBots:S.lobBots||0}});S.host=false;
- if(leaving){setTimeout(()=>{leave();toModes()},300);return}
+ if(leaving){roomForget();setTimeout(()=>{leave();toModes()},300);return}
  S.me.role=S.screen?'viewer':'player';S.ch.track(S.me);if(S.started)draw();else lobby()}
 const TOSSMS=3600;
 const FIRSTP={carcassonne:(st,k)=>{st.cur=k},ludo:(st,k)=>{st.cur=k},azul:(st,k)=>{st.cur=k},cascadia:(st,k)=>{st.cur=k},'phase-10':(st,k)=>{const N=st.names.length;st.dealer=(k+N-1)%N;st.cur=k},pictionary:(st,k)=>{st.off=k;st.drawer=k}};
@@ -2708,7 +2721,7 @@ function turnDock(k,M,st,ctx){let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d
  d.style.setProperty('--k',col);d.classList.toggle('mine',mineTurn);
  if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=`<div class="td-main"><span class="td-ring" id="tdR" role="img" aria-label="Time left"><i></i></span><b class="td-who">${who}</b></div>
   <div class="td-btns">${ACTA[k]?`<button type="button" class="btn sec td-ic" data-dk="go" aria-label="${mineTurn?'Go to my move':'Show the board'}" title="${mineTurn?'Go to my move':'Show the board'}">${mineTurn?'🎯':'👀'}</button>`:''}<button type="button" class="btn sec td-ic td-em" data-dk="em" aria-label="Quick messages" title="Quick messages">💬</button></div><div class="td-emo" hidden>${EMOTES.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')}</div>`}
- clearInterval(DOCKTK);const tick=()=>{const T=$('tdR');if(!T||!S||!S.st){clearInterval(DOCKTK);return}dockPlace();const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
+ clearInterval(DOCKTK);const tick=()=>{const T=$('tdR');if(!T||!S||!S.st||stage.hidden||$('gp').hidden){dockOff();return}dockPlace();const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
   if(lim&&t>=0){const left=Math.max(0,lim-el);T.style.setProperty('--p',(left/lim).toFixed(3));T.classList.add('timed');T.classList.toggle('low',left<Math.min(10000,lim*.25));T.setAttribute('aria-label',fmtT(left)+' left');T.title=fmtT(left)+' left'}else{T.style.setProperty('--p','1');T.classList.remove('timed','low');T.title='No timer';T.setAttribute('aria-label','No turn timer')}
   // friendly nudges from bots when a person is slow
   const nk=S.st.tAt+'|'+t;if(t>=0&&!S.bots.has(t)&&S.bots.size&&ctx.mine.has(t)&&BOTNAG!==nk&&(el>90000||(lim&&lim-el<8000))){BOTNAG=nk;const b=[...S.bots][Math.floor(Math.random()*S.bots.size)];showEmote(st.names[b],M.colorOf?M.colorOf(b):'#888',lim&&lim-el<8000?'⏰ Time’s up!':'⏩ Hurry up!',true)}
@@ -2733,27 +2746,59 @@ const LCN=['Red','Green','Yellow','Blue'];
 function ludoClaims(){const own={};humans().filter(p=>p.color!=null).sort((a,b)=>a.pickT-b.pickT||(a.id<b.id?-1:1)).forEach(p=>{if(own[p.color]==null)own[p.color]=p});return own}
 function ludoPicker(){const own=ludoClaims(),me=S.me||{},mine=me.color;const lost=mine!=null&&own[mine]&&own[mine].id!==MYID;
  return `<div class="lpick"><p class="muted">Choose your colour:</p><div class="lsw">${LCN.map((n,c)=>{const o=own[c];return `<button class="lswc${o&&o.id===MYID?' on':''}" data-a="lcol" data-c="${c}" style="--k:${LP[c].k}"><b>${n}</b><small>${o?(o.id===MYID?'You':esc(o.name)):'Free'}</small></button>`}).join('')}</div>${lost?`<p class="amsg">${LCN[mine]} was already taken by ${esc(own[mine].name)}. Choose another colour.</p>`:''}</div>`}
+function avHTML(p,col){const ini=esc((p.name||'?').trim().charAt(0).toUpperCase()||'?');return `<span class="lav" style="--k:${col||'var(--a)'}">${p.bot?'🤖':p.av?`<img src="${esc(p.av)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${p.bot?'':ini}</b></span>`}
+function qrHTML(link,w){if(!window.qrcode)return '';try{const q=window.qrcode(0,'M');q.addData(link);q.make();return `<div class="qr"${w?` style="width:${w}px"`:''}>${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div>`}catch(e){return ''}}
+function roomSave(){if(!S||!S.net||!S.code||!G)return;store.set('gs-room',JSON.stringify({g:G.id,code:S.code,host:!!S.host,t:Date.now(),cfg:S.cfg||{},level:S.level||LEVEL||'Medium'}))}
+function roomForget(){store.set('gs-room','')}
+function roomBtnSync(){const b=$('roomBtn');if(!b)return;b.hidden=!(S&&S.net&&S.code&&S.me&&S.me.role!=='visitor'&&!S.lob)}
+function roomDetails(){$('roompop')?.remove();if(!S||!S.code)return;const link=linkFor(S.code),ps=players(),max=S.M.max;
+ const m=document.createElement('div');m.id='roompop';m.className='modal';
+ m.innerHTML=`<div class="mbox roombox"><div class="seth"><b>👥 Room details</b><button type="button" class="pclose" data-r="x" aria-label="Close">✕</button></div>
+  <div class="rbody"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div><div class="link">${esc(link)}</div>
+  <div class="row"><button class="btn" data-r="share">📤 Share link</button><button class="btn sec" data-r="copy">Copy link</button><a class="btn sec" href="https://wa.me/?text=${encodeURIComponent('Join my '+G.name+' room on Game Space: '+link)}" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="muted" style="margin-top:12px">Friends can tap the link, scan the code, or choose <b>Play in a room</b> and type <b>${esc(S.code)}</b>.</p></div>${qrHTML(link,170)}</div>
+  <ul class="players mini">${ps.slice(0,max).map((p,i)=>`<li>${avHTML(p,S.M.colorOf?S.M.colorOf(i,Math.max(Math.min(ps.length,max),S.M.min)):'')}<span class="lnm">${esc(p.name)}${p.id===MYID?' (you)':''}</span><small>${p.role==='host'?'👑 Host':p.bot?'Bot':S.started?'Playing':p.ready?'✓ Ready':'Not ready'}</small></li>`).join('')}</ul>
+  <div class="row"><button class="btn sec" data-r="leave">🚪 Leave the room</button></div></div>`;
+ document.body.appendChild(m);
+ m.addEventListener('click',e=>{if(e.target===m)return m.remove();const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;
+  if(r==='x')m.remove();else if(r==='share')share();else if(r==='copy'){navigator.clipboard?.writeText(link).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy link',1500)}).catch(()=>{})}
+  else if(r==='leave'){m.remove();if(S&&S.net&&S.host&&players().some(p=>p.id!==MYID))return chooseHost(true);roomForget();leave();toModes()}})}
 function lobby(){
- shell();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code),friends=humans().length,canStart=ps.length>=Math.max(2,S.M.min)&&(friends>=2||S.screen);
- const list=ps.map((p,i)=>`<li><span class="dot" style="${i<max&&S.M.colorOf?'--k:'+S.M.colorOf(i,Math.max(n,S.M.min)):''}"></span>${esc(p.name)}${p.id===MYID?' (you)':''}<small>${i>=max?'Watching':p.role==='host'?'Host':p.bot?'Bot':''}</small>${host&&p.bot?`<button class="lnk" data-a="rmbot" style="margin-left:8px">Remove</button>`:host&&p.id!==MYID?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}" style="margin-left:${i>=max||p.role==='host'?'8px':'auto'}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
- const qr=S.screen&&window.qrcode?(()=>{const q=window.qrcode(0,'M');q.addData(link);q.make();return `<div class="qr">${q.createSvgTag({cellSize:4,margin:2,scalable:true})}</div>`})():'';
- stage.dataset.v='lobby';
+ shell();roomBtnSync();const ps=players(),max=S.M.max,n=Math.min(ps.length,max),host=S.host,link=linkFor(S.code),friends=humans().length,me=S.me||{};
+ const hostP=S.peers.find(p=>p.role==='host'||p.role==='screen');stage.dataset.v='lobby';
+ const col=i=>i<max&&S.M.colorOf?S.M.colorOf(i,Math.max(n,S.M.min)):'';
+ const tag=p=>p.role==='host'?'<small class="ltag host">👑 Host</small>':p.bot?'<small class="ltag">Bot · ready</small>':p.ready?'<small class="ltag ok">✓ Ready</small>':'<small class="ltag wait">Not ready</small>';
+ const list=ps.map((p,i)=>`<li class="${p.id===MYID?'me':''}">${avHTML(p,col(i))}<span class="lnm">${esc(p.name)}${p.id===MYID?' <i>(you)</i>':''}</span>${i>=max?'<small class="ltag">Watching</small>':tag(p)}${host&&p.bot?`<button class="lnk" data-a="rmbot">Remove</button>`:host&&p.id!==MYID&&!p.bot?`<button class="lnk" data-a="mkhost" data-id="${esc(p.id)}">Make host</button>`:''}</li>`).join('')||'<li class="muted">No players yet</li>';
+ // someone who opened an invite link: show the room and a Join button
+ if(me.role==='visitor'){
+  const nm=store.get('gs-name','')||(isGuest()?'':displayName());
+  stage.innerHTML=`<div class="lobby invite"><div><p class="muted">You’re invited to play</p><h2 class="inv-g">${esc(G.name)}</h2>
+   <p>${hostP?`<b>${esc(hostP.name)}</b> is hosting room <b>${esc(S.code)}</b>.`:`Room <b>${esc(S.code)}</b> · looking for the host…`}</p>
+   <p class="muted" style="margin-top:12px">In the room</p><ul class="players">${list}</ul>
+   ${S.started?'<p class="amsg">This game has already started. You can watch, or ask the host for a new game.</p>':`<p style="margin-top:14px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="jnm" maxlength="16" placeholder="Your name" value="${esc(nm)}"></div>
+   <div class="row"><button class="btn big" data-a="joinnow" ${hostP&&ps.length<max?'':'disabled'}>Join room</button><button class="btn sec" data-a="leave">Not now</button></div>${hostP&&ps.length>=max?'<p class="amsg">This room is full.</p>':''}`}</div></div>`;
+  return}
+ const humansSeated=ps.slice(0,max).filter(p=>!p.bot&&p.role!=='host'),notReady=humansSeated.filter(p=>!p.ready);
+ const enough=ps.length>=Math.max(2,S.M.min)&&(friends>=2||S.screen),canStart=enough&&!notReady.length;
+ const hint=friends<2&&!S.screen?'Share the link — at least one friend needs to join.':ps.length<S.M.min?`Need ${S.M.min-ps.length} more player${S.M.min-ps.length>1?'s':''} — invite friends or add a bot.`:notReady.length?`Waiting for ${notReady.map(p=>esc(p.name)).join(', ')} to tap Ready…`:'Everyone is ready!';
  stage.innerHTML=`<div class="tools"><div class="status">${host?(S.screen?'Main screen: friends join on their phones':'Your room is ready'):'You’re in the room'}</div></div>
- <div class="lobby"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div><div class="link">${esc(link)}</div>
-  <div class="row"><button class="btn sec" data-a="share">Share link</button><a class="btn sec" href="https://wa.me/?text=${encodeURIComponent('Play '+G.name+' with me on Game Space: '+link)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn sec" data-a="copy">Copy link</button></div>
-${G.id==='ludo'?ludoPicker():''}  <ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
-  <div class="row">${host?`<button class="btn" data-a="start" ${canStart?'':'disabled'}>Start game</button><span class="or">${friends<2&&!S.screen?'Send the link — at least one friend needs to join.':ps.length<S.M.min?`Need ${S.M.min-ps.length} more player${S.M.min-ps.length>1?'s':''} — invite friends or add a bot.`:`${Math.min(ps.length,max)} player${ps.length>1?'s':''} ready`}</span>`:'<span class="or">Waiting for the host to start…</span>'}<button class="btn sec" data-a="leave">Leave</button></div></div>${qr}</div>`;
- if($('modal'))return;
+ <div class="lobby"><div>
+  <div class="inv-row"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div></div><div class="row" style="margin:0"><button class="btn sec" data-a="share">📤 Share link</button><button class="btn sec" data-a="copy">Copy link</button><button class="btn sec" data-a="roomd">QR code</button></div></div>
+${G.id==='ludo'?ludoPicker():''}  <p class="muted" style="margin-top:6px">Players · ${Math.min(ps.length,max)} of ${max}</p><ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
+  <div class="row">${host?`<button class="btn big" data-a="start" ${canStart?'':'disabled'}>▶ Start game</button>`:`<button class="btn big${me.ready?' sec':''}" data-a="ready">${me.ready?'✓ Ready — tap to undo':'I’m ready'}</button>`}<button class="btn sec" data-a="leave">Leave</button></div>
+  <p class="or" style="margin-top:8px">${host?hint:me.ready?'Waiting for the host to start the game…':'Tap <b>I’m ready</b> when you’re set.'}</p></div>${S.screen?qrHTML(link):''}</div>`;
 }
-async function share(){const link=linkFor(S.code);try{await navigator.share({title:'Game Space',text:'Play '+G.name+' with me',url:link})}catch(e){copyLink()}}
+async function share(){const link=linkFor(S.code);roomSave();try{await navigator.share({title:'Game Space',text:'Join my '+G.name+' room on Game Space',url:link})}catch(e){copyLink()}}
 function copyLink(b){navigator.clipboard?.writeText(linkFor(S.code)).then(()=>{const x=stage.querySelector('[data-a=copy]');if(x){x.textContent='Copied';setTimeout(()=>x.textContent='Copy link',1500)}}).catch(()=>{})}
 function netError(e){panel.hidden=false;panel.innerHTML=e.message==='setup'?setupHelp():`<h3>Couldn’t connect</h3><p>Check your internet connection and try again.</p>`;leave(true);toModes(true)}
 
 function panelCfg(){const cfg={};panel.querySelectorAll('.opts').forEach(x=>{const b=x.querySelector('[aria-pressed=true]');if(b)cfg[x.dataset.g]=b.dataset.v});const pn=[...panel.querySelectorAll('.pname')];if(pn.length){cfg.names=pn.map((i,k)=>i.value.trim()||'Player '+(k+1));store.set('gs-pnames',JSON.stringify(pn.map(i=>i.value.trim())))}return cfg}
 async function createRoom(screen){const cfg=panelCfg();newSession({net:true,host:true,screen,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
- try{await openRoom(genCode(),screen?'screen':'host');lobby()}catch(e){netError(e)}}
-async function joinRoom(code){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Joining room ${esc(code)}…</h3></div>`;
- try{await openRoom(code,'player');later(()=>{if(S&&!S.seen&&!S.started){stage.innerHTML=`<div class="panel"><h3>Room not found</h3><p>Check the code, or ask your friend to send a new link.</p><div class="row"><button class="btn" data-a="leave">Back</button></div></div>`}},7000)}catch(e){netError(e)}}
+ try{await openRoom(genCode(),screen?'screen':'host');roomSave();lobby()}catch(e){netError(e)}}
+async function joinRoom(code,role){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Opening room ${esc(code)}…</h3></div>`;
+ try{await openRoom(code,role||'player');if(role!=='visitor')roomSave();lobby();later(()=>{if(S&&!S.seen&&!S.started){stage.innerHTML=`<div class="panel"><h3>Room not found</h3><p>Check the code, or ask your friend to send a new link.</p><div class="row"><button class="btn" data-a="leave">Back</button></div></div>`}},7000)}catch(e){netError(e)}}
+async function rejoinRoom(r){if(r.host){newSession({net:true,host:true,cfg:r.cfg||{},lvl:r.level,level:r.level});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Reopening room ${esc(r.code)}…</h3></div>`;
+  try{await openRoom(r.code,'host');roomSave();lobby()}catch(e){netError(e)}}else joinRoom(r.code,'player')}
 async function quickMatch(size){size=+size||2;const cfg=panelCfg();newSession({net:true,host:false,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});shell();
  stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Finding a player…</h3><p>You’ll be matched with ${size>2?size-1+' other players':'the next person'} looking for ${esc(G.name)}.</p><p class="muted" id="mmc"></p><div class="row"><button class="btn sec" data-a="cancel">Cancel</button></div></div>`;
  try{const client=await sb(),lob=client.channel(`gs-lobby-${G.id}-${(LEVEL||'Medium').toLowerCase()}-${size}`,{config:{broadcast:{self:false},presence:{key:MYID}}});S.lob=lob;
@@ -2764,7 +2809,7 @@ async function quickMatch(size){size=+size||2;const cfg=panelCfg();newSession({n
    if(w.length>=size&&w[0].id===MYID&&!S.paired){const code=genCode();lob.send({type:'broadcast',event:'pair',payload:{ids:w.slice(1,size).map(x=>x.id),code}});go(code,true)}});
   await new Promise((ok,no)=>lob.subscribe(st=>{if(st==='SUBSCRIBED')ok();else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')no(new Error(st))}));
   await lob.track({id:MYID,t:Date.now()})}catch(e){netError(e)}}
-function leave(keepPanel){clearTimers();$('modal')?.remove();if(S){try{if(S.ch)sbClient.removeChannel(S.ch);if(S.lob)sbClient.removeChannel(S.lob)}catch(e){}}S=null}
+function leave(keepPanel){clearTimers();dockOff();$('modal')?.remove();$('roompop')?.remove();setTimeout(roomBtnSync,0);if(S){try{if(S.ch)sbClient.removeChannel(S.ch);if(S.lob)sbClient.removeChannel(S.lob)}catch(e){}}S=null}
 
 /* ================= levels ================= */
 const LEVELS=[{n:'Easy',c:'#4f9a3e'},{n:'Medium',c:'#2f78a8'},{n:'Hard',c:'#d07a1e'},{n:'Pro',c:'#b8343a'}];
@@ -2820,7 +2865,8 @@ panel.addEventListener('click',e=>{
  else{if(!saveName()){$('nm').focus();$('nm').placeholder='Enter your name first';return}
   if(go==='create')createRoom(false);else if(go==='join')joinFromPanel();else if(go==='match')quickMatch(panel.querySelector('[data-g=size] [aria-pressed=true]')?.dataset.v||2)}
 });
-function toModes(keepPanel){clearTimers();stage.hidden=true;stage.innerHTML='';stage.className='';$('modeSec').hidden=false}
+function dockOff(){$('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('emobox')?.remove()}
+function toModes(keepPanel){clearTimers();dockOff();stage.hidden=true;stage.innerHTML='';stage.className='';$('modeSec').hidden=false}
 
 function goBack(){
  if(!stage.hidden){if(S&&S.net&&S.host&&S.started&&players().some(p=>p.id!==MYID))return chooseHost(true);leave();toModes();return}
@@ -2837,7 +2883,8 @@ function route(){
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
  if(g.ready&&g.id!=='pictionary')showLevels();else{LEVEL=null;$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML=''}
  document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();
- if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';pickMode('room');if(online()){$('jc').value=jm[2].toUpperCase();if(store.get('gs-name','')||!isGuest()){joinRoom(jm[2].toUpperCase())}else{$('nm').focus();panel.querySelector('h3').textContent='Join room '+jm[2].toUpperCase()}}}
+ if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';if(online())joinRoom(jm[2].toUpperCase(),'visitor');else pickMode('room')}
+ else roomOffer();
 }
 /* ================= accounts + saved progress ================= */
 let USER=null,LOCALGUEST=false;
@@ -2952,6 +2999,10 @@ async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document
   catch(err){er.hidden=false;er.textContent='Couldn’t send it. Check your connection and try again.'}btn.disabled=false};
  M.querySelector('#fbMsg').addEventListener('input',()=>{M.querySelector('.fberr').hidden=true});
  load()}
+function roomOffer(){document.querySelectorAll('.rejoin').forEach(x=>x.remove());let r=null;try{r=JSON.parse(store.get('gs-room','')||'null')}catch(e){}const el=$('cont');if(!el||!r||!G||r.g!==G.id||Date.now()-r.t>3*3600e3)return;
+ setTimeout(()=>{if(!G||G.id!==r.g||S)return;const d=document.createElement('div');d.className='rejoin';d.innerHTML=`<span>👥 Your room <b>${esc(r.code)}</b> may still be open.</span><button class="btn" type="button">${r.host?'Back to my room':'Rejoin room'}</button><button class="lnk" type="button">Dismiss</button>`;
+  el.before(d);d.querySelector('.btn').onclick=()=>{d.remove();rejoinRoom(r)};d.querySelector('.lnk').onclick=()=>{roomForget();d.remove()}},120)}
+$('roomBtn')?.addEventListener('click',roomDetails);
 function showApp(){$('auth').hidden=true;acctChip();route();setTimeout(askInstall,1800);setTimeout(fbCheck,3000)}
 function askInstall(){if(store.get('gs-instask','')||isStandalone()||$('modal')||$('setpop')||$('acctpop')||(typeof sceneId!=='undefined'&&sceneId!=='home')||(S&&S.st))return;store.set('gs-instask','1');
  const m=document.createElement('div');m.id='modal';m.className='modal';m.innerHTML=`<div class="mbox ihow"><h3>Add Game Space to your home screen?</h3><p class="muted">It opens full screen like an app, with one tap. You can always do this later from ⚙️ Settings.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="iaYes">Yes, add it</button><button class="btn sec" id="iaNo">Not now</button></div></div>`;
