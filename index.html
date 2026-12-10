@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.116">
+<meta name="gs-version" content="2026-12-11.117">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -921,7 +921,7 @@ const lcell=(c,i,pos)=>{const L=LP[c];if(pos<0){const[r,cc]=SLOT[i];return(L.y[0
 function victims(st,seat,np){if(np>50)return[];const c=st.pl[seat],abs=(LP[c].s+np)%52;if(SAFE.has(abs))return[];const v=[];
  st.pl.forEach((q,qs)=>{if(qs!==seat)st.tok[qs].forEach((x,j)=>{if(x>=0&&x<=50&&(LP[q].s+x)%52===abs)v.push([qs,j])})});return v}
 const lNext=(st,s)=>{const n=st.pl.length;for(let k=1;k<=n;k++){const q=(s+k)%n;if(!(st.out&&st.out[q]))return q}return s};
-const LLIVES=3;
+const LLIVES=5;
 const lKick=(st,s)=>{const nm=st.names[s];st.out[s]=true;st.tok[s]=st.tok[s].map(()=>-9);st.rolled=false;st.pass=false;st.mv=[];st.d=0;
  st.msg=`${nm} missed ${LLIVES} turns in a row and was removed from the game.`;
  const act=st.pl.map((_,i)=>i).filter(i=>!st.out[i]),hum=act.filter(i=>!(st.botSeats||[]).includes(i));
