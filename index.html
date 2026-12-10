@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.102">
+<meta name="gs-version" content="2026-12-11.103">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -819,7 +819,7 @@ html.arcade.dark .tdock{background:#12162cf2;backdrop-filter:blur(8px)}.tdock.mi
 .td-btns{display:flex;gap:6px}.td-btns .btn{min-height:40px;padding:0 14px;font-size:14px}.td-em{width:44px;padding:0!important}.td-em.nudge{animation:pxPulse .6s infinite alternate;border-color:#f2b705!important}
 .td-emo{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}.td-emo button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
 .emobox{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:59;display:grid;gap:6px;pointer-events:none;max-width:min(320px,80vw)}.emo{padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--p1);border:1px solid var(--line);color:var(--ink);box-shadow:0 8px 22px #0006;font-size:14.5px;animation:pxIn .3s;transition:opacity .4s,transform .4s}.emo.tome{border:2px solid #f2b705}.emo.out{opacity:0;transform:translateY(8px)}
-.tdock{top:calc(66px + env(safe-area-inset-top));bottom:auto!important;width:min(560px,calc(100vw - 16px));padding:6px 8px 6px 10px;border-radius:999px}
+.tdock{top:0;left:0;bottom:auto!important;transform-origin:0 0;will-change:transform;width:min(560px,calc(100vw - 16px));padding:6px 8px 6px 10px;border-radius:999px}
 body.hasdock{padding-bottom:0!important}body.hasdock #gp .wrap>.stage,body.hasdock #stage{margin-top:var(--dockpad,60px)}.td-emo{padding:4px 4px 2px}.tdock:has(.td-emo:not([hidden])){border-radius:20px}
 .td-ring{position:relative;width:30px;height:30px;border-radius:50%;flex:none;background:conic-gradient(var(--k) calc(var(--p,1)*360deg),color-mix(in srgb,var(--k) 18%,transparent) 0);transition:background .4s linear}
 .td-ring i{position:absolute;inset:5px;border-radius:50%;background:var(--p1);display:block}.td-ring i::after{content:'';position:absolute;inset:5px;border-radius:3px;background:var(--k)}
@@ -2694,6 +2694,12 @@ function askTimer(cb){$('modal')?.remove();const last=+store.get('gs-turnsec','0
  document.body.appendChild(m);m.addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;const v=+b.dataset.ts;store.set('gs-turnsec',String(v));m.remove();cb(v)})}
 const fmtT=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')};
 let DOCKTK=null,DOCKKEY='',BOTNAG='';
+/* keep the turn bar pinned to the screen: unaffected by scrolling or pinch-zoom */
+function dockPlace(){const dk=$('tdock');if(!dk)return;const hb=document.querySelector('#gp .bar'),vv=window.visualViewport,sc=vv?vv.scale:1,ox=vv?vv.offsetLeft:0,oy=vv?vv.offsetTop:0,vw=vv?vv.width:innerWidth;
+ const hh=hb?hb.offsetHeight:56,top=(sc>1.01?8:hh+6);dk.style.top='0';dk.style.left='0';dk.style.bottom='auto';
+ dk.style.transform=`translate(${ox+vw/2}px,${oy+top/sc}px) scale(${1/sc}) translateX(-50%)`;
+ document.body.style.setProperty('--dockpad',(dk.offsetHeight+12)+'px')}
+(()=>{const f=()=>requestAnimationFrame(dockPlace);window.visualViewport?.addEventListener('resize',f);window.visualViewport?.addEventListener('scroll',f);addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();
 function turnDock(k,M,st,ctx){let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d?.remove();document.body.classList.remove('hasdock');return}const t=M.turn(st);if(t<0&&k!=='seven-wonders'){d?.remove();document.body.classList.remove('hasdock');return}
  if(!d){d=document.createElement('div');d.id='tdock';d.className='tdock';document.body.appendChild(d);d.addEventListener('click',dockClick)}document.body.classList.add('hasdock');
  const mineTurn=t>=0&&ctx.mine.has(t),me=ctx.solo?[...ctx.mine][0]:t,col=t>=0&&M.colorOf?M.colorOf(t):'var(--a)';let sc='';try{const L=SCORELINE[k]&&SCORELINE[k](st);if(L&&L[me]!=null)sc=L[me][1]}catch(e){}
@@ -2702,7 +2708,7 @@ function turnDock(k,M,st,ctx){let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d
  d.style.setProperty('--k',col);d.classList.toggle('mine',mineTurn);
  if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=`<div class="td-main"><span class="td-ring" id="tdR" role="img" aria-label="Time left"><i></i></span><b class="td-who">${who}</b></div>
   <div class="td-btns">${ACTA[k]?`<button type="button" class="btn sec td-ic" data-dk="go" aria-label="${mineTurn?'Go to my move':'Show the board'}" title="${mineTurn?'Go to my move':'Show the board'}">${mineTurn?'🎯':'👀'}</button>`:''}<button type="button" class="btn sec td-ic td-em" data-dk="em" aria-label="Quick messages" title="Quick messages">💬</button></div><div class="td-emo" hidden>${EMOTES.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')}</div>`}
- clearInterval(DOCKTK);const tick=()=>{const T=$('tdR');if(!T||!S||!S.st){clearInterval(DOCKTK);return}{const hb=document.querySelector('#gp .bar'),dk=$('tdock');if(hb&&dk){const y=Math.max(0,hb.getBoundingClientRect().bottom)+6;dk.style.top=y+'px';document.body.style.setProperty('--dockpad',(dk.offsetHeight+12)+'px')}}const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
+ clearInterval(DOCKTK);const tick=()=>{const T=$('tdR');if(!T||!S||!S.st){clearInterval(DOCKTK);return}dockPlace();const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
   if(lim&&t>=0){const left=Math.max(0,lim-el);T.style.setProperty('--p',(left/lim).toFixed(3));T.classList.add('timed');T.classList.toggle('low',left<Math.min(10000,lim*.25));T.setAttribute('aria-label',fmtT(left)+' left');T.title=fmtT(left)+' left'}else{T.style.setProperty('--p','1');T.classList.remove('timed','low');T.title='No timer';T.setAttribute('aria-label','No turn timer')}
   // friendly nudges from bots when a person is slow
   const nk=S.st.tAt+'|'+t;if(t>=0&&!S.bots.has(t)&&S.bots.size&&ctx.mine.has(t)&&BOTNAG!==nk&&(el>90000||(lim&&lim-el<8000))){BOTNAG=nk;const b=[...S.bots][Math.floor(Math.random()*S.bots.size)];showEmote(st.names[b],M.colorOf?M.colorOf(b):'#888',lim&&lim-el<8000?'⏰ Time’s up!':'⏩ Hurry up!',true)}
