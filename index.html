@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.111">
+<meta name="gs-version" content="2026-12-11.110">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -41,6 +41,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .fbvoice{margin:6px 0 0;padding:9px 12px;border-radius:12px;font-size:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.fbvoice.live{background:#e5383b1f}.fbvoice.done{background:#2e9d5a22}
 .ratebox{text-align:center;width:min(380px,calc(100vw - 24px))}.rateic{font-size:44px;line-height:1;margin:4px 0 6px}.stars{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}.star{font-size:42px;line-height:1;width:54px;height:54px;border:0;background:none;color:color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;transition:transform .12s,color .12s}.star.on{color:#f5b301;text-shadow:0 0 12px #f5b30166}.star:active{transform:scale(1.25)}
 .stars.big{font-size:34px;color:#f5b301;letter-spacing:4px}.stars.big span{color:color-mix(in srgb,var(--ink) 20%,transparent)}.ratew{min-height:1.4em;margin:0 0 6px}.fbstars{color:#f5b301;font-size:13px;letter-spacing:1px}
+.rvbox{width:min(640px,calc(100vw - 20px))}.rvchips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}.rvchip{white-space:nowrap;flex:none}.rvchip small{color:#e0a200;font-weight:800}
+.rvsum{padding:12px 14px;border-radius:16px;background:var(--p2);margin-bottom:14px}.rvhead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}.rvhead h2{margin:0 0 4px;font-size:22px}
+.rvbig{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rvbig>b{font-size:34px;line-height:1}.rvst{position:relative;display:inline-block;color:color-mix(in srgb,var(--ink) 20%,transparent);font-size:20px}.rvst>span{position:absolute;left:0;top:0;overflow:hidden;color:#f5b301;white-space:nowrap}
+.rvbars{display:grid;gap:3px;min-width:190px;flex:1;max-width:280px}.rvbars div{display:grid;grid-template-columns:28px 1fr 26px;gap:6px;align-items:center;font-size:12.5px}.rvbars i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.rvbars i b{display:block;height:100%;background:#f5b301;border-radius:99px}
 </style>
 </head>
 <body>
@@ -2558,7 +2562,7 @@ function showToss(T,M){if(!T||TOSSSEEN===T.id||Date.now()-T.at>9000)return;TOSSS
  setTimeout(()=>m.remove(),TOSSMS+500);m.onclick=e=>{if(e.target===m&&Date.now()>+T.at+TOSSMS-900)m.remove()}}
 let OVK='';
 function overPop(k,M,st,ctx){if(!st.over){OVK='';return}if(AZBUSY)return;const key=k+'|'+JSON.stringify(st.over).slice(0,200)+'|'+(st.names||[]).join();if(key===OVK)return;OVK=key;
- {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}}
+ {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}try{rateAfterGame(k)}catch(e){}}
  let title=String(M.status(st,ctx)).replace(/<[^>]+>/g,'');let rows=[];try{rows=SCORELINE[k]?SCORELINE[k](st):[]}catch(e){}
  if(!/win|draw|stalemate|tie/i.test(title)&&rows[st.over.w])title=rows[st.over.w][0]==='You'?'You win!':rows[st.over.w][0]+' wins!';
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
@@ -2893,7 +2897,7 @@ function route(){
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
  if(g.ready&&g.id!=='pictionary')showLevels();else{LEVEL=null;$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML=''}
- document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();fbBell();gpReviews(g.id);
+ document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();fbBell();{const r=$('gpReviews');if(r){r.hidden=true;r.innerHTML=''}}rateGsMaybe();
  if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';if(online())joinRoom(jm[2].toUpperCase(),'visitor');else pickMode('room')}
  else roomOffer();
 }
@@ -3043,8 +3047,8 @@ function fbAskNotify(box){if(!('Notification'in window)||Notification.permission
  box.querySelector('button').onclick=async()=>{let r='default';try{r=await Notification.requestPermission()}catch(e){}box.innerHTML=r==='granted'?'<span>✅ Done! You’ll get a notification when we reply.</span>':'<span>No problem. You’ll still see a 🔔 in the app when we reply.</span>'}}
 // Reviews section on each game page: newest 10, older ones behind "Show older"
 let GPR=null;
-async function gpReviews(gid){const el=$('gpReviews');if(!el)return;const ctx={g:gid,rows:[],all:false};GPR=ctx;el.hidden=false;
- const head=n=>`<div class="gprh"><h3>⭐ Reviews &amp; feedback${n?` <small class="muted">${n}</small>`:''}</h3><button type="button" class="btn sec" data-fwrite="1">✍️ Write a review</button></div>`;
+async function gpReviews(gid,target){const el=target||$('gpReviews');if(!el)return;const ctx={g:gid,rows:[],all:false};GPR=ctx;el.hidden=false;
+ const head=n=>`<div class="gprh"><h3>Reviews${n?` <small class="muted">${n}</small>`:''}</h3><button type="button" class="btn sec" data-fwrite="1">✍️ Write a review</button></div>`;
  ctx.paint=()=>{if(GPR!==ctx)return;const n=ctx.rows.length;el.innerHTML=head(n)+`<div class="fblist">${n?fbListHTML(ctx.rows,false,ctx.all,false):'<p class="muted">No reviews for this game yet. Be the first to tell us what you think!</p>'}</div><p class="muted gprnote">You can edit or delete your own reviews.</p>`};
  ctx.reload=async()=>{ctx.rows=await fbLoad(gid);ctx.paint()};
  el.onclick=async e=>{if(GPR!==ctx)return;if(e.target.closest('[data-fwrite]'))return feedbackPage(gid);await fbAction(e,el,ctx)};
@@ -3059,7 +3063,7 @@ async function feedbackPage(game,fromMenu,startFilter){$('modal')?.remove();cons
  <div class="fbfilter"><button type="button" class="opt" data-ff="all">All</button>${game?`<button type="button" class="opt" data-ff="${game}">${esc(fbGname(game))}</button>`:''}<button type="button" class="opt" data-ff="mine">Mine</button></div>
  <div class="fblist"><p class="muted">Loading…</p></div></div>`;
  document.body.appendChild(M);const ctx={rows:[],all:false};
- const close=()=>{M.remove();if(G&&!S&&!$('gp').hidden)gpReviews(G.id)};
+ const close=()=>{M.remove();if($('rvpop'))rvRefresh&&rvRefresh()};
  ctx.paint=()=>{M.querySelectorAll('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ff===filter)));const mine=fbMine(),list=ctx.rows.filter(r=>filter==='all'||(filter==='mine'?fbOwn(r):r.game===filter));
   M.querySelector('.fblist').innerHTML=list.length?fbListHTML(list,true,ctx.all,true):'<p class="muted">No feedback here yet. Be the first!</p>';
   fbMarkSeen(list.filter(r=>r.reply&&fbOwn(r)))};
@@ -3091,17 +3095,52 @@ async function feedbackPage(game,fromMenu,startFilter){$('modal')?.remove();cons
 const FBRATED=()=>{try{return JSON.parse(store.get('gs-rated','{}')||'{}')}catch(e){return{}}};
 const FBSR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 /* star rating after feedback: the rating counts for the game the feedback was about */
-function ratePop(game,fbId){$('ratepop')?.remove();const name=game==='general'?'Game Space':(GAMES.find(x=>x.id===game)||{}).name||'Game Space';let v=0;
+/* ---- when to ask for a rating ----
+   Per game: after the 2nd finished game of it, once. Rated or dismissed = never asked again for that game.
+   Whole app: once, after 4 visits and 3 finished games. */
+const RATEASK=()=>{try{return JSON.parse(store.get('gs-rateask','{}')||'{}')}catch(e){return{}}};
+function rateMark(g,v){const a=RATEASK();a[g]=v;store.set('gs-rateask',JSON.stringify(a))}
+function rateCount(g){let c={};try{c=JSON.parse(store.get('gs-ends','{}')||'{}')}catch(e){}c[g]=(c[g]||0)+1;c._all=(c._all||0)+1;store.set('gs-ends',JSON.stringify(c));return c}
+function rateAfterGame(g){const c=rateCount(g);if(!online()||RATEASK()[g]||c[g]<2)return;
+ const t0=Date.now(),iv=setInterval(()=>{if(Date.now()-t0>10*60e3)return clearInterval(iv);if($('ovpop')||$('modal')||$('setpop')||$('ratepop'))return;clearInterval(iv);
+  if(RATEASK()[g]||!G||G.id!==g)return;setTimeout(()=>{if($('ovpop')||$('ratepop'))return;rateMark(g,'asked');const nm=(GAMES.find(x=>x.id===g)||{}).name||'this game';
+   ratePop(g,null,{icon:'🎲',title:`Enjoying ${esc(nm)}?`,ask:'Tap the stars to rate it. We’ll only ask once.',onSkip:()=>rateMark(g,'skip')})},600)},700)}
+function rateGsMaybe(){try{if(!sessionStorage.getItem('gs-visit')){sessionStorage.setItem('gs-visit','1');store.set('gs-visits',String((+store.get('gs-visits','0')||0)+1))}}catch(e){}
+ let c={};try{c=JSON.parse(store.get('gs-ends','{}')||'{}')}catch(e){}if(!online()||RATEASK().general||(+store.get('gs-visits','0')||0)<4||(c._all||0)<3)return;
+ setTimeout(()=>{if(S||$('modal')||$('setpop')||$('ratepop')||$('ovpop')||RATEASK().general)return;rateMark('general','asked');
+  ratePop('general',null,{icon:'🎮',title:'Enjoying Game Space?',ask:'How would you rate <b>Game Space</b> overall? We’ll only ask once.',onSkip:()=>rateMark('general','skip')})},2500)}
+/* ---- Ratings & reviews (from the ⚙️ settings) ---- */
+let rvRefresh=null;
+async function reviewsPop(gid){$('rvpop')?.remove();let cur=gid||'general',rows=[];const m=document.createElement('div');m.id='rvpop';m.className='modal';
+ m.innerHTML=`<div class="mbox accbox rvbox"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button><div class="achead"><div><h3>⭐ Ratings &amp; reviews</h3><small class="muted">What players think of each game</small></div></div>
+  <div class="rvchips"></div><div class="rvsum"><p class="muted">Loading ratings…</p></div><div class="rvlist"></div></div>`;
+ document.body.appendChild(m);
+ const nm=g=>g==='general'?'Game Space':(GAMES.find(x=>x.id===g)||{}).name||g;
+ const agg=g=>{const r=rows.filter(x=>x.game===g),n=r.length,avg=n?r.reduce((a,x)=>a+x.stars,0)/n:0,d=[5,4,3,2,1].map(k=>r.filter(x=>x.stars===k).length);return{n,avg,d}};
+ const starRow=v=>{let h='';for(let i=1;i<=5;i++){const f=Math.max(0,Math.min(1,v-i+1));h+=`<span class="rvst"><span style="width:${f*100}%">★</span>★</span>`}return h};
+ const paint=()=>{const ids=['general',...GAMES.map(g=>g.id)];
+  m.querySelector('.rvchips').innerHTML=ids.map(g=>{const a=agg(g);return `<button type="button" class="opt rvchip" data-rg="${g}" aria-pressed="${g===cur}">${esc(nm(g))}${a.n?` <small>★ ${a.avg.toFixed(1)}</small>`:''}</button>`}).join('');
+  setTimeout(()=>m.querySelector('.rvchip[aria-pressed="true"]')?.scrollIntoView({inline:'center',block:'nearest'}),0);
+  const a=agg(cur),my=RATEASK()[cur];
+  m.querySelector('.rvsum').innerHTML=`<div class="rvhead"><div><h2>${esc(nm(cur))}</h2>${a.n?`<div class="rvbig"><b>${a.avg.toFixed(1)}</b><span>${starRow(a.avg)}</span><small class="muted">${a.n} rating${a.n>1?'s':''}</small></div>`:'<p class="muted">No ratings yet.</p>'}</div>
+   ${a.n?`<div class="rvbars">${a.d.map((c,i)=>`<div><span>${5-i}★</span><i><b style="width:${a.n?c/a.n*100:0}%"></b></i><small>${c}</small></div>`).join('')}</div>`:''}</div>
+   <div class="row" style="margin-top:6px">${my&&my[0]==='r'?`<p class="muted" style="margin:0">You rated it <b style="color:#e0a200">${'★'.repeat(+my.slice(1))}</b> — thank you!</p>`:`<button type="button" class="btn" data-rrate="1">⭐ Rate ${esc(nm(cur))}</button>`}</div>`;
+  const L=m.querySelector('.rvlist');if(cur==='general'){L.innerHTML='<div class="gprh"><h3>Reviews</h3><button type="button" class="btn sec" data-fwrite="1">✍️ Write a review</button></div><p class="muted">Reviews of the whole app are in the 💬 Feedback channel.</p>';L.onclick=e=>{if(e.target.closest('[data-fwrite]'))feedbackPage('general')}}else gpReviews(cur,L)};
+ rvRefresh=async()=>{try{const{data,error}=await (await sb()).from('ratings').select('game,stars').limit(5000);if(error)throw error;rows=data||[]}catch(e){rows=[]}if(m.isConnected)paint()};
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))return m.remove();const c=e.target.closest('[data-rg]');if(c){cur=c.dataset.rg;paint();return}
+  if(e.target.closest('[data-rrate]'))ratePop(cur,null,{title:'Rate '+esc(nm(cur)),ask:'How many stars would you give it?',onDone:()=>setTimeout(rvRefresh,300)})});
+ if(!online()){m.querySelector('.rvsum').innerHTML='<p class="muted">Ratings need an internet connection.</p>';return}await rvRefresh()}
+function ratePop(game,fbId,o){o=o||{};$('ratepop')?.remove();const name=game==='general'?'Game Space':(GAMES.find(x=>x.id===game)||{}).name||'Game Space';let v=0;
  const m=document.createElement('div');m.id='ratepop';m.className='modal';
- m.innerHTML=`<div class="mbox ratebox"><div class="rateic">⭐</div><h3>Thank you!</h3><p>How would you rate <b>${esc(name)}</b>?</p>
+ m.innerHTML=`<div class="mbox ratebox"><div class="rateic">${o.icon||'⭐'}</div><h3>${o.title||'Thank you!'}</h3><p>${o.ask||`How would you rate <b>${esc(name)}</b>?`}</p>
   <div class="stars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" class="star" data-s="${i}" role="radio" aria-checked="false" aria-label="${i} star${i>1?'s':''}">★</button>`).join('')}</div>
   <p class="ratew muted">Tap a star</p><div class="row" style="justify-content:center"><button class="btn" data-rate="go" disabled>Send rating</button><button class="btn sec" data-rate="skip">Not now</button></div></div>`;
  document.body.appendChild(m);const words=['','Not good','Could be better','Okay','Good','Love it!'];
  const paint=n=>m.querySelectorAll('.star').forEach(b=>{const on=+b.dataset.s<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.s===v))});
  m.addEventListener('mouseover',e=>{const b=e.target.closest('.star');if(b)paint(+b.dataset.s)});m.addEventListener('mouseout',()=>paint(v));
  m.addEventListener('click',async e=>{const st=e.target.closest('.star');if(st){v=+st.dataset.s;paint(v);m.querySelector('.ratew').textContent=words[v];m.querySelector('[data-rate=go]').disabled=false;SND.play&&SND.play('pop');return}
-  const b=e.target.closest('[data-rate]');if(!b){if(e.target===m)m.remove();return}if(b.dataset.rate==='skip')return m.remove();
-  b.disabled=true;try{const{error}=await (await sb()).from('ratings').insert({game,stars:v,feedback_id:fbId||null});if(error)throw error;const mine=JSON.parse(store.get('gs-rated','{}')||'{}');if(fbId)mine[fbId]=v;store.set('gs-rated',JSON.stringify(mine));
+  const b=e.target.closest('[data-rate]');if(!b){if(e.target===m){m.remove();o.onSkip&&o.onSkip()}return}if(b.dataset.rate==='skip'){if(!m.querySelector('.stars.big'))o.onSkip&&o.onSkip();return m.remove()}
+  b.disabled=true;try{const{error}=await (await sb()).from('ratings').insert({game,stars:v,feedback_id:fbId||null});if(error)throw error;const mine=JSON.parse(store.get('gs-rated','{}')||'{}');if(fbId)mine[fbId]=v;store.set('gs-rated',JSON.stringify(mine));rateMark(game,'r'+v);o.onDone&&o.onDone(v);
    m.querySelector('.mbox').innerHTML=`<div class="rateic">${v>=4?'🥰':v===3?'🙂':'🙏'}</div><h3>Thanks for rating ${esc(name)}!</h3><p class="stars big">${'★'.repeat(v)}<span>${'★'.repeat(5-v)}</span></p><button class="btn" data-rate="skip">Done</button>`;SND.play&&SND.play('ding')}
   catch(err){b.disabled=false;m.querySelector('.ratew').textContent='Couldn’t save your rating. Try again in a moment.'}})}
 window.__gsRoomDrop=()=>{try{S&&S.ch&&sbClient.removeChannel(S.ch)}catch(e){}};
@@ -3306,9 +3345,9 @@ const VIBE={on:store.get('gs-vibe','1')!=='0',go(ms){if(this.on&&navigator.vibra
 let SETFROM=false;function settingsPop(fromMenu){const old=$('setpop');if(old){old.remove();if(fromMenu===undefined)return}if(fromMenu!==undefined&&fromMenu!=='keep')SETFROM=!!fromMenu;else if(fromMenu===undefined)SETFROM=false;const d=document.createElement('div');d.id='setpop';d.className='setpop';const dark=document.documentElement.classList.contains('dark');
  const row=(k,ic,label,on,sub)=>`<button type="button" class="setrow" data-set="${k}" aria-pressed="${on}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="tsw${on?' on':''}"><i></i></span></button>`;
  d.innerHTML=`<div class="setbox" role="dialog" aria-label="Settings"><div class="seth">${SETFROM?'<button type="button" class="pback" data-set="back">← Back</button>':''}<b>Settings</b><button type="button" class="pclose" data-set="close" aria-label="Close">✕</button></div>
- ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('arc','🕹️','Arcade look',document.documentElement.classList.contains('arcade'),'Moving game backgrounds and neon cards. Off = classic look')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}<button type="button" class="setrow" data-set="fb"><span class="seti" aria-hidden="true">💬</span><span class="setl"><b>Feedback channel</b><small>Tell us what to fix or add, and see our replies</small></span><span class="setgo" aria-hidden="true">›</span></button><button type="button" class="setrow" data-set="cred"><span class="seti" aria-hidden="true">📷</span><span class="setl"><b>Photo credits</b><small>Who took the photos used in the games</small></span><span class="setgo" aria-hidden="true">›</span></button>${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
+ ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('arc','🕹️','Arcade look',document.documentElement.classList.contains('arcade'),'Moving game backgrounds and neon cards. Off = classic look')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}<button type="button" class="setrow" data-set="rv"><span class="seti" aria-hidden="true">⭐</span><span class="setl"><b>Ratings &amp; reviews</b><small>Stars and reviews for every game</small></span><span class="setgo" aria-hidden="true">›</span></button><button type="button" class="setrow" data-set="fb"><span class="seti" aria-hidden="true">💬</span><span class="setl"><b>Feedback channel</b><small>Tell us what to fix or add, and see our replies</small></span><span class="setgo" aria-hidden="true">›</span></button><button type="button" class="setrow" data-set="cred"><span class="seti" aria-hidden="true">📷</span><span class="setl"><b>Photo credits</b><small>Who took the photos used in the games</small></span><span class="setgo" aria-hidden="true">›</span></button>${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
  document.body.appendChild(d);
- d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set;if(k==='close')return d.remove();if(k==='back'){d.remove();return acctPop()}if(k==='out'){d.remove();return signOut()}if(k==='inst'){d.remove();return $('instBtn').click()}if(k==='cred'){d.remove();return showCredits()}if(k==='fb'){d.remove();return feedbackPage(typeof G!=='undefined'&&G&&S&&S.st?G.id:null)}
+ d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set;if(k==='close')return d.remove();if(k==='back'){d.remove();return acctPop()}if(k==='out'){d.remove();return signOut()}if(k==='inst'){d.remove();return $('instBtn').click()}if(k==='cred'){d.remove();return showCredits()}if(k==='rv'){d.remove();return reviewsPop(typeof G!=='undefined'&&G?G.id:null)}if(k==='fb'){d.remove();return feedbackPage(typeof G!=='undefined'&&G&&S&&S.st?G.id:null)}
   if(k==='theme')setTheme(!document.documentElement.classList.contains('dark'));else if(k==='arc'){const on=!document.documentElement.classList.contains('arcade');store.set('gs-arcade',on?'1':'0');document.documentElement.classList.toggle('arcade',on);setScene(sceneId||'home')}else if(k==='m'||k==='s')SND.toggle(k);else if(k==='v'){VIBE.on=!VIBE.on;store.set('gs-vibe',VIBE.on?'1':'0');VIBE.go(60)}
   d.remove();settingsPop('keep')})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-settings]'))settingsPop()});
