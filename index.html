@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.110">
+<meta name="gs-version" content="2026-12-11.111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -816,6 +816,9 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .fbitem header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}.fbitem header small{margin-left:auto;opacity:.7}.fbyou{font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--a);color:#fff}.fbgame{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
 .fbitem>p{margin:8px 0;white-space:pre-wrap}.fbreply{margin-top:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#2bb35a 12%,transparent);border-left:0;border:1px solid color-mix(in srgb,#2bb35a 35%,transparent)}.fbreply p{margin:6px 0 0;white-space:pre-wrap}
 .fbrh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.fbst{font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 22%,transparent);color:color-mix(in srgb,var(--k) 80%,currentColor)}.fbwait{font-size:13px;opacity:.75}
+.fbbell{position:fixed;right:14px;top:calc(84px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border-radius:999px;border:0;background:#e5383b;color:#fff;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 20px #0004;cursor:pointer;animation:fbPop .4s ease}.fbbell b{background:#fff;color:#e5383b;border-radius:999px;min-width:22px;padding:0 6px;font-size:13px}@keyframes fbPop{from{transform:scale(.6);opacity:0}}
+body.hasdock .fbbell{display:none}
+.fbquote{margin:6px 0;font-style:italic;opacity:.8}.fbask{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--a,#2f6fe0) 12%,transparent);font-size:14px}.fbask[hidden]{display:none}.fbask .btn{min-height:36px;padding:0 14px;font-size:14px}
 .fbacts{display:flex;gap:14px;margin-top:8px;font-size:13px}.fbacts .lnk{font-size:13px}.fbdel{color:#c2453a}.fbedit{display:grid;gap:6px;margin:8px 0}.fbedit .field{width:100%;box-sizing:border-box;font:inherit;padding:8px}.fbedit .row{margin:0;gap:8px}.fbmore{width:100%}
 .gprev{margin:28px 0 40px}.gprh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.gprh h3{margin:0}.gprnote{font-size:12px;margin-top:10px}
 .fbadm{margin-top:8px}.fbadm summary{cursor:pointer;font-size:13px;font-weight:700}.fbadm .field{width:100%;margin-top:6px;font:inherit;padding:8px}.fbadm .btn{margin-top:6px}
@@ -2885,12 +2888,12 @@ $('backBtn').onclick=goBack;
 /* ================= routing ================= */
 function route(){
  $('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
- if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);return}
+ if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
  if(g.ready&&g.id!=='pictionary')showLevels();else{LEVEL=null;$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML=''}
- document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();gpReviews(g.id);
+ document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();fbBell();gpReviews(g.id);
  if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';if(online())joinRoom(jm[2].toUpperCase(),'visitor');else pickMode('room')}
  else roomOffer();
 }
@@ -2942,7 +2945,7 @@ function badgesOf(s){const G=s.g,sum=(f,keys)=>(keys||Object.keys(G)).reduce((t,
 function acctPop(){const old=$('acctpop');if(old){old.remove();return}const n=displayName(),g=isGuest(),L=lvlOf(statsGet().xp),d=document.createElement('div');d.id='acctpop';d.className='setpop';
  const it=(k,ic,t,sub)=>`<button type="button" class="setrow" data-ac="${k}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="setgo" aria-hidden="true">›</span></button>`;
  d.innerHTML=`<div class="setbox acbox" role="dialog" aria-label="Account menu"><div class="seth"><span class="acwho"><span class="av">${esc((n[0]||'G').toUpperCase())}</span><span><b>${esc(n)}</b><small>Level ${L.lv} · ${L.title}${g?' · guest':''}</small></span></span><button type="button" class="pclose" data-ac="close" aria-label="Close">✕</button></div>
- ${it('account','👤','Account',g?'Create an account to save your progress':'Your details and connected accounts')}${it('ach','🏆','Achievements & rewards',`Level ${L.lv}, stats and badges`)}${it('fb','💬','Feedback channel','Tell us what to fix or add, and see our replies')}${it('settings','⚙️','Settings','Dark mode, music, sound, vibration')}${it('out','🚪',g?'Exit guest mode':'Sign out',g?'Back to the sign-in screen':'')}</div>`;
+ ${it('account','👤','Account',g?'Create an account to save your progress':'Your details and connected accounts')}${it('ach','🏆','Achievements & rewards',`Level ${L.lv}, stats and badges`)}${it('fb','💬','Feedback channel',FBUNREAD.length?`🔔 ${FBUNREAD.length} new ${FBUNREAD.length>1?'replies':'reply'} from the team`:'Tell us what to fix or add, and see our replies')}${it('settings','⚙️','Settings','Dark mode, music, sound, vibration')}${it('out','🚪',g?'Exit guest mode':'Sign out',g?'Back to the sign-in screen':'')}</div>`;
  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-ac]');if(!b)return;d.remove();const k=b.dataset.ac;if(k==='account')accountPage('',true);else if(k==='ach')achPage(true);else if(k==='fb')feedbackPage(null,true);else if(k==='settings')settingsPop(true);else if(k==='out')signOut()})}
 const backBtn='<button type="button" class="pback" data-back="1">← Back</button>';
 function achPage(fromMenu){$('modal')?.remove();statsSync();const s=statsGet(),L=lvlOf(s.xp),n=displayName(),B=badgesOf(s),tot=Object.values(s.g).reduce((t,x)=>({p:t.p+x.p,w:t.w+x.w}),{p:0,w:0});
@@ -3012,7 +3015,32 @@ async function fbAction(e,root,ctx){
  const dl=e.target.closest('[data-fdel]');if(dl){const id=dl.dataset.fdel,r=ctx.rows.find(x=>x.id===id),own=r&&fbOwn(r);if(!confirm(own?'Delete your review? This can’t be undone.':'Delete this review for everyone? This can’t be undone.'))return true;
   dl.disabled=true;try{const{error}=await (await sb()).rpc('fb_delete',{p_id:id,p_key:fbKeys()[id]||null});if(error)throw error;store.set('gs-fbmine',JSON.stringify(fbMine().filter(x=>x!==id)));const k=fbKeys();delete k[id];store.set('gs-fbkeys',JSON.stringify(k));natToast('🗑️ Review deleted.');await ctx.reload()}catch(err){dl.disabled=false;alert('Couldn’t delete it. '+(/fb_delete|function/i.test(err.message||'')?'Deleting isn’t switched on yet.':'Check your connection and try again.'))}return true}
  return false}
-async function fbCheck(){if(!online())return;try{const ids=fbMine();if(!ids.length)return;const{data}=await (await sb()).from('feedback').select('id,reply').in('id',ids);const seen=fbSeen(),fresh=(data||[]).filter(r=>r.reply&&!seen.includes(r.id));document.documentElement.classList.toggle('fbnew',fresh.length>0);if(fresh.length&&!fbCheck.told){fbCheck.told=1;natToast('💬 The Game Space team replied to your feedback. Open your account menu to see it.')}}catch(e){}}
+// Replies to my feedback: 🔔 bell + message in the app, phone-style notification if the app is open in the background
+let FBUNREAD=[];
+const fbSeenKey=r=>r.id+'|'+(r.replied_at||'');
+async function fbMineReplied(){const ids=fbMine().filter(x=>/^[0-9a-f-]{36}$/i.test(x)),uid=USER&&USER.id;if(!ids.length&&!uid)return[];
+ const parts=[];if(ids.length)parts.push(`id.in.(${ids.slice(-150).join(',')})`);if(uid)parts.push(`user_id.eq.${uid}`);
+ const{data,error}=await (await sb()).from('feedback').select('id,game,message,status,reply,replied_at').not('reply','is',null).or(parts.join(',')).order('replied_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}
+function fbMarkSeen(rows){const seen=new Set(fbSeen());rows.forEach(r=>{if(r.reply){seen.delete(r.id);seen.add(fbSeenKey(r))}});store.set('gs-fbseen',JSON.stringify([...seen].slice(-400)));const ks=new Set(rows.map(fbSeenKey));FBUNREAD=FBUNREAD.filter(r=>!ks.has(fbSeenKey(r)));fbBell()}
+function fbBell(){const n=FBUNREAD.length,inGame=!!(S&&S.st);document.documentElement.classList.toggle('fbnew',n>0);let b=$('fbBell');
+ if(!n||inGame){b?.remove();return}
+ if(!b){b=document.createElement('button');b.type='button';b.id='fbBell';b.className='fbbell';b.onclick=fbRepliesPop;document.body.appendChild(b)}
+ b.innerHTML=`🔔 <b>${n}</b> <span>new ${n>1?'replies':'reply'}</span>`;b.setAttribute('aria-label',`${n} new ${n>1?'replies':'reply'} from the Game Space team`)}
+function fbRepliesPop(){$('modal')?.remove();const list=FBUNREAD.slice(),M=document.createElement('div');M.id='modal';M.className='modal';
+ M.innerHTML=`<div class="mbox accbox fbbox"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button><div class="achead"><div><h3>🔔 The team replied</h3><small class="muted">Thanks for helping make Game Space better!</small></div></div>
+  <div class="fblist" style="margin-top:14px">${list.map(r=>{const st=FBST[r.status]||FBST.open;return `<article class="fbitem mine"><header><span class="fbgame">${esc(fbGname(r.game))}</span></header><p class="fbquote">“${esc(r.message.length>160?r.message.slice(0,160)+'…':r.message)}”</p><div class="fbreply"><div class="fbrh"><b>Game Space team</b><span class="fbst" style="--k:${st[2]}">${st[0]} ${st[1]}</span></div><p>${esc(r.reply)}</p></div></article>`}).join('')}</div>
+  <div class="row"><button type="button" class="btn" data-x="1">Got it</button><button type="button" class="btn sec" data-fall="1">See all my feedback</button></div></div>`;
+ document.body.appendChild(M);fbMarkSeen(list);
+ M.addEventListener('click',e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-fall]'))feedbackPage(null,false,'mine')})}
+function fbSysNote(msg){try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body:msg,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'gs-fb-reply'};
+ const fb=()=>{try{new Notification('Game Space',o)}catch(e){}};if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('Game Space',o):fb()).catch(fb);else fb()}catch(e){}}
+async function fbCheck(){if(!online())return;try{const rows=await fbMineReplied(),seen=fbSeen(),fresh=rows.filter(r=>!seen.includes(fbSeenKey(r))&&!seen.includes(r.id));
+ const known=fbCheck.known||new Set(),newOnes=fresh.filter(r=>!known.has(fbSeenKey(r)));fbCheck.known=new Set(fresh.map(fbSeenKey));FBUNREAD=fresh;fbBell();
+ if(newOnes.length){const msg=newOnes.length>1?`The Game Space team replied to ${newOnes.length} of your messages.`:`The Game Space team replied to your feedback on ${fbGname(newOnes[0].game)}.`;
+  if(document.hidden)fbSysNote(msg+' Open Game Space to read it.');else natToast('💬 '+msg+' Tap 🔔 to read it.')}}catch(e){}}
+setInterval(fbCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fbCheck()});
+function fbAskNotify(box){if(!('Notification'in window)||Notification.permission!=='default'||!box)return;box.hidden=false;box.innerHTML='<span>🔔 Want a notification when the team replies?</span><button type="button" class="btn sec">Turn on</button>';
+ box.querySelector('button').onclick=async()=>{let r='default';try{r=await Notification.requestPermission()}catch(e){}box.innerHTML=r==='granted'?'<span>✅ Done! You’ll get a notification when we reply.</span>':'<span>No problem. You’ll still see a 🔔 in the app when we reply.</span>'}}
 // Reviews section on each game page: newest 10, older ones behind "Show older"
 let GPR=null;
 async function gpReviews(gid){const el=$('gpReviews');if(!el)return;const ctx={g:gid,rows:[],all:false};GPR=ctx;el.hidden=false;
@@ -3023,18 +3051,18 @@ async function gpReviews(gid){const el=$('gpReviews');if(!el)return;const ctx={g
  if(!online()){el.innerHTML=head(0)+'<p class="muted">Reviews need an internet connection.</p>';return}
  el.innerHTML=head(0)+'<p class="muted">Loading reviews…</p>';
  try{await ctx.reload()}catch(e){if(GPR===ctx)el.innerHTML=head(0)+'<p class="muted">Couldn’t load reviews right now.</p>'}}
-async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document.createElement('div');M.id='modal';M.className='modal';let filter=game||'all';
+async function feedbackPage(game,fromMenu,startFilter){$('modal')?.remove();const M=document.createElement('div');M.id='modal';M.className='modal';let filter=startFilter||game||'all';
  M.innerHTML=`<div class="mbox accbox fbbox">${fromMenu?backBtn:''}<button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
  <div class="${fromMenu?'achead hasback':'achead'}"><div><h3>💬 Feedback channel</h3><small class="muted">Tell us what to fix or add. Every message gets a reply from the Game Space team, right here. You can edit or delete your own messages.</small></div></div>
  <form class="fbform"><label>Which game?<select class="field" id="fbGame"><option value="general">Whole app</option>${GAMES.map(g=>`<option value="${g.id}" ${g.id===game?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
- <div class="fbmsgh"><span>Your feedback</span>${FBSR?'<button type="button" class="btn sec fbmic" id="fbMic">🎤 Speak instead</button>':''}</div><p class="fbvoice" id="fbVoice" hidden></p><textarea class="field" id="fbMsg" rows="3" maxlength="2000" placeholder="Type here, or tap 🎤 and speak in English"></textarea><p class="fberr" hidden></p><button class="btn" type="submit" id="fbSend">Send feedback</button></form>
+ <div class="fbmsgh"><span>Your feedback</span>${FBSR?'<button type="button" class="btn sec fbmic" id="fbMic">🎤 Speak instead</button>':''}</div><p class="fbvoice" id="fbVoice" hidden></p><textarea class="field" id="fbMsg" rows="3" maxlength="2000" placeholder="Type here, or tap 🎤 and speak in English"></textarea><p class="fberr" hidden></p><button class="btn" type="submit" id="fbSend">Send feedback</button></form><div class="fbask" hidden></div>
  <div class="fbfilter"><button type="button" class="opt" data-ff="all">All</button>${game?`<button type="button" class="opt" data-ff="${game}">${esc(fbGname(game))}</button>`:''}<button type="button" class="opt" data-ff="mine">Mine</button></div>
  <div class="fblist"><p class="muted">Loading…</p></div></div>`;
  document.body.appendChild(M);const ctx={rows:[],all:false};
  const close=()=>{M.remove();if(G&&!S&&!$('gp').hidden)gpReviews(G.id)};
  ctx.paint=()=>{M.querySelectorAll('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ff===filter)));const mine=fbMine(),list=ctx.rows.filter(r=>filter==='all'||(filter==='mine'?fbOwn(r):r.game===filter));
   M.querySelector('.fblist').innerHTML=list.length?fbListHTML(list,true,ctx.all,true):'<p class="muted">No feedback here yet. Be the first!</p>';
-  const seen=new Set(fbSeen());list.forEach(r=>{if(r.reply&&mine.includes(r.id))seen.add(r.id)});store.set('gs-fbseen',JSON.stringify([...seen]));document.documentElement.classList.remove('fbnew')};
+  fbMarkSeen(list.filter(r=>r.reply&&fbOwn(r)))};
  const load=async()=>{if(!online()){M.querySelector('.fblist').innerHTML='<p class="muted">The feedback channel needs an internet connection.</p>';return}try{ctx.rows=await fbLoad(null);ctx.paint()}catch(e){M.querySelector('.fblist').innerHTML='<p class="muted">Couldn’t load the feedback channel. It may not be switched on yet.</p>'}};
  ctx.reload=load;
  M.addEventListener('click',async e=>{if(e.target===M||e.target.closest('[data-x]'))return close();if(e.target.closest('[data-back]')){M.remove();return acctPop()}const f=e.target.closest('[data-ff]');if(f){filter=f.dataset.ff;ctx.all=false;return ctx.paint()}
@@ -3045,7 +3073,7 @@ async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document
    let r=await c.from('feedback').insert(h?{...row,edit_hash:h}:row).select('id').single();
    if(r.error&&h&&/edit_hash/i.test(r.error.message||''))r=await c.from('feedback').insert(row).select('id').single();
    if(r.error)throw r.error;const id=r.data.id,mine=fbMine();mine.push(id);store.set('gs-fbmine',JSON.stringify(mine.slice(-200)));if(h){const k=fbKeys();k[id]=key;store.set('gs-fbkeys',JSON.stringify(k))}
-   $('fbMsg').value='';SND.play('ding');send.textContent='Send feedback';vo.hidden=true;natToast('💬 Thanks! Your feedback is in the channel. The team will reply there.');const gg=row.game;await load();setTimeout(()=>ratePop(gg,id),350)}
+   $('fbMsg').value='';SND.play('ding');send.textContent='Send feedback';vo.hidden=true;natToast('💬 Thanks! Your feedback is in the channel. The team will reply there.');fbAskNotify(M.querySelector('.fbask'));const gg=row.game;await load();setTimeout(()=>ratePop(gg,id),350)}
   catch(err){er.hidden=false;er.textContent='Couldn’t send it. Check your connection and try again.'}btn.disabled=false};
  M.querySelector('#fbMsg').addEventListener('input',()=>{M.querySelector('.fberr').hidden=true});
  // speak instead of typing: live English transcript, then confirm
