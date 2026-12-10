@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.119">
+<meta name="gs-version" content="2026-12-11.120">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -838,7 +838,7 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .cc-bw{position:relative}.cc-board{overflow:auto;max-height:min(68vh,640px);min-height:300px;border-radius:18px;background:#203018;border:1px solid var(--line);display:grid;place-items:center;padding:20px;-webkit-overflow-scrolling:touch}html.arcade .cc-board{background:#10142a}
 .cc-board svg{display:block;max-width:none}.cc-zoom{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}.cc-zoom .btn{min-height:38px;width:38px;padding:0;font-size:20px}
 .cc-spot{fill:#ffffff10;stroke:#ffffff55;stroke-width:3;stroke-dasharray:8 7;cursor:pointer}.cc-spot.ok{fill:color-mix(in srgb,var(--a) 22%,transparent);stroke:var(--a);stroke-width:5;animation:ccGlow 1.4s ease-in-out infinite}@keyframes ccGlow{50%{stroke-opacity:.45}}
-.cc-opt{cursor:pointer}.cc-opt.sel{animation:ccBlink .7s steps(2,jump-none) infinite}.cc-opt.dim{opacity:.8}@keyframes ccBlink{50%{opacity:.1}}.cc-mp.sel path{stroke:#fff;stroke-width:2}.cc-last{stroke-dasharray:10 6}.cc-mo .btn{border-color:var(--mc)!important;justify-content:flex-start;gap:2px}.cc-mo .btn.on{color:var(--mc)!important;box-shadow:0 0 0 2px var(--mc)}.cc-md{min-width:20px;height:20px;border-radius:50%;background:var(--mc);color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--mc);flex:none}.cc-act.one{grid-template-columns:1fr}.cc-mo .btn,.cc-tb .btn{white-space:nowrap;padding:0 8px}.cc-bi{width:26px;height:26px;margin:-4px 4px -4px -2px;vertical-align:middle;object-fit:contain}.cc-evl{display:flex;align-items:center;gap:8px}.cc-evl img{width:40px;height:40px;object-fit:contain;flex:none}
+.cc-opt{cursor:pointer}.cc-opt.sel{animation:ccBlink .7s steps(2,jump-none) infinite}.cc-opt.dim{opacity:.8}@keyframes ccBlink{50%{opacity:.1}}.cc-mp.sel path{stroke:#fff;stroke-width:2}.cc-last{stroke-dasharray:10 6}.cc-mo .btn{border-color:var(--mc)!important;justify-content:flex-start;gap:2px}.cc-mo .btn.on{color:var(--mc)!important;box-shadow:0 0 0 2px var(--mc)}.cc-md{min-width:20px;height:20px;border-radius:50%;background:var(--mc);color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--mc);flex:none}.cc-act.one{grid-template-columns:1fr}.cc-pick{max-width:560px;margin:10px auto;padding:18px;border-radius:20px;background:var(--p1);display:grid;gap:12px;text-align:center}.cc-pick h3{margin:0}.cc-pick p{margin:0;font-size:13.5px}.cc-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cc-swb{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:2.5px solid var(--c);background:#fff;cursor:pointer;font:inherit;color:inherit}.cc-swb:not(:disabled):hover{box-shadow:0 0 0 3px var(--c)}.cc-swb:disabled{opacity:.4;cursor:default}.cc-swb small{font-size:11.5px;color:var(--soft)}.cc-pl-l{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px}.cc-mo .btn,.cc-tb .btn{white-space:nowrap;padding:0 8px}.cc-bi{width:26px;height:26px;margin:-4px 4px -4px -2px;vertical-align:middle;object-fit:contain}.cc-evl{display:flex;align-items:center;gap:8px}.cc-evl img{width:40px;height:40px;object-fit:contain;flex:none}
 .cc-side{display:grid;gap:12px;align-content:start}.cc-card{padding:14px;border-radius:18px;background:var(--p1);border:1.5px solid var(--a);display:grid;gap:10px}.cc-lab{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--a)}
 .cc-tile{display:flex;gap:12px;align-items:center}.cc-tile svg{border-radius:8px;flex:none}.cc-tb{display:grid;gap:6px}.cc-tb small{font-size:12.5px;color:var(--soft)}
 .cc-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-mo .btn{min-height:42px;font-size:13.5px;padding:0 8px}.cc-mo .btn.on{border-color:var(--mc)!important;color:var(--mc)!important;box-shadow:0 0 0 2px var(--mc)}
@@ -2208,14 +2208,20 @@ function ccDrawNext(st){// draw a tile that can be placed somewhere
  while(st.bag.length){const t=st.bag.pop();if(ccValid(st,t).length){st.tile=t;return}st.discard=(st.discard||0)+1}
  st.tile=null}
 
+const CCPAL=[{k:'#e04f3e',n:'Red'},{k:'#f2b705',n:'Yellow'},{k:'#8a4fd0',n:'Purple'},{k:'#ff5fa2',n:'Pink'},{k:'#f07c1b',n:'Orange'},{k:'#262a33',n:'Black'}];
 const Carcassonne={
- min:2,max:5,undo:true,botDelay:2000,
- seatLabel:i=>'Player '+(i+1),colorOf:i=>['#e04f3e','#2f6fe0','#2bb35a','#f2b705','#8a4fd0'][i],
+ min:2,max:5,undo:true,_col:null,_pick:false,
+ get botDelay(){return this._pick?500:2000},
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>{const c=Carcassonne._col;return CCPAL[c&&c[i]!=null?c[i]:i%CCPAL.length].k},
+ _sync(st){this._col=st&&st.col||null;this._pick=!!(st&&st.pickCol)},
  init(n,lv){const river=lv==='Hard'||lv==='Pro',st={n,level:lv,farm:lv!=='Easy',river,b:{},bag:ccBag(),rbag:null,tile:null,score:Array(n).fill(0),mp:Array(n).fill(7),cur:0,last:null,log:[],over:null,msg:'',turnNo:0};
   if(river){st.b[ccKey(0,0)]={t:'RS',r:0};st.rbag=['RL',...shuf(['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10'])];st.bag.push('D');st.bag=shuf(st.bag)}else st.b[ccKey(0,0)]={t:'D',r:0};
-  ccDrawNext(st);return st},
+  st.col=Array(n).fill(null);st.pickCol=true;ccDrawNext(st);this._sync(st);return st},
  turn:st=>st.cur,
- apply(st0,a){if(st0.over||a.t!=='place')return null;const st=JSON.parse(JSON.stringify(st0)),t=st.tile;if(!t)return null;
+ apply(st0,a){if(st0.over)return null;
+  if(st0.pickCol){if(a.t!=='col'||!(a.c>=0&&a.c<CCPAL.length)||st0.col.includes(a.c))return null;const st=JSON.parse(JSON.stringify(st0));if(st.first==null)st.first=st.cur;st.col[st.cur]=a.c;
+   st.msg=`${st.names[st.cur]} picked ${CCPAL[a.c].n.toLowerCase()}.`;if(st.col.every(c=>c!=null)){st.pickCol=false;st.cur=st.first;st.msg+=' Let’s play!'}else st.cur=(st.cur+1)%st.n;this._sync(st);return st}
+  if(a.t!=='place')return null;const st=JSON.parse(JSON.stringify(st0)),t=st.tile;if(!t)return null;
   const ok=ccValid(st,t).some(p=>p.x===a.x&&p.y===a.y&&p.r===a.r);if(!ok)return null;const key=ccKey(a.x,a.y);st.b[key]={t,r:a.r};
   if(a.m!=null&&a.m>=0){if(!ccMeepleOpts(st,key).includes(a.m)||st.mp[st.cur]<1)return null;st.b[key].m={f:a.m,p:st.cur};st.mp[st.cur]--}
   const ev=ccScoreEvents(st,key),nm=st.names[st.cur],KN={c:'city',r:'road',m:'monastery'};
@@ -2224,7 +2230,7 @@ const Carcassonne={
   if(!st.tile){const fin=ccFinal(st);let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w,fin};st.msg=`Game over! ${st.names[w]} ${st.names[w]==='You'?'win':'wins'} with ${st.score[w]} points.`;return st}
   st.cur=(st.cur+1)%st.n;return st},
  auto(){return null},
- bot(st,lv){const t=st.tile;if(!t)return null;const pls=ccValid(st,t),me=st.cur,L=lv||st.level;if(!pls.length)return null;
+ bot(st,lv){if(st.pickCol){for(let c=CCPAL.length-1;c>=0;c--)if(!st.col.includes(c))return{t:'col',c};return null}const t=st.tile;if(!t)return null;const pls=ccValid(st,t),me=st.cur,L=lv||st.level;if(!pls.length)return null;
   if(L==='Easy'&&Math.random()<.45){const p=pls[Math.floor(Math.random()*pls.length)];return{t:'place',...p,m:-1}}
   let best=null,bs=-1e9;
   for(const p of pls){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(p.x,p.y);s2.b[key]={t,r:p.r};
@@ -2236,7 +2242,7 @@ const Carcassonne={
     if(L==='Easy')v+=Math.random()*8;else if(L==='Medium')v+=Math.random()*3;else v+=Math.random()*.6;
     if(v>bs){bs=v;best={t:'place',...p,m}}}}
   return best},
- status(st,ctx){if(st.over)return st.msg;const nm=st.names[st.cur];return ctx.mine.has(st.cur)?`Your turn: place your tile${st.mp[st.cur]?' and maybe a meeple':''}. ${st.bag.length+(st.rbag?st.rbag.length:0)} tiles left.`:`${nm} is placing a tile…`}
+ status(st,ctx){if(st.over)return st.msg;if(st.pickCol)return ctx.mine.has(st.cur)?(st.n>1&&ctx.mine.size>1?`${st.names[st.cur]}: pick your colour.`:'Pick your colour.'):`${st.names[st.cur]} is picking a colour…`;const nm=st.names[st.cur];return ctx.mine.has(st.cur)?`Your turn: place your tile${st.mp[st.cur]?' and maybe a meeple':''}. ${st.bag.length+(st.rbag?st.rbag.length:0)} tiles left.`:`${nm} is placing a tile…`}
 };
 
 const CCEP=[[50,18],[82,50],[50,82],[18,50]],CCPP=[[25,6],[75,6],[94,25],[94,75],[75,94],[25,94],[6,75],[6,25]];
@@ -2270,7 +2276,13 @@ function ccDot(X,Y,i,k,n,sel){return `<g class="cc-opt${sel===i?' sel':''}${sel>
 const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
 Object.assign(Carcassonne,{
  ui:{rot:0,pend:null,m:-1,zoom:1},
- view(el,st,ctx){const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,t=st.tile;
+ viewPick(el,st,ctx){const me=ctx.mine.has(st.cur),who=st.col.map((c,i)=>c==null?null:i);
+  el.innerHTML=`<div class="cc-pick"><h3>${me?(ctx.mine.size>1?esc(st.names[st.cur])+', pick your colour':'Pick your colour'):esc(st.names[st.cur])+' is picking a colour…'}</h3>
+  <p class="muted">Your meeples stand on a disc of this colour. Blue, green, grey and brown are kept for the meeple dots, so they aren’t offered.</p>
+  <div class="cc-sw">${CCPAL.map((c,k)=>{const by=st.col.indexOf(k);return `<button class="cc-swb" data-col="${k}" ${!me||by>=0?'disabled':''} style="--c:${c.k}"><svg viewBox="0 0 60 64" width="64" height="68" aria-hidden="true"><ellipse cx="30" cy="52" rx="24" ry="10" fill="${c.k}" stroke="#fff" stroke-width="3"/><image href="img/cc-knight.webp" x="6" y="0" width="48" height="56"/></svg><b>${c.n}</b>${by>=0?`<small>${esc(st.names[by])}</small>`:''}</button>`}).join('')}</div>
+  <div class="cc-pl-l">${st.names.map((n,i)=>`<span>${esc(n)}: <b>${st.col[i]!=null?CCPAL[st.col[i]].n:(i===st.cur?'choosing…':'waiting')}</b></span>`).join('')}</div></div>`;
+  el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{if(me)ctx.act({t:'col',c:+b.dataset.col})})},
+ view(el,st,ctx){this._sync(st);if(st.pickCol)return this.viewPick(el,st,ctx);const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,t=st.tile;
   if(U.tk!==st.turnNo){U.tk=st.turnNo;U.pend=null;U.m=-1;U.rot=0}
   const pls=me&&t?ccValid(st,t):[],okHere=(x,y,r)=>pls.some(p=>p.x===x&&p.y===y&&p.r===r);
   if(me&&t&&!U.pend&&!pls.some(p=>p.r===U.rot)&&pls.length)U.rot=pls[0].r;
