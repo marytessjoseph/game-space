@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.106">
+<meta name="gs-version" content="2026-12-11.107">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -37,6 +37,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fbmsgh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.fbmsgh span{font-weight:600}.fbmic{min-height:38px;padding:0 14px;font-size:14px}.fbmic.on{background:#e5383b!important;color:#fff!important;border-color:#e5383b!important;animation:pxPulse .7s infinite alternate}
+.fbvoice{margin:6px 0 0;padding:9px 12px;border-radius:12px;font-size:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}.fbvoice.live{background:#e5383b1f}.fbvoice.done{background:#2e9d5a22}
+.ratebox{text-align:center;width:min(380px,calc(100vw - 24px))}.rateic{font-size:44px;line-height:1;margin:4px 0 6px}.stars{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}.star{font-size:42px;line-height:1;width:54px;height:54px;border:0;background:none;color:color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;transition:transform .12s,color .12s}.star.on{color:#f5b301;text-shadow:0 0 12px #f5b30166}.star:active{transform:scale(1.25)}
+.stars.big{font-size:34px;color:#f5b301;letter-spacing:4px}.stars.big span{color:color-mix(in srgb,var(--ink) 20%,transparent)}.ratew{min-height:1.4em;margin:0 0 6px}.fbstars{color:#f5b301;font-size:13px;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -2983,12 +2987,12 @@ async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document
  M.innerHTML=`<div class="mbox accbox fbbox">${fromMenu?backBtn:''}<button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
  <div class="${fromMenu?'achead hasback':'achead'}"><div><h3>💬 Feedback channel</h3><small class="muted">Tell us what to fix or add. Every message gets a reply from the Game Space team, right here. No emails, no spam.</small></div></div>
  <form class="fbform"><label>Which game?<select class="field" id="fbGame"><option value="general">Whole app</option>${GAMES.map(g=>`<option value="${g.id}" ${g.id===game?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
- <label>Your feedback<textarea class="field" id="fbMsg" rows="3" maxlength="2000" placeholder="The dice in Ludo are hard to tap on my phone"></textarea></label><p class="fberr" hidden></p><button class="btn" type="submit">Send feedback</button></form>
+ <div class="fbmsgh"><span>Your feedback</span>${FBSR?'<button type="button" class="btn sec fbmic" id="fbMic">🎤 Speak instead</button>':''}</div><p class="fbvoice" id="fbVoice" hidden></p><textarea class="field" id="fbMsg" rows="3" maxlength="2000" placeholder="Type here, or tap 🎤 and speak in English"></textarea><p class="fberr" hidden></p><button class="btn" type="submit" id="fbSend">Send feedback</button></form>
  <div class="fbfilter"><button type="button" class="opt" data-ff="all">All</button>${game?`<button type="button" class="opt" data-ff="${game}">${esc(gname(game))}</button>`:''}<button type="button" class="opt" data-ff="mine">Mine</button></div>
  <div class="fblist"><p class="muted">Loading…</p></div></div>`;
  document.body.appendChild(M);let rows=[];
  const paint=()=>{M.querySelectorAll('[data-ff]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ff===filter)));const mine=fbMine(),list=rows.filter(r=>filter==='all'||(filter==='mine'?mine.includes(r.id):r.game===filter));
-  M.querySelector('.fblist').innerHTML=list.length?list.map(r=>{const S=FBST[r.status]||FBST.open,isMine=mine.includes(r.id);return `<article class="fbitem${isMine?' mine':''}"><header><b>${esc(r.author||'Guest')}</b>${isMine?'<span class="fbyou">you</span>':''}<span class="fbgame">${esc(gname(r.game))}</span><small>${fbAgo(r.created_at)}</small></header><p>${esc(r.message)}</p>
+  M.querySelector('.fblist').innerHTML=list.length?list.map(r=>{const S=FBST[r.status]||FBST.open,isMine=mine.includes(r.id);return `<article class="fbitem${isMine?' mine':''}"><header><b>${esc(r.author||'Guest')}</b>${isMine?'<span class="fbyou">you</span>':''}${isMine&&FBRATED()[r.id]?`<span class="fbstars" aria-label="${FBRATED()[r.id]} stars">${'★'.repeat(FBRATED()[r.id])}</span>`:''}<span class="fbgame">${esc(gname(r.game))}</span><small>${fbAgo(r.created_at)}</small></header><p>${esc(r.message)}</p>
    ${r.reply?`<div class="fbreply"><div class="fbrh"><b>Game Space team</b><span class="fbst" style="--k:${S[2]}">${S[0]} ${S[1]}</span></div><p>${esc(r.reply)}</p></div>`:`<div class="fbwait">⏳ Waiting for a reply from the team</div>`}
    ${FBADMIN?`<details class="fbadm"><summary>Reply as the team</summary><select class="field" data-st="${r.id}">${Object.keys(FBST).filter(k=>k!=='open').map(k=>`<option value="${k}" ${r.status===k?'selected':''}>${FBST[k][1]}</option>`).join('')}</select><textarea class="field" data-rp="${r.id}" rows="3">${esc(r.reply||'')}</textarea><button type="button" class="btn sec" data-save="${r.id}">Save reply</button></details>`:''}</article>`}).join(''):'<p class="muted">No feedback here yet. Be the first!</p>';
   const seen=new Set(fbSeen());list.forEach(r=>{if(r.reply&&mine.includes(r.id))seen.add(r.id)});store.set('gs-fbseen',JSON.stringify([...seen]));document.documentElement.classList.remove('fbnew')};
@@ -2996,10 +3000,37 @@ async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document
  M.addEventListener('click',async e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-back]')){M.remove();return acctPop()}const f=e.target.closest('[data-ff]');if(f){filter=f.dataset.ff;return paint()}
   const sv=e.target.closest('[data-save]');if(sv){const id=sv.dataset.save,st=M.querySelector(`[data-st="${id}"]`).value,rp=M.querySelector(`[data-rp="${id}"]`).value.trim();if(!rp)return;sv.disabled=true;try{const{error}=await (await sb()).from('feedback').update({status:st,reply:rp,replied_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await load()}catch(err){sv.disabled=false;alert('Couldn’t save: '+(err.message||err))}}});
  M.querySelector('.fbform').onsubmit=async e=>{e.preventDefault();const msg=$('fbMsg').value.trim(),er=M.querySelector('.fberr');if(msg.length<3){er.hidden=false;er.textContent='Write a few words first.';return}er.hidden=true;const btn=e.target.querySelector('button');btn.disabled=true;
-  try{const{data,error}=await (await sb()).from('feedback').insert({author:displayName()||'Guest',game:$('fbGame').value,message:msg}).select('id').single();if(error)throw error;const mine=fbMine();mine.push(data.id);store.set('gs-fbmine',JSON.stringify(mine.slice(-200)));$('fbMsg').value='';SND.play('ding');natToast('💬 Thanks! Your feedback is in the channel. The team will reply there.');await load()}
+  try{const{data,error}=await (await sb()).from('feedback').insert({author:displayName()||'Guest',game:$('fbGame').value,message:msg}).select('id').single();if(error)throw error;const mine=fbMine();mine.push(data.id);store.set('gs-fbmine',JSON.stringify(mine.slice(-200)));$('fbMsg').value='';SND.play('ding');send.textContent='Send feedback';vo.hidden=true;natToast('💬 Thanks! Your feedback is in the channel. The team will reply there.');const gg=$('fbGame').value;await load();setTimeout(()=>ratePop(gg,data.id),350)}
   catch(err){er.hidden=false;er.textContent='Couldn’t send it. Check your connection and try again.'}btn.disabled=false};
  M.querySelector('#fbMsg').addEventListener('input',()=>{M.querySelector('.fberr').hidden=true});
+ // speak instead of typing: live English transcript, then confirm
+ const mic=M.querySelector('#fbMic'),vo=M.querySelector('#fbVoice'),ta=M.querySelector('#fbMsg'),send=M.querySelector('#fbSend');let rec=null,base='',fin='';
+ const stopRec=(show)=>{if(rec){const r=rec;rec=null;try{r.onend=null;r.stop()}catch(e){}}mic.classList.remove('on');mic.textContent='🎤 Speak again';
+  if(show&&ta.value.trim()){vo.hidden=false;vo.className='fbvoice done';vo.innerHTML='✅ <b>This is what you said.</b> Fix anything that’s wrong, then tap <b>Confirm &amp; send</b>.';send.textContent='Confirm & send'}else if(show){vo.hidden=false;vo.className='fbvoice';vo.textContent='We didn’t catch that. Tap 🎤 and try again, or type it.'}};
+ if(mic)mic.onclick=()=>{if(rec)return stopRec(true);try{rec=new FBSR()}catch(e){return}rec.lang='en-US';rec.continuous=true;rec.interimResults=true;base=ta.value.trim();fin='';
+  rec.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t}ta.value=[base,fin,it.trim()].filter(Boolean).join(' ');ta.scrollTop=ta.scrollHeight};
+  rec.onerror=ev=>{const m=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Microphone access was blocked. Allow the microphone for this site, or type your feedback.':ev.error==='no-speech'?null:'The microphone stopped. Tap 🎤 to try again.';if(m){stopRec(false);vo.hidden=false;vo.className='fbvoice';vo.textContent=m}};
+  rec.onend=()=>{if(rec){try{rec.start()}catch(e){stopRec(true)}}};
+  try{rec.start()}catch(e){rec=null;return}mic.classList.add('on');mic.textContent='■ Done';vo.hidden=false;vo.className='fbvoice live';vo.innerHTML='🔴 <b>Listening… please speak in English.</b> Your words appear below as you talk. Tap <b>■ Done</b> when you’re finished.';send.textContent='Send feedback'};
+ const obs=new MutationObserver(()=>{if(!document.body.contains(M)){stopRec(false);obs.disconnect()}});obs.observe(document.body,{childList:true});
+ M.querySelector('.fbform').addEventListener('submit',()=>{if(rec)stopRec(false)},true);
  load()}
+const FBRATED=()=>{try{return JSON.parse(store.get('gs-rated','{}')||'{}')}catch(e){return{}}};
+const FBSR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+/* star rating after feedback: the rating counts for the game the feedback was about */
+function ratePop(game,fbId){$('ratepop')?.remove();const name=game==='general'?'Game Space':(GAMES.find(x=>x.id===game)||{}).name||'Game Space';let v=0;
+ const m=document.createElement('div');m.id='ratepop';m.className='modal';
+ m.innerHTML=`<div class="mbox ratebox"><div class="rateic">⭐</div><h3>Thank you!</h3><p>How would you rate <b>${esc(name)}</b>?</p>
+  <div class="stars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" class="star" data-s="${i}" role="radio" aria-checked="false" aria-label="${i} star${i>1?'s':''}">★</button>`).join('')}</div>
+  <p class="ratew muted">Tap a star</p><div class="row" style="justify-content:center"><button class="btn" data-rate="go" disabled>Send rating</button><button class="btn sec" data-rate="skip">Not now</button></div></div>`;
+ document.body.appendChild(m);const words=['','Not good','Could be better','Okay','Good','Love it!'];
+ const paint=n=>m.querySelectorAll('.star').forEach(b=>{const on=+b.dataset.s<=n;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.s===v))});
+ m.addEventListener('mouseover',e=>{const b=e.target.closest('.star');if(b)paint(+b.dataset.s)});m.addEventListener('mouseout',()=>paint(v));
+ m.addEventListener('click',async e=>{const st=e.target.closest('.star');if(st){v=+st.dataset.s;paint(v);m.querySelector('.ratew').textContent=words[v];m.querySelector('[data-rate=go]').disabled=false;SND.play&&SND.play('pop');return}
+  const b=e.target.closest('[data-rate]');if(!b){if(e.target===m)m.remove();return}if(b.dataset.rate==='skip')return m.remove();
+  b.disabled=true;try{const{error}=await (await sb()).from('ratings').insert({game,stars:v,feedback_id:fbId||null});if(error)throw error;const mine=JSON.parse(store.get('gs-rated','{}')||'{}');if(fbId)mine[fbId]=v;store.set('gs-rated',JSON.stringify(mine));
+   m.querySelector('.mbox').innerHTML=`<div class="rateic">${v>=4?'🥰':v===3?'🙂':'🙏'}</div><h3>Thanks for rating ${esc(name)}!</h3><p class="stars big">${'★'.repeat(v)}<span>${'★'.repeat(5-v)}</span></p><button class="btn" data-rate="skip">Done</button>`;SND.play&&SND.play('ding')}
+  catch(err){b.disabled=false;m.querySelector('.ratew').textContent='Couldn’t save your rating. Try again in a moment.'}})}
 window.__gsRoomDrop=()=>{try{S&&S.ch&&sbClient.removeChannel(S.ch)}catch(e){}};
 async function roomRevive(){if(!S||!S.net||!S.ch||!S.code||S.reviving)return;S.reviving=true;try{
   if(S.ch.state==='joined'){await S.ch.track(S.me);return}
