@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.125">
+<meta name="gs-version" content="2026-12-11.126">
 <meta name="gs-news" content="Your phone’s Back button now closes pop-ups. New: update notifications, star ratings in ⚙️ Settings, and voice feedback.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -312,6 +312,7 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .ca-pair em{position:absolute;top:4px;left:6px;font-size:10px;font-style:normal;font-weight:700;color:#6b3f17}
 .ca-mini{width:min(72px,100%);height:auto}
 .ca-tok{width:40px;height:40px;display:grid;place-items:center}.ca-tok svg{display:block}
+.ca-tokn{font-size:12px;font-weight:800;line-height:1;margin-top:-1px;letter-spacing:.2px;text-shadow:0 1px 0 #fffaf0}
 .ca-row{justify-content:center}.ca-row .btn{min-height:42px;font-size:14px}
 .ca-tabs{justify-content:center;margin-top:12px}.ca-tabs .opt{min-height:38px;font-size:13px}.ca-tabs .opt[aria-pressed=true]{color:#fff;background:var(--a);border-color:var(--a)}
 .ca-board{margin-top:10px;border-radius:16px;background:radial-gradient(120% 100% at 50% 30%,#4a3826,#2a1f14);border:1px solid #5a4529;padding:6px;min-height:240px;box-shadow:inset 0 0 40px #0008}
@@ -1399,7 +1400,7 @@ const Cascadia={
   slots.forEach(k=>{const[x,y]=xy(...hp(k));const sel=U.pos&&hk(...U.pos)===k;if(sel)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
   const sc=st.over?st.over.sc:caScore(st);
   const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const on=U.sel&&(U.sel.ti===i||U.sel.ki===i);
-   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&(U.stage==='pick'||(U.stage==='place'&&!U.free))?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44" width="40" height="40">${aniDisc(a,0,0,20)}</svg>`:''}</span>${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
+   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&(U.stage==='pick'||(U.stage==='place'&&!U.free))?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44" width="40" height="40">${aniDisc(a,0,0,20)}</svg>`:''}</span>${a!=null?`<b class="ca-tokn" style="color:color-mix(in srgb,${ANI[a].c} 72%,#000)">${ANI[a].n}</b>`:''}${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
   const trip=caTriple(st),n=P.nature;
   let ctl='';
   if(me&&U.stage==='pick')ctl=`<p class="az-hint">${U.free?(U.sel&&U.sel.ki==null?'Now tap the pair whose token you want.':'Tap the pair whose tile you want.'):'Tap a tile + token pair.'}</p><div class="row ca-row">${trip>=0&&!st.w3?`<button class="btn sec" data-ca="wipe3">Replace 3 ${ANI[trip].n} tokens</button>`:''}${st.p[st.cur].nature>0?(U.free?'':`<button class="btn ca-nat-btn${U.ntm?' on':''}" data-ca="ntm">🌲 Use nature token (${st.p[st.cur].nature})</button>`)+(U.ntm&&!U.free?`<div class="ca-ntm"><button class="btn sec" data-ca="free">Pick any tile + any token</button><button class="btn sec" data-ca="nwipe">Swap all 4 wildlife tokens</button></div>`:''):''}</div>`;
