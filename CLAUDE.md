@@ -1,0 +1,56 @@
+# Game Space — guide for every build chat
+
+Game Space is Tez's board-game web app (PWA). Live: https://game-space.boardgamez.workers.dev
+Repo: github.com/marytessjoseph/game-space. Every push to `main` deploys automatically (Cloudflare Workers Builds, about 1 minute).
+
+Tez is the owner. She is not a programmer: explain results in plain language, no code talk unless she asks.
+
+## Build channels
+Tez keeps one chat per area. A chat's first message says which one it is:
+- **Game Space (main)** — the whole app: home page, settings, accounts, rooms/online play, feedback, ratings, sound, themes, and adding new games.
+- **One chat per game** — Pictionary, Codenames, Chess, 7 Wonders, Azul, Cascadia, Carcassonne, Ludo, Phase 10.
+
+In a game chat, change only that game's code unless Tez asks for more. If a request needs shared code (turn bar, rooms, settings, sound engine), say so and keep the change small; tell Tez it affects every game.
+
+## Several chats edit the same file — avoid clashes
+Everything is in one file, `index.html`, and other chats may push at any time.
+1. `git pull` right before you start editing, and again right before you commit.
+2. If a pull conflicts, keep both sides' work; never throw away another chat's commit.
+3. Commit small and push soon after testing; don't sit on unpushed work.
+
+## Where things are (search these markers in index.html)
+| Area | Marker / name |
+|---|---|
+| Game list, order, colours, time badges | `GAMES` array; `/* ===== registry` |
+| Game modules (init, apply, bot, status, view) | `const MODS={...}` maps id → module |
+| Chess | `/* ===== chess engine`, `/* ===== chess game module` |
+| Ludo | `/* ===== ludo game module` |
+| Azul | `/* ===== azul game module` (`azEndRound`, `azScoreAnim`) |
+| Cascadia | `/* ===== cascadia game module`; photos `PHOTOS`, `PHFILE` |
+| Phase 10 | `/* ===== phase 10 game module` |
+| Codenames | `/* ===== codenames game module` |
+| Pictionary | `/* ===== pictionary game module` (word list, bot drawings) |
+| 7 Wonders | `/* ===== 7 wonders game module`; images `img/sw-*.webp` |
+| Carcassonne | `/* ===== Carcassonne game module` (`CCT` tiles) |
+| Rules and guides | `/* ===== rules + guide` (`RULES`, `guideFor`) |
+| Logos, backgrounds | `/* ===== game logos + painted scenes` (`LOGO`, `ARCI`) |
+| Sessions, game loop | `/* ===== session` (`hostApply`, `loop`) |
+| Online rooms | `/* ===== online (Supabase Realtime)` (`openRoom`, `lobby`, `roomDetails`, `roomRevive`) |
+| Turn bar, timers, emotes | `/* ===== turn dock` (`turnDock`, `dockPlace`, `dockOff`) |
+| Levels, mode pickers, routing | `/* ===== levels`, `/* ===== mode pickers`, `/* ===== routing` |
+| Accounts, stats, badges | `/* ===== accounts`, `/* ===== profile` |
+| Feedback, reviews, ratings | `/* ===== feedback channel` (`feedbackPage`, `reviewsPop`, `ratePop`, `rateAfterGame`) |
+| Settings | `settingsPop` |
+| Sound and music | `/* ===== sound` (`SND`, themes `TH`) |
+| Database setup | `supabase-setup.sql` (Tez runs new parts herself in Supabase → SQL Editor) |
+
+## Every change
+1. Bump `<meta name="gs-version" content="...">` (format `YYYY-MM-DD.NNN`, increase NNN). Users see an "Update now" bar when it changes. If you add or rename files in `img/`, also bump `CACHE` in `sw.js`.
+2. Test before pushing: syntax-check every `<script>` block with `node --check`, then load the page in Playwright (serve with `python3 -m http.server`) and check for page errors. Test on a phone-sized screen (about 390×800) as well as desktop.
+3. Commit as Tez:
+   `git -c user.name=Tez -c user.email=marytessjoseph@users.noreply.github.com commit -m "..."`
+   and push with `git -c push.negotiate=true push`.
+4. Tell Tez what changed in a few plain sentences, and what she should check on her phone.
+
+## Supabase
+URL and public key are in `config.js`. The project is on Supabase's free plan. Tables: `feedback`, `admins`, `ratings`. New tables or rules need SQL that Tez runs; give it to her as one block to paste, and remember new tables need `grant` lines for `anon` and `authenticated`.
