@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.115">
+<meta name="gs-version" content="2026-12-11.116">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -241,6 +241,7 @@ html:has(.setpop),html:has(.setpop) body{overflow:hidden;overscroll-behavior:non
 .lc.safe{background:radial-gradient(circle,#fff6d6 0 45%,#f6dd8a 100%)}.lstar{position:absolute;inset:0;display:grid;place-items:center;color:#d39b12;font-size:clamp(12px,3.4vw,20px);text-shadow:0 1px 0 #fff;pointer-events:none}.lc.st .lstar{color:#fff;text-shadow:0 1px 2px #0005}
 .ldest{width:42%;aspect-ratio:1;border-radius:50%;background:var(--k);opacity:.75;box-shadow:0 0 0 3px #fff;animation:ldp 1s ease-in-out infinite}@keyframes ldp{50%{transform:scale(.6);opacity:.4}}
 .tok.mv{animation:lhop .7s ease-in-out infinite!important}@keyframes lhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-28%);box-shadow:0 10px 6px #0004}}
+.lout{text-align:center;font-size:13px;opacity:.75;margin:0 0 6px}.lsix.lwarn{font-size:16px;font-family:inherit;font-weight:600}
 .lsix{text-align:center;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#fff8e6;border:2px solid var(--k);font-family:var(--hd);font-size:19px;color:color-mix(in srgb,var(--k) 75%,#2b1d10);animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.8);opacity:0}}
 .die.rolling{animation:shake .15s linear infinite}@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .die.tick{position:relative;color:#fff;background:var(--k);border-color:#fff}.die.tick small{position:absolute;bottom:-20px;left:0;right:0;font-size:12px;color:var(--soft);font-weight:700}
@@ -919,25 +920,37 @@ const dieSvg=d=>`<svg viewBox="0 0 100 100">${d?PIPS[d].map(([x,y])=>`<circle cx
 const lcell=(c,i,pos)=>{const L=LP[c];if(pos<0){const[r,cc]=SLOT[i];return(L.y[0]+r)*15+L.y[1]+cc}if(pos<=50){const[r,cc]=LT[(L.s+pos)%52];return r*15+cc}if(pos<=55){const[r,cc]=L.h[pos-51];return r*15+cc}return 112};
 function victims(st,seat,np){if(np>50)return[];const c=st.pl[seat],abs=(LP[c].s+np)%52;if(SAFE.has(abs))return[];const v=[];
  st.pl.forEach((q,qs)=>{if(qs!==seat)st.tok[qs].forEach((x,j)=>{if(x>=0&&x<=50&&(LP[q].s+x)%52===abs)v.push([qs,j])})});return v}
+const lNext=(st,s)=>{const n=st.pl.length;for(let k=1;k<=n;k++){const q=(s+k)%n;if(!(st.out&&st.out[q]))return q}return s};
+const LLIVES=3;
+const lKick=(st,s)=>{const nm=st.names[s];st.out[s]=true;st.tok[s]=st.tok[s].map(()=>-9);st.rolled=false;st.pass=false;st.mv=[];st.d=0;
+ st.msg=`${nm} missed ${LLIVES} turns in a row and was removed from the game.`;
+ const act=st.pl.map((_,i)=>i).filter(i=>!st.out[i]),hum=act.filter(i=>!(st.botSeats||[]).includes(i));
+ const prog=i=>st.tok[i].reduce((a,x)=>a+Math.max(0,x+1),0);
+ if(act.length===1||!hum.length){const w=act.reduce((b,i)=>prog(i)>prog(b)?i:b,act[0]);st.over={w}}else st.cur=lNext(st,s);return st};
 const Ludo={
  min:2,max:4,undo:false,botDelay:750,
  seatLabel:(i,n)=>LP[LMAP(n)[i]].n,
  colorOf:(i,n)=>LP[LMAP(n)[i]].k,
- init(n,lv,o){let pl=LMAP(n);const cs=o&&o.colors;if(Array.isArray(cs)&&cs.length===n&&new Set(cs).size===n&&cs.every(c=>c>=0&&c<4))pl=cs.map(Number);return{pl,cur:0,d:0,rolled:false,pass:false,mv:[],tok:pl.map(()=>[-1,-1,-1,-1]),over:null,msg:''}},
+ init(n,lv,o){let pl=LMAP(n);const cs=o&&o.colors;if(Array.isArray(cs)&&cs.length===n&&new Set(cs).size===n&&cs.every(c=>c>=0&&c<4))pl=cs.map(Number);return{pl,cur:0,d:0,rolled:false,pass:false,mv:[],tok:pl.map(()=>[-1,-1,-1,-1]),afk:pl.map(()=>0),out:pl.map(()=>false),over:null,msg:''}},
  turn:st=>st.cur,
  apply(st0,a){const st=JSON.parse(JSON.stringify(st0));if(st.over)return null;const s=st.cur,nm=st.names[s];
-  if(a.t==='roll'){if(st.rolled||st.pass)return null;st.d=1+Math.floor(Math.random()*6);st.rolled=true;
+  if(a.t==='roll'){if(st.rolled||st.pass)return null;st.afk=st.afk||st.pl.map(()=>0);st.out=st.out||st.pl.map(()=>false);let warn='';
+   // a roll the player didn't tap (time ran out, or they left the room) costs a life, once per turn
+   if(a.me){st.afk[s]=0;st.afkT=null}
+   else if(!(st.botSeats||[]).includes(s)){const tk=(st.tAt||0)+':'+s;if(st.afkT!==tk){st.afkT=tk;st.afk[s]++;if(st.afk[s]>=LLIVES)return lKick(st,s);
+    const L=LLIVES-st.afk[s];warn=` ⏰ Time ran out, so the die rolled itself. ${L} ${L>1?'lives':'life'} left!`}}
+   st.d=1+Math.floor(Math.random()*6);st.rolled=true;
    st.mv=[0,1,2,3].filter(i=>{const p=st.tok[s][i];return p<0?st.d===6:p+st.d<=56});
-   if(!st.mv.length){st.pass=true;st.msg=`${nm} rolled ${st.d}. No moves.`}else st.msg=`${nm} rolled ${st.d}.`;return st}
-  if(a.t==='pass'){if(!st.pass)return null;st.pass=false;st.rolled=false;st.mv=[];st.cur=(s+1)%st.pl.length;st.msg='';return st}
+   if(!st.mv.length){st.pass=true;st.msg=`${nm} rolled ${st.d}. No moves.`+warn}else st.msg=`${nm} rolled ${st.d}.`+warn;return st}
+  if(a.t==='pass'){if(!st.pass)return null;st.pass=false;st.rolled=false;st.mv=[];st.cur=lNext(st,s);st.msg='';return st}
   if(a.t==='mv'){if(!st.rolled||!st.mv.includes(a.i))return null;const pos=st.tok[s][a.i],np=pos<0?0:pos+st.d;let extra=st.d===6;
    const v=victims(st,s,np);v.forEach(([q,j])=>st.tok[q][j]=-1);st.tok[s][a.i]=np;
    if(v.length){extra=true;st.msg=`${nm} captured ${v.map(([q])=>LP[st.pl[q]].n).join(' and ')}! Roll again.`}
    else if(np===56){extra=true;st.msg=`${nm} got a token home! Roll again.`}
-   else st.msg=extra?`${nm} rolled a 6. Roll again.`:'';
+   else st.msg=extra?`${nm} rolled a 6. Roll again.`:'';if(!a.me&&st.afkT===(st.tAt||0)+':'+s&&!(st.botSeats||[]).includes(s)&&!v.length&&np!==56&&!extra)st.msg=`${nm} ran out of time.`;
    st.rolled=false;st.mv=[];
    if(st.tok[s].every(x=>x===56)){st.over={w:s};return st}
-   if(!extra)st.cur=(s+1)%st.pl.length;return st}
+   if(!extra)st.cur=lNext(st,s);return st}
   return null},
  auto:st=>st.pass?{t:'pass'}:null,
  bot(st,lvl){if(!st.rolled)return{t:'roll'};const s=st.cur,c=st.pl[s];let best=-1e9,bi=st.mv[0];
@@ -961,7 +974,7 @@ const Ludo={
    if(b.c==='y'||b.c==='slot')continue;
    h+=`<div class="lc ${b.c}${b.star?' safe':''}" style="grid-area:${R+1}/${C+1};${b.k?'--k:'+b.k+';':''}${b.c.includes('mid')?`transform:rotate(${rot*90}deg)`:''}">${b.star?'<span class="lstar">★</span>':''}${dests[k]&&!list.some(([q])=>q===s)?`<i class="ldest" style="--k:${col.k}"></i>`:''}${list.map(([qs,j])=>this.tokBtn(st,qs,j,s,mine,list.length>1)).join('')}</div>`}
   for(const[R0,C0]of[[0,0],[0,9],[9,0],[9,9]]){const ci=LP.findIndex(p=>p.k===(BG[src(R0+2,C0+2)]||{}).k),qs=st.pl.indexOf(ci),k=LP[ci].k;
-   const inY=j=>qs>=0&&tok[qs][j]<0,dest0=qs===s&&dests[lcell(ci,0,0)];
+   const inY=j=>qs>=0&&tok[qs][j]===-1,dest0=qs===s&&dests[lcell(ci,0,0)];
    h+=`<div class="lyard" style="grid-area:${R0+1}/${C0+1}/span 6/span 6;--k:${k}"><div class="lyin">${[0,1,2,3].map(j=>`<div class="lspot">${inY(j)?this.tokBtn(st,qs,j,s,mine,false):''}</div>`).join('')}</div></div>`}
   return h},
  view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,U=this.ui;
@@ -974,11 +987,15 @@ const Ludo={
   const dests={};if(mine&&st.rolled&&this.pend==null)st.mv.forEach(j=>{const pos=st.tok[s][j],np=pos<0?0:pos+st.d;dests[lcell(st.pl[s],j,np)]=1});
   const tickMode=mine&&st.rolled&&this.pend!=null;
   const dieFace=U.rolling?U.face:(st.rolled||st.pass?st.d:0);
+  const lost=(st.afk&&st.afk[s])||0,hearts=n=>'❤️'.repeat(LLIVES-n)+'🤍'.repeat(n),
+   outs=(st.out||[]).map((o,i)=>o?i:-1).filter(i=>i>=0),
+   meOut=ctx.mine.size===1&&[...ctx.mine].some(i=>st.out&&st.out[i])?`<div class="lsix lwarn" style="--k:#c62828">You were removed for missing ${LLIVES} turns in a row. The others are still playing.</div>`:'',
+   warnB=!st.over&&lost>0&&(!st.rolled||mine)?`<div class="lsix lwarn" style="--k:#c62828">${hearts(lost)} ${mine?`You missed ${lost} turn${lost>1?'s':''}. Tap the die yourself, or after ${LLIVES-lost} more you’ll be removed from the game.`:`${esc(st.names[s])} missed ${lost} turn${lost>1?'s':''}. ${LLIVES-lost} ${LLIVES-lost>1?'lives':'life'} left.`}</div>`:'';
   const six=st.rolled&&st.d===6&&!st.over?`<div class="lsix" style="--k:${col.k}">Six! ${mine?'Move a token, then roll again.':esc(st.names[s])+' rolls again after this move.'}</div>`:'';
   const btn=tickMode?`<button class="die tick" style="--k:${col.k}" aria-label="Confirm move"><svg viewBox="0 0 100 100"><path d="M24 52l17 17 36-38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="ltick"></small></button>`
    :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
   const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.rolled?'Tap a bouncing token':'';
-  el.innerHTML=`${six}<div class="lb">${this.board(st,tok,s,mine,rot,hop?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
+  el.innerHTML=`${meOut}${warnB}${six}${outs.length&&!st.over?`<div class="lout">Removed: ${outs.map(i=>esc(st.names[i])).join(', ')}</div>`:''}<div class="lb">${this.board(st,tok,s,mine,rot,hop?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
   if(hop){U.anim=true;U.hp={q:hop.q,j:hop.j};const frames=hop.path.slice(0,-1);let i=0;const lb=el.querySelector('.lb');
    const step=()=>{if(i>=frames.length||!document.body.contains(lb)){U.anim=null;U.hp=null;if(document.body.contains(lb))lb.innerHTML=this.board(st,tok,s,mine,rot,dests,col);return}
     const t2=JSON.parse(JSON.stringify(tok));SND.play('hop');t2[hop.q][hop.j]=frames[i++];lb.innerHTML=this.board(st,t2,s,mine,rot,{},col);setTimeout(step,300)};
@@ -986,7 +1003,7 @@ const Ludo={
   const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
   clearTimeout(U.timer);clearInterval(U.tick);
   if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
-  el.querySelector('.die').onclick=()=>{if(tickMode)return confirm();if(U.rolling)return;U.rolling=true;let n=0;const spin=setInterval(()=>{U.face=1+Math.floor(Math.random()*6);const d=el.querySelector('.die');if(d)d.innerHTML=dieSvg(U.face);if(++n>=7){clearInterval(spin);U.rolling=false;ctx.act({t:'roll'})}},75)};
+  el.querySelector('.die').onclick=()=>{if(tickMode)return confirm();if(U.rolling)return;U.rolling=true;let n=0;const spin=setInterval(()=>{U.face=1+Math.floor(Math.random()*6);const d=el.querySelector('.die');if(d)d.innerHTML=dieSvg(U.face);if(++n>=7){clearInterval(spin);U.rolling=false;ctx.act({t:'roll',me:1})}},75)};
   el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){this.pend=+t.dataset.i;this.view(el,st,ctx)}}}
 };
 /* ================= azul game module ================= */
