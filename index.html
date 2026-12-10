@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.96">
+<meta name="gs-version" content="2026-12-10.97">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -785,6 +785,18 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .azfl{display:flex;gap:6px;min-height:34px}.azft{position:relative;width:30px;height:30px;opacity:.85}.azft svg{width:100%;height:100%}.azft em{position:absolute;bottom:-14px;left:0;right:0;font-style:normal;font-size:12px;font-weight:800;color:#c2453a}.azft.hit{animation:azShake .4s}@keyframes azShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .azsnote{min-height:22px;font-size:14px}.azsum{display:grid;gap:8px;width:100%}.azsr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:17px;text-align:left}
 .azsd.up{color:#2bb35a;font-weight:800}.azsd.down{color:#c2453a;font-weight:800}.azst{font-size:20px}.azsfoot{margin-top:14px}.azsfoot .btn{width:100%}
+.cc{display:grid;gap:12px}.cc-pls{display:flex;flex-wrap:wrap;gap:8px}.cc-pl{flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:var(--p1);border:1px solid var(--line)}.cc-pl.on{border:2px solid var(--k);box-shadow:0 0 14px color-mix(in srgb,var(--k) 40%,transparent)}
+.cc-dot{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}.cc-pl small{display:flex;gap:2px;flex-wrap:wrap}.cc-pl small i{width:7px;height:10px;border-radius:3px 3px 1px 1px;background:var(--k)}.cc-sc{margin-left:auto;font-weight:800;font-size:18px}.cc-left{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:var(--p1);border:1px solid var(--line);font-size:13px}.cc-left b{font-size:18px}
+.cc-main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}@media (max-width:820px){.cc-main{grid-template-columns:1fr}}
+.cc-bw{position:relative}.cc-board{overflow:auto;max-height:min(68vh,640px);min-height:300px;border-radius:18px;background:#203018;border:1px solid var(--line);display:grid;place-items:center;padding:20px;-webkit-overflow-scrolling:touch}html.arcade .cc-board{background:#10142a}
+.cc-board svg{display:block;max-width:none}.cc-zoom{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}.cc-zoom .btn{min-height:38px;width:38px;padding:0;font-size:20px}
+.cc-spot{fill:#ffffff10;stroke:#ffffff55;stroke-width:3;stroke-dasharray:8 7;cursor:pointer}.cc-spot.ok{fill:color-mix(in srgb,var(--a) 22%,transparent);stroke:var(--a);stroke-width:5;animation:ccGlow 1.4s ease-in-out infinite}@keyframes ccGlow{50%{stroke-opacity:.45}}
+.cc-opt{fill:#ff4fa366;stroke:#fff;stroke-width:3;cursor:pointer;animation:ccGlow 1s infinite}.cc-mp.sel path{stroke:#fff;stroke-width:2}.cc-last{stroke-dasharray:10 6}
+.cc-side{display:grid;gap:12px;align-content:start}.cc-card{padding:14px;border-radius:18px;background:var(--p1);border:1.5px solid var(--a);display:grid;gap:10px}.cc-lab{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--a)}
+.cc-tile{display:flex;gap:12px;align-items:center}.cc-tile svg{border-radius:8px;flex:none}.cc-tb{display:grid;gap:6px}.cc-tb small{font-size:12.5px;color:var(--soft)}
+.cc-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-mo .btn{min-height:42px;font-size:13.5px;padding:0 8px}.cc-mo .btn.on{border-color:var(--a)!important;color:var(--a)!important;box-shadow:0 0 0 2px var(--a)}
+.cc-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-act .btn{min-height:46px;padding:0 8px}.cc-ev{padding:12px 14px;border-radius:14px;background:var(--p1);border:1px solid var(--line);font-size:14px;line-height:1.6}
+.boardwrap:has(.cc){width:min(100%,1120px)}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -808,6 +820,7 @@ const GAMES=[
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'2–7 players (a bot joins with 2)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
+ {id:'carcassonne',name:'Carcassonne',desc:'Lay tiles to build cities, roads and monasteries, and claim them with your meeples.',pl:'2–5 players',a:'#c98a3a',ready:true,tm:'30–45 min'},
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#c8382b',ready:true,tm:'30–60 min'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#2f7a46',ready:true,ic:'phase',tm:'60+ min'}
 ];
@@ -2080,9 +2093,197 @@ const Wonders={
    if(b.dataset.card){const id=+b.dataset.card;U.pend=null;U.sel=U.sel===id?null:id;U.view=me;return this.view(el,st,ctx)}
    if(b.dataset.as){U.pend={id:U.sel,as:b.dataset.as};return this.view(el,st,ctx)}}}
 };
-const MODS={chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'seven-wonders':Wonders,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
+/* ================= Carcassonne game module ================= */
+// edges: 0 N,1 E,2 S,3 W. field ports (clockwise): 0 n0(N west half) 1 n1 2 e0(E north half) 3 e1 4 s0(S east half) 5 s1 6 w0(W south half) 7 w1
+// feature: {k:'c'|'r'|'m'|'f'|'w', e:[edges], p:[ports], sh:shield, adj:[city feature idx] (fields)}
+const CCT={
+ A:{n:2,f:[{k:'m'},{k:'r',e:[2]},{k:'f',p:[0,1,2,3,4,5,6,7],adj:[]}]},
+ B:{n:4,f:[{k:'m'},{k:'f',p:[0,1,2,3,4,5,6,7],adj:[]}]},
+ C:{n:1,f:[{k:'c',e:[0,1,2,3],sh:1}]},
+ D:{n:4,f:[{k:'c',e:[0]},{k:'r',e:[1,3]},{k:'f',p:[2,7],adj:[0]},{k:'f',p:[3,4,5,6],adj:[]}]},
+ E:{n:5,f:[{k:'c',e:[0]},{k:'f',p:[2,3,4,5,6,7],adj:[0]}]},
+ F:{n:2,f:[{k:'c',e:[1,3],sh:1},{k:'f',p:[0,1],adj:[0]},{k:'f',p:[4,5],adj:[0]}]},
+ G:{n:1,f:[{k:'c',e:[0,2]},{k:'f',p:[2,3],adj:[0]},{k:'f',p:[6,7],adj:[0]}]},
+ H:{n:3,f:[{k:'c',e:[1]},{k:'c',e:[3]},{k:'f',p:[0,1,4,5],adj:[0,1]}]},
+ I:{n:2,f:[{k:'c',e:[0]},{k:'c',e:[1]},{k:'f',p:[4,5,6,7],adj:[0,1]}]},
+ J:{n:3,f:[{k:'c',e:[0]},{k:'r',e:[1,2]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[2,5,6,7],adj:[0]}]},
+ K:{n:3,f:[{k:'c',e:[0]},{k:'r',e:[2,3]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[2,3,4,7],adj:[0]}]},
+ L:{n:3,f:[{k:'c',e:[0]},{k:'r',e:[1]},{k:'r',e:[2]},{k:'r',e:[3]},{k:'f',p:[2,7],adj:[0]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[5,6],adj:[]}]},
+ M:{n:2,f:[{k:'c',e:[0,3],sh:1},{k:'f',p:[2,3,4,5],adj:[0]}]},
+ N:{n:3,f:[{k:'c',e:[0,3]},{k:'f',p:[2,3,4,5],adj:[0]}]},
+ O:{n:2,f:[{k:'c',e:[0,3],sh:1},{k:'r',e:[1,2]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[2,5],adj:[0]}]},
+ P:{n:3,f:[{k:'c',e:[0,3]},{k:'r',e:[1,2]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[2,5],adj:[0]}]},
+ Q:{n:1,f:[{k:'c',e:[0,1,3],sh:1},{k:'f',p:[4,5],adj:[0]}]},
+ R:{n:3,f:[{k:'c',e:[0,1,3]},{k:'f',p:[4,5],adj:[0]}]},
+ S:{n:2,f:[{k:'c',e:[0,1,3],sh:1},{k:'r',e:[2]},{k:'f',p:[4],adj:[0]},{k:'f',p:[5],adj:[0]}]},
+ T:{n:1,f:[{k:'c',e:[0,1,3]},{k:'r',e:[2]},{k:'f',p:[4],adj:[0]},{k:'f',p:[5],adj:[0]}]},
+ U:{n:8,f:[{k:'r',e:[0,2]},{k:'f',p:[1,2,3,4],adj:[]},{k:'f',p:[5,6,7,0],adj:[]}]},
+ V:{n:9,f:[{k:'r',e:[2,3]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[0,1,2,3,4,7],adj:[]}]},
+ W:{n:4,f:[{k:'r',e:[1]},{k:'r',e:[2]},{k:'r',e:[3]},{k:'f',p:[0,1,2,7],adj:[]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[5,6],adj:[]}]},
+ X:{n:1,f:[{k:'r',e:[0]},{k:'r',e:[1]},{k:'r',e:[2]},{k:'r',e:[3]},{k:'f',p:[1,2],adj:[]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[7,0],adj:[]}]},
+ // river expansion
+ RS:{f:[{k:'w',e:[2]},{k:'f',p:[0,1,2,3,4,5,6,7],adj:[]}]},
+ RL:{f:[{k:'w',e:[0]},{k:'f',p:[0,1,2,3,4,5,6,7],adj:[]}]},
+ R1:{f:[{k:'w',e:[0,2]},{k:'f',p:[1,2,3,4],adj:[]},{k:'f',p:[5,6,7,0],adj:[]}]},
+ R2:{f:[{k:'w',e:[0,2]},{k:'f',p:[1,2,3,4],adj:[]},{k:'f',p:[5,6,7,0],adj:[]}]},
+ R3:{f:[{k:'w',e:[0,1]},{k:'f',p:[1,2],adj:[]},{k:'f',p:[3,4,5,6,7,0],adj:[]}]},
+ R4:{f:[{k:'w',e:[0,3]},{k:'f',p:[7,0],adj:[]},{k:'f',p:[1,2,3,4,5,6],adj:[]}]},
+ R5:{f:[{k:'w',e:[0,2]},{k:'r',e:[1,3]},{k:'f',p:[1,2],adj:[]},{k:'f',p:[3,4],adj:[]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[7,0],adj:[]}]},
+ R6:{f:[{k:'w',e:[0,2]},{k:'c',e:[1]},{k:'f',p:[1,4],adj:[1]},{k:'f',p:[5,6,7,0],adj:[]}]},
+ R7:{f:[{k:'w',e:[0,1]},{k:'r',e:[2,3]},{k:'f',p:[1,2],adj:[]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[0,7,3,4],adj:[]}]},
+ R8:{f:[{k:'w',e:[0,2]},{k:'m'},{k:'f',p:[1,2,3,4],adj:[]},{k:'f',p:[5,6,7,0],adj:[]}]},
+ R9:{f:[{k:'w',e:[0,2]},{k:'c',e:[1]},{k:'c',e:[3]},{k:'f',p:[1,4],adj:[1]},{k:'f',p:[5,0],adj:[2]}]},
+ R10:{f:[{k:'w',e:[0,2]},{k:'r',e:[3]},{k:'f',p:[1,2,3,4],adj:[]},{k:'f',p:[5,6],adj:[]},{k:'f',p:[7,0],adj:[]}]}
+};
+const CCDX=[0,1,0,-1],CCDY=[-1,0,1,0],CCOPP=[2,3,0,1],CCPOPP=[5,4,7,6,1,0,3,2];
+const ccKey=(x,y)=>x+','+y;
+// rotated feature edges/ports for a placed tile
+function ccF(t,r){return CCT[t].f.map(f=>({...f,e:(f.e||[]).map(e=>(e+r)%4),p:(f.p||[]).map(p=>(p+2*r)%8)}))}
+function ccEdge(t,r,side){const fs=ccF(t,r);for(const f of fs)if(f.e.includes(side))return f.k==='c'?'C':f.k==='r'?'R':'W';return 'F'}
+function ccFits(b,t,x,y,r,riverMode){if(b[ccKey(x,y)])return false;let nb=0,river=false;for(let s=0;s<4;s++){const o=b[ccKey(x+CCDX[s],y+CCDY[s])];if(!o)continue;nb++;const a=ccEdge(t,r,s),c=ccEdge(o.t,o.r,CCOPP[s]);if(a!==c)return false;if(a==='W')river=true}
+ if(!nb)return false;if(riverMode&&CCT[t].f.some(f=>f.k==='w')&&!river)return false;
+ if(riverMode===2&&CCT[t].f.some(f=>f.k==='w')){// no U-turn: the river must not run back next to an existing river tile end
+  const fs=ccF(t,r).find(f=>f.k==='w');for(const s of fs.e){const o=b[ccKey(x+CCDX[s],y+CCDY[s])];if(!o){// open end: the square it points to must be free and not boxed by river
+     const nx=x+CCDX[s],ny=y+CCDY[s];let near=0;for(let q=0;q<4;q++){const z=b[ccKey(nx+CCDX[q],ny+CCDY[q])];if(z&&CCT[z.t].f.some(f=>f.k==='w'))near++}if(near>0)return false}}}
+ return true}
+function ccSpots(b){const s=new Set();for(const k in b){const[x,y]=k.split(',').map(Number);for(let d=0;d<4;d++){const kk=ccKey(x+CCDX[d],y+CCDY[d]);if(!b[kk])s.add(kk)}}return[...s].map(k=>k.split(',').map(Number))}
+function ccPlacements(b,t,riverMode){const out=[];for(const[x,y]of ccSpots(b))for(let r=0;r<4;r++)if(ccFits(b,t,x,y,r,riverMode))out.push({x,y,r});return out}
+// walk a feature group. returns {cells:Set of tile keys, feats:[[key,fi]], open:int (unmatched edges/ports), meeples:[{p,key,fi}], shields, cityAdj:[[key,fi]]}
+function ccGroup(b,key,fi){const seen=new Set(),stack=[[key,fi]],cells=new Set(),feats=[],me=[];let open=0,sh=0;const adj=[];const t0=b[key],kind=ccF(t0.t,t0.r)[fi].k;
+ while(stack.length){const[k,i]=stack.pop(),id=k+'#'+i;if(seen.has(id))continue;seen.add(id);const T=b[k],fs=ccF(T.t,T.r),f=fs[i];cells.add(k);feats.push([k,i]);if(T.m&&T.m.f===i)me.push({p:T.m.p,key:k,fi:i});if(f.sh)sh++;
+  if(f.k==='f'){(f.adj||[]).forEach(ci=>adj.push([k,ci]))}
+  const[x,y]=k.split(',').map(Number);
+  if(kind==='f'){for(const p of f.p){const s=Math.floor(p/2),nk=ccKey(x+CCDX[s],y+CCDY[s]),N=b[nk];if(!N){open++;continue}const q=CCPOPP[p],j=ccF(N.t,N.r).findIndex(g=>g.k==='f'&&g.p.includes(q));if(j>=0)stack.push([nk,j])}}
+  else for(const s of f.e){const nk=ccKey(x+CCDX[s],y+CCDY[s]),N=b[nk];if(!N){open++;continue}const j=ccF(N.t,N.r).findIndex(g=>g.k===kind&&g.e.includes(CCOPP[s]));if(j>=0)stack.push([nk,j]);else open++}}
+ return{kind,cells,feats,open,me,sh,adj}}
+function ccMonDone(b,key){const[x,y]=key.split(',').map(Number);let n=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if((dx||dy)&&b[ccKey(x+dx,y+dy)])n++;return n}
+function ccWinners(me){const c={};me.forEach(m=>c[m.p]=(c[m.p]||0)+1);const mx=Math.max(0,...Object.values(c));return Object.keys(c).filter(p=>c[p]===mx).map(Number)}
+function ccBag(river){const bag=[];for(const t in CCT)if(CCT[t].n)for(let i=0;i<CCT[t].n;i++)bag.push(t);bag.splice(bag.indexOf('D'),1);return shuf(bag)}
+function ccScoreEvents(st,key){// after placing at key: complete features score
+ const b=st.b,ev=[];const T=b[key],fs=ccF(T.t,T.r),done=new Set();
+ fs.forEach((f,i)=>{if(f.k!=='c'&&f.k!=='r')return;const id=key+'#'+i;if(done.has(id))return;const g=ccGroup(b,key,i);g.feats.forEach(([k,j])=>done.add(k+'#'+j));if(g.open)return;
+  const pts=f.k==='c'?2*g.cells.size+2*g.sh:g.cells.size;if(g.me.length){const w=ccWinners(g.me);w.forEach(p=>st.score[p]+=pts);ev.push({k:f.k,pts,w,cells:[...g.cells]});g.me.forEach(m=>{delete b[m.key].m;st.mp[m.p]++})}});
+ const[x,y]=key.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const k=ccKey(x+dx,y+dy),M=b[k];if(!M||!M.m)continue;const mf=ccF(M.t,M.r)[M.m.f];if(mf.k!=='m')continue;if(ccMonDone(b,k)===8){st.score[M.m.p]+=9;ev.push({k:'m',pts:9,w:[M.m.p],cells:[k]});st.mp[M.m.p]++;delete M.m}}
+ return ev}
+function ccFinal(st){const b=st.b,done=new Set(),fin=[];
+ for(const k in b){const T=b[k];if(!T.m)continue;const f=ccF(T.t,T.r)[T.m.f];const id=k+'#'+T.m.f;if(done.has(id))continue;
+  if(f.k==='m'){const pts=1+ccMonDone(b,k);st.score[T.m.p]+=pts;fin.push({k:'m',pts,w:[T.m.p]});done.add(id);continue}
+  const g=ccGroup(b,k,T.m.f);g.feats.forEach(([a,j])=>done.add(a+'#'+j));const w=ccWinners(g.me);let pts=0;
+  if(g.kind==='c')pts=g.cells.size+g.sh;else if(g.kind==='r')pts=g.cells.size;
+  else if(g.kind==='f'){const cs=new Set();g.adj.forEach(([a,ci])=>{const cg=ccGroup(b,a,ci);if(!cg.open)cs.add([...cg.feats].map(z=>z.join('#')).sort()[0])});pts=3*cs.size}
+  w.forEach(p=>st.score[p]+=pts);fin.push({k:g.kind,pts,w})}
+ return fin}
+function ccMeepleOpts(st,key){const b=st.b,T=b[key],fs=ccF(T.t,T.r),out=[];fs.forEach((f,i)=>{if(f.k==='w')return;if(f.k==='f'&&!st.farm)return;if(f.k==='m'){out.push(i);return}const g=ccGroup(b,key,i);if(!g.me.length)out.push(i)});return out}
+function ccRM(st,t){if(!CCT[t].f.some(f=>f.k==='w'))return 0;return ccPlacements(st.b,t,2).length?2:1}
+function ccValid(st,t){return ccPlacements(st.b,t,ccRM(st,t))}
+function ccDrawNext(st){// draw a tile that can be placed somewhere
+ while(st.rbag&&st.rbag.length){const t=st.rbag.pop();if(ccValid(st,t).length){st.tile=t;return}}
+ while(st.bag.length){const t=st.bag.pop();if(ccValid(st,t).length){st.tile=t;return}st.discard=(st.discard||0)+1}
+ st.tile=null}
+
+const Carcassonne={
+ min:2,max:5,undo:true,botDelay:1100,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>['#e04f3e','#2f6fe0','#2bb35a','#f2b705','#8a4fd0'][i],
+ init(n,lv){const river=lv==='Hard'||lv==='Pro',st={n,level:lv,farm:lv!=='Easy',river,b:{},bag:ccBag(),rbag:null,tile:null,score:Array(n).fill(0),mp:Array(n).fill(7),cur:0,last:null,log:[],over:null,msg:'',turnNo:0};
+  if(river){st.b[ccKey(0,0)]={t:'RS',r:0};st.rbag=['RL',...shuf(['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10'])];st.bag.push('D');st.bag=shuf(st.bag)}else st.b[ccKey(0,0)]={t:'D',r:0};
+  ccDrawNext(st);return st},
+ turn:st=>st.cur,
+ apply(st0,a){if(st0.over||a.t!=='place')return null;const st=JSON.parse(JSON.stringify(st0)),t=st.tile;if(!t)return null;
+  const ok=ccValid(st,t).some(p=>p.x===a.x&&p.y===a.y&&p.r===a.r);if(!ok)return null;const key=ccKey(a.x,a.y);st.b[key]={t,r:a.r};
+  if(a.m!=null&&a.m>=0){if(!ccMeepleOpts(st,key).includes(a.m)||st.mp[st.cur]<1)return null;st.b[key].m={f:a.m,p:st.cur};st.mp[st.cur]--}
+  const ev=ccScoreEvents(st,key),nm=st.names[st.cur],KN={c:'city',r:'road',m:'monastery'};
+  st.last={key,p:st.cur,ev};st.msg=ev.length?ev.map(e=>`${e.w.map(p=>st.names[p]).join(' & ')} scored ${e.pts} for a ${KN[e.k]}.`).join(' '):`${nm} placed a tile${a.m>=0?' and a meeple':''}.`;
+  st.turnNo++;ccDrawNext(st);
+  if(!st.tile){const fin=ccFinal(st);let w=0;st.score.forEach((x,i)=>{if(x>st.score[w])w=i});st.over={w,fin};st.msg=`Game over! ${st.names[w]} ${st.names[w]==='You'?'win':'wins'} with ${st.score[w]} points.`;return st}
+  st.cur=(st.cur+1)%st.n;return st},
+ auto(){return null},
+ bot(st,lv){const t=st.tile;if(!t)return null;const pls=ccValid(st,t),me=st.cur,L=lv||st.level;if(!pls.length)return null;
+  if(L==='Easy'&&Math.random()<.45){const p=pls[Math.floor(Math.random()*pls.length)];return{t:'place',...p,m:-1}}
+  let best=null,bs=-1e9;
+  for(const p of pls){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(p.x,p.y);s2.b[key]={t,r:p.r};
+   const opts=[-1];if(s2.mp[me]>0)opts.push(...ccMeepleOpts(s2,key));
+   for(const m of opts){const s3=JSON.parse(JSON.stringify(s2));if(m>=0){s3.b[key].m={f:m,p:me};s3.mp[me]--}const before=s3.score.slice(),ev=ccScoreEvents(s3,key);let v=(s3.score[me]-before[me])*3;s3.score.forEach((x,i)=>{if(i!==me)v-=(x-before[i])*2});
+    if(m>=0&&!ev.some(e=>e.w.includes(me))){const f=ccF(t,p.r)[m];if(f.k==='m')v+=4+ccMonDone(s3.b,key)*.8;else{const g=ccGroup(s3.b,key,m);if(f.k==='c')v+=2+g.cells.size*1.5-g.open*.6;else if(f.k==='r')v+=1+g.cells.size*.8-g.open*.4;else if(f.k==='f'){v+=s3.turnNo>40?2+g.adj.length*1.2:-3}}v-=s3.mp[me]<3?4:1.2}
+    // helping a feature where I already lead
+    ccF(t,p.r).forEach((f,i)=>{if(f.k==='c'||f.k==='r'){const g=ccGroup(s3.b,key,i);if(g.me.length){const w=ccWinners(g.me);if(w.includes(me))v+=1.2;else v-=.8}}});
+    if(L==='Easy')v+=Math.random()*8;else if(L==='Medium')v+=Math.random()*3;else v+=Math.random()*.6;
+    if(v>bs){bs=v;best={t:'place',...p,m}}}}
+  return best},
+ status(st,ctx){if(st.over)return st.msg;const nm=st.names[st.cur];return ctx.mine.has(st.cur)?`Your turn: place your tile${st.mp[st.cur]?' and maybe a meeple':''}. ${st.bag.length+(st.rbag?st.rbag.length:0)} tiles left.`:`${nm} is placing a tile…`}
+};
+
+const CCEP=[[50,18],[82,50],[50,82],[18,50]],CCPP=[[25,6],[75,6],[94,25],[94,75],[75,94],[25,94],[6,75],[6,25]];
+function ccCityPath(e){const E=[...e].sort((a,b)=>a-b),n=E.length;let d,rot=0;
+ if(n===4)return{d:'M0 0H100V100H0Z',rot:0};
+ if(n===1){d='M0 0H100Q78 32 50 32T0 0Z';rot=E[0]}
+ else if(n===2&&(E[1]-E[0])===2){d='M0 0H100Q70 50 100 100H0Q30 50 0 0Z';rot=E[0]===0?0:1}
+ else if(n===2){d='M0 0H100Q38 38 0 100Z';rot={'0,3':0,'0,1':1,'1,2':2,'2,3':3}[E.join()]}
+ else{const m=[0,1,2,3].find(x=>!E.includes(x));d='M0 0H100V100Q50 64 0 100Z';rot=(m+2)%4}
+ return{d,rot}}
+function ccAnchor(f){if(f.k==='m')return[50,54];if(f.k==='c'){if(f.e.length===4)return[50,50];if(f.e.length===2&&Math.abs(f.e[0]-f.e[1])===2)return[50,50];const a=f.e.reduce((s,e)=>[s[0]+CCEP[e][0],s[1]+CCEP[e][1]],[0,0]);return[a[0]/f.e.length,a[1]/f.e.length]}
+ if(f.k==='r'||f.k==='w'){if(f.e.length===1){const p=CCEP[f.e[0]];return[(p[0]+50)/2+(f.e[0]%2?0:7),(p[1]+50)/2+(f.e[0]%2?7:0)]}if(Math.abs(f.e[0]-f.e[1])===2)return f.e[0]%2?[36,50]:[50,36];const a=CCEP[f.e[0]],b=CCEP[f.e[1]];return[(a[0]+b[0]+50)/3,(a[1]+b[1]+50)/3]}
+ const a=f.p.reduce((s,p)=>[s[0]+CCPP[p][0],s[1]+CCPP[p][1]],[0,0]);let x=a[0]/f.p.length,y=a[1]/f.p.length;if(Math.hypot(x-50,y-50)<14){x=17;y=83}return[Math.min(88,Math.max(12,x)),Math.min(88,Math.max(12,y))]}
+const ccRot=([x,y],r)=>{for(let i=0;i<r;i++)[x,y]=[100-y,x];return[x,y]};
+function ccLine(f){const P=CCEP.map(([x,y],i)=>i===0?[50,0]:i===1?[100,50]:i===2?[50,100]:[0,50]);if(f.e.length===1){const p=P[f.e[0]];return`M${p[0]} ${p[1]}L50 50`}const a=P[f.e[0]],b=P[f.e[1]];return Math.abs(f.e[0]-f.e[1])===2?`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`:`M${a[0]} ${a[1]}Q50 50 ${b[0]} ${b[1]}`}
+function ccTileSvg(t,r){const F=CCT[t].f;let g=`<rect width="100" height="100" fill="#6d9c40"/><path d="M8 20l4-3M70 82l4-3M30 70l4-3M84 30l3-3M20 46l3-2" stroke="#86b551" stroke-width="2" stroke-linecap="round"/>`;
+ F.filter(f=>f.k==='w').forEach(f=>{g+=`<path d="${ccLine(f)}" stroke="#2f7fc9" stroke-width="18" fill="none" stroke-linecap="${f.e.length===1?'round':'butt'}"/><path d="${ccLine(f)}" stroke="#7fc4ff" stroke-width="3" fill="none" stroke-dasharray="6 9"/>`});
+ const roads=F.filter(f=>f.k==='r'),ends=roads.filter(f=>f.e.length===1).length;
+ roads.forEach(f=>{g+=`<path d="${ccLine(f)}" stroke="#a8925d" stroke-width="13" fill="none"/><path d="${ccLine(f)}" stroke="#efe2bc" stroke-width="9" fill="none"/>`});
+ if(ends>=3)g+=`<rect x="40" y="40" width="20" height="20" rx="3" fill="#8a5a3b" stroke="#4a2d18" stroke-width="2"/><path d="M40 46l10-8 10 8" fill="#b5402f"/>`;
+ F.filter(f=>f.k==='c').forEach(f=>{const{d,rot}=ccCityPath(f.e);g+=`<g transform="rotate(${rot*90} 50 50)"><path d="${d}" fill="#c98a3a" stroke="#6e3d14" stroke-width="3"/></g>`;const[x,y]=ccAnchor(f);
+  g+=`<g opacity=".85"><rect x="${x-9}" y="${y-5}" width="7" height="7" fill="#b5402f"/><rect x="${x+1}" y="${y-3}" width="7" height="6" fill="#9a3426"/><path d="M${x-10} ${y-5}l4.5-4 4.5 4M${x} ${y-3}l4.5-4 4.5 4" fill="#7a2a1e"/></g>`;if(f.sh)g+=`<path d="M${x+6} ${y+5}h9v5c0 4-4 6-4.5 7-.5-1-4.5-3-4.5-7z" fill="#2f5fb8" stroke="#fff" stroke-width="1.4"/>`});
+ F.filter(f=>f.k==='m').forEach(()=>{g+=`<path d="M36 70V46l14-12 14 12v24z" fill="#efe1bf" stroke="#6e3d14" stroke-width="2.5"/><path d="M46 70V58h8v12" fill="#6e3d14"/><path d="M50 24v10M45.5 28h9" stroke="#6e3d14" stroke-width="2.5"/>`});
+ return `<g transform="rotate(${r*90} 50 50)">${g}</g><rect width="100" height="100" fill="none" stroke="#3b5a22" stroke-width="1.5"/>`}
+const CCMEEP='M12 2a3.5 3.5 0 0 1 3.5 3.5c0 1.2-.6 2.2-1.5 2.9l5.5 2.6c1 .5 1 1.8 0 2.2l-3 1.2 2.5 7.6H15l-3-5-3 5H5l2.5-7.6-3-1.2c-1-.4-1-1.7 0-2.2L10 8.4A3.5 3.5 0 0 1 12 2z';
+const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
+Object.assign(Carcassonne,{
+ ui:{rot:0,pend:null,m:-1,zoom:1},
+ view(el,st,ctx){const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,t=st.tile;
+  if(U.tk!==st.turnNo){U.tk=st.turnNo;U.pend=null;U.m=-1;U.rot=0}
+  const pls=me&&t?ccValid(st,t):[],okHere=(x,y,r)=>pls.some(p=>p.x===x&&p.y===y&&p.r===r);
+  if(me&&t&&!U.pend&&!pls.some(p=>p.r===U.rot)&&pls.length)U.rot=pls[0].r;
+  const keys=Object.keys(st.b).map(k=>k.split(',').map(Number));let x0=Math.min(...keys.map(k=>k[0]))-1,x1=Math.max(...keys.map(k=>k[0]))+1,y0=Math.min(...keys.map(k=>k[1]))-1,y1=Math.max(...keys.map(k=>k[1]))+1;
+  const S=Math.round((innerWidth<600?54:74)*U.zoom),W=(x1-x0+1),H=(y1-y0+1);let svg='';
+  for(const k in st.b){const[x,y]=k.split(',').map(Number),T=st.b[k];svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})">${ccTileSvg(T.t,T.r)}</g>`}
+  if(st.last&&st.b[st.last.key]){const[x,y]=st.last.key.split(',').map(Number);svg+=`<rect x="${(x-x0)*100+2}" y="${(y-y0)*100+2}" width="96" height="96" fill="none" stroke="${this.colorOf(st.last.p)}" stroke-width="5" rx="4" class="cc-last"/>`}
+  if(me&&t&&!U.pend){const spots=new Map();pls.forEach(p=>{const k=ccKey(p.x,p.y);if(!spots.has(k))spots.set(k,[]);spots.get(k).push(p.r)});
+   spots.forEach((rs,k)=>{const[x,y]=k.split(',').map(Number),here=rs.includes(U.rot);svg+=`<rect class="cc-spot${here?' ok':''}" data-sx="${x}" data-sy="${y}" x="${(x-x0)*100+4}" y="${(y-y0)*100+4}" width="92" height="92" rx="8"/>`;if(here)svg+=`<g opacity=".45" pointer-events="none" transform="translate(${(x-x0)*100} ${(y-y0)*100})">${ccTileSvg(t,U.rot)}</g>`})}
+  if(U.pend){const{x,y,r}=U.pend;svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})" class="cc-pend">${ccTileSvg(t,r)}<rect width="100" height="100" fill="none" stroke="#fff" stroke-width="6"/><rect width="100" height="100" fill="none" stroke="var(--a)" stroke-width="3"/></g>`}
+  // meeples
+  const mp=(x,y,c,cls='')=>`<g class="cc-mp ${cls}" transform="translate(${x-13} ${y-14}) scale(1.1)"><path d="${CCMEEP}" fill="${c}" stroke="#111" stroke-width="1.3"/></g>`;
+  for(const k in st.b){const T=st.b[k];if(!T.m)continue;const[x,y]=k.split(',').map(Number),f=ccF(T.t,T.r)[T.m.f],[ax,ay]=ccRot(ccAnchor(CCT[T.t].f[T.m.f]),T.r);svg+=mp((x-x0)*100+ax,(y-y0)*100+ay,this.colorOf(T.m.p))}
+  let opts=[];if(U.pend){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(U.pend.x,U.pend.y);s2.b[key]={t,r:U.pend.r};if(st.mp[st.cur]>0)opts=ccMeepleOpts(s2,key);
+   opts.forEach(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r),X=(U.pend.x-x0)*100+ax,Y=(U.pend.y-y0)*100+ay;svg+=U.m===i?mp(X,Y,this.colorOf(st.cur),'sel'):`<circle class="cc-opt" data-mo="${i}" cx="${X}" cy="${Y}" r="11"/>`})}
+  const players=st.names.map((n,i)=>`<div class="cc-pl${i===st.cur&&!st.over?' on':''}" style="--k:${this.colorOf(i)}"><span class="cc-dot"></span><b>${esc(n)}</b><small>${'<i></i>'.repeat(st.mp[i])}</small><span class="cc-sc">${st.score[i]}</span></div>`).join('');
+  const left=st.bag.length+(st.rbag?st.rbag.length:0);
+  const side=me&&t?`<div class="cc-card"><div class="cc-lab">Your tile</div><div class="cc-tile"><svg viewBox="0 0 100 100" width="96" height="96" aria-label="Your tile">${ccTileSvg(t,U.pend?U.pend.r:U.rot)}</svg><div class="cc-tb"><button class="btn sec" data-cc="rot">↻ Turn tile</button><small>${U.pend?'Tap a pink circle to place a meeple, or confirm without one.':'Tap a glowing square on the map.'}</small></div></div>
+   ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>`<button class="btn sec${U.m===i?' on':''}" data-mo="${i}">${CCKN[CCT[t].f[i].k]}</button>`).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
+   <div class="cc-act"><button class="btn sec" data-cc="back">Pick another spot</button><button class="btn" data-cc="ok">${U.m>=0?'✓ Done':'✓ Done · no meeple'}</button></div>`:''}</div>`
+   :t?`<div class="cc-card"><div class="cc-lab">${esc(st.names[st.cur])}’s tile</div><svg viewBox="0 0 100 100" width="96" height="96">${ccTileSvg(t,0)}</svg></div>`:'';
+  el.innerHTML=`<div class="cc"><div class="cc-pls">${players}<div class="cc-left"><b>${left}</b> tiles left</div></div>
+   <div class="cc-main"><div class="cc-bw"><div class="cc-zoom"><button class="btn sec" data-cc="zo" aria-label="Zoom out">−</button><button class="btn sec" data-cc="zi" aria-label="Zoom in">+</button></div><div class="cc-board" id="ccb"><svg viewBox="0 0 ${W*100} ${H*100}" width="${W*S}" height="${H*S}" role="img" aria-label="Map">${svg}</svg></div></div>
+   <aside class="cc-side">${side}${st.last&&st.last.ev.length?`<div class="cc-ev">${st.last.ev.map(e=>`🏰 ${e.w.map(p=>esc(st.names[p])).join(' & ')} +${e.pts} (${({c:'city',r:'road',m:'monastery'})[e.k]})`).join('<br>')}</div>`:''}</aside></div></div>`;
+  const B=el.querySelector('#ccb');if(B){const focus=U.pend||(st.last&&{x:+st.last.key.split(',')[0],y:+st.last.key.split(',')[1]})||{x:0,y:0};const fx=(focus.x-x0+.5)*S,fy=(focus.y-y0+.5)*S;if(U.scK!==st.turnNo+':'+U.zoom){U.scK=st.turnNo+':'+U.zoom;B.scrollLeft=fx-B.clientWidth/2;B.scrollTop=fy-B.clientHeight/2}else if(U.sl!=null){B.scrollLeft=U.sl;B.scrollTop=U.st2}B.onscroll=()=>{U.sl=B.scrollLeft;U.st2=B.scrollTop}}
+  el.firstChild.onclick=e=>{const b=e.target.closest('[data-cc],[data-sx],[data-mo]');if(!b)return;
+   if(b.dataset.cc==='zi'){U.zoom=Math.min(1.8,U.zoom+.2);return this.view(el,st,ctx)}if(b.dataset.cc==='zo'){U.zoom=Math.max(.5,U.zoom-.2);return this.view(el,st,ctx)}
+   if(!me)return;
+   if(b.dataset.sx!=null){const x=+b.dataset.sx,y=+b.dataset.sy;let r=U.rot;if(!okHere(x,y,r))r=pls.find(p=>p.x===x&&p.y===y).r;U.pend={x,y,r};U.m=-1;SND.play('place');return this.view(el,st,ctx)}
+   if(b.dataset.mo!=null){const i=+b.dataset.mo;U.m=U.m===i?-1:i;SND.play('pop');return this.view(el,st,ctx)}
+   if(b.dataset.cc==='rot'){if(U.pend){const rs=pls.filter(p=>p.x===U.pend.x&&p.y===U.pend.y).map(p=>p.r);if(rs.length>1){U.pend.r=rs[(rs.indexOf(U.pend.r)+1)%rs.length];U.m=-1}}else{let r=U.rot;for(let i=0;i<4;i++){r=(r+1)%4;if(pls.some(p=>p.r===r))break}U.rot=r}SND.play('blip');return this.view(el,st,ctx)}
+   if(b.dataset.cc==='back'){U.pend=null;U.m=-1;return this.view(el,st,ctx)}
+   if(b.dataset.cc==='ok'&&U.pend){const a={t:'place',x:U.pend.x,y:U.pend.y,r:U.pend.r,m:U.m};U.pend=null;U.m=-1;ctx.act(a)}}}
+});
+
+const MODS={carcassonne:Carcassonne,chess:Chess,ludo:Ludo,azul:Azul,cascadia:Cascadia,'seven-wonders':Wonders,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
 /* ================= rules + guide ================= */
 const RULES={
+ carcassonne:{goal:'Build the medieval countryside tile by tile and score the most points with your meeples.',sec:[
+  ['Your turn','You get one tile. Place it next to the map so every edge matches its neighbours: city to city, road to road, field to field. Tap ↻ Turn tile to rotate it. Glowing squares show where it fits.'],
+  ['Meeples','After placing, you may put one of your 7 meeples on that tile: a Knight in a city, a Thief on a road, a Monk in a monastery, or (from Medium) a Farmer in a field. You can’t claim a city, road or field that already has a meeple, but two groups can join later.'],
+  ['Scoring during the game','When a feature is finished, its owner scores and gets the meeple back. Road: 1 point per tile. City: 2 points per tile, plus 2 per blue shield. Monastery: 9 points when all 8 tiles around it are filled.'],
+  ['Ties','If several players have meeples on the same finished feature, whoever has the most scores the full points. If it’s a tie, they all score in full.'],
+  ['End of the game','When the tiles run out, unfinished features still score: roads and monasteries 1 per tile, cities 1 per tile and 1 per shield. Farmers score 3 points for every finished city touching their field.'],
+  ['The River (Hard and Pro)','The game starts at the river’s spring. The 12 river tiles are placed first, continuing the river until it ends in a lake, then the normal tiles follow.']]},
  chess:{goal:'Checkmate the other king: attack it so it has no safe square left.',sec:[
   ['Taking turns','White moves first. On your turn you move one piece. Tap a piece to see the squares it can reach, tap a square, then ✓ Done.'],
   ['Meet the pieces','<div class="pguide"><div class="pg"><span class="pc w">♚</span><span class="pc b">♚</span><b>King</b><small>The most important piece. Moves one square in any direction. If it is trapped (checkmate), you lose.</small><em>priceless</em></div><div class="pg"><span class="pc w">♛</span><span class="pc b">♛</span><b>Queen</b><small>The strongest piece. Moves any distance in a straight line or diagonal.</small><em>worth 9</em></div><div class="pg"><span class="pc w">♜</span><span class="pc b">♜</span><b>Rook</b><small>The castle. Moves any distance straight up, down, left or right.</small><em>worth 5</em></div><div class="pg"><span class="pc w">♝</span><span class="pc b">♝</span><b>Bishop</b><small>Moves any distance diagonally, so it always stays on one colour.</small><em>worth 3</em></div><div class="pg"><span class="pc w">♞</span><span class="pc b">♞</span><b>Knight</b><small>The horse. Jumps in an “L”: two squares one way, then one to the side. It can jump over pieces.</small><em>worth 3</em></div><div class="pg"><span class="pc w">♟</span><span class="pc b">♟</span><b>Pawn</b><small>Moves forward one square (two on its first move) and captures one square diagonally forward. Reach the far end to turn it into a queen.</small><em>worth 1</em></div></div>'],
@@ -2198,6 +2399,7 @@ Wonders.tip=function(st,ctx){const mine=[...ctx.mine].filter(i=>i<st.n),me=mine.
  return 'Tap a card in your hand. Cards you can’t afford are faded, but you can still sell them or use them for your Wonder.'+t};
 /* ================= game logos + painted scenes ================= */
 const LOGO={
+ carcassonne:()=>`<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#5d8f36"/><g transform="translate(10 10) scale(.8)">${ccTileSvg('J',0)}</g><g transform="translate(58 52) scale(1.4)"><path d="${CCMEEP}" fill="#e04f3e" stroke="#2a1608" stroke-width="1.4"/></g><g transform="translate(20 50) scale(1.1)"><path d="${CCMEEP}" fill="#2f6fe0" stroke="#2a1608" stroke-width="1.4"/></g></svg>`,
  chess:()=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="lgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset="1" stop-color="#4f311b"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#lgW)"/><g filter="url(#bev3d)"><g transform="translate(14 14)">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${c*18}" y="${r*18}" width="18" height="18" fill="${(r+c)%2?'#b58863':'#f0d9b5'}"/>`).join('')).join('')}</g></g><rect x="14" y="14" width="72" height="72" fill="none" stroke="#2f1d0e" stroke-width="2"/><text x="52" y="78" text-anchor="middle" font-size="62" fill="#fffaf0" stroke="#2b1a0c" stroke-width="2.2" paint-order="stroke" font-family="serif">♞</text></svg>`,
  ludo:()=>`<svg viewBox="0 0 100 100"><defs><linearGradient id="lgLW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4152"/><stop offset="1" stop-color="#1f2330"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#lgLW)"/><g filter="url(#bev3d)"><rect x="5" y="5" width="90" height="90" rx="6" fill="#f3e9d2"/></g><g><rect x="8.00" y="8.00" width="84.00" height="84.00" fill="#fffdf6" /><rect x="41.60" y="8.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="58.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="8.00" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="58.40" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="8.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="58.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="8.00" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="58.40" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="8.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="58.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="8.00" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="58.40" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="13.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="64.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="13.60" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="64.00" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="13.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="64.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="13.60" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="64.00" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="13.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="64.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="13.60" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="64.00" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="19.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="69.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="19.20" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="69.60" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="19.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="69.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="19.20" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="69.60" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="19.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="69.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="19.20" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="69.60" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="24.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="75.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="24.80" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="75.20" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="24.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="75.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="24.80" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="75.20" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="24.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="75.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="24.80" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="75.20" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="30.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="80.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="30.40" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="80.80" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="30.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="80.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="30.40" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="80.80" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="30.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="80.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="30.40" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="80.80" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="36.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="41.60" y="86.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="36.00" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="86.40" y="41.60" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="36.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="86.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="36.00" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="86.40" y="47.20" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="36.00" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="52.80" y="86.40" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="36.00" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="86.40" y="52.80" width="5.60" height="5.60" fill="none" stroke="#cfc4ae" stroke-width=".35"/><rect x="47.20" y="13.60" width="5.60" height="5.60" fill="#2e9e44" /><rect x="47.20" y="80.80" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="13.60" y="47.20" width="5.60" height="5.60" fill="#e53935" /><rect x="80.80" y="47.20" width="5.60" height="5.60" fill="#f4c20d" /><rect x="47.20" y="19.20" width="5.60" height="5.60" fill="#2e9e44" /><rect x="47.20" y="75.20" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="19.20" y="47.20" width="5.60" height="5.60" fill="#e53935" /><rect x="75.20" y="47.20" width="5.60" height="5.60" fill="#f4c20d" /><rect x="47.20" y="24.80" width="5.60" height="5.60" fill="#2e9e44" /><rect x="47.20" y="69.60" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="24.80" y="47.20" width="5.60" height="5.60" fill="#e53935" /><rect x="69.60" y="47.20" width="5.60" height="5.60" fill="#f4c20d" /><rect x="47.20" y="30.40" width="5.60" height="5.60" fill="#2e9e44" /><rect x="47.20" y="64.00" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="30.40" y="47.20" width="5.60" height="5.60" fill="#e53935" /><rect x="64.00" y="47.20" width="5.60" height="5.60" fill="#f4c20d" /><rect x="47.20" y="36.00" width="5.60" height="5.60" fill="#2e9e44" /><rect x="47.20" y="58.40" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="36.00" y="47.20" width="5.60" height="5.60" fill="#e53935" /><rect x="58.40" y="47.20" width="5.60" height="5.60" fill="#f4c20d" /><rect x="13.60" y="41.60" width="5.60" height="5.60" fill="#e53935" /><rect x="52.80" y="13.60" width="5.60" height="5.60" fill="#2e9e44" /><rect x="80.80" y="52.80" width="5.60" height="5.60" fill="#f4c20d" /><rect x="41.60" y="80.80" width="5.60" height="5.60" fill="#1e6fd9" /><rect x="8.00" y="8.00" width="33.60" height="33.60" fill="#e53935" rx="1.5"/><rect x="13.60" y="13.60" width="22.40" height="22.40" fill="#fffdf6" rx="1"/><rect x="58.40" y="8.00" width="33.60" height="33.60" fill="#2e9e44" rx="1.5"/><rect x="64.00" y="13.60" width="22.40" height="22.40" fill="#fffdf6" rx="1"/><rect x="58.40" y="58.40" width="33.60" height="33.60" fill="#f4c20d" rx="1.5"/><rect x="64.00" y="64.00" width="22.40" height="22.40" fill="#fffdf6" rx="1"/><rect x="8.00" y="58.40" width="33.60" height="33.60" fill="#1e6fd9" rx="1.5"/><rect x="13.60" y="64.00" width="22.40" height="22.40" fill="#fffdf6" rx="1"/><polygon points="41.6,41.6 58.4,41.6 50.0,50.0" fill="#2e9e44"/><polygon points="58.4,41.6 58.4,58.4 50.0,50.0" fill="#f4c20d"/><polygon points="58.4,58.4 41.6,58.4 50.0,50.0" fill="#1e6fd9"/><polygon points="41.6,58.4 41.6,41.6 50.0,50.0" fill="#e53935"/></g><g filter="url(#bev3d)"><circle cx="18.6" cy="18.6" r="3.47" fill="#e53935" stroke="#fff" stroke-width=".9"/><circle cx="31.0" cy="18.6" r="3.47" fill="#e53935" stroke="#fff" stroke-width=".9"/><circle cx="18.6" cy="31.0" r="3.47" fill="#e53935" stroke="#fff" stroke-width=".9"/><circle cx="31.0" cy="31.0" r="3.47" fill="#e53935" stroke="#fff" stroke-width=".9"/><circle cx="69.0" cy="18.6" r="3.47" fill="#2e9e44" stroke="#fff" stroke-width=".9"/><circle cx="81.4" cy="18.6" r="3.47" fill="#2e9e44" stroke="#fff" stroke-width=".9"/><circle cx="69.0" cy="31.0" r="3.47" fill="#2e9e44" stroke="#fff" stroke-width=".9"/><circle cx="81.4" cy="31.0" r="3.47" fill="#2e9e44" stroke="#fff" stroke-width=".9"/><circle cx="69.0" cy="69.0" r="3.47" fill="#f4c20d" stroke="#fff" stroke-width=".9"/><circle cx="81.4" cy="69.0" r="3.47" fill="#f4c20d" stroke="#fff" stroke-width=".9"/><circle cx="69.0" cy="81.4" r="3.47" fill="#f4c20d" stroke="#fff" stroke-width=".9"/><circle cx="81.4" cy="81.4" r="3.47" fill="#f4c20d" stroke="#fff" stroke-width=".9"/><circle cx="18.6" cy="69.0" r="3.47" fill="#1e6fd9" stroke="#fff" stroke-width=".9"/><circle cx="31.0" cy="69.0" r="3.47" fill="#1e6fd9" stroke="#fff" stroke-width=".9"/><circle cx="18.6" cy="81.4" r="3.47" fill="#1e6fd9" stroke="#fff" stroke-width=".9"/><circle cx="31.0" cy="81.4" r="3.47" fill="#1e6fd9" stroke="#fff" stroke-width=".9"/><circle cx="22.0" cy="44.4" r="3.08" fill="#e53935" stroke="#fff" stroke-width=".9"/><circle cx="55.6" cy="33.2" r="3.08" fill="#2e9e44" stroke="#fff" stroke-width=".9"/><circle cx="72.4" cy="55.6" r="3.08" fill="#f4c20d" stroke="#fff" stroke-width=".9"/></g></svg>`,
  azul:()=>{const T=(c,x,y,sz,r=0)=>`<g transform="rotate(${r} ${x+sz/2} ${y+sz/2})" ${r?'filter="url(#tsh)"':''}>`+azTileSvg(c).replace('<svg class="az-t ',`<svg x="${x}" y="${y}" width="${sz}" height="${sz}" class="az-t `)+'</g>';
@@ -2226,7 +2428,7 @@ const SCENE={
  pictionary:`<rect width="400" height="300" fill="#fbf6ec"/><g opacity=".5">${Array.from({length:16},(_,i)=>`<path d="M0 ${18+i*18}h400" stroke="#cfe0ee" stroke-width="1"/>`).join('')}<path d="M40 0v300" stroke="#efb7b7" stroke-width="1.5"/></g><g filter="url(#wash)" opacity=".35" fill="none" stroke-linecap="round"><path d="M260 60c20-30 60-30 70 0s-30 50-60 30" stroke="#e5383b" stroke-width="5"/><path d="M80 220l40-50 30 30 30-20 50 40" stroke="#25a35a" stroke-width="5"/></g>`
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
-function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary'];
+function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary','carcassonne'];
  const DK=document.documentElement.classList.contains('dark'),BGC=DK?'#141a2b':'#f6cfb2',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
  let seed=20261208;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
  const pts=[],minD=40,target=Math.round(W*H/2300);let tries=0;
@@ -2241,6 +2443,7 @@ let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('
 
 /* Arcade animated backgrounds: a slow, faint "sneak peek" of each game drifting behind the page */
 const ARCI={
+ carcassonne:()=>['C','E','D','U','V','J','M','B','X','RS'].map((t,i)=>i%3===2?`<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="${CCMEEP}" fill="${['#e04f3e','#2f6fe0','#2bb35a','#f2b705'][i%4]}" stroke="#fff" stroke-width="1"/></svg>`:`<svg viewBox="0 0 100 100" width="100%" height="100%" style="border-radius:8px">${ccTileSvg(t,i%4)}</svg>`),
  cascadia:()=>{const hx=c=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg>`,an=a=>`<img src="img/ca-${a}.webp" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #e9c9a0">`;return[hx('#3f8f55'),hx('#3a8fd9'),hx('#c9a227'),hx('#7a8c99'),hx('#9bd84a'),an('bear'),an('fox'),an('hawk'),an('salmon'),an('elk')]},
  'seven-wonders':()=>{const coin=n=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="#e9b949" stroke="#9a6a12" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="#7a4f08" font-family="Georgia">${n}</text></svg>`,im=f=>`<img src="img/sw-${f}.webp" alt="" style="width:100%;height:100%;border-radius:18%;object-fit:cover;border:3px solid #e9b949">`;return[coin(3),coin(1),coin(6),im('giza'),im('wood'),im('stone'),im('papyrus'),`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 8l38 14v28c0 22-16 36-38 44C28 86 12 72 12 50V22z" fill="#c0392b" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></svg>`]},
  azul:()=>{const t=(c,p)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="6" y="6" width="88" height="88" rx="12" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>${p}</svg>`;return[t('#1f56b8','<circle cx="50" cy="50" r="22" fill="none" stroke="#9fd2ff" stroke-width="6"/>'),t('#f2b705','<path d="M50 20l30 30-30 30-30-30z" fill="#fff5c7"/>'),t('#c2453a','<path d="M30 30l40 40M70 30L30 70" stroke="#ffd0c7" stroke-width="7"/>'),t('#1d1d1f','<circle cx="50" cy="50" r="12" fill="#7fb6d9"/>'),t('#7fb6d9','<path d="M25 50h50M50 25v50" stroke="#fff" stroke-width="7"/>')]},
@@ -2258,6 +2461,7 @@ function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(document.docu
  el.innerHTML=LOGO[id]?`<div class="sc-bg" style="--ac:${ac}"><div class="sc-logo">${LOGO[id]()}</div></div>`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 const SCORELINE={
+ carcassonne:st=>st.score.map((x,i)=>[st.names[i],x]),
  ludo:st=>st.pl.map((c,i)=>[st.names[i],st.tok[i].filter(x=>x===56).length+'/4 home',LP[c].k]),
  azul:st=>st.p.map((p,i)=>[st.names[i],p.score]),
  cascadia:st=>{const sc=caScore(st);return sc.map((x,i)=>[st.names[i],x.total])},
@@ -2434,7 +2638,7 @@ function transferHost(id,leaving){$('modal')?.remove();if(!S||!S.host||!S.ch)ret
  if(leaving){setTimeout(()=>{leave();toModes()},300);return}
  S.me.role=S.screen?'viewer':'player';S.ch.track(S.me);if(S.started)draw();else lobby()}
 const TOSSMS=3600;
-const FIRSTP={ludo:(st,k)=>{st.cur=k},azul:(st,k)=>{st.cur=k},cascadia:(st,k)=>{st.cur=k},'phase-10':(st,k)=>{const N=st.names.length;st.dealer=(k+N-1)%N;st.cur=k},pictionary:(st,k)=>{st.off=k;st.drawer=k}};
+const FIRSTP={carcassonne:(st,k)=>{st.cur=k},ludo:(st,k)=>{st.cur=k},azul:(st,k)=>{st.cur=k},cascadia:(st,k)=>{st.cur=k},'phase-10':(st,k)=>{const N=st.names.length;st.dealer=(k+N-1)%N;st.cur=k},pictionary:(st,k)=>{st.off=k;st.drawer=k}};
 function tossFirst(st){const id=Date.now()+Math.random().toString(36).slice(2,6);
  if(G.id==='codenames'){st.toss={id,at:Date.now(),k:st.start,names:['Red team','Blue team'],cols:[CNCOL[0],CNCOL[1]],what:'starts'};return}
  if(G.id==='chess'){const names=st.names.slice(),k=Math.random()<.5?0:1;if(k===1){st.names=[names[1],names[0]];const sw=x=>new Set([...x].map(i=>1-i));S.mine=sw(S.mine);S.bots=sw(S.bots);if(S.seatOf)for(const id in S.seatOf)S.seatOf[id]=1-S.seatOf[id]}
@@ -2489,6 +2693,7 @@ const LVDESC={
  chess:['Bot makes beginner mistakes. Move hints and undo.','Bot thinks 2 moves ahead.','Bot thinks 3 moves ahead.','Bot thinks 4 moves ahead. No undo.'],
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
  azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
+ carcassonne:['Roads, cities and monasteries. No farmers. Relaxed bots.','The full basic game with farmers. Steady bots.','Adds the River expansion. Sharp bots.','River, expert bots. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
  'seven-wonders':['Bots pick cards at random.','Bots build sensibly, with some luck.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
  pictionary:['Simple words like “cat” and “sun”. 60 seconds. Bots guess slowly.','Everyday objects. 45 seconds.','Tricky things like “lighthouse”. 35 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 25 seconds.'],
@@ -2586,7 +2791,7 @@ function acctChip(){const n=displayName(),el=$('acct');
  el.innerHTML=`<button type="button" class="av avb" id="avBtn" aria-label="Account: ${esc(n)}" title="${esc(n)}">${esc((n[0]||'G').toUpperCase())}</button>`;
  $('avBtn').onclick=acctPop}
 /* ================= profile: stats, levels, badges, account ================= */
-const GCAT={pictionary:'party',codenames:'party',chess:'board',ludo:'board',azul:'board',cascadia:'board','phase-10':'card','seven-wonders':'card'};
+const GCAT={carcassonne:'board',pictionary:'party',codenames:'party',chess:'board',ludo:'board',azul:'board',cascadia:'board','phase-10':'card','seven-wonders':'card'};
 function statsGet(){try{const s=JSON.parse(store.get('gs-stats','{}'));s.g=s.g||{};s.xp=s.xp||0;return s}catch(e){return{g:{},xp:0}}}
 function statsMerge(a,b){const o={g:{},xp:Math.max(a.xp||0,b.xp||0)};new Set([...Object.keys(a.g||{}),...Object.keys(b.g||{})]).forEach(k=>{const x=(a.g||{})[k]||{},y=(b.g||{})[k]||{};o.g[k]={p:Math.max(x.p||0,y.p||0),w:Math.max(x.w||0,y.w||0)}});return o}
 function statsSave(s){store.set('gs-stats',JSON.stringify(s));if(USER&&!isGuest()&&sbClient){clearTimeout(statsSave.t);statsSave.t=setTimeout(()=>sbClient.auth.updateUser({data:{stats:s}}).catch(()=>{}),1500)}}
