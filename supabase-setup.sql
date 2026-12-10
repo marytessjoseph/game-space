@@ -92,3 +92,8 @@ begin
 end $$;
 revoke all on function public.fb_can_change(uuid, text) from public, anon, authenticated;
 grant execute on function public.fb_edit(uuid, text, text, text), public.fb_delete(uuid, text) to anon, authenticated;
+
+-- ===== "Looking into it" status (added Dec 2026) =====
+-- Means the team promised to resolve it; Claude reminds Tez if it isn't resolved within 24 hours of the reply.
+alter table public.feedback drop constraint if exists feedback_status_check;
+alter table public.feedback add constraint feedback_status_check check (status in ('open','looking','fixed','planned','different','thanks'));

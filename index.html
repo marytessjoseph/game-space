@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.120">
+<meta name="gs-version" content="2026-12-11.121">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2959,7 +2959,7 @@ function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=
   catch(err){const t=String(err&&err.message||err);accountPage(/provider is not enabled|not enabled|Unsupported provider|manual linking/i.test(t)?'That sign-in option isn’t switched on for Game Space yet.':/already|registered|exists/i.test(t)?'That username or email is already taken.':'Couldn’t save that: '+t,fromMenu)}})}
 
 /* ================= feedback channel + game reviews ================= */
-const FBST={open:['🆕','Received','#5a6385'],fixed:['✅','Fixed','#2bb35a'],planned:['🗓️','Planned','#2f6fe0'],different:['🔀','Doing it differently','#b45309'],thanks:['💛','Thank you','#c2453a']};
+const FBST={open:['🆕','Received','#5a6385'],looking:['👀','Looking into it','#7c3aed'],fixed:['✅','Fixed','#2bb35a'],planned:['🗓️','Planned','#2f6fe0'],different:['🔀','Doing it differently','#b45309'],thanks:['💛','Thank you','#c2453a']};
 const FBSHOW=10;let FBADMIN=null,FBADMIN_FOR=null;
 const fbMine=()=>{try{return JSON.parse(store.get('gs-fbmine','[]'))}catch(e){return[]}},fbSeen=()=>{try{return JSON.parse(store.get('gs-fbseen','[]'))}catch(e){return[]}};
 const fbKeys=()=>{try{return JSON.parse(store.get('gs-fbkeys','{}'))||{}}catch(e){return{}}};
