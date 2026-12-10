@@ -64,3 +64,35 @@ create policy "Anyone can read ratings" on public.ratings for select using (true
 drop policy if exists "Anyone can rate" on public.ratings;
 create policy "Anyone can rate" on public.ratings for insert with check (user_id is null or user_id = auth.uid());
 grant select, insert on public.ratings to anon, authenticated;
+-- ===== Feedback: edit, delete and 30-day clean-up (added Dec 2026) =====
+-- People can edit or delete their own feedback (signed in, or the same device as a guest).
+-- Team accounts in "admins" can delete anyone's. Feedback older than 30 days is removed.
+create extension if not exists pgcrypto with schema extensions;
+alter table public.feedback add column if not exists edit_hash text;
+alter table public.feedback add column if not exists edited_at timestamptz;
+create or replace function public.fb_can_change(p_id uuid, p_key text) returns boolean
+language sql stable security definer set search_path = public, extensions as $$
+  select exists (select 1 from public.feedback f where f.id = p_id and (
+       (auth.uid() is not null and f.user_id = auth.uid())
+    or (p_key is not null and f.edit_hash is not null and f.edit_hash = encode(extensions.digest(p_key, 'sha256'), 'hex'))
+    or exists (select 1 from public.admins a where a.user_id = auth.uid())))
+$$;
+create or replace function public.fb_edit(p_id uuid, p_message text, p_game text default null, p_key text default null) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not public.fb_can_change(p_id, p_key) then raise exception 'Not allowed'; end if;
+  if char_length(trim(coalesce(p_message, ''))) not between 3 and 2000 then raise exception 'Message must be 3 to 2000 characters'; end if;
+  update public.feedback set message = trim(p_message), game = coalesce(nullif(p_game, ''), game), edited_at = now() where id = p_id;
+end $$;
+create or replace function public.fb_delete(p_id uuid, p_key text default null) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not public.fb_can_change(p_id, p_key) then raise exception 'Not allowed'; end if;
+  delete from public.feedback where id = p_id;
+end $$;
+create or replace function public.fb_purge() returns void
+language sql security definer set search_path = public as $$
+  delete from public.feedback where created_at < now() - interval '30 days'
+$$;
+revoke all on function public.fb_can_change(uuid, text) from public, anon, authenticated;
+grant execute on function public.fb_edit(uuid, text, text, text), public.fb_delete(uuid, text), public.fb_purge() to anon, authenticated;
