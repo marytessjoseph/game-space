@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.109">
+<meta name="gs-version" content="2026-12-11.110">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2982,7 +2982,7 @@ function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=
 
 /* ================= feedback channel + game reviews ================= */
 const FBST={open:['🆕','Received','#5a6385'],fixed:['✅','Fixed','#2bb35a'],planned:['🗓️','Planned','#2f6fe0'],different:['🔀','Doing it differently','#b45309'],thanks:['💛','Thank you','#c2453a']};
-const FBDAYS=30,FBSHOW=10;let FBADMIN=null,FBADMIN_FOR=null,FBPURGED=false;
+const FBSHOW=10;let FBADMIN=null,FBADMIN_FOR=null;
 const fbMine=()=>{try{return JSON.parse(store.get('gs-fbmine','[]'))}catch(e){return[]}},fbSeen=()=>{try{return JSON.parse(store.get('gs-fbseen','[]'))}catch(e){return[]}};
 const fbKeys=()=>{try{return JSON.parse(store.get('gs-fbkeys','{}'))||{}}catch(e){return{}}};
 const fbAgo=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
@@ -2990,8 +2990,8 @@ const fbGname=g=>g==='general'?'Whole app':(GAMES.find(x=>x.id===g)||{}).name||g
 const fbOwn=r=>fbMine().includes(r.id)||!!(USER&&r.user_id&&r.user_id===USER.id);
 async function fbHash(k){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
 async function fbAdminCheck(c){const uid=USER&&!isGuest()?USER.id:null;if(FBADMIN_FOR!==uid){FBADMIN_FOR=uid;FBADMIN=false;if(uid){try{const a=await c.from('admins').select('user_id').eq('user_id',uid);FBADMIN=!!(a.data&&a.data.length)}catch(e){}}}return FBADMIN}
-async function fbLoad(game){const c=await sb();if(!FBPURGED){FBPURGED=true;c.rpc('fb_purge').then(()=>{},()=>{})}await fbAdminCheck(c);
- let q=c.from('feedback').select('*').gte('created_at',new Date(Date.now()-FBDAYS*864e5).toISOString()).order('created_at',{ascending:false}).limit(300);if(game)q=q.eq('game',game);
+async function fbLoad(game){const c=await sb();await fbAdminCheck(c);
+ let q=c.from('feedback').select('*').order('created_at',{ascending:false}).limit(1000);if(game)q=q.eq('game',game);
  const{data,error}=await q;if(error)throw error;return data||[]}
 function fbItem(r,showGame,teamTools){const S=FBST[r.status]||FBST.open,own=fbOwn(r);
  return `<article class="fbitem${own?' mine':''}" data-fid="${r.id}"><header><b>${esc(r.author||'Guest')}</b>${own?'<span class="fbyou">you</span>':''}${own&&FBRATED()[r.id]?`<span class="fbstars" aria-label="${FBRATED()[r.id]} stars">${'★'.repeat(FBRATED()[r.id])}</span>`:''}${showGame?`<span class="fbgame">${esc(fbGname(r.game))}</span>`:''}<small>${fbAgo(r.created_at)}${r.edited_at?' · edited':''}</small></header><p class="fbmsg">${esc(r.message)}</p>
@@ -3017,7 +3017,7 @@ async function fbCheck(){if(!online())return;try{const ids=fbMine();if(!ids.leng
 let GPR=null;
 async function gpReviews(gid){const el=$('gpReviews');if(!el)return;const ctx={g:gid,rows:[],all:false};GPR=ctx;el.hidden=false;
  const head=n=>`<div class="gprh"><h3>⭐ Reviews &amp; feedback${n?` <small class="muted">${n}</small>`:''}</h3><button type="button" class="btn sec" data-fwrite="1">✍️ Write a review</button></div>`;
- ctx.paint=()=>{if(GPR!==ctx)return;const n=ctx.rows.length;el.innerHTML=head(n)+`<div class="fblist">${n?fbListHTML(ctx.rows,false,ctx.all,false):'<p class="muted">No reviews for this game yet. Be the first to tell us what you think!</p>'}</div><p class="muted gprnote">Reviews stay up for ${FBDAYS} days. You can edit or delete your own.</p>`};
+ ctx.paint=()=>{if(GPR!==ctx)return;const n=ctx.rows.length;el.innerHTML=head(n)+`<div class="fblist">${n?fbListHTML(ctx.rows,false,ctx.all,false):'<p class="muted">No reviews for this game yet. Be the first to tell us what you think!</p>'}</div><p class="muted gprnote">You can edit or delete your own reviews.</p>`};
  ctx.reload=async()=>{ctx.rows=await fbLoad(gid);ctx.paint()};
  el.onclick=async e=>{if(GPR!==ctx)return;if(e.target.closest('[data-fwrite]'))return feedbackPage(gid);await fbAction(e,el,ctx)};
  if(!online()){el.innerHTML=head(0)+'<p class="muted">Reviews need an internet connection.</p>';return}
@@ -3025,7 +3025,7 @@ async function gpReviews(gid){const el=$('gpReviews');if(!el)return;const ctx={g
  try{await ctx.reload()}catch(e){if(GPR===ctx)el.innerHTML=head(0)+'<p class="muted">Couldn’t load reviews right now.</p>'}}
 async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document.createElement('div');M.id='modal';M.className='modal';let filter=game||'all';
  M.innerHTML=`<div class="mbox accbox fbbox">${fromMenu?backBtn:''}<button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
- <div class="${fromMenu?'achead hasback':'achead'}"><div><h3>💬 Feedback channel</h3><small class="muted">Tell us what to fix or add. Every message gets a reply from the Game Space team, right here. You can edit or delete your own messages. Messages stay up for ${FBDAYS} days.</small></div></div>
+ <div class="${fromMenu?'achead hasback':'achead'}"><div><h3>💬 Feedback channel</h3><small class="muted">Tell us what to fix or add. Every message gets a reply from the Game Space team, right here. You can edit or delete your own messages.</small></div></div>
  <form class="fbform"><label>Which game?<select class="field" id="fbGame"><option value="general">Whole app</option>${GAMES.map(g=>`<option value="${g.id}" ${g.id===game?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
  <div class="fbmsgh"><span>Your feedback</span>${FBSR?'<button type="button" class="btn sec fbmic" id="fbMic">🎤 Speak instead</button>':''}</div><p class="fbvoice" id="fbVoice" hidden></p><textarea class="field" id="fbMsg" rows="3" maxlength="2000" placeholder="Type here, or tap 🎤 and speak in English"></textarea><p class="fberr" hidden></p><button class="btn" type="submit" id="fbSend">Send feedback</button></form>
  <div class="fbfilter"><button type="button" class="opt" data-ff="all">All</button>${game?`<button type="button" class="opt" data-ff="${game}">${esc(fbGname(game))}</button>`:''}<button type="button" class="opt" data-ff="mine">Mine</button></div>

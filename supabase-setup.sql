@@ -64,9 +64,9 @@ create policy "Anyone can read ratings" on public.ratings for select using (true
 drop policy if exists "Anyone can rate" on public.ratings;
 create policy "Anyone can rate" on public.ratings for insert with check (user_id is null or user_id = auth.uid());
 grant select, insert on public.ratings to anon, authenticated;
--- ===== Feedback: edit, delete and 30-day clean-up (added Dec 2026) =====
+-- ===== Feedback: edit and delete (added Dec 2026) =====
 -- People can edit or delete their own feedback (signed in, or the same device as a guest).
--- Team accounts in "admins" can delete anyone's. Feedback older than 30 days is removed.
+-- Team accounts in "admins" can delete anyone's. Old feedback is kept.
 create extension if not exists pgcrypto with schema extensions;
 alter table public.feedback add column if not exists edit_hash text;
 alter table public.feedback add column if not exists edited_at timestamptz;
@@ -90,9 +90,5 @@ begin
   if not public.fb_can_change(p_id, p_key) then raise exception 'Not allowed'; end if;
   delete from public.feedback where id = p_id;
 end $$;
-create or replace function public.fb_purge() returns void
-language sql security definer set search_path = public as $$
-  delete from public.feedback where created_at < now() - interval '30 days'
-$$;
 revoke all on function public.fb_can_change(uuid, text) from public, anon, authenticated;
-grant execute on function public.fb_edit(uuid, text, text, text), public.fb_delete(uuid, text), public.fb_purge() to anon, authenticated;
+grant execute on function public.fb_edit(uuid, text, text, text), public.fb_delete(uuid, text) to anon, authenticated;
