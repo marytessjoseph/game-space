@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.118">
+<meta name="gs-version" content="2026-12-11.119">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -838,10 +838,10 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .cc-bw{position:relative}.cc-board{overflow:auto;max-height:min(68vh,640px);min-height:300px;border-radius:18px;background:#203018;border:1px solid var(--line);display:grid;place-items:center;padding:20px;-webkit-overflow-scrolling:touch}html.arcade .cc-board{background:#10142a}
 .cc-board svg{display:block;max-width:none}.cc-zoom{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}.cc-zoom .btn{min-height:38px;width:38px;padding:0;font-size:20px}
 .cc-spot{fill:#ffffff10;stroke:#ffffff55;stroke-width:3;stroke-dasharray:8 7;cursor:pointer}.cc-spot.ok{fill:color-mix(in srgb,var(--a) 22%,transparent);stroke:var(--a);stroke-width:5;animation:ccGlow 1.4s ease-in-out infinite}@keyframes ccGlow{50%{stroke-opacity:.45}}
-.cc-opt{fill:#ff4fa366;stroke:#fff;stroke-width:3;cursor:pointer;animation:ccGlow 1s infinite}.cc-mp.sel path{stroke:#fff;stroke-width:2}.cc-last{stroke-dasharray:10 6}.cc-bi{width:26px;height:26px;margin:-4px 4px -4px -2px;vertical-align:middle;object-fit:contain}.cc-evl{display:flex;align-items:center;gap:8px}.cc-evl img{width:40px;height:40px;object-fit:contain;flex:none}
+.cc-opt{cursor:pointer}.cc-opt.sel{animation:ccBlink .7s steps(2,jump-none) infinite}.cc-opt.dim{opacity:.8}@keyframes ccBlink{50%{opacity:.1}}.cc-mp.sel path{stroke:#fff;stroke-width:2}.cc-last{stroke-dasharray:10 6}.cc-mo .btn{border-color:var(--mc)!important;justify-content:flex-start;gap:2px}.cc-mo .btn.on{color:var(--mc)!important;box-shadow:0 0 0 2px var(--mc)}.cc-md{min-width:20px;height:20px;border-radius:50%;background:var(--mc);color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--mc);flex:none}.cc-act.one{grid-template-columns:1fr}.cc-mo .btn,.cc-tb .btn{white-space:nowrap;padding:0 8px}.cc-bi{width:26px;height:26px;margin:-4px 4px -4px -2px;vertical-align:middle;object-fit:contain}.cc-evl{display:flex;align-items:center;gap:8px}.cc-evl img{width:40px;height:40px;object-fit:contain;flex:none}
 .cc-side{display:grid;gap:12px;align-content:start}.cc-card{padding:14px;border-radius:18px;background:var(--p1);border:1.5px solid var(--a);display:grid;gap:10px}.cc-lab{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--a)}
 .cc-tile{display:flex;gap:12px;align-items:center}.cc-tile svg{border-radius:8px;flex:none}.cc-tb{display:grid;gap:6px}.cc-tb small{font-size:12.5px;color:var(--soft)}
-.cc-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-mo .btn{min-height:42px;font-size:13.5px;padding:0 8px}.cc-mo .btn.on{border-color:var(--a)!important;color:var(--a)!important;box-shadow:0 0 0 2px var(--a)}
+.cc-mo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-mo .btn{min-height:42px;font-size:13.5px;padding:0 8px}.cc-mo .btn.on{border-color:var(--mc)!important;color:var(--mc)!important;box-shadow:0 0 0 2px var(--mc)}
 .cc-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-act .btn{min-height:46px;padding:0 8px}.cc-ev{padding:12px 14px;border-radius:14px;background:var(--p1);border:1px solid var(--line);font-size:14px;line-height:1.6}
 .boardwrap:has(.cc){width:min(100%,1120px)}
 .fbbox{width:min(620px,calc(100vw - 20px))}.fbform{display:grid;gap:10px;margin-top:14px}.fbform label{display:grid;gap:4px;font-weight:600;font-size:14px}.fbform textarea{resize:vertical;min-height:80px;padding:10px;font:inherit}.fberr{margin:0;color:#e5383b;font-size:13px}
@@ -2209,7 +2209,7 @@ function ccDrawNext(st){// draw a tile that can be placed somewhere
  st.tile=null}
 
 const Carcassonne={
- min:2,max:5,undo:true,botDelay:1100,
+ min:2,max:5,undo:true,botDelay:2000,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#e04f3e','#2f6fe0','#2bb35a','#f2b705','#8a4fd0'][i],
  init(n,lv){const river=lv==='Hard'||lv==='Pro',st={n,level:lv,farm:lv!=='Easy',river,b:{},bag:ccBag(),rbag:null,tile:null,score:Array(n).fill(0),mp:Array(n).fill(7),cur:0,last:null,log:[],over:null,msg:'',turnNo:0};
   if(river){st.b[ccKey(0,0)]={t:'RS',r:0};st.rbag=['RL',...shuf(['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10'])];st.bag.push('D');st.bag=shuf(st.bag)}else st.b[ccKey(0,0)]={t:'D',r:0};
@@ -2265,6 +2265,8 @@ const CCPIC='ABCDEFGHIJKLMNOPQRSTUVWX';
 function ccTilePic(t,r){if(!CCPIC.includes(t)||t.length>1)return ccTileSvg(t,r);return `<g transform="rotate(${r*90} 50 50)"><rect width="100" height="100" fill="#6d9c40"/><image href="img/cc-tile-${t}.webp" width="100" height="100" preserveAspectRatio="none"/></g><rect width="100" height="100" fill="none" stroke="#3b5a22" stroke-width="1.5"/>`}
 const CCPC={c:'knight',r:'thief',m:'monk',f:'farmer'},CCIC={c:'city',r:'house',m:'monastery'};
 const CCMEEP='M12 2a3.5 3.5 0 0 1 3.5 3.5c0 1.2-.6 2.2-1.5 2.9l5.5 2.6c1 .5 1 1.8 0 2.2l-3 1.2 2.5 7.6H15l-3-5-3 5H5l2.5-7.6-3-1.2c-1-.4-1-1.7 0-2.2L10 8.4A3.5 3.5 0 0 1 12 2z';
+const CCMC={c:'#2f6fe0',r:'#6f7785',m:'#9a6a3f',f:'#2e9e44'};
+function ccDot(X,Y,i,k,n,sel){return `<g class="cc-opt${sel===i?' sel':''}${sel>=0&&sel!==i?' dim':''}" data-mo="${i}"><circle cx="${X}" cy="${Y}" r="14" fill="${CCMC[k]}" stroke="#fff" stroke-width="3.5"/>${n?`<text x="${X}" y="${Y+5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" pointer-events="none">${n}</text>`:''}</g>`}
 const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
 Object.assign(Carcassonne,{
  ui:{rot:0,pend:null,m:-1,zoom:1},
@@ -2276,20 +2278,23 @@ Object.assign(Carcassonne,{
   const S=Math.round((innerWidth<600?54:74)*U.zoom),W=(x1-x0+1),H=(y1-y0+1);let svg='';
   for(const k in st.b){const[x,y]=k.split(',').map(Number),T=st.b[k];svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})">${ccTilePic(T.t,T.r)}</g>`}
   if(st.last&&st.b[st.last.key]){const[x,y]=st.last.key.split(',').map(Number);svg+=`<rect x="${(x-x0)*100+2}" y="${(y-y0)*100+2}" width="96" height="96" fill="none" stroke="${this.colorOf(st.last.p)}" stroke-width="5" rx="4" class="cc-last"/>`}
-  if(me&&t&&!U.pend){const spots=new Map();pls.forEach(p=>{const k=ccKey(p.x,p.y);if(!spots.has(k))spots.set(k,[]);spots.get(k).push(p.r)});
-   spots.forEach((rs,k)=>{const[x,y]=k.split(',').map(Number),here=rs.includes(U.rot);svg+=`<rect class="cc-spot${here?' ok':''}" data-sx="${x}" data-sy="${y}" x="${(x-x0)*100+4}" y="${(y-y0)*100+4}" width="92" height="92" rx="8"/>`;if(here)svg+=`<g opacity=".45" pointer-events="none" transform="translate(${(x-x0)*100} ${(y-y0)*100})">${ccTilePic(t,U.rot)}</g>`})}
+  if(me&&t){const spots=new Map();pls.forEach(p=>{const k=ccKey(p.x,p.y);if(!spots.has(k))spots.set(k,[]);spots.get(k).push(p.r)});
+   spots.forEach((rs,k)=>{const[x,y]=k.split(',').map(Number),here=rs.includes(U.rot);if(U.pend&&U.pend.x===x&&U.pend.y===y)return;svg+=`<rect class="cc-spot${here?' ok':''}" data-sx="${x}" data-sy="${y}" x="${(x-x0)*100+4}" y="${(y-y0)*100+4}" width="92" height="92" rx="8"/>`;if(here&&!U.pend)svg+=`<g opacity=".45" pointer-events="none" transform="translate(${(x-x0)*100} ${(y-y0)*100})">${ccTilePic(t,U.rot)}</g>`})}
   if(U.pend){const{x,y,r}=U.pend;svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})" class="cc-pend">${ccTilePic(t,r)}<rect width="100" height="100" fill="none" stroke="#fff" stroke-width="6"/><rect width="100" height="100" fill="none" stroke="var(--a)" stroke-width="3"/></g>`}
   // meeples
   const mp=(x,y,c,k,cls='')=>`<g class="cc-mp ${cls}" pointer-events="none"><ellipse cx="${x}" cy="${y+13}" rx="19" ry="9" fill="${c}" stroke="#fff" stroke-width="3"/><image href="img/cc-${CCPC[k]||'knight'}${cls==='sel'?'-anim':''}.webp" x="${x-24}" y="${y-31}" width="48" height="48"/></g>`;
   for(const k in st.b){const T=st.b[k];if(!T.m)continue;const[x,y]=k.split(',').map(Number),f=ccF(T.t,T.r)[T.m.f],[ax,ay]=ccRot(ccAnchor(CCT[T.t].f[T.m.f]),T.r);svg+=mp((x-x0)*100+ax,(y-y0)*100+ay,this.colorOf(T.m.p),f.k)}
-  let opts=[];if(U.pend){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(U.pend.x,U.pend.y);s2.b[key]={t,r:U.pend.r};if(st.mp[st.cur]>0)opts=ccMeepleOpts(s2,key);
-   opts.forEach(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r),X=(U.pend.x-x0)*100+ax,Y=(U.pend.y-y0)*100+ay;svg+=U.m===i?mp(X,Y,this.colorOf(st.cur),CCT[t].f[i].k,'sel'):`<circle class="cc-opt" data-mo="${i}" cx="${X}" cy="${Y}" r="11"/>`})}
+  let opts=[],onum={};if(U.pend){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(U.pend.x,U.pend.y);s2.b[key]={t,r:U.pend.r};if(st.mp[st.cur]>0)opts=ccMeepleOpts(s2,key);
+   const cnt={},seen={};opts.forEach(i=>{const k=CCT[t].f[i].k;cnt[k]=(cnt[k]||0)+1});opts.forEach(i=>{const k=CCT[t].f[i].k;seen[k]=(seen[k]||0)+1;onum[i]=cnt[k]>1?seen[k]:''});
+   opts.forEach(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);svg+=ccDot((U.pend.x-x0)*100+ax,(U.pend.y-y0)*100+ay,i,CCT[t].f[i].k,onum[i],U.m)})}
   const players=st.names.map((n,i)=>`<div class="cc-pl${i===st.cur&&!st.over?' on':''}" style="--k:${this.colorOf(i)}"><span class="cc-dot"></span><b>${esc(n)}</b><small>${'<i></i>'.repeat(st.mp[i])}</small><span class="cc-sc">${st.score[i]}</span></div>`).join('');
   const left=st.bag.length+(st.rbag?st.rbag.length:0);
-  const side=me&&t?`<div class="cc-card"><div class="cc-lab">Your tile</div><div class="cc-tile"><svg viewBox="0 0 100 100" width="96" height="96" aria-label="Your tile">${ccTilePic(t,U.pend?U.pend.r:U.rot)}</svg><div class="cc-tb"><button class="btn sec" data-cc="rot">↻ Turn tile</button><small>${U.pend?'Tap a pink circle to place a meeple, or confirm without one.':'Tap a glowing square on the map.'}</small></div></div>
-   ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>`<button class="btn sec${U.m===i?' on':''}" data-mo="${i}"><img class="cc-bi" src="img/cc-${CCPC[CCT[t].f[i].k]}.webp" alt="">${CCKN[CCT[t].f[i].k]}</button>`).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
-   <div class="cc-act"><button class="btn sec" data-cc="back">Pick another spot</button><button class="btn" data-cc="ok">${U.m>=0?'✓ Done':'✓ Done · no meeple'}</button></div>`:''}</div>`
-   :t?`<div class="cc-card"><div class="cc-lab">${esc(st.names[st.cur])}’s tile</div><svg viewBox="0 0 100 100" width="96" height="96">${ccTilePic(t,0)}</svg></div>`:'';
+  const tileBig=(r,dots)=>`<svg viewBox="0 0 100 100" width="124" height="124" aria-label="Tile">${ccTilePic(t,r)}${dots||''}</svg>`;
+  const cardDots=U.pend?opts.map(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);return ccDot(ax,ay,i,CCT[t].f[i].k,onum[i],U.m)}).join(''):'';
+  const side=me&&t?`<div class="cc-card"><div class="cc-lab">Your tile</div><div class="cc-tile">${tileBig(U.pend?U.pend.r:U.rot,cardDots)}<div class="cc-tb"><button class="btn sec" data-cc="rot">↻ Turn tile</button><small>${U.pend?(opts.length?'Tap a coloured dot or a button below to see that meeple spot blink. Tap another dotted square to move the tile.':'Tap another dotted square to move the tile, or press Done.'):'Tap a dotted square on the map.'}</small></div></div>
+   ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>{const k=CCT[t].f[i].k,[nm,wh]=CCKN[k].split(' · ');return `<button class="btn sec${U.m===i?' on':''}" data-mo="${i}" style="--mc:${CCMC[k]}"><span class="cc-md">${onum[i]}</span><img class="cc-bi" src="img/cc-${CCPC[k]}.webp" alt="">${nm}${onum[i]?' '+onum[i]:''}</button>`}).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
+   <div class="cc-act one"><button class="btn" data-cc="ok">${U.m>=0?'✓ Done · place '+CCKN[CCT[t].f[U.m].k].split(' · ')[0]+(onum[U.m]?' '+onum[U.m]:''):'✓ Done · no meeple'}</button></div>`:''}</div>`
+   :t?`<div class="cc-card" style="--a:${this.colorOf(st.cur)}"><div class="cc-lab">${esc(st.names[st.cur])}’s tile</div><div class="cc-tile">${tileBig(0)}<div class="cc-tb"><small>${esc(st.names[st.cur])} ${st.names[st.cur]==='You'?'are':'is'} placing this tile…</small></div></div></div>`:'';
   el.innerHTML=`<div class="cc"><div class="cc-pls">${players}<div class="cc-left"><b>${left}</b> tiles left</div></div>
    <div class="cc-main"><div class="cc-bw"><div class="cc-zoom"><button class="btn sec" data-cc="zo" aria-label="Zoom out">−</button><button class="btn sec" data-cc="zi" aria-label="Zoom in">+</button></div><div class="cc-board" id="ccb"><svg viewBox="0 0 ${W*100} ${H*100}" width="${W*S}" height="${H*S}" role="img" aria-label="Map">${svg}</svg></div></div>
    <aside class="cc-side">${side}${st.last&&st.last.ev.length?`<div class="cc-ev">${st.last.ev.map(e=>`<span class="cc-evl"><img src="img/cc-${CCIC[e.k]}-anim.webp" alt="">${e.w.map(p=>esc(st.names[p])).join(' & ')} +${e.pts} (${({c:'city',r:'road',m:'monastery'})[e.k]})</span>`).join('')}</div>`:''}</aside></div></div>`;
@@ -2297,9 +2302,9 @@ Object.assign(Carcassonne,{
   el.firstChild.onclick=e=>{const b=e.target.closest('[data-cc],[data-sx],[data-mo]');if(!b)return;
    if(b.dataset.cc==='zi'){U.zoom=Math.min(1.8,U.zoom+.2);return this.view(el,st,ctx)}if(b.dataset.cc==='zo'){U.zoom=Math.max(.5,U.zoom-.2);return this.view(el,st,ctx)}
    if(!me)return;
-   if(b.dataset.sx!=null){const x=+b.dataset.sx,y=+b.dataset.sy;let r=U.rot;if(!okHere(x,y,r))r=pls.find(p=>p.x===x&&p.y===y).r;U.pend={x,y,r};U.m=-1;SND.play('place');return this.view(el,st,ctx)}
+   if(b.dataset.sx!=null){const x=+b.dataset.sx,y=+b.dataset.sy;let r=U.pend?U.pend.r:U.rot;if(!okHere(x,y,r))r=pls.find(p=>p.x===x&&p.y===y).r;U.pend={x,y,r};U.rot=r;U.m=-1;SND.play('place');return this.view(el,st,ctx)}
    if(b.dataset.mo!=null){const i=+b.dataset.mo;U.m=U.m===i?-1:i;SND.play('pop');return this.view(el,st,ctx)}
-   if(b.dataset.cc==='rot'){if(U.pend){const rs=pls.filter(p=>p.x===U.pend.x&&p.y===U.pend.y).map(p=>p.r);if(rs.length>1){U.pend.r=rs[(rs.indexOf(U.pend.r)+1)%rs.length];U.m=-1}}else{let r=U.rot;for(let i=0;i<4;i++){r=(r+1)%4;if(pls.some(p=>p.r===r))break}U.rot=r}SND.play('blip');return this.view(el,st,ctx)}
+   if(b.dataset.cc==='rot'){if(U.pend){const rs=pls.filter(p=>p.x===U.pend.x&&p.y===U.pend.y).map(p=>p.r);if(rs.length>1){U.pend.r=rs[(rs.indexOf(U.pend.r)+1)%rs.length];U.rot=U.pend.r;U.m=-1}}else{let r=U.rot;for(let i=0;i<4;i++){r=(r+1)%4;if(pls.some(p=>p.r===r))break}U.rot=r}SND.play('blip');return this.view(el,st,ctx)}
    if(b.dataset.cc==='back'){U.pend=null;U.m=-1;return this.view(el,st,ctx)}
    if(b.dataset.cc==='ok'&&U.pend){const a={t:'place',x:U.pend.x,y:U.pend.y,r:U.pend.r,m:U.m};U.pend=null;U.m=-1;ctx.act(a)}}}
 });
