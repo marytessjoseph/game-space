@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.93">
+<meta name="gs-version" content="2026-12-10.94">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -693,7 +693,7 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 .seth{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 10px;font-size:19px}.seth .pclose{position:static}
 .setrow{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}.setrow:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .seti{font-size:20px;width:28px;text-align:center}.setl{flex:1;display:grid}.setl b{font-size:15.5px}.setl small{font-size:12.5px;opacity:.75}
-.sw{flex:none;width:48px;height:28px;border-radius:999px;background:#9aa3b8;position:relative;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0005}.sw.on{background:#2bb35a}.sw.on i{transform:translateX(20px)}
+.tsw{flex:none;width:48px;height:28px;border-radius:999px;background:#9aa3b8;position:relative;transition:background .2s}.tsw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0005}.tsw.on{background:#2bb35a}.tsw.on i{transform:translateX(20px)}
 .home-top .gear{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));margin:0;z-index:30;box-shadow:0 6px 18px #0006}.home-top .brand{padding-right:58px}@media (max-width:1240px){.home-top .gear{position:absolute;top:16px;right:16px;box-shadow:none}}.home-top .acct{margin-left:auto}
 #gp .bar .wrap{max-width:none;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}#gp .bar #backBtn{order:1}#gp .bar h1{order:2}#gp .bar .homeb{order:3;margin-left:auto;padding:0 12px}#gp .bar .gear{order:4;margin-left:0}
 .home-top .acct{position:absolute;top:18px;right:72px;display:flex;margin:0}.home-top .brand{padding-right:124px!important}
@@ -765,6 +765,15 @@ html.arcade:not(.dark) .gear,html.arcade:not(.dark) .back{background:#ffffff;bor
 html.arcade:not(.dark) .field{background:#ffffff;border-color:#c9d0ea;color:#1a1f3a}
 html.arcade:not(.dark) .arcit{opacity:.32;filter:drop-shadow(0 4px 10px #3a4a8a33)}
 html.arcade:not(.dark) .home-top p{color:#545d80!important}html.dark .lswc{background:color-mix(in srgb,var(--k) 26%,#141a30)}html.dark .lswc small{color:#c9d0e4}html.dark .lswc b{color:color-mix(in srgb,var(--k) 70%,#fff)}
+html.arcade.dark .cont,html.arcade.dark .overlay{background:#141936;color:#e8ecff;border-color:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 35%,transparent)}
+html.arcade.dark .cont b{color:#fff}html.arcade.dark .cont span{color:#aab3d9}
+html.arcade:not(.dark) .cont,html.arcade:not(.dark) .overlay{background:#ffffff;color:#1a1f3a}
+html.dark .cont,html.dark .overlay{background:#232938;color:#ece6da}html.dark .cont b{color:#fff}
+html.dark .cag h4{color:color-mix(in srgb,currentColor 0%,#f3e6c8)!important;text-shadow:0 0 1px #000}
+.pc10 .big,.pc10 .cn{-webkit-text-stroke:.6px #00000066;paint-order:stroke fill}
+.p10table .muted{color:#e3f1e6!important}
+
+html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -2771,7 +2780,7 @@ function gameSound(k,p,n,ctx){if(!p||!n||p===n)return;try{
 
 const VIBE={on:store.get('gs-vibe','1')!=='0',go(ms){if(this.on&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}};
 let SETFROM=false;function settingsPop(fromMenu){const old=$('setpop');if(old){old.remove();if(fromMenu===undefined)return}if(fromMenu!==undefined&&fromMenu!=='keep')SETFROM=!!fromMenu;else if(fromMenu===undefined)SETFROM=false;const d=document.createElement('div');d.id='setpop';d.className='setpop';const dark=document.documentElement.classList.contains('dark');
- const row=(k,ic,label,on,sub)=>`<button type="button" class="setrow" data-set="${k}" aria-pressed="${on}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sw${on?' on':''}"><i></i></span></button>`;
+ const row=(k,ic,label,on,sub)=>`<button type="button" class="setrow" data-set="${k}" aria-pressed="${on}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="tsw${on?' on':''}"><i></i></span></button>`;
  d.innerHTML=`<div class="setbox" role="dialog" aria-label="Settings"><div class="seth">${SETFROM?'<button type="button" class="pback" data-set="back">← Back</button>':''}<b>Settings</b><button type="button" class="pclose" data-set="close" aria-label="Close">✕</button></div>
  ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('arc','🕹️','Arcade look',document.documentElement.classList.contains('arcade'),'Moving game backgrounds and neon cards. Off = classic look')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}<button type="button" class="setrow" data-set="cred"><span class="seti" aria-hidden="true">📷</span><span class="setl"><b>Photo credits</b><small>Who took the photos used in the games</small></span><span class="setgo" aria-hidden="true">›</span></button>${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
  document.body.appendChild(d);
