@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-09.88">
+<meta name="gs-version" content="2026-12-10.89">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -720,6 +720,9 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 @media (max-width:520px){.home-top .brand{padding-right:108px!important;flex-wrap:nowrap}.home-top .brand h1{font-size:25px;white-space:nowrap}.home-top .brand svg{width:46px;height:46px}}
 .updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:130;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:10px 12px 10px 18px;border-radius:18px;background:#1b2133;color:#fff;border:2px solid #f4b393;box-shadow:0 14px 34px #0009;font-weight:700;max-width:calc(100vw - 24px)}.updbar .btn{min-height:40px}
 .credl{display:none!important}
+.px-cv{position:relative}.px-tense{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:#e5383bee;color:#fff;box-shadow:0 0 0 6px #e5383b44,0 10px 24px #0006;pointer-events:none}
+.px-tense b{font-size:44px;line-height:1;font-family:var(--hd)}.px-tense span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:-14px}
+.px-tense.beat{animation:pxBeat .9s ease-out}@keyframes pxBeat{0%{transform:scale(1.35)}20%{transform:scale(.95)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1541,10 +1544,10 @@ const Codenames={
    if(b.dataset.g!=null&&st.phase==='guess'){U.pend=+b.dataset.g;return this.view(el,st,ctx)}}}
 };
 /* ================= pictionary game module ================= */
-const PXW={Easy:'sun cat house tree fish car star moon heart apple cup ball boat flower snowman clock key ladder kite cake book bird hat egg door dog pig duck frog banana carrot chair bed shoe sock leaf bus spoon fork'.split(' '),
- Medium:'umbrella rainbow balloon cloud lightbulb pizza glasses mountain candle rocket spider envelope bicycle guitar castle robot camera dragon anchor bridge crown whale tent volcano butterfly penguin giraffe cactus pumpkin scissors toothbrush'.split(' '),
- Hard:'lighthouse skateboard telescope parachute waterfall jellyfish scarecrow sandcastle submarine helicopter treasure fireworks snowstorm compass hourglass octopus windmill trampoline kangaroo astronaut satellite chandelier'.split(' '),
- Pro:'gravity echo nightmare celebration friendship jealousy freedom electricity vacation shadow invisible teamwork homework traffic recycle midnight birthday surprise'.split(' ')};
+const PXW={Easy:'sun cat house tree fish car star moon heart apple cup ball boat flower snowman clock key ladder kite cake book bird hat egg door dog pig duck frog banana carrot chair bed shoe sock leaf bus spoon fork bread cookie lemon cherry grapes orange milk cheese candy bee ant snail cow horse sheep rabbit mouse owl lion bear monkey snake turtle train plane truck hand eye nose ear foot smile bell drum lamp phone pencil bag box gift window table bowl ring sandwich donut cupcake'.split(' '),
+ Medium:'umbrella rainbow balloon cloud lightbulb pizza glasses mountain candle rocket spider envelope bicycle guitar castle robot camera dragon anchor bridge crown whale tent volcano butterfly penguin giraffe cactus pumpkin scissors toothbrush shark crab starfish snowflake hamburger popcorn sushi teapot backpack basket bucket hammer magnet microphone headphones television computer keyboard mailbox fountain igloo pyramid island beach tornado lightning pirate wizard mermaid unicorn dinosaur zebra elephant flamingo peacock hedgehog squirrel ladybug caterpillar mushroom'.split(' '),
+ Hard:'lighthouse skateboard telescope parachute waterfall jellyfish scarecrow sandcastle submarine helicopter treasure fireworks snowstorm compass hourglass octopus windmill trampoline kangaroo astronaut satellite chandelier rollercoaster escalator microscope stethoscope wheelbarrow lawnmower vacuum typewriter saxophone trumpet violin accordion xylophone carousel aquarium greenhouse campfire avalanche earthquake eclipse constellation juggler magician acrobat'.split(' '),
+ Pro:'gravity echo nightmare celebration friendship jealousy freedom electricity vacation shadow invisible teamwork homework traffic recycle midnight birthday surprise happiness loneliness imagination courage confusion laziness nostalgia evolution adventure history weekend tradition patience luck deadline gossip'.split(' ')};
 const PXT={Easy:60,Medium:45,Hard:30,Pro:20};
 const PXTYPES=[['Quick',1],['Short',2],['Classic',3],['Regular',4],['Marathon',5]];
 const pxRecent=()=>{try{const a=JSON.parse(store.get('gs-px-used','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}};
@@ -1721,7 +1724,7 @@ const Pictionary={
   const canSee=meDraw&&(!pass||U.shown===key);
   const botDraw=(st.botSeats||[]).includes(d),hum=pxHumans(st);
   let myGuesser=ctx.solo&&!meDraw?[...ctx.mine][0]:null,asSel='';
-  if(pass&&botDraw&&st.phase==='draw'){const hs=[...ctx.mine].filter(i=>i!==d&&st.guessed[i]==null);if(hs.length){if(!hs.includes(U.as))U.as=hs[0];myGuesser=U.as;if(hs.length>1)asSel=`<div class="px-as"><span class="muted">Who is guessing?</span>${hs.map(i=>`<button class="opt" data-as="${i}" aria-pressed="${i===U.as}">${esc(st.names[i])}</button>`).join('')}</div>`}}
+  if(pass&&st.phase==='draw'&&(botDraw||U.shown===key)){const hs=[...ctx.mine].filter(i=>i!==d&&st.guessed[i]==null);if(hs.length){if(!hs.includes(U.as))U.as=hs[0];myGuesser=U.as;if(hs.length>1)asSel=`<div class="px-as"><span class="muted">Who is guessing?</span>${hs.map(i=>`<button class="opt" data-as="${i}" aria-pressed="${i===U.as}">${esc(st.names[i])}</button>`).join('')}</div>`}}
   const T=st.dur*1000,left=st.phase==='draw'?Math.max(0,st.deadline-Date.now()):0,secs=Math.ceil(left/1000);
   const word=['draw','judge','reveal'].includes(st.phase)?(canSee||st.phase==='reveal'||(meDraw&&st.phase==='judge')?st.word.toUpperCase():pxHint(st.word,st.shown)):'';
   const sb=st.names.map((n,i)=>`<div class="px-p${i===d?' dr':''}${st.guessed[i]!=null?' ok':''}" style="--k:${this.colorOf(i)}"><b>${esc(n)}</b><span>${st.score[i]}</span>${i===d?'<i>✎</i>':st.guessed[i]!=null?'<i>✓</i>':''}</div>`).join('');
@@ -1734,7 +1737,7 @@ const Pictionary={
   const reveal=st.phase==='draw'&&meDraw&&pass&&U.shown!==key?`<div class="p10rev"><p>Only <b>${esc(st.names[d])}</b> should look.</p><button class="btn" data-rev="1">Show my word</button></div>`:'';
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const guessBox=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null?`${asSel}<form class="px-g" id="pxg"><input class="field" id="pxi" maxlength="40" placeholder="Your guess" autocomplete="off" enterkeyhint="send">${SR?'<button type="button" class="btn sec px-mic" id="pxmic" aria-label="Say your guess" title="Say your guess">🎤</button>':''}<button class="btn">Guess</button></form>${SR?'<p class="px-tip muted">Type, or tap 🎤 and say your guess.</p>':''}`:'';
-  const rq=st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null&&!(st.req||{})[myGuesser]?`<div class="px-rq">${st.strokes.length?'<button class="btn sec" data-rq="redraw">🔁 Draw it again</button>':''}<button class="btn sec" data-rq="skip">⏭️ Try another word</button></div>`:'';
+  const rq=st.phase==='draw'&&myGuesser!=null&&!(pass&&!botDraw)&&st.guessed[myGuesser]==null&&!(st.req||{})[myGuesser]?`<div class="px-rq">${st.strokes.length?'<button class="btn sec" data-rq="redraw">🔁 Draw it again</button>':''}<button class="btn sec" data-rq="skip">⏭️ Try another word</button></div>`:'';
   const reqs=Object.entries(st.req||{}),dr=st.phase==='draw'&&canSee&&!botDraw&&reqs.length&&U.rqSeen!==K+':'+reqs.length?`<div class="px-ask"><span>🙋 ${reqs.map(([i,k])=>`<b>${esc(st.names[i])}</b> ${k==='redraw'?'can’t tell what it is':'wants a different word'}`).join(', ')}.</span><div><button class="btn sec" data-ra="clear">🧽 Clear and redraw</button>${(st.skips||0)<1?'<button class="btn sec" data-ra="skip">⏭️ New word</button>':''}<button class="btn sec" data-ra="ok">Keep going</button></div></div>`:'';
   const sg=st.phase==='draw'&&canSee&&hum.length?`<button class="btn px-sg" data-sg="1">✋ Someone guessed it!</button><p class="px-tip muted">Players guessing out loud? Tap this, then choose who got it.</p>`:'';
   const typing=()=>{if(st.phase!=='draw')return'';const now=Date.now(),ts=Object.entries(st.bplan||{}).filter(([s,p])=>p.at-now<2600&&p.at>now-400).map(([s])=>esc(st.names[s]));return ts.length?`${ts.join(', ')} ${ts.length>1?'are':'is'} typing<span class="px-dots"><i>.</i><i>.</i><i>.</i></span>`:''};
@@ -1744,7 +1747,7 @@ const Pictionary={
    jm=`<div class="px-jm"><div class="px-jbox"><h3>${st.phase==='judge'?'⏰ Time’s up!':'✋ Who guessed it?'}</h3><p>The word was <b>${esc(st.word.toUpperCase())}</b>.</p>${who?`<p>Tap the player who guessed it:</p><div class="row">${hum.map(i=>`<button class="btn" data-jw="${i}" style="background:${this.colorOf(i)}">${esc(st.names[i])}</button>`).join('')}</div><div class="row"><button class="btn sec" data-jb="1">${st.phase==='draw'?'Cancel':'Back'}</button></div>`:`<p>Did anyone guess it?</p><div class="row"><button class="btn" data-jy="1">🎉 Yes, someone did</button><button class="btn sec" data-jn="1">😢 Nobody guessed</button></div>`}</div></div>`}
   const bar=st.phase!=='choose'?`<div class="px-bar"><span class="px-word">${word}</span>${st.phase==='draw'?`<span class="px-time${secs<=10?' low':''}">⏱ ${secs}s</span>`:''}</div>${st.phase==='draw'?`<div class="px-prog${secs<=10?' low':''}"><i style="width:${(100*left/T).toFixed(1)}%"></i></div>`:''}`:'';
   el.innerHTML=`<div class="px"><div class="px-sb">${sb}</div>${top}${bar}${reveal}${dr}
-   <div class="px-main"><div class="px-l"><div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas></div>${tools}</div><div class="px-r">${guessBox}${rq}${sg}<div class="px-typing" id="pxty">${typing()}</div>${chat}</div></div>${jm}</div>`;
+   <div class="px-main"><div class="px-l"><div class="px-cv${st.phase==='choose'?' dim':''}"><canvas id="pxc" width="800" height="600"></canvas><div class="px-tense" hidden aria-live="polite"><b>10</b><span>tick · tock</span></div></div>${tools}</div><div class="px-r">${guessBox}${rq}${sg}<div class="px-typing" id="pxty">${typing()}</div>${chat}</div></div>${jm}</div>`;
   let cv=el.querySelector('#pxc');if(U.cv&&U.cvKey===key&&U.cur){cv.replaceWith(U.cv);cv=U.cv}else{U.cv=cv;U.cvKey=key}const g=cv.getContext('2d');
   const last=st.strokes[st.strokes.length-1],ak=K+':'+st.strokes.length;if(last&&last.b&&U.ak!==ak){U.ak=ak;U.as0=performance.now();U.adur=Math.min(1500,250+last.p.length*7)}
   const paint=()=>{g.fillStyle='#fff';g.fillRect(0,0,800,600);let all=st.strokes.concat(U.cur?[U.cur]:[]);if(U.ak===ak&&last&&last.b){const f=Math.min(1,(performance.now()-U.as0)/U.adur);if(f<1){all=all.slice();all[st.strokes.length-1]={...last,p:last.p.slice(0,Math.max(1,Math.ceil(last.p.length*f)))};requestAnimationFrame(()=>{if(document.body.contains(cv))paint()})}}all.forEach(s=>{g.strokeStyle=s.c;g.lineWidth=s.w*(800/600)*1.2;g.lineCap='round';g.lineJoin='round';g.beginPath();s.p.forEach(([x,y],i)=>i?g.lineTo(x*800,y*600):g.moveTo(x*800,y*600));if(s.p.length===1)g.lineTo(s.p[0][0]*800+.1,s.p[0][1]*600);g.stroke()})};paint();
@@ -1752,10 +1755,10 @@ const Pictionary={
    cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);U.cur={c:U.col,w:U.col==='#ffffff'?22:U.w,p:[pos(e)]};paint()};
    cv.onpointermove=e=>{if(!U.cur)return;const p=pos(e),l=U.cur.p[U.cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.006){U.cur.p.push(p);paint()}};
    cv.onpointerup=cv.onpointercancel=()=>{if(!U.cur)return;const s=U.cur;U.cur=null;let pts=s.p;if(pts.length>300){const k=Math.ceil(pts.length/300);pts=pts.filter((_,i)=>i%k===0||i===pts.length-1)}ctx.act({t:'stroke',c:s.c,w:s.w,s:pts})}}
-  clearInterval(U.tick);if(st.phase==='draw'){U.tick=setInterval(()=>{const t=el.querySelector('.px-time');if(!t||!document.body.contains(t)){clearInterval(U.tick);return}const ms=Math.max(0,st.deadline-Date.now()),v=Math.ceil(ms/1000);if(!PAUSE&&v<=5&&v>0&&U.lastTick!==v){U.lastTick=v;SND.play('tick')}t.textContent='⏱ '+v+'s';t.classList.toggle('low',v<=10);const pg=el.querySelector('.px-prog');if(pg){pg.classList.toggle('low',v<=10);pg.firstChild.style.width=(100*ms/T).toFixed(1)+'%'}const ty=el.querySelector('#pxty');if(ty){const h=typing();if(ty.innerHTML!==h)ty.innerHTML=h}},250)}
-  const pi=el.querySelector('#pxi');if(pi){pi.value=U.gv||'';if(U.gf||U.fk!==K){U.fk=K;try{pi.focus({preventScroll:true})}catch(e){}}}
+  clearInterval(U.tick);if(st.phase!=='draw'&&U.lastTick){U.lastTick=0;SND.duck(false)}if(st.phase==='draw'){U.tick=setInterval(()=>{const t=el.querySelector('.px-time');if(!t||!document.body.contains(t)){clearInterval(U.tick);return}const ms=Math.max(0,st.deadline-Date.now()),v=Math.ceil(ms/1000);if(!PAUSE&&v<=10&&v>0&&U.lastTick!==v){U.lastTick=v;SND.play(v<=5?'tense2':'tense');SND.duck(true);const ov=el.querySelector('.px-tense');if(ov){ov.hidden=false;ov.firstChild.textContent=v;ov.classList.remove('beat');void ov.offsetWidth;ov.classList.add('beat')}}if(v>10||v<=0){const ov=el.querySelector('.px-tense');if(ov)ov.hidden=true;if(U.lastTick)SND.duck(false)}t.textContent='⏱ '+v+'s';t.classList.toggle('low',v<=10);const pg=el.querySelector('.px-prog');if(pg){pg.classList.toggle('low',v<=10);pg.firstChild.style.width=(100*ms/T).toFixed(1)+'%'}const ty=el.querySelector('#pxty');if(ty){const h=typing();if(ty.innerHTML!==h)ty.innerHTML=h}},250)}
+  const pi=el.querySelector('#pxi');if(pi){pi.value=U.gv||'';if(U.gf||(U.fk!==K&&!pass)){U.fk=K;try{pi.focus({preventScroll:true})}catch(e){}}}
   const f=el.querySelector('#pxg');if(f)f.onsubmit=e=>{e.preventDefault();const v=$('pxi').value.trim();if(!v)return;$('pxi').value='';U.gv='';ctx.act({t:'guess',g:v},myGuesser)};
-  U.say=g=>{if(st.phase==='draw'&&myGuesser!=null&&st.guessed[myGuesser]==null)ctx.act({t:'guess',g:g.slice(0,40)},myGuesser)};U.sayW=String(st.word||'').toLowerCase();
+  U.say=g=>{if(st.phase!=='draw'||myGuesser==null||st.guessed[myGuesser]!=null)return;if(pass&&!botDraw&&st.word&&g.toLowerCase().split(/[^a-z]+/).includes(st.word.toLowerCase())){U.jOpen=K;return this.view(el,st,ctx)}ctx.act({t:'guess',g:g.slice(0,40)},myGuesser)};U.sayW=String(st.word||'').toLowerCase();
   if(U.rec&&(U.lis!==K||st.phase!=='draw'||myGuesser==null||st.guessed[myGuesser]!=null)){try{U.rec.abort()}catch(e){}U.rec=null;U.lis=null}
   const mb=el.querySelector('#pxmic');if(mb){if(U.lis===K){mb.classList.add('on');mb.textContent='🎙️'}
    mb.onclick=()=>{if(U.rec){try{U.rec.abort()}catch(e){}U.rec=null;U.lis=null;mb.classList.remove('on');mb.textContent='🎤';return}
@@ -2655,6 +2658,8 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   pop:t=>tone(620,t,.08,{v:.1,f2:930}),
   blip:t=>tone(900,t,.09,{type:'triangle',v:.12}),
   tick:t=>tone(1600,t,.03,{type:'square',v:.045}),
+  tense:t=>{tone(1250,t,.04,{type:'square',v:.07});tone(62,t,.22,{v:.4,f2:44});tone(62,t+.24,.18,{v:.25,f2:44})},
+  tense2:t=>{tone(1500,t,.04,{type:'square',v:.08});tone(70,t,.2,{v:.45,f2:46});tone(70,t+.2,.16,{v:.3,f2:46});tone(1500,t+.5,.04,{type:'square',v:.06})},
   sparkle:t=>[1318,1568,2093,2637].forEach((f,i)=>tone(f,t+i*.06,.35,{v:.09})),
   whoosh:t=>noise(t,.35,{v:.18,hp:500,lp:3500}),
   spin:t=>{let d=0;for(let i=0;i<26;i++){d+=.05+Math.pow(i/26,2.2)*.28;tone(1400,t+d,.025,{type:'square',v:.05})}tone(1046,t+d+.05,.5,{v:.22});tone(1568,t+d+.12,.6,{v:.14})}};
@@ -2688,7 +2693,8 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
  function toggle(k){on[k]=!on[k];store.set(k==='s'?'gs-sfx':'gs-music',on[k]?'1':'0');if(k==='m'){if(on.m){unlocked=true;startMusic()}else stopMusic()}else if(on.s)play('blip');paint()}
  function paint(){document.querySelectorAll('[data-snd]').forEach(b=>{const k=b.dataset.snd;b.classList.toggle('off',!on[k]);b.setAttribute('aria-pressed',String(on[k]));b.textContent=k==='s'?(on.s?'🔊':'🔇'):'🎵';b.title=(k==='s'?'Sound effects ':'Music ')+(on[k]?'on':'off')})}
  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){stopMusic()}else if(on.m&&unlocked)startMusic()});
- return{play,setTheme,unlock,toggle,paint,on}})();
+ function duck(on){if(ac&&musG)musG.gain.setTargetAtTime(on?.12:(timer?.55:0),ac.currentTime,.3)}
+ return{play,setTheme,unlock,toggle,paint,on,duck}})();
 document.addEventListener('pointerdown',e=>{SND.unlock();const b=e.target.closest('button,.g,a.btn');if(b&&!b.closest('[data-snd]'))SND.play('click')},true);
 SND.paint();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b){e.preventDefault();SND.toggle(b.dataset.snd)}});
