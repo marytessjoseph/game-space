@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.91">
+<meta name="gs-version" content="2026-12-10.93">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script>try{const q=new URLSearchParams(location.search).get('arcade');if(q==='1')localStorage.setItem('gs-arcade','1');if(q==='0')localStorage.removeItem('gs-arcade');if(localStorage.getItem('gs-arcade')==='1')document.documentElement.classList.add('arcade','dark')}catch(e){}</script>
+<script>try{const q=new URLSearchParams(location.search).get('arcade');if(q==='1')localStorage.setItem('gs-arcade','1');if(q==='0')localStorage.setItem('gs-arcade','0');if(localStorage.getItem('gs-arcade')!=='0')document.documentElement.classList.add('arcade')}catch(e){}</script>
 <script>window.GS_CONFIG=window.GS_CONFIG||{}</script>
 <script src="config.js" onerror="void 0"></script>
 <style>
@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem("gs-theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
+<script>try{var t=localStorage.getItem("gs-theme"),mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t?t!=="light":(!mq||mq.matches))document.documentElement.classList.add("dark");if(mq&&mq.addEventListener)mq.addEventListener("change",function(e){if(!localStorage.getItem("gs-theme"))document.documentElement.classList.toggle("dark",e.matches)})}catch(e){document.documentElement.classList.add("dark")}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="tsh" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1" dy="2.2" stdDeviation="1.4" flood-color="#0a1530" flood-opacity=".55"/></filter>
 <filter id="bev3d" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
@@ -727,7 +727,7 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 
 /* ===== Arcade theme (preview: ?arcade=1) ===== */
 html.arcade{--bg:#0b0e1c;--p1:#12162c;--p2:#181d38;--line:#2a3160;--ink:#e8ecff;--soft:#aab3d9;--hd:"Space Grotesk",Inter,sans-serif;background:#0b0e1c}
-html.arcade #scene{background-color:#0b0e1c;background-image:radial-gradient(60vmax 40vmax at 85% -10%,color-mix(in srgb,var(--glow,#ff4fa3) 26%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(53,224,255,.16),transparent 70%);background-size:auto,auto}
+html.arcade #scene{background-color:#0b0e1c;background-image:radial-gradient(60vmax 40vmax at 85% -10%,color-mix(in srgb,var(--glow,var(--arc)) 26%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(53,224,255,.16),transparent 70%);background-size:auto,auto}
 html.arcade body,html.arcade h1,html.arcade h2,html.arcade h3{color:var(--ink)}
 html.arcade h1,html.arcade h2,html.arcade h3,html.arcade .g b,html.arcade .home-top .brand h1{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:.2px}
 html.arcade .home-top{background:#141936;border:1px solid #2a3160;box-shadow:0 0 0 1px #ff4fa322,0 18px 40px #0008}
@@ -746,10 +746,25 @@ html.arcade .px-sb .px-p,html.arcade .px-chat{background:#12162c;border-color:#2
 html.arcade #gp h1#gpName,html.arcade #gpTitle{text-shadow:0 0 18px color-mix(in srgb,var(--a) 60%,transparent)}
 .arcbadge{position:fixed;left:12px;bottom:12px;z-index:140;padding:6px 12px;border-radius:999px;background:#ff4fa3;color:#12051a;font:700 12.5px Inter,sans-serif;box-shadow:0 0 16px #ff4fa388;text-decoration:none}
 .arcwrap{position:absolute;inset:0;overflow:hidden}
-.arcit{position:absolute;left:var(--x);top:100%;width:var(--sz);height:var(--sz);opacity:.26;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glow,#ff4fa3) 60%,transparent));animation:arcUp var(--dur) linear var(--del) infinite;will-change:transform}
+.arcit{position:absolute;left:var(--x);top:100%;width:var(--sz);height:var(--sz);opacity:.26;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glow,var(--arc)) 60%,transparent));animation:arcUp var(--dur) linear var(--del) infinite;will-change:transform}
 @keyframes arcUp{from{transform:translate(0,0) rotate(var(--r))}50%{transform:translate(var(--sw),-62vh) rotate(calc(var(--r) + 120deg))}to{transform:translate(0,calc(-100vh - 140px)) rotate(calc(var(--r) + 240deg))}}
 .arcdraw{stroke-dasharray:320;stroke-dashoffset:320;animation:arcDraw 6s ease-in-out infinite}@keyframes arcDraw{40%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-320}}
 @media (prefers-reduced-motion:reduce){.arcit{animation:none;top:calc(var(--sz) * 3);opacity:.12}.arcdraw{animation:none;stroke-dashoffset:0}}
+html.arcade{--arc:#35e0ff}
+/* Arcade day mode */
+html.arcade:not(.dark){--bg:#eef1fb;--p1:#ffffff;--p2:#f3f5fd;--line:#d3d9f0;--ink:#1a1f3a;--soft:#545d80;background:#eef1fb}
+html.arcade:not(.dark) #scene{background-color:#eef1fb;background-image:radial-gradient(60vmax 40vmax at 85% -10%,color-mix(in srgb,var(--glow,var(--arc)) 20%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(53,140,255,.14),transparent 70%)}
+html.arcade:not(.dark) body,html.arcade:not(.dark) h1,html.arcade:not(.dark) h2,html.arcade:not(.dark) h3{color:#1a1f3a}
+html.arcade:not(.dark) .home-top{background:#ffffff;border:1px solid #d3d9f0;box-shadow:0 14px 34px #3a4a8a22}html.arcade:not(.dark) .home-top .brand h1{color:#1a1f3a}html.arcade:not(.dark) .home-top p,html.arcade:not(.dark) .home-top .hero{color:#545d80}
+html.arcade:not(.dark) .g{background:#ffffff;box-shadow:0 6px 16px #3a4a8a14}html.arcade:not(.dark) .g:hover{box-shadow:0 0 0 1px var(--a),0 10px 26px color-mix(in srgb,var(--a) 30%,transparent)}
+html.arcade:not(.dark) .g .gtm{color:color-mix(in srgb,var(--a) 75%,#000)}
+html.arcade:not(.dark) .bar,html.arcade:not(.dark) #gp .bar{background:#ffffffd9;border-bottom:1px solid #d3d9f0}
+html.arcade:not(.dark) .mode,html.arcade:not(.dark) .panel,html.arcade:not(.dark) .mbox,html.arcade:not(.dark) .setbox,html.arcade:not(.dark) .acard,html.arcade:not(.dark) .px-sb .px-p,html.arcade:not(.dark) .px-chat{background:#ffffff;border-color:#d3d9f0;color:#1a1f3a}
+html.arcade:not(.dark) .btn.sec{background:#f3f5fd;color:#1a1f3a;border:1px solid #c9d0ea}html.arcade:not(.dark) .btn.sec:hover{border-color:#2563eb;color:#2563eb}
+html.arcade:not(.dark) .gear,html.arcade:not(.dark) .back{background:#ffffff;border-color:#c9d0ea;color:#1a1f3a}
+html.arcade:not(.dark) .field{background:#ffffff;border-color:#c9d0ea;color:#1a1f3a}
+html.arcade:not(.dark) .arcit{opacity:.32;filter:drop-shadow(0 4px 10px #3a4a8a33)}
+html.arcade:not(.dark) .home-top p{color:#545d80!important}html.dark .lswc{background:color-mix(in srgb,var(--k) 26%,#141a30)}html.dark .lswc small{color:#c9d0e4}html.dark .lswc b{color:color-mix(in srgb,var(--k) 70%,#fff)}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -2197,7 +2212,7 @@ function arcScene(id){const el=$('scene');if(!el)return;let items;if(ARCI[id])it
  for(let i=0;i<n;i++){const it=items[i%items.length],sz=Math.round(38+R()*58),dur=(26+R()*30).toFixed(1),del=(-R()*56).toFixed(1),x=(R()*100).toFixed(1),r=Math.round(R()*360),sw=Math.round(20+R()*60)*(R()<.5?-1:1);
   h+=`<div class="arcit" style="--x:${x}vw;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--r:${r}deg;--sw:${sw}px">${it}</div>`}
  el.innerHTML=`<div class="arcwrap">${h}</div>`}
-function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(document.documentElement.classList.contains('arcade')){const el=$('scene'),g=GAMES.find(x=>x.id===id);if(el){el.style.setProperty('--glow',g?(g.a||'#ff4fa3'):'#ff4fa3');arcScene(id)}document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0b0e1c');return}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
+function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(document.documentElement.classList.contains('arcade')){const el=$('scene'),g=GAMES.find(x=>x.id===id);if(el){el.style.setProperty('--glow',g?(g.a||'var(--arc)'):'var(--arc)');arcScene(id)}document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0b0e1c');return}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
  el.innerHTML=LOGO[id]?`<div class="sc-bg" style="--ac:${ac}"><div class="sc-logo">${LOGO[id]()}</div></div>`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 const SCORELINE={
@@ -2758,10 +2773,10 @@ const VIBE={on:store.get('gs-vibe','1')!=='0',go(ms){if(this.on&&navigator.vibra
 let SETFROM=false;function settingsPop(fromMenu){const old=$('setpop');if(old){old.remove();if(fromMenu===undefined)return}if(fromMenu!==undefined&&fromMenu!=='keep')SETFROM=!!fromMenu;else if(fromMenu===undefined)SETFROM=false;const d=document.createElement('div');d.id='setpop';d.className='setpop';const dark=document.documentElement.classList.contains('dark');
  const row=(k,ic,label,on,sub)=>`<button type="button" class="setrow" data-set="${k}" aria-pressed="${on}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sw${on?' on':''}"><i></i></span></button>`;
  d.innerHTML=`<div class="setbox" role="dialog" aria-label="Settings"><div class="seth">${SETFROM?'<button type="button" class="pback" data-set="back">← Back</button>':''}<b>Settings</b><button type="button" class="pclose" data-set="close" aria-label="Close">✕</button></div>
- ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}<button type="button" class="setrow" data-set="cred"><span class="seti" aria-hidden="true">📷</span><span class="setl"><b>Photo credits</b><small>Who took the photos used in the games</small></span><span class="setgo" aria-hidden="true">›</span></button>${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
+ ${row('theme',dark?'🌙':'☀️','Dark mode',dark,dark?'Night colours':'Day colours')}${row('arc','🕹️','Arcade look',document.documentElement.classList.contains('arcade'),'Moving game backgrounds and neon cards. Off = classic look')}${row('m','🎵','Music',SND.on.m,'Background music for each game')}${row('s','🔊','Sound effects',SND.on.s,'Clicks, dice, cards and cheers')}${navigator.vibrate?row('v','📳','Vibration',VIBE.on,'Buzz on your turn and when you win'):''}${!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!navigator.standalone&&$('instBtn')?`<button type="button" class="setrow" data-set="inst"><span class="seti" aria-hidden="true">📲</span><span class="setl"><b>Add to Home Screen</b><small>Play it like an app, full screen</small></span><span class="setgo" aria-hidden="true">›</span></button>`:''}<button type="button" class="setrow" data-set="cred"><span class="seti" aria-hidden="true">📷</span><span class="setl"><b>Photo credits</b><small>Who took the photos used in the games</small></span><span class="setgo" aria-hidden="true">›</span></button>${(typeof USER!=='undefined'&&USER)||(typeof LOCALGUEST!=='undefined'&&LOCALGUEST)?`<button type="button" class="setrow setout" data-set="out"><span class="seti" aria-hidden="true">🚪</span><span class="setl"><b>${isGuest()?'Exit guest mode':'Sign out'}</b><small>${isGuest()?'Go back to the sign-in screen':'Sign out of '+esc(displayName())}</small></span></button>`:''}</div>`;
  document.body.appendChild(d);
  d.addEventListener('click',e=>{if(e.target===d)return d.remove();const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set;if(k==='close')return d.remove();if(k==='back'){d.remove();return acctPop()}if(k==='out'){d.remove();return signOut()}if(k==='inst'){d.remove();return $('instBtn').click()}if(k==='cred'){d.remove();return showCredits()}
-  if(k==='theme')setTheme(!document.documentElement.classList.contains('dark'));else if(k==='m'||k==='s')SND.toggle(k);else if(k==='v'){VIBE.on=!VIBE.on;store.set('gs-vibe',VIBE.on?'1':'0');VIBE.go(60)}
+  if(k==='theme')setTheme(!document.documentElement.classList.contains('dark'));else if(k==='arc'){const on=!document.documentElement.classList.contains('arcade');store.set('gs-arcade',on?'1':'0');document.documentElement.classList.toggle('arcade',on);setScene(sceneId||'home')}else if(k==='m'||k==='s')SND.toggle(k);else if(k==='v'){VIBE.on=!VIBE.on;store.set('gs-vibe',VIBE.on?'1':'0');VIBE.go(60)}
   d.remove();settingsPop('keep')})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-settings]'))settingsPop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('setpop')?.remove()});
@@ -2769,7 +2784,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('setpop')?.remove(
 /* new-version check: offers a one-tap update when a newer copy is live */
 const MYVER=document.querySelector('meta[name=gs-version]')?.content||'';
 async function checkUpdate(){try{const r=await fetch('./index.html?vc='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/gs-version" content="([^"]+)"/);if(m&&MYVER&&m[1]!==MYVER&&!$('updbar')){const d=document.createElement('div');d.id='updbar';d.className='updbar';d.innerHTML='<span>✨ A new version of Game Space is ready.</span><button type="button" class="btn">Update now</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{if(S&&S.st&&!S.net)try{saveGame()}catch(e){}location.reload()}}}catch(e){}}
-setTimeout(checkUpdate,4000);if(document.documentElement.classList.contains('arcade')){const a=document.createElement('a');a.className='arcbadge';a.href='?arcade=0';a.textContent='Arcade preview · tap to turn off';document.body.appendChild(a)}setInterval(checkUpdate,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);try{localStorage.setItem('gs-theme',dark?'dark':'light')}catch(e){}
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#141824':'#f6cfb2');if(typeof setScene==='function')try{setScene(sceneId)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-theme]'))setTheme(!document.documentElement.classList.contains('dark'))});
