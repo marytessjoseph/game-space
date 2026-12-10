@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.98">
+<meta name="gs-version" content="2026-12-10.99">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -806,6 +806,11 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .fbadm{margin-top:8px}.fbadm summary{cursor:pointer;font-size:13px;font-weight:700}.fbadm .field{width:100%;margin-top:6px;font:inherit;padding:8px}.fbadm .btn{margin-top:6px}
 html.fbnew #avBtn{position:relative}html.fbnew #avBtn::after{content:'';position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#e5383b;border:2px solid #fff}
 .fbform .field,.fbform select{width:100%;box-sizing:border-box}
+.az-turns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 4px}.az-tu{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:var(--p1);border:1.5px solid var(--line);font-size:14px;transition:all .2s}
+.az-sq{width:14px;height:14px;border-radius:3px;background:var(--k);box-shadow:inset 0 -2px 0 #0003;flex:none}.az-tt{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}.az-tt.low{color:#e5383b;font-weight:800;animation:pxPulse .5s infinite alternate}
+.az-tu.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 18%,var(--p1));box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 40%,transparent),0 0 16px color-mix(in srgb,var(--k) 35%,transparent);transform:scale(1.06)}.az-tu.on .az-sq{animation:azSq 1s ease-in-out infinite}.az-tu.on .az-tt{color:var(--ink);font-weight:700}
+@keyframes azSq{50%{transform:scale(1.25) rotate(8deg)}}
+.az-table{scroll-margin-top:70px}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1136,9 +1141,15 @@ const Azul={
     <div class="az-fl${act?' ok':''}${chosenF?' ch':''}" ${act?'data-line="-1"':''}>${fl}</div></div>`};
   const hint=me?(this.pend?'':pk?`Tap a glowing row, or the floor line, for the ${AZN[pk.c]} tiles.`:T!=null?'':'Tap a tile in a factory or the centre to take that colour.'):'';
   el.innerHTML=`<div class="az"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
-   <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${st.ctr.length||sh.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>${trayH}
+   <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${st.ctr.length||sh.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>
+   <div class="az-turns" role="status">${st.names.map((n,i)=>`<div class="az-tu${i===st.cur&&!st.over?' on':''}" style="--k:${Azul.colorOf(i)}"><span class="az-sq" aria-hidden="true"></span><b>${esc(n)}${i===st.cur&&!st.over?(ctx.mine.has(i)&&ctx.solo?' · your turn':'’s turn'):''}</b><span class="az-tt" data-tt="${i}"></span></div>`).join('')}</div>${trayH}
    ${hint?`<p class="az-hint">${hint}</p>`:''}${this.pend?doneBar(`${AZN[this.pend.c]} → ${this.pend.line<0?'floor line':'row '+(this.pend.line+1)}. Tap another row to compare.`):''}
    <div class="az-boards">${order.map(board).join('')}</div></div>`;
+  {clearInterval(this.tick);const fmt=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')},live=S&&S.net&&!(S.bots&&S.bots.has(st.cur));
+   const upd=()=>{if(!document.body.contains(el.firstChild)){clearInterval(this.tick);return}const now=Date.now(),t0=st.tAt||now;st.names.forEach((_,i)=>{const e=el.querySelector(`[data-tt="${i}"]`);if(!e)return;const used=(st.tUsed&&st.tUsed[i])||0;if(i===st.cur&&!st.over){if(live){const left=TURNMS-(now-t0);e.textContent='⏳ '+fmt(left)+' left';e.classList.toggle('low',left<10000)}else e.textContent='⏱ '+fmt(now-t0)}else e.textContent=used?'Total '+fmt(used):''})};
+   upd();if(!st.over)this.tick=setInterval(upd,500)}
+  if(me&&this.lastCur!==st.cur+':'+st.round){const tb=el.querySelector('.az-table');if(tb)setTimeout(()=>{const r=tb.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)tb.scrollIntoView({behavior:'smooth',block:'start'})},450)}
+  this.lastCur=st.cur+':'+st.round;
   {const fs=el.querySelector('.az-facs');if(fs&&st.fac.every(f=>f.length===4)&&!st.ctr.length){const dk=st.round+':'+JSON.stringify(st.fac);if(this._dk!==dk){this._dk=dk;dealIn(fs,el.querySelector('.az-c'),{stagger:160,cls:'azfly',endScale:1.4})}}}
   el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
    if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;this.tray=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
@@ -2552,13 +2563,15 @@ function pauseGame(){if(!S||!S.st||S.st.over||S.net||PAUSE)return;PAUSE={at:Date
  const iv=setInterval(()=>{if(!PAUSE){clearInterval(iv);return}if(!$('modal')&&!document.hidden){clearInterval(iv);unpauseGame()}},200)}
 function unpauseGame(){if(!PAUSE)return;const P=PAUSE,dt=Date.now()-P.at;PAUSE=null;document.body.classList.remove('gs-paused');if(!S||!S.st)return;if(S.st===P.st){shiftTimes(S.st,dt);if(P.dl>P.at)DEAL_UNTIL=P.dl+dt}draw();loop()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
-function hostApply(a,seat){if(!S||!S.st||!a)return;const any=S.M.anyTurn&&S.M.anyTurn(S.st,a);if(!any&&seat!==S.M.turn(S.st))return;if(any&&seat==null)return;const n=S.M.apply(S.st,a,seat);if(!n)return;
+function turnClock(o,n){try{const pt=S.M.turn(o),now=Date.now();if(S.M.turn(n)!==pt||n.over){n.tUsed=(o.tUsed||[]).slice();if(pt>=0)n.tUsed[pt]=(n.tUsed[pt]||0)+Math.max(0,now-(o.tAt||now));n.tAt=now}else{n.tAt=o.tAt||now;n.tUsed=o.tUsed}}catch(e){}}
+function hostApply(a,seat){if(!S||!S.st||!a)return;const any=S.M.anyTurn&&S.M.anyTurn(S.st,a);if(!any&&seat!==S.M.turn(S.st))return;if(any&&seat==null)return;const n=S.M.apply(S.st,a,seat);if(!n)return;turnClock(S.st,n);
  if(!S.net)S.hist.push(S.st);S.st=n;publish();draw();loop()}
 function publish(){if(S.ch&&S.host)S.ch.send({type:'broadcast',event:'state',payload:{st:S.st,seatOf:S.seatOf,bots:[...S.bots]}})}
+const TURNMS=45000;
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
-function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}S.st=n;publish();draw();loop()}
+function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}turnClock(S.st,n);S.st=n;publish();draw();loop()}
 function loop(){clearTimers();if(PAUSE||!S.host||!S.st||S.st.over)return;if(Date.now()<DEAL_UNTIL){later(loop,DEAL_UNTIL-Date.now()+60);return}const t=S.M.turn(S.st),au=S.M.auto(S.st);
- if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},45000);
+ if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},Math.max(4000,TURNMS-(Date.now()-(S.st.tAt||Date.now()))));
  if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
 function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop()}while(S.hist.length&&!S.mine.has(S.M.turn(S.st)));draw();loop()}
