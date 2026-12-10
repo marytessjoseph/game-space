@@ -11,3 +11,33 @@ alter table public.saves enable row level security;
 drop policy if exists "Players manage their own saves" on public.saves;
 create policy "Players manage their own saves" on public.saves
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ===== Feedback channel (added Dec 2026) =====
+-- Everyone can read the channel and post feedback. Only team accounts listed in "admins" can reply.
+create table if not exists public.feedback (
+  id         uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  user_id    uuid references auth.users on delete set null default auth.uid(),
+  author     text not null default 'Guest',
+  game       text not null default 'general',
+  message    text not null check (char_length(message) between 3 and 2000),
+  status     text not null default 'open' check (status in ('open','fixed','planned','different','thanks')),
+  reply      text,
+  replied_at timestamptz
+);
+alter table public.feedback enable row level security;
+create table if not exists public.admins (user_id uuid primary key references auth.users on delete cascade);
+alter table public.admins enable row level security;
+drop policy if exists "Team members can see themselves" on public.admins;
+create policy "Team members can see themselves" on public.admins for select using (auth.uid() = user_id);
+drop policy if exists "Anyone can read feedback" on public.feedback;
+create policy "Anyone can read feedback" on public.feedback for select using (true);
+drop policy if exists "Anyone can post feedback" on public.feedback;
+create policy "Anyone can post feedback" on public.feedback for insert
+  with check (status = 'open' and reply is null and replied_at is null and (user_id is null or user_id = auth.uid()));
+drop policy if exists "Team can reply" on public.feedback;
+create policy "Team can reply" on public.feedback for update
+  using (exists (select 1 from public.admins a where a.user_id = auth.uid()))
+  with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
+-- Make your own account a team member (change YOUR_USERNAME to the username you sign in with):
+-- insert into public.admins (user_id) select id from auth.users where email = 'YOUR_USERNAME@players.gamespace.app';
