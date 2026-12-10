@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.89">
+<meta name="gs-version" content="2026-12-10.90">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script>try{const q=new URLSearchParams(location.search).get('arcade');if(q==='1')localStorage.setItem('gs-arcade','1');if(q==='0')localStorage.removeItem('gs-arcade');if(localStorage.getItem('gs-arcade')==='1')document.documentElement.classList.add('arcade','dark')}catch(e){}</script>
 <script>window.GS_CONFIG=window.GS_CONFIG||{}</script>
 <script src="config.js" onerror="void 0"></script>
 <style>
@@ -723,6 +724,27 @@ html.dark .setbox{background:#1b2133;color:#f6efe2;border:1px solid #333c56}@key
 .px-cv{position:relative}.px-tense{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:#e5383bee;color:#fff;box-shadow:0 0 0 6px #e5383b44,0 10px 24px #0006;pointer-events:none}
 .px-tense b{font-size:44px;line-height:1;font-family:var(--hd)}.px-tense span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:-14px}
 .px-tense.beat{animation:pxBeat .9s ease-out}@keyframes pxBeat{0%{transform:scale(1.35)}20%{transform:scale(.95)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* ===== Arcade theme (preview: ?arcade=1) ===== */
+html.arcade{--bg:#0b0e1c;--p1:#12162c;--p2:#181d38;--line:#2a3160;--ink:#e8ecff;--soft:#aab3d9;--hd:"Space Grotesk",Inter,sans-serif;background:#0b0e1c}
+html.arcade #scene{background-color:#0b0e1c;background-image:radial-gradient(60vmax 40vmax at 85% -10%,color-mix(in srgb,var(--glow,#ff4fa3) 26%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(53,224,255,.16),transparent 70%),linear-gradient(rgba(53,224,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,255,.06) 1px,transparent 1px);background-size:auto,auto,40px 40px,40px 40px}
+html.arcade body,html.arcade h1,html.arcade h2,html.arcade h3{color:var(--ink)}
+html.arcade h1,html.arcade h2,html.arcade h3,html.arcade .g b,html.arcade .home-top .brand h1{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:.2px}
+html.arcade .home-top{background:#141936;border:1px solid #2a3160;box-shadow:0 0 0 1px #ff4fa322,0 18px 40px #0008}
+html.arcade .home-top .brand h1{color:#fff}html.arcade .home-top p,html.arcade .home-top .hero{color:#aab3d9}
+html.arcade .g{background:#12162c;border:1.5px solid color-mix(in srgb,var(--a) 45%,transparent);border-bottom:1.5px solid color-mix(in srgb,var(--a) 45%,transparent);box-shadow:0 0 0 0 transparent;transition:box-shadow .2s,transform .15s,border-color .2s}
+html.arcade .g:hover,html.arcade .g:focus-visible{border-color:var(--a);box-shadow:0 0 22px color-mix(in srgb,var(--a) 45%,transparent);transform:translateY(-2px)}
+html.arcade .g .gtm{background:color-mix(in srgb,var(--a) 22%,transparent);color:color-mix(in srgb,var(--a) 70%,#fff)}
+html.arcade .bar,html.arcade #gp .bar{background:#0b0e1ccc;border-bottom:1px solid #222846}
+html.arcade .mode{background:#12162c;border:1.5px solid #2a3160;border-left:1.5px solid #2a3160}html.arcade .mode:hover,html.arcade .mode[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 18px color-mix(in srgb,var(--a) 40%,transparent)}
+html.arcade .panel,html.arcade .mbox,html.arcade .setbox,html.arcade .acard{background:#12162c;border:1px solid #2a3160;color:#e8ecff}
+html.arcade .btn.sec{background:#181d38;color:#e8ecff;border:1px solid #2a3160;box-shadow:none}html.arcade .btn.sec:hover{border-color:#35e0ff;color:#35e0ff}
+html.arcade .btn:not(.sec){box-shadow:0 0 16px color-mix(in srgb,var(--a) 45%,transparent)}
+html.arcade .gear,html.arcade .back{background:#151a33;border-color:#2a3160;color:#e8ecff}html.arcade .gear:hover,html.arcade .back:hover{border-color:#35e0ff;color:#35e0ff}
+html.arcade .field{background:#0b0e1c;border-color:#2a3160;color:#e8ecff}
+html.arcade .px-sb .px-p,html.arcade .px-chat{background:#12162c;border-color:#2a3160}
+html.arcade #gp h1#gpName,html.arcade #gpTitle{text-shadow:0 0 18px color-mix(in srgb,var(--a) 60%,transparent)}
+.arcbadge{position:fixed;left:12px;bottom:12px;z-index:140;padding:6px 12px;border-radius:999px;background:#ff4fa3;color:#12051a;font:700 12.5px Inter,sans-serif;box-shadow:0 0 16px #ff4fa388;text-decoration:none}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -2154,7 +2176,7 @@ function homeWall(){const ids=['chess','ludo','azul','cascadia','seven-wonders',
  for(let i=0;i<target*1.4;i++)tiny+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(1.2+rnd()*1.6).toFixed(1)}" fill="${rnd()<.5?(DK?'#f4b393':'#1f2f4f'):'#fff4e8'}" opacity="${rnd()<.5?(DK?.35:.2):(DK?.25:.7)}"/>`;
  return [W,H,`<defs>${clips}</defs><rect width="${W}" height="${H}" fill="${BGC}"/>${tiny}<g opacity=".88">${dots}</g>`]}
 let sceneId='home';addEventListener('resize',()=>{if(sceneId==='home')setScene('home')});
-function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
+function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(document.documentElement.classList.contains('arcade')){const el=$('scene'),g=GAMES.find(x=>x.id===id);if(el){el.innerHTML='';el.style.setProperty('--glow',g?(g.a||'#ff4fa3'):'#ff4fa3')}document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0b0e1c');return}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
  el.innerHTML=LOGO[id]?`<div class="sc-bg" style="--ac:${ac}"><div class="sc-logo">${LOGO[id]()}</div></div>`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 const SCORELINE={
@@ -2726,7 +2748,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('setpop')?.remove(
 /* new-version check: offers a one-tap update when a newer copy is live */
 const MYVER=document.querySelector('meta[name=gs-version]')?.content||'';
 async function checkUpdate(){try{const r=await fetch('./index.html?vc='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/gs-version" content="([^"]+)"/);if(m&&MYVER&&m[1]!==MYVER&&!$('updbar')){const d=document.createElement('div');d.id='updbar';d.className='updbar';d.innerHTML='<span>✨ A new version of Game Space is ready.</span><button type="button" class="btn">Update now</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{if(S&&S.st&&!S.net)try{saveGame()}catch(e){}location.reload()}}}catch(e){}}
-setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+setTimeout(checkUpdate,4000);if(document.documentElement.classList.contains('arcade')){const a=document.createElement('a');a.className='arcbadge';a.href='?arcade=0';a.textContent='Arcade preview · tap to turn off';document.body.appendChild(a)}setInterval(checkUpdate,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);try{localStorage.setItem('gs-theme',dark?'dark':'light')}catch(e){}
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#141824':'#f6cfb2');if(typeof setScene==='function')try{setScene(sceneId)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-theme]'))setTheme(!document.documentElement.classList.contains('dark'))});
