@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.122">
+<meta name="gs-version" content="2026-12-11.123">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2837,8 +2837,19 @@ function pickMode(m){
  modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));panel.hidden=false;panel.classList.add('pop');
  if(!G.ready){panel.innerHTML=`<h3>${esc(G.name)} is coming soon</h3><p>This game is being built. Ludo, Azul and Cascadia are ready to play now.</p>`;return}
  panel.dataset.m=m;panel.innerHTML='<button type="button" class="pclose" aria-label="Close">✕</button>'+setupHTML(m);if(m==='pass'&&G.id!=='codenames')renderPNames();setTimeout(()=>{try{panel.scrollTop=0;panel.querySelector('button.opt,input,.btn')?.focus({preventScroll:true})}catch(e){}},60)}
+/* Phone back button: each open pop-up gets its own history step, so Back closes the pop-up instead of leaving the page */
+const OVSEL='.modal,#setpop,#acctpop';
+function ovList(){const a=[];if(!panel.hidden&&panel.classList.contains('pop'))a.push(panel);document.querySelectorAll(OVSEL).forEach(e=>{if(e.isConnected&&!e.hidden)a.push(e)});return a}
+function ovClose(e){if(e===panel)return closePanel();const b=e.querySelector('[data-a=closem],.pclose,[data-x],[data-r=x],[data-rate=skip],[data-ov=close],.mclose');if(b){b.click();if(!e.isConnected)return}if(e.isConnected)e.remove()}
+let OVSKIP=false,OVQ=false;
+function ovSync(){OVQ=false;const n=ovList().length,cur=(history.state&&history.state.ov)||0;
+ if(n>cur){for(let i=cur+1;i<=n;i++)history.pushState({ov:i},'',location.href)}
+ else if(n<cur){OVSKIP=true;history.go(n-cur)}}
+try{if(history.state&&history.state.ov)history.replaceState(null,'',location.href)}catch(e){}
+new MutationObserver(()=>{if(!OVQ){OVQ=true;setTimeout(ovSync,0)}}).observe(document.body,{childList:true,subtree:true});
+addEventListener('popstate',e=>{if(OVSKIP){OVSKIP=false;return}const want=(e.state&&e.state.ov)||0;let l=ovList(),guard=8;while(l.length>want&&guard--){ovClose(l[l.length-1]);l=ovList()}});
 function closePanel(){panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'))}
-{const bg=document.createElement('div');bg.className='panelbg';bg.hidden=true;document.body.appendChild(bg);bg.addEventListener('click',closePanel);new MutationObserver(()=>{bg.hidden=panel.hidden||!panel.classList.contains('pop');document.body.classList.toggle('noscroll',!bg.hidden)}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.classList.contains('pop'))closePanel()})}
+{const bg=document.createElement('div');bg.className='panelbg';bg.hidden=true;document.body.appendChild(bg);bg.addEventListener('click',closePanel);new MutationObserver(()=>{if(!OVQ){OVQ=true;setTimeout(ovSync,0)}bg.hidden=panel.hidden||!panel.classList.contains('pop');document.body.classList.toggle('noscroll',!bg.hidden)}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.classList.contains('pop'))closePanel()})}
 modeBtns.forEach(b=>b.addEventListener('click',()=>pickMode(b.dataset.m)));
 function saveName(){const v=$('nm')?.value.trim();if(v)store.set('gs-name',v.slice(0,16));return !!v}
 function joinFromPanel(){const c=($('jc')?.value||'').trim().toUpperCase();if(c.length!==5){$('jc')?.focus();return}saveName();joinRoom(c)}
@@ -2862,7 +2873,7 @@ function goBack(){
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
 function route(){
- $('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
+ $('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();$('rvpop')?.remove();$('ratepop')?.remove();$('roompop')?.remove();try{closePanel()}catch(e){}leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
  if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
