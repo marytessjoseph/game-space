@@ -8,7 +8,7 @@ Tez is the owner. She is not a programmer: explain results in plain language, no
 ## Build channels
 Tez keeps one chat per area. A chat's first message says which one it is:
 - **Game Space (main)** — the whole app: home page, settings, accounts, rooms/online play, feedback, ratings, sound, themes, and adding new games.
-- **One chat per game** — Pictionary, Codenames, Chess, 7 Wonders, Azul, Cascadia, Carcassonne, Ludo, Phase 10.
+- **One chat per game** — Pictionary, Codenames, 7 Wonders, Azul, Cascadia, Carcassonne, Ludo, Phase 10. (Chess was removed in Dec 2026; it's still in git history if ever wanted back.)
 
 In a game chat, change only that game's code unless Tez asks for more. If a request needs shared code (turn bar, rooms, settings, sound engine), say so and keep the change small; tell Tez it affects every game.
 
@@ -23,7 +23,6 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 |---|---|
 | Game list, order, colours, time badges | `GAMES` array; `/* ===== registry` |
 | Game modules (init, apply, bot, status, view) | `const MODS={...}` maps id → module |
-| Chess | `/* ===== chess engine`, `/* ===== chess game module` |
 | Ludo | `/* ===== ludo game module` |
 | Azul | `/* ===== azul game module` (`azEndRound`, `azScoreAnim`) |
 | Cascadia | `/* ===== cascadia game module`; photos `PHOTOS`, `PHFILE` |
