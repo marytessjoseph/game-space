@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-10.99">
+<meta name="gs-version" content="2026-12-11.100">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -811,6 +811,14 @@ html.fbnew #avBtn{position:relative}html.fbnew #avBtn::after{content:'';position
 .az-tu.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 18%,var(--p1));box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 40%,transparent),0 0 16px color-mix(in srgb,var(--k) 35%,transparent);transform:scale(1.06)}.az-tu.on .az-sq{animation:azSq 1s ease-in-out infinite}.az-tu.on .az-tt{color:var(--ink);font-weight:700}
 @keyframes azSq{50%{transform:scale(1.25) rotate(8deg)}}
 .az-table{scroll-margin-top:70px}
+.ytoast.turnt{place-items:end center;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.ytoast.turnt span{padding:10px 22px;font-size:clamp(18px,4.5vw,24px);box-shadow:0 10px 26px #0007,0 0 0 3px #f4b393}
+body.hasdock{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.tdock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;width:min(720px,calc(100vw - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 10px 9px 14px;border-radius:18px;background:var(--p1);border:1.5px solid var(--line);box-shadow:0 12px 34px #0007;color:var(--ink)}
+html.arcade.dark .tdock{background:#12162cf2;backdrop-filter:blur(8px)}.tdock.mine{border-color:var(--k);box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 35%,transparent),0 12px 34px #0007}
+.td-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.td-sq{width:14px;height:14px;border-radius:3px;background:var(--k);flex:none}.tdock.mine .td-sq{animation:azSq 1s ease-in-out infinite}.td-who{font-size:15px}.td-time{font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--soft)}.td-time.low{color:#e5383b;font-weight:800;animation:pxPulse .5s infinite alternate}.td-sc{font-size:13px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--k) 20%,transparent);font-weight:700}
+.td-btns{display:flex;gap:6px}.td-btns .btn{min-height:40px;padding:0 14px;font-size:14px}.td-em{width:44px;padding:0!important}.td-em.nudge{animation:pxPulse .6s infinite alternate;border-color:#f2b705!important}
+.td-emo{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}.td-emo button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.emobox{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:59;display:grid;gap:6px;pointer-events:none;max-width:min(320px,80vw)}.emo{padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--p1);border:1px solid var(--line);color:var(--ink);box-shadow:0 8px 22px #0006;font-size:14.5px;animation:pxIn .3s;transition:opacity .4s,transform .4s}.emo.tome{border:2px solid #f2b705}.emo.out{opacity:0;transform:translateY(8px)}
 </style>
 
 <script src="vendor/qrcode.js" onerror="void 0"></script>
@@ -1145,8 +1153,8 @@ const Azul={
    <div class="az-turns" role="status">${st.names.map((n,i)=>`<div class="az-tu${i===st.cur&&!st.over?' on':''}" style="--k:${Azul.colorOf(i)}"><span class="az-sq" aria-hidden="true"></span><b>${esc(n)}${i===st.cur&&!st.over?(ctx.mine.has(i)&&ctx.solo?' · your turn':'’s turn'):''}</b><span class="az-tt" data-tt="${i}"></span></div>`).join('')}</div>${trayH}
    ${hint?`<p class="az-hint">${hint}</p>`:''}${this.pend?doneBar(`${AZN[this.pend.c]} → ${this.pend.line<0?'floor line':'row '+(this.pend.line+1)}. Tap another row to compare.`):''}
    <div class="az-boards">${order.map(board).join('')}</div></div>`;
-  {clearInterval(this.tick);const fmt=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')},live=S&&S.net&&!(S.bots&&S.bots.has(st.cur));
-   const upd=()=>{if(!document.body.contains(el.firstChild)){clearInterval(this.tick);return}const now=Date.now(),t0=st.tAt||now;st.names.forEach((_,i)=>{const e=el.querySelector(`[data-tt="${i}"]`);if(!e)return;const used=(st.tUsed&&st.tUsed[i])||0;if(i===st.cur&&!st.over){if(live){const left=TURNMS-(now-t0);e.textContent='⏳ '+fmt(left)+' left';e.classList.toggle('low',left<10000)}else e.textContent='⏱ '+fmt(now-t0)}else e.textContent=used?'Total '+fmt(used):''})};
+  {clearInterval(this.tick);const fmt=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')},live=st.turnSec>0&&!(S.bots&&S.bots.has(st.cur)),TURN=(st.turnSec||0)*1000;
+   const upd=()=>{if(!document.body.contains(el.firstChild)){clearInterval(this.tick);return}const now=Date.now(),t0=st.tAt||now;st.names.forEach((_,i)=>{const e=el.querySelector(`[data-tt="${i}"]`);if(!e)return;const used=(st.tUsed&&st.tUsed[i])||0;if(i===st.cur&&!st.over){if(live){const left=TURN-(now-t0);e.textContent='⏳ '+fmt(left)+' left';e.classList.toggle('low',left<10000)}else e.textContent='⏱ '+fmt(now-t0)}else e.textContent=used?'Total '+fmt(used):''})};
    upd();if(!st.over)this.tick=setInterval(upd,500)}
   if(me&&this.lastCur!==st.cur+':'+st.round){const tb=el.querySelector('.az-table');if(tb)setTimeout(()=>{const r=tb.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)tb.scrollIntoView({behavior:'smooth',block:'start'})},450)}
   this.lastCur=st.cur+':'+st.round;
@@ -2497,7 +2505,7 @@ function turnToast(k,M,st,ctx){if(!M.turn)return;const t=M.turn(st);if(t<0&&!M.a
  if(LTG!==k){LTG=k;LTK=tk;return}if(st.toss&&Date.now()-st.toss.at<TOSSMS+200){LTK=tk;return}if(st.over||tk===LTK)return;if(Date.now()-SKIPTOAST<300){LTK=tk;return}const prev=LTK;LTK=tk;
  if(t>=0&&!ctx.mine.has(t))return;if(t>=0&&prev.startsWith('s'+t+'|')&&k!=='codenames')return;
  const msg=t<0?'New turn — choose a card':ctx.mine.size>1&&!ctx.solo?`${st.names[t]}’s turn`:'Your turn!';
- SND.play('turn');document.querySelector('.ytoast')?.remove();const d=document.createElement('div');d.className='ytoast';d.innerHTML=`<span>${esc(msg)}</span>`;document.body.appendChild(d);
+ SND.play('turn');document.querySelector('.ytoast')?.remove();const d=document.createElement('div');d.className='ytoast turnt';d.innerHTML=`<span>${esc(msg)}</span>`;document.body.appendChild(d);
  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}setTimeout(()=>d.remove(),1700)}
 
 function pxReel(items,done){if(!items.length||RMOTION()){done&&done();return}$('pxreel')?.remove();const m=document.createElement('div');m.id='pxreel';m.className='modal reelm';
@@ -2547,7 +2555,7 @@ function overPop(k,M,st,ctx){if(!st.over){OVK='';return}if(AZBUSY)return;const k
    if(o==='exit'){if(S.net)try{leave()}catch(e){}location.hash='#home'}
    if(o==='reel')pxReel(galItems,pop)}};try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}};
  setTimeout(()=>galItems.length?pxReel(galItems,pop):pop(),k==='chess'?2100:700)}
-for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);const sl=scoreLine(k,this,st);if(sl)el.insertAdjacentHTML('afterbegin',sl);guideFor(this,st,c);if(st.toss)showToss(st.toss,this);turnToast(k,this,st,c);overPop(k,this,st,c)}}
+for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);const sl=scoreLine(k,this,st);if(sl)el.insertAdjacentHTML('afterbegin',sl);guideFor(this,st,c);if(st.toss)showToss(st.toss,this);turnToast(k,this,st,c);turnDock(k,this,st,c);overPop(k,this,st,c)}}
 
 
 /* ================= session ================= */
@@ -2571,7 +2579,7 @@ const TURNMS=45000;
 const absent=t=>S.net&&S.started&&!S.peers.some(p=>S.seatOf[p.id]===t);
 function autoApply(au,t){if(!S||!S.st||S.st.over)return;const n=S.M.apply(S.st,au,au.s!=null?au.s:t);if(!n){later(loop,400);return}turnClock(S.st,n);S.st=n;publish();draw();loop()}
 function loop(){clearTimers();if(PAUSE||!S.host||!S.st||S.st.over)return;if(Date.now()<DEAL_UNTIL){later(loop,DEAL_UNTIL-Date.now()+60);return}const t=S.M.turn(S.st),au=S.M.auto(S.st);
- if(S.net&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},Math.max(4000,TURNMS-(Date.now()-(S.st.tAt||Date.now()))));
+ if(S.st.turnSec>0&&t>=0&&!S.bots.has(t)&&!absent(t)&&!(au&&au.at!=null)&&!au)later(()=>{const a=S.M.bot(S.st,'Easy');if(a)hostApply(a,t)},Math.max(1500,S.st.turnSec*1000-(Date.now()-(S.st.tAt||Date.now()))));
  if(au&&au.at!=null){later(()=>autoApply(au,t),Math.max(30,Math.min(au.at-Date.now(),30000)));return}
  if(au)later(()=>hostApply(au,t),1000);else if(S.bots.has(t)||absent(t))later(()=>hostApply(S.M.bot(S.st,S.lvl||'Medium'),t),S.M.botDelay+(absent(t)?1200:0))}
 function undo(){if(S.net||!S.hist.length)return;clearTimers();do{S.st=S.hist.pop()}while(S.hist.length&&!S.mine.has(S.M.turn(S.st)));draw();loop()}
@@ -2606,9 +2614,10 @@ function startLocal(kind,cfg){
  if(G.id==='ludo'&&!cfg.colors){const n=kind==='bot'?(+cfg.n)+1:+cfg.n,people=kind==='bot'?1:n;
   return ludoPickColours(people,Array.from({length:people},(_,i)=>kind==='bot'?'You':(cfg.names&&cfg.names[i])||'Player '+(i+1)),picked=>{const rest=[0,1,2,3].filter(c=>!picked.includes(c));
    cfg.colors=kind==='bot'?[picked[0]].concat(n===2?[(picked[0]+2)%4]:rest.slice(0,n-1)):picked;startLocal(kind,cfg)})}
+ if(kind==='pass'&&cfg.turnSec==null)return askTimer(v=>{cfg.turnSec=v;startLocal(kind,cfg)});
  const M=MODS[G.id];cfg.level=cfg.level||LEVEL||'Medium';newSession({kind,cfg,net:false,lvl:cfg.level,level:cfg.level});
  let n=M.min;if(M.max>2)n=kind==='bot'?(+cfg.n)+1:+cfg.n;if(G.id==='codenames'&&kind==='bot')n=1;
- const st=M.init(n,cfg.level,cfg);st.level=cfg.level;
+ const st=M.init(n,cfg.level,cfg);st.level=cfg.level;st.turnSec=cfg.turnSec||0;st.tAt=Date.now();
  if(kind==='bot'){S.mine.add(0);for(let i=1;i<n;i++)S.bots.add(i);st.names=Array.from({length:n},(_,i)=>i?(G.id==='ludo'?LP[st.pl[i]].n+' bot':n>2?'Bot '+i:'Bot'):'You')}
  else{for(let i=0;i<n;i++)S.mine.add(i);st.names=Array.from({length:n},(_,i)=>cfg.names&&cfg.names[i]&&G.id!=='codenames'?cfg.names[i]:G.id==='ludo'?LP[st.pl[i]].n:M.seatLabel(i,n))}
  tossFirst(st);st.botSeats=[...S.bots];S.st=st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);st.toss?setTimeout(rulesOnStart,TOSSMS+600):rulesOnStart()}
@@ -2631,6 +2640,7 @@ async function openRoom(code,role){
  S.ch=ch;S.code=code;S.net=true;
  ch.on('broadcast',{event:'state'},({payload})=>{if(S.host)return;S.st=payload.st;S.bots=new Set(payload.bots||[]);S.lvl=S.level=payload.st.level;S.seatOf=payload.seatOf;S.started=true;
    S.mine=new Set(payload.seatOf[MYID]!=null?[payload.seatOf[MYID]]:[]);draw();rulesOnStart()});
+ ch.on('broadcast',{event:'emote'},({payload})=>{if(!S||!S.st||!payload)return;const t=S.M.turn(S.st);showEmote(String(payload.name||'Player').slice(0,24),payload.col||'#888',EMOTES.includes(payload.msg)?payload.msg:'👋',t>=0&&S.mine.has(t))});
  ch.on('broadcast',{event:'act'},({payload})=>{if(S.host&&S.st)hostApply(payload.a,S.seatOf[payload.from])});
  ch.on('broadcast',{event:'lobby'},({payload})=>{if(S.host)return;S.lobBots=payload.bots|0;if(!S.started)lobby()});
  ch.on('broadcast',{event:'host'},({payload})=>{if(payload.to!==MYID||!S)return;S.host=true;S.st=payload.st;S.seatOf=payload.seatOf||{};S.started=payload.started;S.bots=new Set(payload.bots||[]);S.lobBots=payload.lobBots||0;
@@ -2666,12 +2676,46 @@ function tossFirst(st){const id=Date.now()+Math.random().toString(36).slice(2,6)
  if(G.id==='chess'){const names=st.names.slice(),k=Math.random()<.5?0:1;if(k===1){st.names=[names[1],names[0]];const sw=x=>new Set([...x].map(i=>1-i));S.mine=sw(S.mine);S.bots=sw(S.bots);if(S.seatOf)for(const id in S.seatOf)S.seatOf[id]=1-S.seatOf[id]}
   st.toss={id,at:Date.now(),k,names,cols:['#f4f6ff','#3b3b46'],what:'plays White and moves first'};return}
  const f=FIRSTP[G.id],N=st.names.length;if(!f||N<2)return;const k=Math.floor(Math.random()*N);f(st,k);st.toss={id,at:Date.now(),k,names:st.names.slice(),what:'goes first'};if(G.id==='ludo')st.toss.cols=st.pl.map(c=>LP[c].k)}
+
+/* ================= turn dock, turn timer choice, quick messages ================= */
+const ACTA={azul:'.az-table',ludo:'.lb',chess:'.cb',codenames:'.cn-grid',cascadia:'.ca-disp','seven-wonders':'.sw-hand','phase-10':'.p10hand',pictionary:'.px-main',carcassonne:'.cc-board'};
+const EMOTES=['⏩ Hurry up!','⏰ Time’s up!','👍 Nice move!','🤔 Thinking…','😂','😮','👏','🎉'];
+function askTimer(cb){$('modal')?.remove();const last=+store.get('gs-turnsec','0')||0,m=document.createElement('div');m.id='modal';m.className='modal';
+ const opt=(v,t,sub)=>`<button type="button" class="setrow${v===last?' on':''}" data-ts="${v}"><span class="setl"><b>${t}</b><small>${sub}</small></span><span class="setgo">›</span></button>`;
+ m.innerHTML=`<div class="mbox setbox" style="position:static;width:min(420px,calc(100vw - 24px))"><div class="seth"><b>⏱ Turn timer?</b></div><p class="muted" style="margin:0 6px 10px;font-size:14px">With a timer, a turn that runs out is played automatically with a simple move. Without one, each turn waits until the player taps ✓.</p>
+ ${opt(0,'No timer','Take as long as you like')}${opt(30,'30 seconds','Fast and lively')}${opt(60,'1 minute','A good pace for most games')}${opt(120,'2 minutes','Room to think')}${opt(300,'5 minutes','Relaxed')}</div>`;
+ document.body.appendChild(m);m.addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;const v=+b.dataset.ts;store.set('gs-turnsec',String(v));m.remove();cb(v)})}
+const fmtT=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')};
+let DOCKTK=null,DOCKKEY='',BOTNAG='';
+function turnDock(k,M,st,ctx){let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d?.remove();document.body.classList.remove('hasdock');return}const t=M.turn(st);if(t<0&&k!=='seven-wonders'){d?.remove();document.body.classList.remove('hasdock');return}
+ if(!d){d=document.createElement('div');d.id='tdock';d.className='tdock';document.body.appendChild(d);d.addEventListener('click',dockClick)}document.body.classList.add('hasdock');
+ const mineTurn=t>=0&&ctx.mine.has(t),me=ctx.solo?[...ctx.mine][0]:t,col=t>=0&&M.colorOf?M.colorOf(t):'var(--a)';let sc='';try{const L=SCORELINE[k]&&SCORELINE[k](st);if(L&&L[me]!=null)sc=L[me][1]}catch(e){}
+ const who=t<0?'Everyone chooses a card':mineTurn?(ctx.mine.size>1&&!ctx.solo?`${esc(st.names[t])}’s turn`:'Your turn'):`${esc(st.names[t])}’s turn`;
+ const key=k+'|'+t+'|'+mineTurn+'|'+sc+'|'+(DOCKKEY.split('|')[4]||'');
+ d.style.setProperty('--k',col);d.classList.toggle('mine',mineTurn);
+ if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=`<div class="td-main"><span class="td-sq" aria-hidden="true"></span><b class="td-who">${who}</b><span class="td-time" id="tdT"></span>${sc!==''?`<span class="td-sc">${typeof sc==='number'?`${ctx.solo||ctx.mine.size===1?'You · ':''}${sc} pts`:esc(String(sc))}</span>`:''}</div>
+  <div class="td-btns">${ACTA[k]?`<button type="button" class="btn td-go" data-dk="go">${mineTurn?'🎯 My move':'👀 Board'}</button>`:''}<button type="button" class="btn sec td-em" data-dk="em" aria-label="Quick messages">💬</button></div><div class="td-emo" hidden>${EMOTES.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')}</div>`}
+ clearInterval(DOCKTK);const tick=()=>{const T=$('tdT');if(!T||!S||!S.st){clearInterval(DOCKTK);return}const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
+  if(lim&&t>=0){const left=lim-el;T.textContent='⏳ '+fmtT(left);T.classList.toggle('low',left<10000)}else T.textContent=t>=0?'⏱ '+fmtT(el):'';
+  // friendly nudges from bots when a person is slow
+  const nk=S.st.tAt+'|'+t;if(t>=0&&!S.bots.has(t)&&S.bots.size&&ctx.mine.has(t)&&BOTNAG!==nk&&(el>90000||(lim&&lim-el<8000))){BOTNAG=nk;const b=[...S.bots][Math.floor(Math.random()*S.bots.size)];showEmote(st.names[b],M.colorOf?M.colorOf(b):'#888',lim&&lim-el<8000?'⏰ Time’s up!':'⏩ Hurry up!',true)}
+  if(el>120000&&!mineTurn)d.querySelector('[data-dk=em]')?.classList.add('nudge')};tick();DOCKTK=setInterval(tick,500)}
+function dockClick(e){const b=e.target.closest('[data-dk],[data-em]');if(!b||!S||!S.st)return;const d=$('tdock');
+ if(b.dataset.dk==='go'){const a=document.querySelector(ACTA[G.id]);if(a)a.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(b.dataset.dk==='em'){const p=d.querySelector('.td-emo');p.hidden=!p.hidden;b.classList.remove('nudge');return}
+ if(b.dataset.em){d.querySelector('.td-emo').hidden=true;const me=S.mine.size?[...S.mine][0]:null,nm=me!=null&&S.st.names?S.st.names[me]:myName(),col=me!=null&&S.M.colorOf?S.M.colorOf(me):'#888';
+  showEmote(S.net?nm:(S.mine.size>1?nm:'You'),col,b.dataset.em,false);
+  if(S.net&&S.ch)S.ch.send({type:'broadcast',event:'emote',payload:{name:nm,col,msg:b.dataset.em}});
+  else if(S.bots.size&&Math.random()<.8){const bs=[...S.bots],bb=bs[Math.floor(Math.random()*bs.length)],rep=/Hurry|Time/.test(b.dataset.em)?['🤔 Thinking…','😅 Okay okay!','⏳ One sec!']:['😂','👍','😮','🎉','😎'];setTimeout(()=>showEmote(S.st.names[bb],S.M.colorOf?S.M.colorOf(bb):'#888',rep[Math.floor(Math.random()*rep.length)],false),1200+Math.random()*1200)}}}
+function showEmote(name,col,msg,toMe){let box=$('emobox');if(!box){box=document.createElement('div');box.id='emobox';box.className='emobox';document.body.appendChild(box)}const e=document.createElement('div');e.className='emo'+(toMe?' tome':'');e.innerHTML=`<b style="color:${col}">${esc(name)}</b> ${esc(msg)}`;box.appendChild(e);SND.play('pop');if(toMe)try{VIBE.go(60)}catch(_){}
+ setTimeout(()=>e.classList.add('out'),3600);setTimeout(()=>e.remove(),4100);while(box.children.length>4)box.firstChild.remove()}
 function hostStart(){
  const ps=players().slice(0,S.M.max);if(ps.length<Math.max(2,S.M.min)&&!S.auto)return;if(ps.length<S.M.min)return;
+ if(!S.cfg||S.cfg.turnSec==null){return askTimer(v=>{S.cfg={...(S.cfg||{}),turnSec:v};hostStart()})}
  S.seatOf={};S.mine=new Set();S.bots=new Set();ps.forEach((p,i)=>{S.seatOf[p.id]=i;if(p.id===MYID)S.mine.add(i);if(p.bot)S.bots.add(i)});
  const lv=S.level||LEVEL||'Medium';const cfg0={...(S.cfg||{})};
  if(G.id==='ludo'){const own=ludoClaims(),n=ps.length,want=ps.map(p=>{const c=p.color;return c!=null&&own[c]&&own[c].id===p.id?c:null});const pool=(n===2?[0,2,1,3]:[0,1,2,3]).filter(c=>!want.includes(c));cfg0.colors=want.map(c=>c!=null?c:pool.shift())}
- const st=S.M.init(ps.length,lv,cfg0);st.level=lv;st.botSeats=[...S.bots];S.lvl=lv;st.names=ps.map(p=>p.name);tossFirst(st);st.botSeats=[...S.bots];S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();st.toss?setTimeout(rulesOnStart,TOSSMS+600):rulesOnStart()}
+ const st=S.M.init(ps.length,lv,cfg0);st.level=lv;st.turnSec=S.cfg.turnSec||0;st.tAt=Date.now();st.botSeats=[...S.bots];S.lvl=lv;st.names=ps.map(p=>p.name);tossFirst(st);st.botSeats=[...S.bots];S.st=st;S.started=true;stage.innerHTML='';publish();draw();loop();st.toss?setTimeout(rulesOnStart,TOSSMS+600):rulesOnStart()}
 const LCN=['Red','Green','Yellow','Blue'];
 function ludoClaims(){const own={};humans().filter(p=>p.color!=null).sort((a,b)=>a.pickT-b.pickT||(a.id<b.id?-1:1)).forEach(p=>{if(own[p.color]==null)own[p.color]=p});return own}
 function ludoPicker(){const own=ludoClaims(),me=S.me||{},mine=me.color;const lost=mine!=null&&own[mine]&&own[mine].id!==MYID;
@@ -2773,7 +2817,7 @@ function goBack(){
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
 function route(){
- $('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
+ $('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
  if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
