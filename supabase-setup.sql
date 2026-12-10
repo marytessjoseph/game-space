@@ -40,4 +40,9 @@ create policy "Team can reply" on public.feedback for update
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()))
   with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
 -- Make your own account a team member (change YOUR_USERNAME to the username you sign in with):
+-- Let the app (signed-in players and guests) use the tables
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.feedback to anon, authenticated;
+grant update on public.feedback to authenticated;
+grant select on public.admins to authenticated;
 -- insert into public.admins (user_id) select id from auth.users where email = 'YOUR_USERNAME@players.gamespace.app';
