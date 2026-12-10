@@ -44,7 +44,8 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 | Database setup | `supabase-setup.sql` (Tez runs new parts herself in Supabase → SQL Editor) |
 
 ## Every change
-1. Bump `<meta name="gs-version" content="...">` (format `YYYY-MM-DD.NNN`, increase NNN). Users see an "Update now" bar when it changes. If you add or rename files in `img/`, also bump `CACHE` in `sw.js`.
+1. Bump `<meta name="gs-version" content="...">` (format `YYYY-MM-DD.NNN`, increase NNN). A new version quietly adds a 🔔 "Update available" item and app-icon badge.
+   For a change players should hear about (new feature, a game noticeably improved, an annoying bug fixed), also rewrite `<meta name="gs-news" content="...">` as one or two friendly sentences, e.g. "Azul: Medium bots are now easier." Changing gs-news is what makes players see an "Update available" pop-up when they open the app (or a slide-in note if they're mid-game). Leave gs-news unchanged for small fixes so players aren't interrupted. If you add or rename files in `img/`, also bump `CACHE` in `sw.js`.
 2. Test before pushing: syntax-check every `<script>` block with `node --check`, then load the page in Playwright (serve with `python3 -m http.server`) and check for page errors. Test on a phone-sized screen (about 390×800) as well as desktop.
 3. Commit as Tez:
    `git -c user.name=Tez -c user.email=marytessjoseph@users.noreply.github.com commit -m "..."`

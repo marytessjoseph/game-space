@@ -6,7 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.124">
+<meta name="gs-version" content="2026-12-11.125">
+<meta name="gs-news" content="Your phone’s Back button now closes pop-ups. New: update notifications, star ratings in ⚙️ Settings, and voice feedback.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -48,6 +49,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #byescr{position:fixed;inset:0;z-index:999;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg,#0d1020);color:var(--ink)}#byescr>div{max-width:360px}.byeic{font-size:64px}#byescr h2{margin:8px 0}html.bye body>*:not(#byescr){visibility:hidden}
 .setbox{max-height:calc(100dvh - 76px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html:has(.setpop),html:has(.setpop) body{overflow:hidden;overscroll-behavior:none}.setpop{touch-action:none}.setpop .setbox{touch-action:pan-y}
+.updtoast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:140;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 20px));padding:10px 10px 10px 14px;border-radius:18px;background:#1b2133;color:#fff;border:2px solid var(--a,#f4b393);box-shadow:0 14px 34px #0009}
+.updtoast.in{transform:translate(-50%,0)}.ut-ic{font-size:24px}.ut-t{flex:1;min-width:0;display:grid}.ut-t small{opacity:.85;font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.updtoast .btn{min-height:38px;padding:0 14px}.ut-x{border:0;background:none;color:#fff;font-size:18px;opacity:.7;padding:6px;cursor:pointer}
+.ntupd{margin-top:14px;border-color:var(--a)!important}.ntupd .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -3010,15 +3014,16 @@ async function fbMineReplied(){const ids=fbMine().filter(x=>/^[0-9a-f-]{36}$/i.t
  const parts=[];if(ids.length)parts.push(`id.in.(${ids.slice(-150).join(',')})`);if(uid)parts.push(`user_id.eq.${uid}`);
  const{data,error}=await (await sb()).from('feedback').select('id,game,message,status,reply,replied_at').not('reply','is',null).or(parts.join(',')).order('replied_at',{ascending:false}).limit(100);if(error)throw error;return data||[]}
 function fbMarkSeen(rows){const seen=new Set(fbSeen());rows.forEach(r=>{if(r.reply){seen.delete(r.id);seen.add(fbSeenKey(r))}});store.set('gs-fbseen',JSON.stringify([...seen].slice(-400)));const ks=new Set(rows.map(fbSeenKey));FBUNREAD=FBUNREAD.filter(r=>!ks.has(fbSeenKey(r)));fbBell()}
-function fbBell(ring){const n=FBUNREAD.length;document.documentElement.classList.toggle('fbnew',n>0);
+function fbBell(ring){const n=FBUNREAD.length+(typeof UPD!=='undefined'&&UPD?1:0);setTimeout(()=>{try{appBadge()}catch(e){}},0);document.documentElement.classList.toggle('fbnew',n>0);
  document.querySelectorAll('.nbell').forEach(b=>{const bd=b.querySelector('.nbadge');bd.hidden=!n;bd.textContent=n>9?'9+':n;b.setAttribute('aria-label',n?`Notifications: ${n} new`:'Notifications');if(ring&&n){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}})}
 let FBREPLIES=null;
 async function fbRepliesPop(){$('modal')?.remove();const M=document.createElement('div');M.id='modal';M.className='modal';
- M.innerHTML=`<div class="mbox accbox fbbox"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button><div class="achead"><div><h3>🔔 Notifications</h3><small class="muted">Replies from the Game Space team to your feedback.</small></div></div><div class="fblist" style="margin-top:14px"><p class="muted">Loading…</p></div></div>`;
+ M.innerHTML=`<div class="mbox accbox fbbox"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button><div class="achead"><div><h3>🔔 Notifications</h3><small class="muted">App updates and replies from the Game Space team.</small></div></div><div class="fblist" style="margin-top:14px"><p class="muted">Loading…</p></div></div>`;
  document.body.appendChild(M);
  M.addEventListener('click',e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-fall]'))return feedbackPage(null,false,'mine');if(e.target.closest('[data-fnew]'))return feedbackPage(typeof G!=='undefined'&&G?G.id:null)});
  if(online()){try{FBREPLIES=await fbMineReplied()}catch(e){}}
  const rows=FBREPLIES||[],unread=new Set(FBUNREAD.map(fbSeenKey)),box=M.querySelector('.fblist');if(!box.isConnected)return;
+ if(UPD){const u=document.createElement('article');u.className='fbitem ntitem new ntupd';u.innerHTML=`<header><span class="ntnew">New</span><b>✨ Update available</b></header><p>${esc(UPD.news||'A newer version of Game Space is ready.')}</p><button type="button" class="btn" data-ugo="1">Update now</button>`;box.before(u);u.querySelector('[data-ugo]').onclick=updGo}
  box.innerHTML=rows.length?rows.slice(0,30).map(r=>{const st=FBST[r.status]||FBST.open,nw=unread.has(fbSeenKey(r));return `<article class="fbitem ntitem${nw?' new':''}"><header>${nw?'<span class="ntnew">New</span>':''}<span class="fbgame">${esc(fbGname(r.game))}</span><small>${r.replied_at?fbAgo(r.replied_at):''}</small></header><p class="fbquote">“${esc(r.message.length>160?r.message.slice(0,160)+'…':r.message)}”</p><div class="fbreply"><div class="fbrh"><b>Game Space team</b><span class="fbst" style="--k:${st[2]}">${st[0]} ${st[1]}</span></div><p>${esc(r.reply)}</p></div></article>`}).join('')+'<div class="row"><button type="button" class="btn sec" data-fall="1">See all my feedback</button></div>'
   :`<p class="muted">${online()?'No notifications yet. When the team replies to your feedback, you’ll see it here.':'Notifications need an internet connection.'}</p><div class="row"><button type="button" class="btn" data-fnew="1">💬 Send feedback</button></div>`;
  fbMarkSeen(rows)}
@@ -3344,8 +3349,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('setpop')?.remove(
 
 /* new-version check: offers a one-tap update when a newer copy is live */
 const MYVER=document.querySelector('meta[name=gs-version]')?.content||'';
-async function checkUpdate(){try{const r=await fetch('./index.html?vc='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/gs-version" content="([^"]+)"/);if(m&&MYVER&&m[1]!==MYVER&&!$('updbar')){const d=document.createElement('div');d.id='updbar';d.className='updbar';d.innerHTML='<span>✨ A new version of Game Space is ready.</span><button type="button" class="btn">Update now</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{if(S&&S.st&&!S.net)try{saveGame()}catch(e){}location.reload()}}}catch(e){}}
-setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+/* ---- update notifications ----
+   gs-version changes on every release; gs-news changes only for releases worth telling people about.
+   New news -> pop-up when the app is opened/returned to (a small slide-in note if they're mid-game or busy), plus a 🔔 item and app-icon badge until they update.
+   Version change without new news -> only the 🔔 item and badge (no interruption). */
+let UPD=null,UPDOPEN=true;const MYNEWS=document.querySelector('meta[name=gs-news]')?.content||'';
+function updGo(){try{if(S&&S.st&&!S.net)saveGame()}catch(e){}location.reload()}
+function appBadge(){try{const n=(typeof FBUNREAD!=='undefined'?FBUNREAD.length:0)+(UPD?1:0);if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
+function updToast(){if($('updbar'))return;const d=document.createElement('div');d.id='updbar';d.className='updtoast';d.setAttribute('role','status');
+ d.innerHTML=`<span class="ut-ic">✨</span><span class="ut-t"><b>Update available</b><small>${esc(UPD.news||'A newer version of Game Space is ready.')}</small></span><button type="button" class="btn" data-u="go">Update</button><button type="button" class="ut-x" data-u="x" aria-label="Later">✕</button>`;
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));const out=()=>{d.classList.remove('in');setTimeout(()=>d.remove(),350)};
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='go')updGo();else out()});setTimeout(()=>{if(d.isConnected)out()},12000)}
+function updPop(){$('updpop')?.remove();const m=document.createElement('div');m.id='updpop';m.className='modal';
+ m.innerHTML=`<div class="mbox ratebox"><div class="rateic">✨</div><h3>Update available</h3><p>${esc(UPD.news||'A newer version of Game Space is ready.')}</p><div class="row" style="justify-content:center"><button class="btn" data-u="go">Update now</button><button class="btn sec" data-u="x">Later</button></div><p class="muted" style="font-size:13px;margin:10px 0 0">Your game in progress is saved first.</p></div>`;
+ document.body.appendChild(m);m.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(e.target===m||b&&b.dataset.u==='x')return m.remove();if(b)updGo()})}
+async function checkUpdate(){try{const r=await fetch('./index.html?vc='+Date.now(),{cache:'no-store'});const t=await r.text(),m=t.match(/gs-version" content="([^"]+)"/),nw=(t.match(/gs-news" content="([^"]*)"/)||[])[1]||'';
+ const opening=UPDOPEN;UPDOPEN=false;if(!m||!MYVER||m[1]===MYVER)return;const tx=document.createElement('textarea');tx.innerHTML=nw;const news=tx.value;
+ const first=!UPD||UPD.v!==m[1];UPD={v:m[1],news:news!==MYNEWS?news:''};if(first){try{fbBell(true)}catch(e){}appBadge()}
+ if(!UPD.news||store.get('gs-updseen','')===m[1]+(opening?'':'~'))return;
+ const busy=(S&&S.st&&!S.st.over)||$('modal')||$('setpop')||$('ratepop')||$('ovpop');
+ if(opening&&!busy){store.set('gs-updseen',m[1]);updPop()}else if(first||opening){store.set('gs-updseen',m[1]+'~');updToast()}}catch(e){}}
+setTimeout(checkUpdate,3000);setInterval(checkUpdate,5*60*1000);let HIDDENAT=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){HIDDENAT=Date.now();return}if(Date.now()-HIDDENAT>10*60e3)UPDOPEN=true;checkUpdate()});
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);try{localStorage.setItem('gs-theme',dark?'dark':'light')}catch(e){}
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#141824':'#f6cfb2');if(typeof setScene==='function')try{setScene(sceneId)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-theme]'))setTheme(!document.documentElement.classList.contains('dark'))});
