@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.105">
+<meta name="gs-version" content="2026-12-11.106">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2775,18 +2775,19 @@ function lobby(){
   stage.innerHTML=`<div class="lobby invite"><div><p class="muted">You’re invited to play</p><h2 class="inv-g">${esc(G.name)}</h2>
    <p>${hostP?`<b>${esc(hostP.name)}</b> is hosting room <b>${esc(S.code)}</b>.`:`Room <b>${esc(S.code)}</b> · looking for the host…`}</p>
    <p class="muted" style="margin-top:12px">In the room</p><ul class="players">${list}</ul>
+   ${!hostP?`<p class="amsg">${S.longWait?'The host isn’t in the room right now. If they switched apps to send you the link, the room comes back when they return. You can join now and wait here, or check the code with them.':'Connecting to the host…'}</p>`:''}
    ${S.started?'<p class="amsg">This game has already started. You can watch, or ask the host for a new game.</p>':`<p style="margin-top:14px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="jnm" maxlength="16" placeholder="Your name" value="${esc(nm)}"></div>
-   <div class="row"><button class="btn big" data-a="joinnow" ${hostP&&ps.length<max?'':'disabled'}>Join room</button><button class="btn sec" data-a="leave">Not now</button></div>${hostP&&ps.length>=max?'<p class="amsg">This room is full.</p>':''}`}</div></div>`;
+   <div class="row"><button class="btn big" data-a="joinnow" ${ps.length<max?'':'disabled'}>Join room</button><button class="btn sec" data-a="leave">Not now</button></div>${ps.length>=max?'<p class="amsg">This room is full.</p>':''}`}</div></div>`;
   return}
  const humansSeated=ps.slice(0,max).filter(p=>!p.bot&&p.role!=='host'),notReady=humansSeated.filter(p=>!p.ready);
  const enough=ps.length>=Math.max(2,S.M.min)&&(friends>=2||S.screen),canStart=enough&&!notReady.length;
- const hint=friends<2&&!S.screen?'Share the link — at least one friend needs to join.':ps.length<S.M.min?`Need ${S.M.min-ps.length} more player${S.M.min-ps.length>1?'s':''} — invite friends or add a bot.`:notReady.length?`Waiting for ${notReady.map(p=>esc(p.name)).join(', ')} to tap Ready…`:'Everyone is ready!';
+ const hint=friends<2&&!S.screen?'Share the link, then come back to this page — friends can join while you’re here.':ps.length<S.M.min?`Need ${S.M.min-ps.length} more player${S.M.min-ps.length>1?'s':''} — invite friends or add a bot.`:notReady.length?`Waiting for ${notReady.map(p=>esc(p.name)).join(', ')} to tap Ready…`:'Everyone is ready!';
  stage.innerHTML=`<div class="tools"><div class="status">${host?(S.screen?'Main screen: friends join on their phones':'Your room is ready'):'You’re in the room'}</div></div>
  <div class="lobby"><div>
   <div class="inv-row"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div></div><div class="row" style="margin:0"><button class="btn sec" data-a="share">📤 Share link</button><button class="btn sec" data-a="copy">Copy link</button><button class="btn sec" data-a="roomd">QR code</button></div></div>
 ${G.id==='ludo'?ludoPicker():''}  <p class="muted" style="margin-top:6px">Players · ${Math.min(ps.length,max)} of ${max}</p><ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
   <div class="row">${host?`<button class="btn big" data-a="start" ${canStart?'':'disabled'}>▶ Start game</button>`:`<button class="btn big${me.ready?' sec':''}" data-a="ready">${me.ready?'✓ Ready — tap to undo':'I’m ready'}</button>`}<button class="btn sec" data-a="leave">Leave</button></div>
-  <p class="or" style="margin-top:8px">${host?hint:me.ready?'Waiting for the host to start the game…':'Tap <b>I’m ready</b> when you’re set.'}</p></div>${S.screen?qrHTML(link):''}</div>`;
+  ${!host&&!hostP?'<p class="amsg">The host isn’t here right now — they may have switched apps to share the link. You’ll see them as soon as they’re back.</p>':''}<p class="or" style="margin-top:8px">${host?hint:me.ready?'Waiting for the host to start the game…':'Tap <b>I’m ready</b> when you’re set.'}</p></div>${S.screen?qrHTML(link):''}</div>`;
 }
 async function share(){const link=linkFor(S.code);roomSave();try{await navigator.share({title:'Game Space',text:'Join my '+G.name+' room on Game Space',url:link})}catch(e){copyLink()}}
 function copyLink(b){navigator.clipboard?.writeText(linkFor(S.code)).then(()=>{const x=stage.querySelector('[data-a=copy]');if(x){x.textContent='Copied';setTimeout(()=>x.textContent='Copy link',1500)}}).catch(()=>{})}
@@ -2796,7 +2797,7 @@ function panelCfg(){const cfg={};panel.querySelectorAll('.opts').forEach(x=>{con
 async function createRoom(screen){const cfg=panelCfg();newSession({net:true,host:true,screen,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
  try{await openRoom(genCode(),screen?'screen':'host');roomSave();lobby()}catch(e){netError(e)}}
 async function joinRoom(code,role){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Opening room ${esc(code)}…</h3></div>`;
- try{await openRoom(code,role||'player');if(role!=='visitor')roomSave();lobby();later(()=>{if(S&&!S.seen&&!S.started){stage.innerHTML=`<div class="panel"><h3>Room not found</h3><p>Check the code, or ask your friend to send a new link.</p><div class="row"><button class="btn" data-a="leave">Back</button></div></div>`}},7000)}catch(e){netError(e)}}
+ try{await openRoom(code,role||'player');if(role!=='visitor')roomSave();lobby();later(()=>{if(S&&!S.seen&&!S.started){S.longWait=true;lobby()}},8000)}catch(e){netError(e)}}
 async function rejoinRoom(r){if(r.host){newSession({net:true,host:true,cfg:r.cfg||{},lvl:r.level,level:r.level});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Reopening room ${esc(r.code)}…</h3></div>`;
   try{await openRoom(r.code,'host');roomSave();lobby()}catch(e){netError(e)}}else joinRoom(r.code,'player')}
 async function quickMatch(size){size=+size||2;const cfg=panelCfg();newSession({net:true,host:false,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});shell();
@@ -2999,6 +3000,15 @@ async function feedbackPage(game,fromMenu){$('modal')?.remove();const M=document
   catch(err){er.hidden=false;er.textContent='Couldn’t send it. Check your connection and try again.'}btn.disabled=false};
  M.querySelector('#fbMsg').addEventListener('input',()=>{M.querySelector('.fberr').hidden=true});
  load()}
+window.__gsRoomDrop=()=>{try{S&&S.ch&&sbClient.removeChannel(S.ch)}catch(e){}};
+async function roomRevive(){if(!S||!S.net||!S.ch||!S.code||S.reviving)return;S.reviving=true;try{
+  if(S.ch.state==='joined'){await S.ch.track(S.me);return}
+  const keep={...S.me};try{sbClient.removeChannel(S.ch)}catch(e){}S.ch=null;await openRoom(S.code,keep.role);
+  Object.assign(S.me,{name:keep.name,ready:!!keep.ready,color:keep.color,pickT:keep.pickT,t:keep.t});await S.ch.track(S.me);
+  if(S.host&&S.started)publish();if(S.started)draw();else lobby()}catch(e){}finally{if(S)S.reviving=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(roomRevive,300)});
+addEventListener('pageshow',()=>setTimeout(roomRevive,300));addEventListener('online',()=>setTimeout(roomRevive,800));
+setInterval(()=>{if(S&&S.net&&S.ch&&!document.hidden&&S.ch.state!=='joined')roomRevive()},10000);
 function roomOffer(){document.querySelectorAll('.rejoin').forEach(x=>x.remove());let r=null;try{r=JSON.parse(store.get('gs-room','')||'null')}catch(e){}const el=$('cont');if(!el||!r||!G||r.g!==G.id||Date.now()-r.t>3*3600e3)return;
  setTimeout(()=>{if(!G||G.id!==r.g||S)return;const d=document.createElement('div');d.className='rejoin';d.innerHTML=`<span>👥 Your room <b>${esc(r.code)}</b> may still be open.</span><button class="btn" type="button">${r.host?'Back to my room':'Rejoin room'}</button><button class="lnk" type="button">Dismiss</button>`;
   el.before(d);d.querySelector('.btn').onclick=()=>{d.remove();rejoinRoom(r)};d.querySelector('.lnk').onclick=()=>{roomForget();d.remove()}},120)}
