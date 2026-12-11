@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.135">
+<meta name="gs-version" content="2026-12-11.136">
 <meta name="gs-news" content="Carcassonne: the music is now a full folk song with a catchy chorus, handclaps, drum breaks and a crowd that shouts “hey!”, plus a folk party when you win.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3338,11 +3338,19 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   const n=ac.createBufferSource();n.buffer=NB;const h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;const g=ac.createGain();
   g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);n.connect(h);h.connect(l);l.connect(g);g.connect(dest);n.start(t0,Math.random()*.5);n.stop(t0+d+.02)}
  function ccHey(t,dest,vol=1){for(let k=0;k<6;k++){const f0=150+Math.random()*140,o=ac.createOscillator(),b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),g=ac.createGain(),at=t+Math.random()*.035;o.type='sawtooth';o.frequency.setValueAtTime(f0*1.12,at);o.frequency.exponentialRampToValueAtTime(f0*.92,at+.3);b1.type=b2.type='bandpass';b1.frequency.value=680+Math.random()*80;b1.Q.value=5;b2.frequency.value=1850+Math.random()*200;b2.Q.value=7;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.09*vol,at+.025);g.gain.exponentialRampToValueAtTime(.0001,at+.32);o.connect(b1);o.connect(b2);b1.connect(g);b2.connect(g);g.connect(dest);o.start(at);o.stop(at+.36)}noise(t,.05,{v:.12*vol,hp:1500,lp:6000,dest})}
- function ccYay(t,dest,vol=1){for(let k=0;k<9;k++){const kid=k%3===0,f0=(kid?330:190)+Math.random()*(kid?90:110),o=ac.createOscillator(),v2=ac.createOscillator(),vg=ac.createGain(),b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),b3=ac.createBiquadFilter(),g=ac.createGain(),at=t+Math.random()*.06,d=.85+Math.random()*.3;
-   o.type='sawtooth';o.frequency.setValueAtTime(f0*.85,at);o.frequency.linearRampToValueAtTime(f0*1.25,at+.22);o.frequency.linearRampToValueAtTime(f0*1.05,at+d);v2.frequency.value=5.5+Math.random()*1.5;vg.gain.value=f0*.025;v2.connect(vg);vg.connect(o.frequency);
-   b1.type=b2.type=b3.type='bandpass';b1.Q.value=6;b2.Q.value=8;b3.Q.value=8;b1.frequency.setValueAtTime(300,at);b1.frequency.linearRampToValueAtTime(760,at+.16);b2.frequency.setValueAtTime(2300,at);b2.frequency.linearRampToValueAtTime(1750,at+.16);b2.frequency.linearRampToValueAtTime(2100,at+d);b3.frequency.value=2900;
-   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.075*vol,at+.06);g.gain.setValueAtTime(.075*vol,at+d*.6);g.gain.exponentialRampToValueAtTime(.0001,at+d);[b1,b2,b3].forEach(x=>{o.connect(x);x.connect(g)});g.connect(dest);o.start(at);v2.start(at);o.stop(at+d+.05);v2.stop(at+d+.05)}
-  for(let i=0;i<22;i++)noise(t+.05+i*.055+Math.random()*.03,.04,{v:.09*vol,hp:900,lp:4500,dest});noise(t,1.4,{v:.05*vol,hp:1200,lp:6000,dest})}
+ let CCGW=null;function ccGlot(){if(!CCGW){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++){im[k]=Math.pow(k,-1.45)*(k%2?1:.8)}CCGW=ac.createPeriodicWave(re,im)}return CCGW}
+ // one voice saying "yay": a smooth, breathy voice whose mouth shape glides y -> eh -> ih, with a lively pitch and a little wobble
+ function ccSay(at,d,f0,fs,lvl,dest){const o=ac.createOscillator();o.setPeriodicWave(ccGlot());const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5+Math.random()*2;vg.gain.value=f0*.018;vib.connect(vg);vg.connect(o.frequency);
+  o.frequency.setValueAtTime(f0*.9,at);o.frequency.linearRampToValueAtTime(f0*1.32,at+d*.35);o.frequency.linearRampToValueAtTime(f0*1.12,at+d*.75);o.frequency.linearRampToValueAtTime(f0*.95,at+d);
+  const src=ac.createGain();o.connect(src);const br=ac.createBufferSource();br.buffer=NB;br.loop=true;const bg=ac.createGain();bg.gain.value=.22;br.connect(bg);bg.connect(src);
+  const out=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;out.connect(lp);lp.connect(dest);
+  [[280,530,420,7,1],[2250,1850,2050,10,.55],[2900,2500,2650,12,.3]].forEach(([fa,fb,fc,q,gn])=>{const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(fa*fs,at);bp.frequency.linearRampToValueAtTime(fb*fs,at+d*.22);bp.frequency.linearRampToValueAtTime(fb*fs,at+d*.55);bp.frequency.linearRampToValueAtTime(fc*fs,at+d);const g=ac.createGain();g.gain.value=gn*q*.5;src.connect(bp);bp.connect(g);g.connect(out)});
+  out.gain.setValueAtTime(0,at);out.gain.linearRampToValueAtTime(lvl,at+.035);out.gain.setValueAtTime(lvl*.9,at+d*.7);out.gain.exponentialRampToValueAtTime(.0001,at+d);
+  o.start(at);vib.start(at);br.start(at,Math.random()*.5);[o,vib,br].forEach(x=>x.stop(at+d+.05))}
+ // a small group shouting "Yay! Yay! YAAAY!" with claps
+ function ccYay(t,dest,vol=1){if(!NB)noise(t,.001,{v:0});const V=[[250,1.12],[300,1.18],[215,1.05],[370,1.25],[190,1]];
+  [[0,.34,1],[.42,.34,1.05],[.86,.75,1.16]].forEach(([dt,d,up],w)=>V.forEach(([f0,fs],i)=>ccSay(t+dt+(i?Math.random()*.035:0),d*(1+(Math.random()-.5)*.12),f0*up*(1+(Math.random()-.5)*.04),fs,(i?.022:.03)*vol*(w===2?1.15:1),dest)));
+  for(let i=0;i<18;i++)noise(t+.9+i*.06+Math.random()*.03,.035,{v:.08*vol,hp:900,lp:4500,dest});noise(t+.85,1.1,{v:.035*vol,hp:1200,lp:6000,dest})}
  const FX={
   click:t=>tone(1300,t,.045,{type:'triangle',v:.07}),
   move:t=>{noise(t,.06,{v:.4,hp:250,lp:2200});tone(210,t,.09,{v:.28,f2:170})},
