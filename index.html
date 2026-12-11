@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.139">
-<meta name="gs-news" content="7 Wonders got a cleaner table: names pinned at the top, Build / Wonder / Sell side by side, your pick locks in, you can see who is still choosing, and a building animation when you finish a wonder stage.">
+<meta name="gs-version" content="2026-12-11.140">
+<meta name="gs-news" content="7 Wonders got a cleaner table (names pinned at the top, Build / Wonder / Sell side by side, picks lock in, see who is still choosing, a building animation for wonder stages) and cheerful new polka music.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3467,6 +3467,20 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
  const CCVA=[[0,2,4,2,4,5,4,2],[3,5,7,5,4,2,4,4],[4,5,7,8,7,5,4,2],[1,2,4,2,1,-1,0,0]];
  const CCVB=[[7,6,5,4,5,4,2,0],[3,4,5,3,4,2,1,-1],[0,2,4,7,6,4,2,4],[4,3,2,1,2,0,0,0]];
  const CCHK=[[[0,4,2],[2,4,2],[4,5,2],[6,4,2],[8,7,4],[12,4,4]],[[0,6,2],[2,6,2],[4,7,2],[6,6,2],[8,4,6]],[[0,5,2],[2,5,2],[4,7,2],[6,5,2],[8,9,4],[12,7,4]],[[0,8,3],[3,7,3],[6,5,2],[8,4,6]],[[0,8,2],[2,7,2],[4,6,2],[6,5,2],[8,7,8]]];
+ function swPolka(T,t,s16){ // 7 Wonders: original bouncy minor-key polka (A A B B), oom-pah bass + accordion
+  const g=Math.floor(step/16)%16,b=step%16,sec=g<8?'A':'B',ph=g%4,rep2=(g%8)>=4,R=Math.random;
+  const MEL={A:[[4,4,7,6,4,2,4,null],[3,3,5,4,3,1,3,null],[2,2,4,3,2,1,0,1],[2,4,3,1,0,null,0,null]],
+             B:[[7,7,7,6,5,5,5,4],[6,6,6,5,4,4,4,3],[4,5,6,7,8,7,6,5],[4,6,4,1,0,null,0,null]]};
+  const CH={A:[0,3,2,0],B:[5,6,2,0]},ch=CH[sec][ph],N=(d,o=0)=>mf(note(T,d,o));
+  // oom (bass on the beat, root/fifth) – pah (short accordion chord off the beat)
+  if(b%4===0)tone(N(ch+(b%8?4:0),-2),t,s16*1.6,{type:'triangle',v:.12,dest:musG});
+  if(b%4===2){[0,2,4].forEach(k=>{tone(N(ch+k,-1),t,s16*.9,{type:'square',v:.011,a:.004,dest:musG});tone(N(ch+k,-1)*1.004,t,s16*.9,{type:'sawtooth',v:.008,a:.004,dest:musG})})}
+  // melody: accordion-ish staccato eighths, doubled up an octave on repeats
+  if(b%2===0){const d=MEL[sec][ph][b/2];if(d!=null){const f=N(d,0),dur=s16*(d===MEL[sec][ph][b/2+1]?1.1:1.6);tone(f,t,dur,{type:'square',v:.026,a:.005,dest:musG});tone(f*1.003,t,dur,{type:'sawtooth',v:.016,a:.005,dest:musG});if(rep2)pluck(f*2,t,dur,.03,'triangle');if(sec==='B'&&rep2)flute(f*2,t,dur*.9,.018)}}
+  // drums: light kick on beats, snappy off-beats, shaker
+  if(b===0||b===8)kick(t,.12,95);if(b%4===2)tek(t,.03);if(b===12&&sec==='B')clap(t,.045);shaker(t,b%2?.008:.014);
+  if(g===15&&b===8)try{ccHey(t,musG,.5)}catch(e){}
+ }
  function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='intro',sb=g;for(const[n,l]of CCSONG){if(sb<l){sec=n;break}sb-=l}
   const len=CCSONG.find(x=>x[0]===sec)[1],last=sb===len-1,ch=CCCH[sec][sb%4],K=sec==='chorus2'?2:0,X=f=>f*Math.pow(2,K/12);
   const NN=(d,o=0)=>X(mf(note(T,ch+d,o))),MM=(d,o=0)=>X(mf(note(T,d,o))),R=Math.random,chorus=sec==='chorus'||sec==='chorus2';
@@ -3496,7 +3510,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   pictionary:{bpm:112,root:65,sc:[0,2,4,5,7,9,11],pr:[0,3,4,4],st:'doodle'},
   azul:{bpm:118,root:62,sc:[0,1,4,5,7,8,10],pr:[0,1,0,6],st:'mosaic'},
   cascadia:{bpm:66,root:62,sc:[0,2,4,7,9],pr:[0,3,4,1],st:'nature'},
-  'seven-wonders':{bpm:84,root:57,sc:[0,1,4,5,7,8,10],pr:[0,1,6,0],st:'ancient'},
+  'seven-wonders':{bpm:148,root:57,sc:[0,2,3,5,7,8,10],pr:[0,0,0,0],st:'polka'},
   ludo:{bpm:116,root:60,sc:[0,2,4,5,7,9,11],pr:[0,4,5,3],st:'bouncy'},
   codenames:{bpm:94,root:57,sc:[0,2,3,5,7,8,10],pr:[0,0,5,6],st:'spy'},
   'phase-10':{bpm:96,root:57,sc:[0,2,3,5,7,9,10],pr:[0,3,6,4],st:'jazz'},
@@ -3514,6 +3528,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
     case 'spy':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.025,a:.3,dest:musG}));if(b%2===0)tone(N([0,4,2,5,0,2,4,6][(b/2)%8],-2),t,s16*1.6,{type:'triangle',v:.08,dest:musG});if(b%4===2)pluck(N(4,0),t,s16*.6,.03,'square');{const sw=b%2?s16*.33:0;if(b%2===0||R()<.5)hat(t+sw,.02)}break;
     case 'jazz':{const sw=b%2?s16*.33:0;if(b%4===0)tone(N([0,2,4,5][(b/4)%4],-2),t,s16*3.6,{type:'triangle',v:.08,dest:musG});if(b%4===2||b===7||b===15)[0,2,4,6].forEach(k=>tone(N(k,0),t+sw,s16*1.5,{v:.016,a:.01,dest:musG}));hat(t+sw,b%4===0?.025:.012);if(b%8===4&&R()<.7)pluck(N(Math.floor(R()*7),1),t+sw,s16*2,.03,['triangle','sine','square'][VAR%3]);break}
     case 'folk':ccFolk(T,t,s16);break;
+    case 'polka':swPolka(T,t,s16);break;
     case 'medieval':if(b===0){strings(N(0,-2),t,s16*16,.025,600);strings(N(4,-2),t,s16*16,.018,600)}if(b%2===0&&(b%4===0||R()<.55))pluck(N([0,2,4,2,0,4,5,4][(b/2)%8],0),t,s16*1.4,.045,'sawtooth');if(b%8===0&&R()<.7)flute(N([4,5,7,4][bar],1),t,s16*4,.03);if(b===0||b===6||b===8)kick(t,.08,110);if(b===12||b===14)tek(t,.03);break;
     default:if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16*.98,{v:.035,a:.4,dest:musG}));if(b%8===0)tone(N(0,-2),t,s16*7,{type:'triangle',v:.09,a:.02,dest:musG});if(b%2===0&&(b%4===0||R()<.55))tone(N([0,2,4,2,1,4,2,0][(b/2)%8],0),t,s16*2.4,{type:'triangle',v:.045,dest:musG})}
    nextT+=s16;step++}}
