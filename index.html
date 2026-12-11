@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.137">
+<meta name="gs-version" content="2026-12-11.138">
 <meta name="gs-news" content="Carcassonne: the music is now a full folk song with a catchy chorus, handclaps, drum breaks and a crowd that shouts “hey!”, plus a folk party when you win.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3351,6 +3351,10 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
  function ccYay(t,dest,vol=1){if(!NB)noise(t,.001,{v:0});const V=[[260,1.12],[310,1.18],[235,1.08],[370,1.25]];
   [[0,.34,1],[.42,.34,1.05],[.86,.75,1.16]].forEach(([dt,d,up],w)=>V.forEach(([f0,fs],i)=>ccSay(t+dt+(i?Math.random()*.035:0),d*(1+(Math.random()-.5)*.12),f0*up*(1+(Math.random()-.5)*.04),fs,(i?.022:.03)*vol*(w===2?1.15:1),dest)));
   for(let i=0;i<14;i++)noise(t+.9+i*.07+Math.random()*.03,.03,{v:.07*vol,hp:1200,lp:4500,dest})}
+ function ccPopper(t,dest,vol=1,pitch=1){noise(t,.012,{v:.9*vol,hp:700,lp:9000,dest});tone(170*pitch,t,.09,{v:.45*vol,f2:55,dest});tone(1300*pitch,t,.025,{type:'square',v:.06*vol,f2:500,dest});noise(t+.008,.09,{v:.22*vol,hp:1800,lp:7000,dest});
+  for(let i=0;i<34;i++){const at=t+.05+Math.pow(Math.random(),1.7)*.95;noise(at,.004+Math.random()*.005,{v:(.05+Math.random()*.08)*vol,hp:3000+Math.random()*3000,lp:11000,dest})}
+  noise(t+.06,.8,{v:.03*vol,hp:3500,lp:9000,dest});for(let i=0;i<4;i++)tone(2600+Math.random()*2400,t+.1+Math.random()*.6,.12,{v:.025*vol,a:.002,dest})}
+ function ccPoppers(t,dest,vol=1){ccPopper(t,dest,vol,1);ccPopper(t+.3,dest,vol*.9,1.15);ccPopper(t+.55,dest,vol,.9)}
  const FX={
   click:t=>tone(1300,t,.045,{type:'triangle',v:.07}),
   move:t=>{noise(t,.06,{v:.4,hp:250,lp:2200});tone(210,t,.09,{v:.28,f2:170})},
@@ -3388,11 +3392,11 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   ccdone:t=>{FX.ccwood(t);tone(1046,t+.06,.4,{v:.12,a:.003});tone(1568,t+.13,.5,{v:.09,a:.003})},
   ccscore:t=>{[74,76,78,81,83,86].forEach((m,i)=>{const f=440*Math.pow(2,(m-69)/12);tone(f,t+i*.06,.14,{type:'triangle',v:.13,a:.003});tone(f*2,t+i*.06,.06,{v:.03,a:.002})});[0,.18,.27].forEach((d,i)=>{tone(i?130:95,t+d,.18,{v:.3,f2:60});noise(t+d,.04,{v:.15,hp:1500,lp:5000})});noise(t+.36,.25,{v:.07,hp:5000,lp:11000})},
   cchey:t=>ccHey(t,sfxG,.9),
-  ccyay:t=>ccYay(t,sfxG,1),
+  ccyay:t=>ccPoppers(t,sfxG,1),
   ccyour:t=>{[74,78,81].forEach((m,i)=>{const f=440*Math.pow(2,(m-69)/12);tone(f,t+i*.09,i===2?.5:.16,{type:'triangle',v:.16,a:.004});tone(f*2,t+i*.09,.08,{v:.04,a:.002})});tone(110,t,.16,{v:.3,f2:70});tone(160,t+.18,.14,{v:.22,f2:100});noise(t+.18,.04,{v:.14,hp:1500,lp:5000});tone(1175,t+.27,.9,{v:.08,a:.002});tone(2350,t+.27,.4,{v:.03,a:.002})},
-  ccfest:t=>{ccYay(t,sfxG,1.1);t+=1.05;const b=60/150/4;for(let i=0;i<32;i++){const at=t+i*b,s=i%16;if(s===0||s===6||s===8||s===14)tone(i%8?130:92,at,.2,{v:.34,f2:55});if(s===4||s===12){noise(at,.06,{v:.3,hp:900,lp:3200});noise(at+.012,.07,{v:.24,hp:900,lp:3200})}if(i%2)noise(at,.05,{v:.07,hp:5500,lp:12000});else noise(at,.03,{v:.1,hp:3000,lp:8000})}
+  ccfest:t=>{ccPoppers(t,sfxG,1);t+=1.1;const b=60/150/4;for(let i=0;i<32;i++){const at=t+i*b,s=i%16;if(s===0||s===6||s===8||s===14)tone(i%8?130:92,at,.2,{v:.34,f2:55});if(s===4||s===12){noise(at,.06,{v:.3,hp:900,lp:3200});noise(at+.012,.07,{v:.24,hp:900,lp:3200})}if(i%2)noise(at,.05,{v:.07,hp:5500,lp:12000});else noise(at,.03,{v:.1,hp:3000,lp:8000})}
    const mel=[74,78,81,78,81,83,86,83,81,83,86,88,86,90];mel.forEach((m,i)=>{const f=440*Math.pow(2,(m-69)/12);tone(f,t+i*b*2,b*2.2,{type:'triangle',v:.12,a:.004});tone(f*2,t+i*b*2,b*1.2,{v:.035,a:.003})});
-   ccHey(t+b*14,sfxG,1);ccHey(t+b*22,sfxG,1);ccHey(t+b*30,sfxG,1.2);[0,1,2].forEach(k=>tone(2300,t+b*32+k*.13,.11,{v:.07,f2:2900}));tone(1175,t+b*32,.9,{v:.12});tone(1480,t+b*32,.9,{v:.1});tone(1760,t+b*32,1.1,{v:.1});ccYay(t+b*32+.15,sfxG,1)},
+   ccHey(t+b*14,sfxG,1);ccHey(t+b*22,sfxG,1);ccHey(t+b*30,sfxG,1.2);[0,1,2].forEach(k=>tone(2300,t+b*32+k*.13,.11,{v:.07,f2:2900}));tone(1175,t+b*32,.9,{v:.12});tone(1480,t+b*32,.9,{v:.1});tone(1760,t+b*32,1.1,{v:.1});ccPopper(t+b*32+.1,sfxG,1,1.05)},
   spin:t=>{let d=0;for(let i=0;i<26;i++){d+=.05+Math.pow(i/26,2.2)*.28;tone(1400,t+d,.025,{type:'square',v:.05})}tone(1046,t+d+.05,.5,{v:.22});tone(1568,t+d+.12,.6,{v:.14})}};
  function play(n){try{if({turn:1,win:1,capture:1,cheer:1,boom:1,check:1}[n])VIBE.go(n==='win'||n==='cheer'?[60,40,60]:n==='boom'?200:40)}catch(e){}if(!on.s)return;if(!C())return;const f=FX[n];if(f)try{f(ac.currentTime+.01)}catch(e){}}
  // ---- music: each game has its own instruments and groove
