@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.131">
-<meta name="gs-news" content="Carcassonne: your meeples are now all in your own colour with a small flag for knight, thief, monk or farmer, and the end of the game shows a full scorecard (cities, roads, monasteries, farms).">
+<meta name="gs-version" content="2026-12-11.132">
+<meta name="gs-news" content="Carcassonne: new upbeat folk music with drums, a folk party when you win, livelier tap sounds, meeples in your own colour and a full end-of-game scorecard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2405,11 +2405,11 @@ Object.assign(Carcassonne,{
   el.firstChild.onclick=e=>{const b=e.target.closest('[data-cc],[data-sx],[data-mo]');if(!b)return;
    if(b.dataset.cc==='zi'){U.zoom=Math.min(1.8,U.zoom+.2);return this.view(el,st,ctx)}if(b.dataset.cc==='zo'){U.zoom=Math.max(.5,U.zoom-.2);return this.view(el,st,ctx)}
    if(!me)return;
-   if(b.dataset.sx!=null){const x=+b.dataset.sx,y=+b.dataset.sy;const wy=ccWays(pls,t,x,y);let r=U.pend&&wy.includes(U.pend.r)?U.pend.r:wy[0];U.pend={x,y,r};U.rot=r;U.m=-1;SND.play('place');return this.view(el,st,ctx)}
-   if(b.dataset.mo!=null){const i=+b.dataset.mo;U.m=U.m===i?-1:i;SND.play('pop');return this.view(el,st,ctx)}
-   if(b.dataset.cc==='rot'){if(U.pend){const rs=ccWays(pls,t,U.pend.x,U.pend.y);if(rs.length>1){U.pend.r=rs[(rs.indexOf(U.pend.r)+1)%rs.length];U.rot=U.pend.r;U.m=-1}}else{let r=U.rot;for(let i=0;i<4;i++){r=(r+1)%4;if(pls.some(p=>p.r===r))break}U.rot=r}SND.play('blip');return this.view(el,st,ctx)}
+   if(b.dataset.sx!=null){const x=+b.dataset.sx,y=+b.dataset.sy;const wy=ccWays(pls,t,x,y);let r=U.pend&&wy.includes(U.pend.r)?U.pend.r:wy[0];U.pend={x,y,r};U.rot=r;U.m=-1;SND.play('ccwood');return this.view(el,st,ctx)}
+   if(b.dataset.mo!=null){const i=+b.dataset.mo;U.m=U.m===i?-1:i;SND.play('ccpick');return this.view(el,st,ctx)}
+   if(b.dataset.cc==='rot'){if(U.pend){const rs=ccWays(pls,t,U.pend.x,U.pend.y);if(rs.length>1){U.pend.r=rs[(rs.indexOf(U.pend.r)+1)%rs.length];U.rot=U.pend.r;U.m=-1}}else{let r=U.rot;for(let i=0;i<4;i++){r=(r+1)%4;if(pls.some(p=>p.r===r))break}U.rot=r}SND.play('ccturn');return this.view(el,st,ctx)}
    if(b.dataset.cc==='back'){U.pend=null;U.m=-1;return this.view(el,st,ctx)}
-   if(b.dataset.cc==='ok'&&U.pend){const a={t:'place',x:U.pend.x,y:U.pend.y,r:U.pend.r,m:U.m};U.pend=null;U.m=-1;ctx.act(a)}}}
+   if(b.dataset.cc==='ok'&&U.pend){const a={t:'place',x:U.pend.x,y:U.pend.y,r:U.pend.r,m:U.m};SND.play('ccdone');U.pend=null;U.m=-1;ctx.act(a)}}}
 });
 
 const MODS={carcassonne:Carcassonne,ludo:Ludo,azul:Azul,cascadia:Cascadia,'seven-wonders':Wonders,'phase-10':Phase10,codenames:Codenames,pictionary:Pictionary};
@@ -3337,6 +3337,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
  let NB=null;function noise(t0,d,o={}){const{v=.3,hp=800,lp=6000,dest=sfxG}=o;if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
   const n=ac.createBufferSource();n.buffer=NB;const h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;const g=ac.createGain();
   g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);n.connect(h);h.connect(l);l.connect(g);g.connect(dest);n.start(t0,Math.random()*.5);n.stop(t0+d+.02)}
+ function ccHey(t,dest,vol=1){for(let k=0;k<6;k++){const f0=150+Math.random()*140,o=ac.createOscillator(),b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),g=ac.createGain(),at=t+Math.random()*.035;o.type='sawtooth';o.frequency.setValueAtTime(f0*1.12,at);o.frequency.exponentialRampToValueAtTime(f0*.92,at+.3);b1.type=b2.type='bandpass';b1.frequency.value=680+Math.random()*80;b1.Q.value=5;b2.frequency.value=1850+Math.random()*200;b2.Q.value=7;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.09*vol,at+.025);g.gain.exponentialRampToValueAtTime(.0001,at+.32);o.connect(b1);o.connect(b2);b1.connect(g);b2.connect(g);g.connect(dest);o.start(at);o.stop(at+.36)}noise(t,.05,{v:.12*vol,hp:1500,lp:6000,dest})}
  const FX={
   click:t=>tone(1300,t,.045,{type:'triangle',v:.07}),
   move:t=>{noise(t,.06,{v:.4,hp:250,lp:2200});tone(210,t,.09,{v:.28,f2:170})},
@@ -3368,6 +3369,15 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   nature:t=>{[0,.14,.3].forEach((d,i)=>{const f=2800+i*500;tone(f,t+d,.09,{v:.07,f2:f*1.35});tone(f*1.2,t+d+.1,.07,{v:.05,f2:f})});[1760,2217,2637,3520].forEach((f,i)=>tone(f,t+.45+i*.09,.9,{v:.06}));noise(t,.8,{v:.05,hp:300,lp:1500})},
   sting:t=>{const o=[220,233,277];o.forEach(f=>{for(let k=0;k<6;k++)tone(f,t+k*.06,.07,{type:'sawtooth',v:.035})});tone(110,t,.9,{type:'sawtooth',v:.05,f2:98})},
   yay:t=>{for(let i=0;i<3;i++)noise(t+i*.05,.9,{v:.12,hp:600,lp:3500});[523,659,784].forEach(f=>tone(f*2,t,.9,{v:.04,f2:f*2.3}));[0,.18,.34].forEach(d=>noise(t+d,.06,{v:.25,hp:2500,lp:9000}))},
+  ccwood:t=>{noise(t,.05,{v:.38,hp:300,lp:2200});tone(185,t,.09,{type:'triangle',v:.26,f2:150});tone(560,t,.05,{v:.09})},
+  ccturn:t=>{noise(t,.08,{v:.16,hp:900,lp:4200});tone(640,t+.02,.07,{type:'triangle',v:.11,f2:960})},
+  ccpick:t=>{tone(784,t,.2,{v:.15,a:.002});tone(1175,t+.07,.26,{v:.13,a:.002});tone(3136,t,.04,{v:.04,a:.001});noise(t+.07,.03,{v:.12,hp:4000,lp:9000})},
+  ccdone:t=>{FX.ccwood(t);tone(1046,t+.06,.4,{v:.12,a:.003});tone(1568,t+.13,.5,{v:.09,a:.003})},
+  ccscore:t=>{[74,76,78,81,83,86].forEach((m,i)=>{const f=440*Math.pow(2,(m-69)/12);tone(f,t+i*.06,.14,{type:'triangle',v:.13,a:.003});tone(f*2,t+i*.06,.06,{v:.03,a:.002})});[0,.18,.27].forEach((d,i)=>{tone(i?130:95,t+d,.18,{v:.3,f2:60});noise(t+d,.04,{v:.15,hp:1500,lp:5000})});noise(t+.36,.25,{v:.07,hp:5000,lp:11000})},
+  cchey:t=>ccHey(t,sfxG,.9),
+  ccfest:t=>{const b=60/150/4;for(let i=0;i<32;i++){const at=t+i*b,s=i%16;if(s===0||s===6||s===8||s===14)tone(i%8?130:92,at,.2,{v:.34,f2:55});if(s===4||s===12){noise(at,.06,{v:.3,hp:900,lp:3200});noise(at+.012,.07,{v:.24,hp:900,lp:3200})}if(i%2)noise(at,.05,{v:.07,hp:5500,lp:12000});else noise(at,.03,{v:.1,hp:3000,lp:8000})}
+   const mel=[74,78,81,78,81,83,86,83,81,83,86,88,86,90];mel.forEach((m,i)=>{const f=440*Math.pow(2,(m-69)/12);tone(f,t+i*b*2,b*2.2,{type:'triangle',v:.12,a:.004});tone(f*2,t+i*b*2,b*1.2,{v:.035,a:.003})});
+   ccHey(t+b*14,sfxG,1);ccHey(t+b*22,sfxG,1);ccHey(t+b*30,sfxG,1.2);[0,1,2].forEach(k=>tone(2300,t+b*32+k*.13,.11,{v:.07,f2:2900}));tone(1175,t+b*32,.9,{v:.12});tone(1480,t+b*32,.9,{v:.1});tone(1760,t+b*32,1.1,{v:.1})},
   spin:t=>{let d=0;for(let i=0;i<26;i++){d+=.05+Math.pow(i/26,2.2)*.28;tone(1400,t+d,.025,{type:'square',v:.05})}tone(1046,t+d+.05,.5,{v:.22});tone(1568,t+d+.12,.6,{v:.14})}};
  function play(n){try{if({turn:1,win:1,capture:1,cheer:1,boom:1,check:1}[n])VIBE.go(n==='win'||n==='cheer'?[60,40,60]:n==='boom'?200:40)}catch(e){}if(!on.s)return;if(!C())return;const f=FX[n];if(f)try{f(ac.currentTime+.01)}catch(e){}}
  // ---- music: each game has its own instruments and groove
@@ -3385,7 +3395,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   ludo:{bpm:116,root:60,sc:[0,2,4,5,7,9,11],pr:[0,4,5,3],st:'bouncy'},
   codenames:{bpm:94,root:57,sc:[0,2,3,5,7,8,10],pr:[0,0,5,6],st:'spy'},
   'phase-10':{bpm:96,root:57,sc:[0,2,3,5,7,9,10],pr:[0,3,6,4],st:'jazz'},
-  carcassonne:{bpm:92,root:62,sc:[0,2,3,5,7,9,10],pr:[0,6,3,4],st:'medieval'}};
+  carcassonne:{bpm:126,root:62,sc:[0,2,4,5,7,9,11],pr:[0,3,4,0],st:'folk'}};
  function note(T,deg,oct=0){const L=T.sc.length,o=Math.floor(deg/L);return T.root+(T.st==='jazz'?[0,2,4,5,7,9,11,12,14,16][VAR%10]:0)+T.sc[((deg%L)+L)%L]+12*(o+oct)}
  function sched(){if(!ac||!on.m)return;const T=TH[theme]||TH.home,bpm=T.bpm+(T.st==='jazz'?VAR*3:0),s16=60/bpm/4,R=Math.random;
   while(nextT<ac.currentTime+.25){const t=nextT,st=step%64,bar=Math.floor(st/16),deg=T.pr[bar],b=st%16,N=(d,o=0)=>mf(note(T,deg+d,o));
@@ -3398,6 +3408,12 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
     case 'bouncy':if(b%2===0)marimba(N([0,2,4,2,5,4,2,1][(b/2)%8],b%4===0?0:1),t,.05);if(b%8===0)tone(N(0,-2),t,s16*2,{type:'triangle',v:.09,dest:musG});if(b%8===4)clap(t,.04);if(b%2)shaker(t,.012);break;
     case 'spy':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.025,a:.3,dest:musG}));if(b%2===0)tone(N([0,4,2,5,0,2,4,6][(b/2)%8],-2),t,s16*1.6,{type:'triangle',v:.08,dest:musG});if(b%4===2)pluck(N(4,0),t,s16*.6,.03,'square');{const sw=b%2?s16*.33:0;if(b%2===0||R()<.5)hat(t+sw,.02)}break;
     case 'jazz':{const sw=b%2?s16*.33:0;if(b%4===0)tone(N([0,2,4,5][(b/4)%4],-2),t,s16*3.6,{type:'triangle',v:.08,dest:musG});if(b%4===2||b===7||b===15)[0,2,4,6].forEach(k=>tone(N(k,0),t+sw,s16*1.5,{v:.016,a:.01,dest:musG}));hat(t+sw,b%4===0?.025:.012);if(b%8===4&&R()<.7)pluck(N(Math.floor(R()*7),1),t+sw,s16*2,.03,['triangle','sine','square'][VAR%3]);break}
+    case 'folk':{const cyc=Math.floor(step/64)%4,MEL=[[0,2,4,2,4,5,4,2],[3,5,7,5,4,2,4,4],[4,5,7,8,7,5,4,2],[1,2,4,2,1,-1,0,0]],m=MEL[bar][b>>1],M=(d,o)=>mf(note(T,d,o));
+     if(b===0||b===6||b===8||b===14)kick(t,b===0?.14:.1,b===0||b===8?92:130);if(b===4||b===12)clap(t,.05);if(b===4||b===12)tek(t+.01,.03);shaker(t,b%2?.012:.02);if(b%4===2)noise(t,.05,{v:.025,hp:5500,lp:12000,dest:musG});
+     if(b===0)tone(N(0,-2),t,s16*3,{type:'triangle',v:.1,dest:musG});if(b===8)tone(N(4,-3),t,s16*3,{type:'triangle',v:.09,dest:musG});
+     if(b===4||b===12||(cyc%2&&b===10))[0,2,4].forEach(k=>tone(N(k,-1),t,s16*1.4,{type:'triangle',v:.018,a:.01,dest:musG}));
+     if(b%2===0&&!(bar===3&&b>=12)){const oc=cyc===1||cyc===3?1:0;if(cyc>=2){pluck(M(m,1+oc-1),t,s16*.9,.04,'triangle');pluck(M(m,1+oc-1),t+s16*.5,s16*.6,.025,'triangle')}else flute(M(m,1+oc),t,s16*1.8,.04);if(b%4===0)marimba(M(m+2,0),t,.03)}
+     if(cyc===3&&bar===3&&b===12)ccHey(t,musG,.45);break}
     case 'medieval':if(b===0){strings(N(0,-2),t,s16*16,.025,600);strings(N(4,-2),t,s16*16,.018,600)}if(b%2===0&&(b%4===0||R()<.55))pluck(N([0,2,4,2,0,4,5,4][(b/2)%8],0),t,s16*1.4,.045,'sawtooth');if(b%8===0&&R()<.7)flute(N([4,5,7,4][bar],1),t,s16*4,.03);if(b===0||b===6||b===8)kick(t,.08,110);if(b===12||b===14)tek(t,.03);break;
     default:if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16*.98,{v:.035,a:.4,dest:musG}));if(b%8===0)tone(N(0,-2),t,s16*7,{type:'triangle',v:.09,a:.02,dest:musG});if(b%2===0&&(b%4===0||R()<.55))tone(N([0,2,4,2,1,4,2,0][(b/2)%8],0),t,s16*2.4,{type:'triangle',v:.045,dest:musG})}
    nextT+=s16;step++}}
@@ -3423,6 +3439,7 @@ function gameSound(k,p,n,ctx){if(!p||!n||p===n)return;try{
  if(k==='seven-wonders'){if(n.age!==p.age){SND.play('whoosh');return}if(n.turn!==p.turn)SND.play('card');else if(JSON.stringify(n.pick)!==JSON.stringify(p.pick)||JSON.stringify(n.ready)!==JSON.stringify(p.ready))SND.play('place');return}
  if(k==='phase-10'){try{const me=[...ctx.mine][0]??0,ph=(n.ph||n.phase||[])[me];if(typeof ph==='number'&&ph!==SNDPH){SNDPH=ph;SND.variant(ph);if(p&&(p.ph||p.phase))SND.play('sparkle')}}catch(e){}if(n.hand!==p.hand)return;if(n.disc.length!==p.disc.length||n.deck.length!==p.deck.length||JSON.stringify(n.laid)!==JSON.stringify(p.laid))SND.play(JSON.stringify(n.laid)!==JSON.stringify(p.laid)?'place':'card');return}
  if(k==='codenames'){const i=n.rev.findIndex((r,j)=>r&&!p.rev[j]);if(i>=0){const c=n.key[i];SND.play(c===3?'boom':c===2?'thud':c===p.team?'ding':'buzz')}else if(n.clue&&!p.clue)SND.play('blip');return}
+ if(k==='carcassonne'){if(n.over&&!p.over){const top=Math.max(...n.score),won=[...ctx.mine].some(i=>n.score[i]===top);setTimeout(()=>SND.play(won?'ccfest':'ccscore'),won?1400:900);return}if(n.turnNo!==p.turnNo&&!n.pickCol&&!ctx.mine.has(p.cur))SND.play('ccwood');if(n.score.join()!==p.score.join())setTimeout(()=>SND.play('ccscore'),180);return}
  if(k==='pictionary'){if(n.chat.length>p.chat.length&&!n.chat[n.chat.length-1].ok)SND.play('pop');if((n.shown||[]).length>(p.shown||[]).length)SND.play('blip');if(n.phase==='choose'&&p.phase!=='choose'&&n.turns>=0)SND.play('whoosh');return}
 }catch(e){}}
 
