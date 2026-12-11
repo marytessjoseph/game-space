@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.132">
-<meta name="gs-news" content="Carcassonne: new upbeat folk music with drums, a folk party when you win, livelier tap sounds, meeples in your own colour and a full end-of-game scorecard.">
+<meta name="gs-version" content="2026-12-11.133">
+<meta name="gs-news" content="Carcassonne: the music is now a full folk song with a catchy chorus, handclaps, drum breaks and a crowd that shouts “hey!”, plus a folk party when you win.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3387,6 +3387,40 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
  function strings(f,t,d,v,cut=1400){const o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type=o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*1.004;lp.type='lowpass';lp.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(musG);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
  function marimba(f,t,v){tone(f,t,.35,{v,a:.002,dest:musG});tone(f*4,t,.08,{v:v*.3,a:.001,dest:musG})}
  const kick=(t,v=.12,f=70)=>tone(f,t,.22,{v,f2:40,dest:musG}),hat=(t,v=.03)=>noise(t,.04,{v,hp:7000,lp:12000,dest:musG}),clap=(t,v=.05)=>{noise(t,.05,{v,hp:1000,lp:3000,dest:musG});noise(t+.012,.06,{v:v*.8,hp:1000,lp:3000,dest:musG})},tek=(t,v=.05)=>noise(t,.03,{v,hp:2500,lp:6000,dest:musG}),shaker=(t,v=.018)=>noise(t,.05,{v,hp:5000,lp:10000,dest:musG});
+
+ // ---- Carcassonne folk song: intro, verse, build-up, chorus, drum break, verse 2, key-lifted chorus (44 bars, then it starts again)
+ function ccVox(t,dest,vol,f0,dur,vw){const F={ay:[700,1800],oh:[480,850],ah:[760,1200],oo:[360,820]}[vw]||[600,1200];for(let k=0;k<5;k++){const o=ac.createOscillator(),b1=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),g=ac.createGain(),at=t+Math.random()*.02,ff=f0*(k===4?.5:1)*(1+(Math.random()-.5)*.025);o.type='sawtooth';o.frequency.setValueAtTime(ff,at);
+   b1.type=b2.type='bandpass';b1.frequency.value=F[0];b1.Q.value=5;b2.frequency.value=F[1];b2.Q.value=7;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.05*vol,at+.05);g.gain.setValueAtTime(.05*vol,at+Math.max(.06,dur-.12));g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(b1);o.connect(b2);b1.connect(g);b2.connect(g);g.connect(dest);o.start(at);o.stop(at+dur+.05)}}
+ const CCSONG=[['intro',4],['verse',8],['build',4],['chorus',8],['break',4],['verse2',8],['chorus2',8]],CCBARS=CCSONG.reduce((a,x)=>a+x[1],0);
+ const CCCH={intro:[0,0,0,0],verse:[0,3,4,0],build:[3,4,3,4],chorus:[0,4,5,3],break:[0,0,0,0],verse2:[5,3,0,4],chorus2:[0,4,5,3]};
+ const CCVA=[[0,2,4,2,4,5,4,2],[3,5,7,5,4,2,4,4],[4,5,7,8,7,5,4,2],[1,2,4,2,1,-1,0,0]];
+ const CCVB=[[7,6,5,4,5,4,2,0],[3,4,5,3,4,2,1,-1],[0,2,4,7,6,4,2,4],[4,3,2,1,2,0,0,0]];
+ const CCHK=[[[0,4,2],[2,4,2],[4,5,2],[6,4,2],[8,7,4],[12,4,4]],[[0,6,2],[2,6,2],[4,7,2],[6,6,2],[8,4,6]],[[0,5,2],[2,5,2],[4,7,2],[6,5,2],[8,9,4],[12,7,4]],[[0,8,3],[3,7,3],[6,5,2],[8,4,6]],[[0,8,2],[2,7,2],[4,6,2],[6,5,2],[8,7,8]]];
+ function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='intro',sb=g;for(const[n,l]of CCSONG){if(sb<l){sec=n;break}sb-=l}
+  const len=CCSONG.find(x=>x[0]===sec)[1],last=sb===len-1,ch=CCCH[sec][sb%4],K=sec==='chorus2'?2:0,X=f=>f*Math.pow(2,K/12);
+  const NN=(d,o=0)=>X(mf(note(T,ch+d,o))),MM=(d,o=0)=>X(mf(note(T,d,o))),R=Math.random,chorus=sec==='chorus'||sec==='chorus2';
+  // drums
+  const fill=last&&b>=8&&sec!=='chorus2';
+  if(fill){tone(220-(b-8)*14,t,.16,{v:.16,f2:90,dest:musG});noise(t,.05,{v:.05+(b-8)*.008,hp:1200,lp:5000,dest:musG})}
+  else if(sec==='intro'){if(b%4===0)kick(t,.12,92);shaker(t,b%2?.01:.018);if(sb>=2&&(b===4||b===12))clap(t,.04)}
+  else if(sec==='break'){if([0,3,6,10,12].includes(b))tone(b%6===0?150:210,t,.14,{v:.14,f2:110,dest:musG});if(b%4===0)clap(t,.05);if(b%2)noise(t,.03,{v:.03,hp:3000,lp:8000,dest:musG})}
+  else if(sec==='build'){if(b%4===0)kick(t,.13,92);if(sb>=2?b%2===0:b%4===2)clap(t,.03+sb*.008);shaker(t,.012+sb*.004);if(sb===3)noise(t,.04,{v:.02+b*.003,hp:1500,lp:6000,dest:musG})}
+  else{const big=chorus;if(b===0||b===6||b===8||(big&&b===14))kick(t,b===0?.15:.11,b===0||b===8?90:130);if(big?b%4===0&&b:b===4||b===12)clap(t,big?.055:.045);if(b===4||b===12)tek(t+.01,.035);shaker(t,b%2?.012:.02);if(big&&b%2===0)noise(t,.05,{v:.03,hp:5500,lp:12000,dest:musG});if(big&&[3,6,11].includes(b))tone(200,t,.1,{v:.08,f2:150,dest:musG})}
+  // bass: oom-pah
+  if(sec!=='break'||b===0){if(b===0)tone(NN(0,-2),t,s16*3,{type:'triangle',v:.11,dest:musG});if(b===8&&sec!=='break')tone(NN(4,-3),t,s16*3,{type:'triangle',v:.1,dest:musG});if(chorus&&(b===6||b===14))tone(NN(2,-2),t,s16*1.5,{type:'triangle',v:.07,dest:musG})}
+  // accordion chords on the off-beats (verse light, chorus full)
+  if((sec==='verse'||sec==='verse2')&&(b===4||b===12))[0,2,4].forEach(k=>tone(NN(k,-1),t,s16*1.4,{type:'triangle',v:.016,a:.01,dest:musG}));
+  if(chorus&&b%4===2)[0,2,4].forEach(k=>strings(NN(k,-1),t,s16*1.6,.018,2200));
+  if(sec==='build'&&b%2===0)pluck(NN([0,2,4,7][(b/2)%4],sb>=2?1:0),t,s16*.9,.035,'triangle');
+  // tunes
+  if(sec==='verse'&&b%2===0&&!(sb%4===3&&b>=12)){const m=CCVA[sb%4][b>>1];flute(MM(m,1),t,s16*1.8,.042);if(sb>=4)pluck(MM(m,0),t,s16*.8,.018,'triangle');if(b%4===0)marimba(MM(m+2,0),t,.028)}
+  if(sec==='verse2'&&b%2===0&&!(sb%4===3&&b>=12)){const m=CCVB[sb%4][b>>1];pluck(MM(m,1),t,s16*.9,.042,'triangle');pluck(MM(m,1),t+s16*.5,s16*.6,.026,'triangle');if(sb>=4&&b%4===0)flute(MM(m+4,1),t,s16*3,.022)}
+  if(chorus){const ph=sb%4===3&&sb>=4?CCHK[4]:CCHK[sb%4];const n=ph.find(x=>x[0]===b);if(n){const f=MM(n[1],1);strings(f,t,s16*n[2],.035,2600);flute(f*2,t,s16*n[2]*.9,.03);pluck(f,t,s16*.6,.03,'triangle')}
+   if(b===0)[0,2,4].forEach((k,i)=>ccVox(t,musG,.32,NN(k,-1)*(i?1:1),s16*15,'oo'));
+   if((sb%4===1||sb%4===3)&&(b===12||b===14))ccHey(t,musG,b===14?.6:.45)}
+  if(sec==='break'){if(sb%2===0&&b%4===0&&b<12)flute(MM([4,5,4,2][b/4],1),t,s16*2.6,.04);if(sb%2===1&&(b===0||b===4))ccVox(t,musG,.9,MM(b?0:4,0),s16*3.4,b?'oh':'ay');if(sb%2===1&&b===12)ccHey(t,musG,.5)}
+  if(sec==='intro'&&sb===3&&b===12)ccHey(t,musG,.5);
+ }
  const TH={home:{bpm:84,root:60,sc:[0,2,4,7,9],pr:[0,3,1,4],st:'calm'},
   pictionary:{bpm:112,root:65,sc:[0,2,4,5,7,9,11],pr:[0,3,4,4],st:'doodle'},
   azul:{bpm:118,root:62,sc:[0,1,4,5,7,8,10],pr:[0,1,0,6],st:'mosaic'},
@@ -3408,12 +3442,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
     case 'bouncy':if(b%2===0)marimba(N([0,2,4,2,5,4,2,1][(b/2)%8],b%4===0?0:1),t,.05);if(b%8===0)tone(N(0,-2),t,s16*2,{type:'triangle',v:.09,dest:musG});if(b%8===4)clap(t,.04);if(b%2)shaker(t,.012);break;
     case 'spy':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.025,a:.3,dest:musG}));if(b%2===0)tone(N([0,4,2,5,0,2,4,6][(b/2)%8],-2),t,s16*1.6,{type:'triangle',v:.08,dest:musG});if(b%4===2)pluck(N(4,0),t,s16*.6,.03,'square');{const sw=b%2?s16*.33:0;if(b%2===0||R()<.5)hat(t+sw,.02)}break;
     case 'jazz':{const sw=b%2?s16*.33:0;if(b%4===0)tone(N([0,2,4,5][(b/4)%4],-2),t,s16*3.6,{type:'triangle',v:.08,dest:musG});if(b%4===2||b===7||b===15)[0,2,4,6].forEach(k=>tone(N(k,0),t+sw,s16*1.5,{v:.016,a:.01,dest:musG}));hat(t+sw,b%4===0?.025:.012);if(b%8===4&&R()<.7)pluck(N(Math.floor(R()*7),1),t+sw,s16*2,.03,['triangle','sine','square'][VAR%3]);break}
-    case 'folk':{const cyc=Math.floor(step/64)%4,MEL=[[0,2,4,2,4,5,4,2],[3,5,7,5,4,2,4,4],[4,5,7,8,7,5,4,2],[1,2,4,2,1,-1,0,0]],m=MEL[bar][b>>1],M=(d,o)=>mf(note(T,d,o));
-     if(b===0||b===6||b===8||b===14)kick(t,b===0?.14:.1,b===0||b===8?92:130);if(b===4||b===12)clap(t,.05);if(b===4||b===12)tek(t+.01,.03);shaker(t,b%2?.012:.02);if(b%4===2)noise(t,.05,{v:.025,hp:5500,lp:12000,dest:musG});
-     if(b===0)tone(N(0,-2),t,s16*3,{type:'triangle',v:.1,dest:musG});if(b===8)tone(N(4,-3),t,s16*3,{type:'triangle',v:.09,dest:musG});
-     if(b===4||b===12||(cyc%2&&b===10))[0,2,4].forEach(k=>tone(N(k,-1),t,s16*1.4,{type:'triangle',v:.018,a:.01,dest:musG}));
-     if(b%2===0&&!(bar===3&&b>=12)){const oc=cyc===1||cyc===3?1:0;if(cyc>=2){pluck(M(m,1+oc-1),t,s16*.9,.04,'triangle');pluck(M(m,1+oc-1),t+s16*.5,s16*.6,.025,'triangle')}else flute(M(m,1+oc),t,s16*1.8,.04);if(b%4===0)marimba(M(m+2,0),t,.03)}
-     if(cyc===3&&bar===3&&b===12)ccHey(t,musG,.45);break}
+    case 'folk':ccFolk(T,t,s16);break;
     case 'medieval':if(b===0){strings(N(0,-2),t,s16*16,.025,600);strings(N(4,-2),t,s16*16,.018,600)}if(b%2===0&&(b%4===0||R()<.55))pluck(N([0,2,4,2,0,4,5,4][(b/2)%8],0),t,s16*1.4,.045,'sawtooth');if(b%8===0&&R()<.7)flute(N([4,5,7,4][bar],1),t,s16*4,.03);if(b===0||b===6||b===8)kick(t,.08,110);if(b===12||b===14)tek(t,.03);break;
     default:if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16*.98,{v:.035,a:.4,dest:musG}));if(b%8===0)tone(N(0,-2),t,s16*7,{type:'triangle',v:.09,a:.02,dest:musG});if(b%2===0&&(b%4===0||R()<.55))tone(N([0,2,4,2,1,4,2,0][(b/2)%8],0),t,s16*2.4,{type:'triangle',v:.045,dest:musG})}
    nextT+=s16;step++}}
