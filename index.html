@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.130">
-<meta name="gs-news" content="Carcassonne: the whole game now fits your screen, and you no longer need to turn tiles first: tap any glowing square, then tap the tile to try the other ways it fits.">
+<meta name="gs-version" content="2026-12-11.131">
+<meta name="gs-news" content="Carcassonne: your meeples are now all in your own colour with a small flag for knight, thief, monk or farmer, and the end of the game shows a full scorecard (cities, roads, monasteries, farms).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -869,8 +869,8 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 /* Carcassonne: whole game fits the screen; only the bottom panel scrolls */
 html:has(#bd .cc-solo) #tdock{display:none!important}
 html:has(#bd .cc-solo) body.hasdock #stage{margin-top:0}
-#stage:has(#bd .cc-fit) .tools{display:none}
-#bd:has(> .cc-fit) > .sline{display:none}
+#stage:has(#bd :is(.cc-fit,.cc-pick)) .tools{display:none}
+#bd:has(> :is(.cc-fit,.cc-pick)) > .sline{display:none}
 #stage:has(#bd .cc-fit){padding-top:6px}
 .cc.cc-fit{display:flex;flex-direction:column;gap:8px;overflow:hidden}
 .cc-fit .cc-pls{flex:none;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
@@ -878,7 +878,8 @@ html:has(#bd .cc-solo) body.hasdock #stage{margin-top:0}
 .cc-fit .cc-sc{font-size:16px}
 .cc-fit .cc-left{flex:none;padding:6px 10px}
 .cc-fit .cc-left b{font-size:16px}
-.cc-fit .cc-pl{flex:1 1 0}.cc-mc{display:inline-flex!important;align-items:center;gap:2px;font-weight:800;font-size:13px;color:var(--soft)}.cc-fit .cc-pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cc-fit .cc-pl{flex:1 1 0}.cc-scard{overflow-x:auto}.cc-scard table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.cc-scard th{padding:2px 2px 6px;font-size:10.5px;font-weight:700;color:var(--soft);vertical-align:bottom}.cc-scard th img{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto 1px}.cc-scard td{padding:7px 3px;border-top:1px solid var(--line)}.cc-scard td:first-child{text-align:left;font-weight:700;white-space:nowrap}.cc-scard td:first-child i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.cc-scard td b{display:block;font-size:16px}.cc-scard td small{display:block;font-size:10px;color:var(--soft);white-space:nowrap}.cc-scard td.tot{font-size:20px;font-weight:900}.cc-scard tr.win td{background:color-mix(in srgb,#f2b705 14%,transparent)}.cc-scard p{margin:8px 0 0;font-size:11.5px;color:var(--soft);text-align:left}
+.cc-mc{display:inline-flex!important;align-items:center;gap:2px;font-weight:800;font-size:13px;color:var(--soft)}.cc-fit .cc-pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cc-tbtn{position:relative;padding:0;border:0;background:none;cursor:pointer;flex:none;border-radius:8px}.cc-tbtn i{position:absolute;right:4px;bottom:4px;font:800 13px Inter,sans-serif;font-style:normal;background:#fff;color:#222;border-radius:10px;padding:2px 7px;box-shadow:0 1px 4px #0005}
 .cc-tb small b{color:var(--ink)}
 .cc-fit .cc-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
@@ -2262,19 +2263,20 @@ function ccGroup(b,key,fi){const seen=new Set(),stack=[[key,fi]],cells=new Set()
 function ccMonDone(b,key){const[x,y]=key.split(',').map(Number);let n=0;for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if((dx||dy)&&b[ccKey(x+dx,y+dy)])n++;return n}
 function ccWinners(me){const c={};me.forEach(m=>c[m.p]=(c[m.p]||0)+1);const mx=Math.max(0,...Object.values(c));return Object.keys(c).filter(p=>c[p]===mx).map(Number)}
 function ccBag(river){const bag=[];for(const t in CCT)if(CCT[t].n)for(let i=0;i<CCT[t].n;i++)bag.push(t);bag.splice(bag.indexOf('D'),1);return shuf(bag)}
+function ccAdd(st,p,k,pts,end){st.score[p]+=pts;if(!st.bd)st.bd=st.score.map(()=>({}));const o=st.bd[p][k]||(st.bd[p][k]={g:0,e:0,n:0});o[end?'e':'g']+=pts;o.n++}
 function ccScoreEvents(st,key){// after placing at key: complete features score
  const b=st.b,ev=[];const T=b[key],fs=ccF(T.t,T.r),done=new Set();
  fs.forEach((f,i)=>{if(f.k!=='c'&&f.k!=='r')return;const id=key+'#'+i;if(done.has(id))return;const g=ccGroup(b,key,i);g.feats.forEach(([k,j])=>done.add(k+'#'+j));if(g.open)return;
-  const pts=f.k==='c'?2*g.cells.size+2*g.sh:g.cells.size;if(g.me.length){const w=ccWinners(g.me);w.forEach(p=>st.score[p]+=pts);ev.push({k:f.k,pts,w,cells:[...g.cells]});g.me.forEach(m=>{delete b[m.key].m;st.mp[m.p]++})}});
- const[x,y]=key.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const k=ccKey(x+dx,y+dy),M=b[k];if(!M||!M.m)continue;const mf=ccF(M.t,M.r)[M.m.f];if(mf.k!=='m')continue;if(ccMonDone(b,k)===8){st.score[M.m.p]+=9;ev.push({k:'m',pts:9,w:[M.m.p],cells:[k]});st.mp[M.m.p]++;delete M.m}}
+  const pts=f.k==='c'?2*g.cells.size+2*g.sh:g.cells.size;if(g.me.length){const w=ccWinners(g.me);w.forEach(p=>ccAdd(st,p,f.k,pts,0));ev.push({k:f.k,pts,w,cells:[...g.cells]});g.me.forEach(m=>{delete b[m.key].m;st.mp[m.p]++})}});
+ const[x,y]=key.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const k=ccKey(x+dx,y+dy),M=b[k];if(!M||!M.m)continue;const mf=ccF(M.t,M.r)[M.m.f];if(mf.k!=='m')continue;if(ccMonDone(b,k)===8){ccAdd(st,M.m.p,'m',9,0);ev.push({k:'m',pts:9,w:[M.m.p],cells:[k]});st.mp[M.m.p]++;delete M.m}}
  return ev}
 function ccFinal(st){const b=st.b,done=new Set(),fin=[];
  for(const k in b){const T=b[k];if(!T.m)continue;const f=ccF(T.t,T.r)[T.m.f];const id=k+'#'+T.m.f;if(done.has(id))continue;
-  if(f.k==='m'){const pts=1+ccMonDone(b,k);st.score[T.m.p]+=pts;fin.push({k:'m',pts,w:[T.m.p]});done.add(id);continue}
+  if(f.k==='m'){const pts=1+ccMonDone(b,k);ccAdd(st,T.m.p,'m',pts,1);fin.push({k:'m',pts,w:[T.m.p]});done.add(id);continue}
   const g=ccGroup(b,k,T.m.f);g.feats.forEach(([a,j])=>done.add(a+'#'+j));const w=ccWinners(g.me);let pts=0;
   if(g.kind==='c')pts=g.cells.size+g.sh;else if(g.kind==='r')pts=g.cells.size;
   else if(g.kind==='f'){const cs=new Set();g.adj.forEach(([a,ci])=>{const cg=ccGroup(b,a,ci);if(!cg.open)cs.add([...cg.feats].map(z=>z.join('#')).sort()[0])});pts=3*cs.size}
-  w.forEach(p=>st.score[p]+=pts);fin.push({k:g.kind,pts,w})}
+  w.forEach(p=>ccAdd(st,p,g.kind,pts,1));fin.push({k:g.kind,pts,w})}
  return fin}
 function ccMeepleOpts(st,key){const b=st.b,T=b[key],fs=ccF(T.t,T.r),out=[];fs.forEach((f,i)=>{if(f.k==='w')return;if(f.k==='f'&&!st.farm)return;if(f.k==='m'){out.push(i);return}const g=ccGroup(b,key,i);if(!g.me.length)out.push(i)});return out}
 function ccRM(st,t){if(!CCT[t].f.some(f=>f.k==='w'))return 0;return ccPlacements(st.b,t,2).length?2:1}
@@ -2349,17 +2351,24 @@ function ccTilePic(t,r){const rv=CCRP[t];if(!rv&&(!CCPIC.includes(t)||t.length>1
 const CCPC={c:'knight',r:'thief',m:'monk',f:'farmer'},CCIC={c:'city',r:'house',m:'monastery'};
 const CCMEEP='M12 2a3.5 3.5 0 0 1 3.5 3.5c0 1.2-.6 2.2-1.5 2.9l5.5 2.6c1 .5 1 1.8 0 2.2l-3 1.2 2.5 7.6H15l-3-5-3 5H5l2.5-7.6-3-1.2c-1-.4-1-1.7 0-2.2L10 8.4A3.5 3.5 0 0 1 12 2z';
 const CCMC={c:'#2f6fe0',r:'#6f7785',m:'#9a6a3f',f:'#2e9e44'};
+function ccTid(c){return 'ccT'+c.replace('#','')}
+function ccTintDefs(cols){return `<defs>${[...new Set(cols)].map(c=>`<filter id="${ccTid(c)}" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values=".3 .55 .15 0 .12  .3 .55 .15 0 .12  .3 .55 .15 0 .12  0 0 0 1 0" result="g"/><feFlood flood-color="${c==='#262a33'?'#59606e':c}"/><feBlend in2="g" mode="multiply"/><feComposite in2="SourceAlpha" operator="in"/></filter>`).join('')}</defs>`}
+function ccFlag(x,y,k,s=1){return `<g transform="translate(${x} ${y}) scale(${s})" pointer-events="none"><path d="M0 0V-30" stroke="#5b4630" stroke-width="2.4" stroke-linecap="round"/><path d="M1 -30L19 -24.5L1 -19Z" fill="${CCMC[k]}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`}
+function ccPieceSvg(k,c,sz=28){return `<svg class="cc-bi" viewBox="0 0 48 48" width="${sz}" height="${sz}" aria-hidden="true"><image href="img/cc-${CCPC[k]}.webp" x="0" y="4" width="40" height="40" filter="url(#${ccTid(c)})"/>${ccFlag(38,30,k,.85)}</svg>`}
 function ccDot(X,Y,i,k,n,sel){return `<g class="cc-opt${sel===i?' sel':''}${sel>=0&&sel!==i?' dim':''}" data-mo="${i}"><circle cx="${X}" cy="${Y}" r="14" fill="${CCMC[k]}" stroke="#fff" stroke-width="3.5"/>${n?`<text x="${X}" y="${Y+5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" pointer-events="none">${n}</text>`:''}</g>`}
 const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
 Object.assign(Carcassonne,{
  ui:{rot:0,pend:null,m:-1,zoom:1},
+ overTable(st){const K=[['c','city','Cities'],['r','house','Roads'],['m','monastery','Monast.'],['f','farmer','Farms']].filter(x=>x[0]!=='f'||st.farm),bd=st.bd||st.score.map(()=>({}));
+  const ord=st.score.map((v,i)=>i).sort((a,b)=>st.score[b]-st.score[a]),top=Math.max(...st.score);
+  return `<div class="cc-scard"><table><thead><tr><th></th>${K.map(([k,ic,n])=>`<th><img src="img/cc-${ic}.webp" alt=""><span>${n}</span></th>`).join('')}<th><span>Total</span></th></tr></thead><tbody>${ord.map(i=>`<tr class="${st.score[i]===top?'win':''}"><td><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])}${st.score[i]===top?' 🏆':''}</td>${K.map(([k])=>{const o=bd[i][k];return `<td><b>${o?o.g+o.e:0}</b>${o&&o.e?`<small>${o.g?o.g+' + ':''}${o.e} end</small>`:''}</td>`}).join('')}<td class="tot">${st.score[i]}</td></tr>`).join('')}</tbody></table><p>“end” = points added when the game finished: unfinished cities, roads and monasteries${st.farm?', and farms':''}.</p></div>`},
  isNet(){try{return !!(S&&S.net)}catch(e){return false}},
  fit(el){const c=el&&el.querySelector('.cc-fit');if(!c)return;if(!this._fitOn){this._fitOn=1;const f=()=>{const e=document.querySelector('#bd .cc-fit');if(e)this.fit(e.parentNode)};addEventListener('resize',f);window.visualViewport&&visualViewport.addEventListener('resize',f)}
   const top=c.getBoundingClientRect().top+scrollY,vh=window.visualViewport?visualViewport.height:innerHeight;c.style.height=Math.max(430,Math.floor(vh-top-8))+'px'},
  viewPick(el,st,ctx){const me=ctx.mine.has(st.cur),who=st.col.map((c,i)=>c==null?null:i);
-  el.innerHTML=`<div class="cc-pick"><h3>${me?(ctx.mine.size>1?esc(st.names[st.cur])+', pick your colour':'Pick your colour'):esc(st.names[st.cur])+' is picking a colour…'}</h3>
+  el.innerHTML=`<div class="cc-pick${this.isNet()?'':' cc-solo'}"><h3>${me?(ctx.mine.size>1?esc(st.names[st.cur])+', pick your colour':'Pick your colour'):esc(st.names[st.cur])+' is picking a colour…'}</h3>
   <p class="muted">Your meeples stand on a disc of this colour. Blue, green, grey and brown are kept for the meeple dots, so they aren’t offered.</p>
-  <div class="cc-sw">${CCPAL.map((c,k)=>{const by=st.col.indexOf(k);return `<button class="cc-swb" data-col="${k}" ${!me||by>=0?'disabled':''} style="--c:${c.k}"><svg viewBox="0 0 60 64" width="64" height="68" aria-hidden="true"><ellipse cx="30" cy="52" rx="24" ry="10" fill="${c.k}" stroke="#fff" stroke-width="3"/><image href="img/cc-knight.webp" x="6" y="0" width="48" height="56"/></svg><b>${c.n}</b>${by>=0?`<small>${esc(st.names[by])}</small>`:''}</button>`}).join('')}</div>
+  <svg width="0" height="0" style="position:absolute">${ccTintDefs(CCPAL.map(c=>c.k))}</svg><div class="cc-sw">${CCPAL.map((c,k)=>{const by=st.col.indexOf(k);return `<button class="cc-swb" data-col="${k}" ${!me||by>=0?'disabled':''} style="--c:${c.k}"><svg viewBox="0 0 60 64" width="64" height="68" aria-hidden="true"><ellipse cx="30" cy="52" rx="24" ry="10" fill="${c.k}" stroke="#fff" stroke-width="3"/><image href="img/cc-knight.webp" x="6" y="0" width="48" height="56" filter="url(#${ccTid(c.k)})"/>${ccFlag(50,44,'c',.8)}</svg><b>${c.n}</b>${by>=0?`<small>${esc(st.names[by])}</small>`:''}</button>`}).join('')}</div>
   <div class="cc-pl-l">${st.names.map((n,i)=>`<span>${esc(n)}: <b>${st.col[i]!=null?CCPAL[st.col[i]].n:(i===st.cur?'choosing…':'waiting')}</b></span>`).join('')}</div></div>`;
   el.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{if(me)ctx.act({t:'col',c:+b.dataset.col})})},
  view(el,st,ctx){this._sync(st);if(st.pickCol)return this.viewPick(el,st,ctx);const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,t=st.tile;
@@ -2375,7 +2384,7 @@ Object.assign(Carcassonne,{
   const ways=U.pend?ccWays(pls,t,U.pend.x,U.pend.y):[],wi=ways.indexOf(U.pend&&U.pend.r);
   if(U.pend){const{x,y,r}=U.pend;svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})" class="cc-pend">${ccTilePic(t,r)}<rect width="100" height="100" fill="none" stroke="#fff" stroke-width="6"/><rect width="100" height="100" fill="none" stroke="var(--a)" stroke-width="3"/>${ways.length>1?`<rect data-cc="rot" width="100" height="100" fill="transparent" style="cursor:pointer"/><g pointer-events="none" transform="translate(90 90) scale(.75) translate(-86 -14)"><circle cx="86" cy="14" r="12" fill="#fff" stroke="#222" stroke-width="2"/><path d="M80 11a7 7 0 1 1 1 8" fill="none" stroke="#222" stroke-width="2.6" stroke-linecap="round"/><path d="M77 7l3 5 5-2" fill="none" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}</g>`}
   // meeples
-  const mp=(x,y,c,k,cls='')=>`<g class="cc-mp ${cls}" pointer-events="none"><ellipse cx="${x}" cy="${y+13}" rx="19" ry="9" fill="${c}" stroke="#fff" stroke-width="3"/><image href="img/cc-${CCPC[k]||'knight'}${cls==='sel'?'-anim':''}.webp" x="${x-24}" y="${y-31}" width="48" height="48"/></g>`;
+  const mp=(x,y,c,k,cls='')=>`<g class="cc-mp ${cls}" pointer-events="none"><ellipse cx="${x}" cy="${y+13}" rx="19" ry="9" fill="${c}" stroke="#fff" stroke-width="3"/><image href="img/cc-${CCPC[k]||'knight'}.webp" x="${x-24}" y="${y-31}" width="48" height="48" filter="url(#${ccTid(c)})"/>${ccFlag(x+17,y+12,k,1.3)}</g>`;
   for(const k in st.b){const T=st.b[k];if(!T.m)continue;const[x,y]=k.split(',').map(Number),f=ccF(T.t,T.r)[T.m.f],[ax,ay]=ccRot(ccAnchor(CCT[T.t].f[T.m.f]),T.r);svg+=mp((x-x0)*100+ax,(y-y0)*100+ay,this.colorOf(T.m.p),f.k)}
   let opts=[],onum={};if(U.pend){const s2=JSON.parse(JSON.stringify(st)),key=ccKey(U.pend.x,U.pend.y);s2.b[key]={t,r:U.pend.r};if(st.mp[st.cur]>0)opts=ccMeepleOpts(s2,key);
    const cnt={},seen={};opts.forEach(i=>{const k=CCT[t].f[i].k;cnt[k]=(cnt[k]||0)+1});opts.forEach(i=>{const k=CCT[t].f[i].k;seen[k]=(seen[k]||0)+1;onum[i]=cnt[k]>1?seen[k]:''});
@@ -2385,12 +2394,12 @@ Object.assign(Carcassonne,{
   const tileBig=(r,dots)=>`<svg viewBox="0 0 100 100" width="124" height="124" aria-label="Tile">${ccTilePic(t,r)}${dots||''}</svg>`;
   const cardDots=U.pend?opts.map(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);return ccDot(ax,ay,i,CCT[t].f[i].k,onum[i],U.m)}).join(''):'';
   const spots0=new Set(pls.map(p=>ccKey(p.x,p.y))).size;
-  const side=me&&t?`<div class="cc-card cc-mine" style="--pc:${this.colorOf(st.cur)}"><div class="cc-lab">Your turn · your tile</div><div class="cc-tile">${ways.length>1?`<button class="cc-tbtn" data-cc="rot" aria-label="Turn tile">${tileBig(U.pend.r,cardDots)}<i>↻ ${wi+1}/${ways.length}</i></button>`:tileBig(U.pend?U.pend.r:0,cardDots)}<div class="cc-tb"><small>${U.pend?(ways.length>1?`<b>Fits ${ways.length} ways here.</b> Tap the tile to turn it. `:'')+(opts.length?'Tap a coloured dot to see that meeple spot blink. ':'')+'Tap another glowing square to move it.':`<b>Tap a glowing square</b> on the map to put your tile there. ${spots0} square${spots0===1?'':'s'} fit.`}</small></div></div>
-   ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>{const k=CCT[t].f[i].k,[nm,wh]=CCKN[k].split(' · ');return `<button class="btn sec${U.m===i?' on':''}" data-mo="${i}" style="--mc:${CCMC[k]}"><span class="cc-md">${onum[i]}</span><img class="cc-bi" src="img/cc-${CCPC[k]}.webp" alt="">${nm}${onum[i]?' '+onum[i]:''}</button>`}).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
+  const side=st.over?`<div class="cc-card"><div class="cc-lab">Final scorecard</div>${this.overTable(st)}</div>`:me&&t?`<div class="cc-card cc-mine" style="--pc:${this.colorOf(st.cur)}"><div class="cc-lab">Your turn · your tile</div><div class="cc-tile">${ways.length>1?`<button class="cc-tbtn" data-cc="rot" aria-label="Turn tile">${tileBig(U.pend.r,cardDots)}<i>↻ ${wi+1}/${ways.length}</i></button>`:tileBig(U.pend?U.pend.r:0,cardDots)}<div class="cc-tb"><small>${U.pend?(ways.length>1?`<b>Fits ${ways.length} ways here.</b> Tap the tile to turn it. `:'')+(opts.length?'Tap a coloured dot to see that meeple spot blink. ':'')+'Tap another glowing square to move it.':`<b>Tap a glowing square</b> on the map to put your tile there. ${spots0} square${spots0===1?'':'s'} fit.`}</small></div></div>
+   ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>{const k=CCT[t].f[i].k,[nm,wh]=CCKN[k].split(' · ');return `<button class="btn sec${U.m===i?' on':''}" data-mo="${i}" style="--mc:${CCMC[k]}"><span class="cc-md">${onum[i]}</span>${ccPieceSvg(k,this.colorOf(st.cur))}${nm}${onum[i]?' '+onum[i]:''}</button>`}).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
    <div class="cc-act one"><button class="btn" data-cc="ok">${U.m>=0?'✓ Done · place '+CCKN[CCT[t].f[U.m].k].split(' · ')[0]+(onum[U.m]?' '+onum[U.m]:''):'✓ Done · no meeple'}</button></div>`:''}</div>`
    :t?`<div class="cc-card cc-their" style="--a:${this.colorOf(st.cur)}"><div class="cc-lab">${esc(st.names[st.cur])}’s tile</div><div class="cc-tile">${tileBig(0)}<div class="cc-tb"><small>${esc(st.names[st.cur])} ${st.names[st.cur]==='You'?'are':'is'} placing this tile…</small></div></div></div>`:'';
   el.innerHTML=`<div class="cc cc-fit${this.isNet()?'':' cc-solo'}"><div class="cc-pls">${players}<div class="cc-left"><b>${left}</b> left</div></div>
-   <div class="cc-main"><div class="cc-bw"><div class="cc-zoom"><button class="btn sec" data-cc="zo" aria-label="Zoom out">−</button><button class="btn sec" data-cc="zi" aria-label="Zoom in">+</button></div><div class="cc-board" id="ccb"><svg viewBox="0 0 ${W*100} ${H*100}" width="${W*S}" height="${H*S}" role="img" aria-label="Map">${svg}</svg></div></div>
+   <div class="cc-main"><div class="cc-bw"><div class="cc-zoom"><button class="btn sec" data-cc="zo" aria-label="Zoom out">−</button><button class="btn sec" data-cc="zi" aria-label="Zoom in">+</button></div><div class="cc-board" id="ccb"><svg viewBox="0 0 ${W*100} ${H*100}" width="${W*S}" height="${H*S}" role="img" aria-label="Map">${ccTintDefs(st.names.map((_,i)=>this.colorOf(i)))}${svg}</svg></div></div>
    <aside class="cc-side">${side}${st.last&&st.last.ev.length?`<div class="cc-ev">${st.last.ev.map(e=>`<span class="cc-evl"><img src="img/cc-${CCIC[e.k]}-anim.webp" alt="">${e.w.map(p=>esc(st.names[p])).join(' & ')} +${e.pts} (${({c:'city',r:'road',m:'monastery'})[e.k]})</span>`).join('')}</div>`:''}</aside></div></div>`;
   this.fit(el);const B=el.querySelector('#ccb');if(B){const focus=U.pend||(st.last&&{x:+st.last.key.split(',')[0],y:+st.last.key.split(',')[1]})||{x:0,y:0};const fx=(focus.x-x0+.5)*S,fy=(focus.y-y0+.5)*S;if(U.scK!==st.turnNo+':'+U.zoom){U.scK=st.turnNo+':'+U.zoom;B.scrollLeft=fx-B.clientWidth/2;B.scrollTop=fy-B.clientHeight/2}else if(U.sl!=null){B.scrollLeft=U.sl;B.scrollTop=U.st2}B.onscroll=()=>{U.sl=B.scrollLeft;U.st2=B.scrollTop}}
   el.firstChild.onclick=e=>{const b=e.target.closest('[data-cc],[data-sx],[data-mo]');if(!b)return;
@@ -2625,7 +2634,7 @@ function overPop(k,M,st,ctx){if(!st.over){OVK='';return}if(AZBUSY)return;const k
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
  const order=rows.map((r,i)=>({r,i})),lowWins=k==='phase-10';if(k!=='chess'&&k!=='codenames'&&k!=='ludo')order.sort((a,b)=>(lowWins?0:num(b.r[1])-num(a.r[1]))||(a.i===w?-1:b.i===w?1:0));
  if(k==='ludo'||k==='phase-10')order.sort((a,b)=>(a.i===w?-1:b.i===w?1:0));
- const table=order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
+ const table=M.overTable?M.overTable(st):order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
  const galItems=k==='pictionary'&&M.gal?Object.keys(M.gal).sort((a,b)=>a-b).map(x=>M.gal[x]):[];
  const LV=['Easy','Medium','Hard','Pro'],li=LV.indexOf(LEVEL||st.level),nextLv=li>=0&&li<3?LV[li+1]:null;
  const pop=()=>{$('ovpop')?.remove();const m=document.createElement('div');m.id='ovpop';m.className='modal ovm';
