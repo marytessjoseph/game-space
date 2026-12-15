@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.142">
-<meta name="gs-news" content="Online rooms fixed: taking turns hosting now works every time, and “I’m ready” reaches the host instantly. 7 Wonders got a cleaner table and cheerful new polka music.">
+<meta name="gs-version" content="2026-12-15.143">
+<meta name="gs-news" content="Each game now opens with how you want to play. Pick the level in the next step, or inside the room if you’re hosting.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -56,6 +56,9 @@ html.ingame #btns{display:none!important}.hdg{gap:5px;padding:0 12px;font-size:1
 @media(max-width:520px){html.ingame #gp .bar .hdl{display:none}html.ingame #gp .bar .nbell{display:none}html.ingame #gp .bar h1{font-size:17px}html.ingame #backBtn{font-size:0;gap:0;padding:0 11px}html.ingame #backBtn svg{width:18px;height:18px}}
 #gp .bar #backBtn{order:0}#gp .bar h1{order:1}#gp .bar #hdUndo{order:2;margin-left:auto}#gp .bar #hdMenu{order:2}#gp .bar .roomb{order:3}#gp .bar .nbell{order:4}#gp .bar .homeb{order:5}#gp .bar .gear{order:6}
 html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.roomb{margin-left:0}html.ingame .tools:has(#st:empty){display:none}
+.lvpick{margin:14px 0 4px}.lvpick>p{margin:0 0 6px;font-weight:700}.lvrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lvb{--c:#2f78a8;display:grid;justify-items:center;gap:5px;padding:9px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--p1);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.lvb .bars{display:flex;gap:2px}.lvb .bars i{width:9px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.lvb .bars i.f{background:var(--c)}.lvb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--p1));box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent)}
+.lvd{display:block;margin-top:6px;color:var(--soft);font-size:13.5px;min-height:2.6em}.lvshow{margin:12px 0 2px}
 </style>
 </head>
 <body>
@@ -2751,13 +2754,14 @@ function gameMenu(ask){$('modal')?.remove();if(!S||!S.st)return;pauseGame();cons
  m.innerHTML=ask?`<div class="mbox"><h3>Start a new game?</h3><p class="muted">The game you are playing now will end.</p><div class="gm-list"><button class="btn" data-a="again">Yes, start a new game</button><button class="btn sec" data-a="menu">No, go back</button></div></div>`
  :`<div class="mbox"><h3>${PAUSE?'⏸ Game paused':'Game menu'}</h3><div class="gm-list"><button class="btn sec" data-a="closem">▶ Keep playing</button><button class="btn sec" data-a="rules">📖 Rules</button><button class="btn sec" data-a="fb">💬 Feedback for this game</button>${(!S.net||host)?`<button class="btn sec" data-a="${over?'again':'againask'}">🔄 ${over?'Play again':'New game'}</button>`:''}${S.net&&host&&players().some(p=>p.id!==MYID)?'<button class="btn sec" data-a="passhost">👑 Pass host</button>':''}<button class="btn sec" data-a="leave">🚪 ${S.net?'Leave the room':'Exit to game modes'}</button></div></div>`;
  stage.appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.remove()})}
+stage.addEventListener('click',e=>{const lb=e.target.closest('[data-room] [data-lvp]');if(lb&&S&&S.host&&!S.started){const n=lb.dataset.lvp;S.level=S.lvl=n;LEVEL=n;store.set('gs-level-'+G.id,n);S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots||0,level:n}});roomSave();lobby();return}});
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='menu')return gameMenu(false);if(a==='fb'){$('modal')?.remove();return feedbackPage(G&&G.id)}if(a==='againask')return gameMenu(true);if(b.closest('.gmenu'))$('modal')?.remove();
  if(a==='rules')return showRules(false);if(a==='guideoff'){if(S)S.guide=false;return redrawGuide()}
  if(a==='undo')undo();else if(a==='leave'){if(S&&S.net&&S.host&&players().some(p=>p.id!==MYID))return chooseHost(true);roomForget();leave();toModes()}
  else if(a==='lcol'){S.me.color=+b.dataset.c;S.me.pickT=Date.now();S.ch.track(S.me);lobby()}
- else if(a==='addbot'){S.lobBots=(S.lobBots||0)+1;S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
- else if(a==='rmbot'){S.lobBots=Math.max(0,(S.lobBots||0)-1);S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots}});lobby()}
+ else if(a==='addbot'){S.lobBots=(S.lobBots||0)+1;S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots,level:S.level}});lobby()}
+ else if(a==='rmbot'){S.lobBots=Math.max(0,(S.lobBots||0)-1);S.ch&&S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots,level:S.level}});lobby()}
  else if(a==='passhost')chooseHost(false);else if(a==='mkhost')transferHost(b.dataset.id,false);else if(a==='lvhost')transferHost(b.dataset.id,true);else if(a==='lvany'){roomForget();leave();toModes()}else if(a==='closem'){$('modal')?.remove()}else if(a==='again'){if(S.net)hostStart();else startLocal(S.kind,S.cfg)}
  else if(a==='start')hostStart();else if(a==='share')share();else if(a==='copy')copyLink(b);else if(a==='cancel'){leave();toModes()}else if(a==='join')joinFromPanel()
  else if(a==='roomd')roomDetails();
@@ -2800,7 +2804,7 @@ async function openRoom(code,role){
    S.mine=new Set(payload.seatOf[MYID]!=null?[payload.seatOf[MYID]]:[]);draw();rulesOnStart()});
  ch.on('broadcast',{event:'emote'},({payload})=>{if(!S||!S.st||!payload)return;const t=S.M.turn(S.st);showEmote(String(payload.name||'Player').slice(0,24),payload.col||'#888',EMOTES.includes(payload.msg)?payload.msg:'👋',t>=0&&S.mine.has(t))});
  ch.on('broadcast',{event:'act'},({payload})=>{if(S.host&&S.st)hostApply(payload.a,S.seatOf[payload.from])});
- ch.on('broadcast',{event:'lobby'},({payload})=>{if(S.host)return;S.lobBots=payload.bots|0;if(!S.started)lobby()});
+ ch.on('broadcast',{event:'lobby'},({payload})=>{if(S.host)return;S.lobBots=payload.bots|0;if(payload.level){S.level=payload.level}if(!S.started)lobby()});
  ch.on('broadcast',{event:'host'},({payload})=>{if(payload.to!==MYID||!S)return;S.host=true;S.st=payload.st;S.seatOf=payload.seatOf||{};S.started=payload.started;S.bots=new Set(payload.bots||[]);S.lobBots=payload.lobBots||0;
    S.me.role='host';S.me.own=true;S.me.hs=Date.now();ch.track(S.me);if(S.started){S.mine=new Set(S.seatOf[MYID]!=null?[S.seatOf[MYID]]:[]);publish();draw();loop()}else lobby()});
  ch.on('broadcast',{event:'pme'},({payload:p})=>{if(!S||!p||!p.id||p.id===MYID)return;const i=S.peers.findIndex(x=>x.id===p.id);if(i>=0)S.peers[i]={...S.peers[i],...p};else S.peers.push(p);S.peers.sort((a,b)=>a.t-b.t);onPeers()});
@@ -2815,7 +2819,7 @@ function hostLoses(me,o){if(S.started)return (o.hs||0)>(me.hs||0)||((o.hs||0)===
 function onPeers(){
  if(!S)return;
  if(S.host){const other=S.peers.find(p=>p.role==='host'&&p.id!==MYID);if(other&&hostLoses(S.me,other)){S.host=false;S.me.role='player';S.me.own=false;S.me.hs=0;S.ch.track(S.me);if(!S.started)lobby();return}
-  if(S.started){publish();loop();draw()}else{S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots||0}});if(S.auto&&players().length>=S.auto)hostStart();else lobby()}return}
+  if(S.started){publish();loop();draw()}else{S.ch.send({type:'broadcast',event:'lobby',payload:{bots:S.lobBots||0,level:S.level}});if(S.auto&&players().length>=S.auto)hostStart();else lobby()}return}
  const h=S.peers.some(p=>p.role==='host'||p.role==='screen');if(h){S.seen=true;clearTimeout(S.migT)}
  else if(S.seen&&S.started){clearTimeout(S.migT);S.migT=setTimeout(()=>{if(!S||S.host||!S.started||S.peers.some(p=>p.role==='host'||p.role==='screen'))return;
    const next=players()[0];if(next&&next.id===MYID){S.host=true;S.me.role='host';S.me.hs=Date.now();S.ch.track(S.me);if(S.started){publish();loop();draw()}else lobby()}},2500)}
@@ -2926,7 +2930,7 @@ function lobby(){
  stage.innerHTML=`<div class="tools"><div class="status">${host?(S.screen?'Main screen: friends join on their phones':'Your room is ready'):'You’re in the room'}</div></div>
  <div class="lobby"><div>
   <div class="inv-row"><div><p class="muted">Room code</p><div class="codebig">${esc(S.code)}</div></div><div class="row" style="margin:0"><button class="btn sec" data-a="share">📤 Share link</button><button class="btn sec" data-a="copy">Copy link</button><button class="btn sec" data-a="roomd">QR code</button></div></div>
-${G.id==='ludo'?ludoPicker():''}  <p class="muted" style="margin-top:6px">Players · ${Math.min(ps.length,max)} of ${max}</p><ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}
+${G.id==='ludo'?ludoPicker():''}  <p class="muted" style="margin-top:6px">Players · ${Math.min(ps.length,max)} of ${max}</p><ul class="players">${list}</ul>${host&&ps.length<max?`<button class="btn sec addbot" data-a="addbot">＋ Add bot</button>`:''}${hasLv()?(host?lvPick(S.level||'Medium','data-room="1"'):`<p class="lvshow">Level: <b style="color:${(LEVELS.find(L=>L.n===(S.level||'Medium'))||LEVELS[1]).c}">${esc(S.level||'Medium')}</b> <small class="muted">· the host chooses</small></p>`):''}
   <div class="row">${host?`<button class="btn big" data-a="start" ${canStart?'':'disabled'}>▶ Start game</button>`:`<button class="btn big${me.ready?' sec':''}" data-a="ready">${me.ready?'✓ Ready — tap to undo':'I’m ready'}</button>`}<button class="btn sec" data-a="leave">Leave</button></div>
   ${!host&&!hostP?'<p class="amsg">The host isn’t here right now — they may have switched apps to share the link. You’ll see them as soon as they’re back.</p>':''}<p class="or" style="margin-top:8px">${host?hint:me.ready?'Waiting for the host to start the game…':'Tap <b>I’m ready</b> when you’re set.'}</p></div>${S.screen?qrHTML(link):''}</div>`;
 }
@@ -2938,7 +2942,7 @@ function copyLink(b){navigator.clipboard?.writeText(inviteText()+' '+linkFor(S.c
 function netError(e){panel.hidden=false;panel.innerHTML=e.message==='setup'?setupHelp():`<h3>Couldn’t connect</h3><p>Check your internet connection and try again.</p>`;leave(true);toModes(true)}
 
 function panelCfg(){const cfg={};panel.querySelectorAll('.opts').forEach(x=>{const b=x.querySelector('[aria-pressed=true]');if(b)cfg[x.dataset.g]=b.dataset.v});const pn=[...panel.querySelectorAll('.pname')];if(pn.length){cfg.names=pn.map((i,k)=>i.value.trim()||'Player '+(k+1));store.set('gs-pnames',JSON.stringify(pn.map(i=>i.value.trim())))}return cfg}
-async function createRoom(screen){const cfg=panelCfg();newSession({net:true,host:true,screen,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
+async function createRoom(screen){const cfg=panelCfg();if(hasLv())LEVEL=lvDef();newSession({net:true,host:true,screen,cfg,lvl:LEVEL||'Medium',level:LEVEL||'Medium'});stage.innerHTML='';
  try{await openRoom(genCode(),screen?'screen':'host');roomSave();lobby()}catch(e){netError(e)}}
 async function joinRoom(code,role){newSession({net:true,host:false});shell();stage.innerHTML=`<div class="panel"><div class="spin"></div><h3>Opening room ${esc(code)}…</h3></div>`;
  try{await openRoom(code,role||'player');if(role!=='visitor')roomSave();lobby();later(()=>{if(S&&!S.seen&&!S.started){S.longWait=true;lobby()}},8000)}catch(e){netError(e)}}
@@ -2976,13 +2980,19 @@ function pickLevel(n){LEVEL=n;store.set('gs-level-'+G.id,n);const L=LEVELS.find(
 function showLevels(){LEVEL=null;panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));$('modeWrap').hidden=true;$('levels').hidden=false;renderLevels()}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)pickLevel(b.dataset.lv)});
 /* ================= mode pickers ================= */
+const hasLv=()=>G&&G.id!=='pictionary';
+function lvDef(){return store.get('gs-level-'+G.id,'')||'Medium'}
+function lvPick(cur,attr){const d=LVDESC[G.id]||LVDESC._,i=Math.max(0,LEVELS.findIndex(L=>L.n===cur));
+ return `<div class="lvpick" ${attr||''}><p>Level</p><div class="lvrow">${LEVELS.map((L,k)=>`<button type="button" class="lvb" data-lvp="${L.n}" style="--c:${L.c}" aria-pressed="${L.n===cur}"><span class="bars">${[0,1,2,3].map(q=>`<i class="${q<=k?'f':''}"></i>`).join('')}</span>${L.n}</button>`).join('')}</div><small class="lvd">${esc(d[i])}</small></div>`}
+function lvSet(box,n){const d=LVDESC[G.id]||LVDESC._,i=LEVELS.findIndex(L=>L.n===n);box.querySelectorAll('[data-lvp]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lvp===n)));const t=box.querySelector('.lvd');if(t)t.textContent=d[i]||''}
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
 panel.addEventListener('click',e=>{if(e.target.closest('[data-g=n]')&&panel.querySelector('.pnames'))setTimeout(renderPNames,0)});
 function renderPNames(){const box=panel.querySelector('.pnames')||(()=>{const d=document.createElement('div');d.className='pnames';const go=panel.querySelector('[data-go]');go?go.before(d):panel.appendChild(d);return d})();
  const nb=panel.querySelector('[data-g=n] [aria-pressed=true]'),n=nb?+nb.dataset.v:2,old=[...box.querySelectorAll('input')].map(i=>i.value);let saved=[];try{saved=JSON.parse(store.get('gs-pnames','[]'))}catch(e){}
  box.innerHTML=`<p>Players’ names <small class="muted">(a spinning wheel picks who goes first)</small></p>`+Array.from({length:n},(_,i)=>`<label class="pn-row"><span>${i+1}</span><input class="field pname" maxlength="16" placeholder="Player ${i+1}" value="${esc(old[i]??saved[i]??'')}"></label>`).join('')}
-function setupHTML(m){const px=false&&G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
+function setupHTML(m){const h=setupHTMLb(m);if(!hasLv()||!/^(bot|pass|online)$/.test(m)||!online()&&m==='online')return h;const pk=lvPick(lvDef());return h.replace(/(<button class="btn"[^>]*data-go="(local|match)")/,pk+'$1')}
+function setupHTMLb(m){const px=false&&G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
@@ -3009,16 +3019,18 @@ addEventListener('popstate',e=>{if(OVSKIP){OVSKIP=false;return}const want=(e.sta
 function closePanel(){panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'))}
 {const bg=document.createElement('div');bg.className='panelbg';bg.hidden=true;document.body.appendChild(bg);bg.addEventListener('click',closePanel);new MutationObserver(()=>{if(!OVQ){OVQ=true;setTimeout(ovSync,0)}bg.hidden=panel.hidden||!panel.classList.contains('pop');document.body.classList.toggle('noscroll',!bg.hidden)}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.classList.contains('pop'))closePanel()})}
 modeBtns.forEach(b=>b.addEventListener('click',()=>pickMode(b.dataset.m)));
+function panelLv(){if(!hasLv()){LEVEL=null;return}const b=panel.querySelector('.lvpick [aria-pressed=true]');LEVEL=b?b.dataset.lvp:lvDef();store.set('gs-level-'+G.id,LEVEL)}
 function saveName(){const v=$('nm')?.value.trim();if(v)store.set('gs-name',v.slice(0,16));return !!v}
 function joinFromPanel(){const c=($('jc')?.value||'').trim().toUpperCase();if(c.length!==5){$('jc')?.focus();return}saveName();joinRoom(c)}
 panel.addEventListener('click',e=>{
  if(e.target.closest('.pclose'))return closePanel();
+ const lb=e.target.closest('[data-lvp]');if(lb){lvSet(lb.closest('.lvpick'),lb.dataset.lvp);return}
  const o=e.target.closest('.opt');if(o){o.parentNode.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));return}
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
- if(go==='local'){startLocal(panel.dataset.m,panelCfg())}
+ if(go==='local'){panelLv();startLocal(panel.dataset.m,panelCfg())}
  else if(go==='screen')createRoom(true);
  else{if(!saveName()){$('nm').focus();$('nm').placeholder='Enter your name first';return}
-  if(go==='create')createRoom(false);else if(go==='join')joinFromPanel();else if(go==='match')quickMatch(panel.querySelector('[data-g=size] [aria-pressed=true]')?.dataset.v||2)}
+  if(go==='create')createRoom(false);else if(go==='join')joinFromPanel();else if(go==='match'){panelLv();quickMatch(panel.querySelector('[data-g=size] [aria-pressed=true]')?.dataset.v||2)}}
 });
 function dockOff(){$('swChat')?.remove();setTimeout(()=>{try{hdSync()}catch(e){}},0);$('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('emobox')?.remove()}
 function toModes(keepPanel){clearTimers();dockOff();stage.hidden=true;stage.innerHTML='';stage.className='';$('modeSec').hidden=false}
@@ -3026,7 +3038,6 @@ function toModes(keepPanel){clearTimers();dockOff();stage.hidden=true;stage.inne
 function goBack(){
  if(!stage.hidden){if(S&&S.net&&S.host&&S.started&&players().some(p=>p.id!==MYID))return chooseHost(true);leave();toModes();return}
  if(!panel.hidden){panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));return}
- if(G&&G.ready&&G.id!=='pictionary'&&$('levels').hidden){showLevels();return}
  location.hash='#home'}
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
@@ -3036,7 +3047,7 @@ function route(){
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
- if(g.ready&&g.id!=='pictionary')showLevels();else{LEVEL=null;$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML=''}
+ LEVEL=null;$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';
  document.title=g.name+' · Game Space';window.scrollTo(0,0);showContinue();fbBell();{const r=$('gpReviews');if(r){r.hidden=true;r.innerHTML=''}}rateGsMaybe();
  if(jm){$('levels').hidden=true;$('modeWrap').hidden=false;$('lvlbar').innerHTML='';if(online())joinRoom(jm[2].toUpperCase(),'visitor');else pickMode('room')}
  else roomOffer();
