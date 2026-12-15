@@ -6,8 +6,13 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
+<<<<<<< Updated upstream
 <meta name="gs-version" content="2026-12-15.145">
 <meta name="gs-news" content="New: Game Space is now in dark mode (switch in ⚙️ Settings), a folk tune on the home page, and you can add your birthday in your account for a little gift on the day.">
+=======
+<meta name="gs-version" content="2026-12-11.141">
+<meta name="gs-news" content="7 Wonders got a cleaner table (names pinned at the top, Build / Wonder / Sell side by side, picks lock in, see who is still choosing, a building animation for wonder stages) and cheerful new polka music.">
+>>>>>>> Stashed changes
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1114,8 +1119,8 @@ const Ludo={
   if(st.over)return ctx.solo?(ctx.mine.has(st.over.w)?'You win!':`${st.names[st.over.w]} wins.`):`${st.names[st.over.w]} wins!`;
   if(st.msg)return st.msg;return ctx.mine.has(st.cur)?(ctx.solo?'Your turn. Tap the die.':`${nm}: tap the die.`):`${nm}’s turn`},
  pend:null,ui:{rolling:false,face:1,timer:null,tick:null,last:null,anim:null},
- tokBtn(st,qs,j,s,mine,small){const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend,hp=this.ui.hp&&this.ui.hp.q===qs&&this.ui.hp.j===j;
-  return `<button class="tok${small?' sm':''}${mv&&this.pend==null&&!this.ui.anim?' mv':''}${pd?' pd':''}${hp?' hp':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv&&!this.ui.anim?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"><svg viewBox="0 0 24 32"><ellipse cx="12" cy="30.5" rx="5" ry="1.5" fill="#0004"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0C21 19 12 30.5 12 30.5z" fill="var(--k)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0" fill="none" stroke="#0003" stroke-width="0" /><circle cx="12" cy="11.5" r="4.2" fill="#fff"/><circle cx="12" cy="11.5" r="2.2" fill="var(--k)" opacity=".55"/><ellipse cx="8" cy="7" rx="2" ry="1.3" fill="#fff9" transform="rotate(-30 8 7)"/></svg></button>`},
+ tokBtn(st,qs,j,s,mine,small){const mv=mine&&qs===s&&st.rolled&&st.mv.includes(j),pd=qs===s&&j===this.pend,hp=this.ui.hp&&this.ui.hp.q===qs&&this.ui.hp.j===j,busy=this.ui.anim&&hp;
+  return `<button class="tok${small?' sm':''}${mv&&this.pend==null&&!busy?' mv':''}${pd?' pd':''}${hp?' hp':''}" style="--k:${LP[st.pl[qs]].k}" data-i="${j}" ${mv&&!busy?'':'disabled'} aria-label="${LP[st.pl[qs]].n} token"><svg viewBox="0 0 24 32"><ellipse cx="12" cy="30.5" rx="5" ry="1.5" fill="#0004"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0C21 19 12 30.5 12 30.5z" fill="var(--k)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 30.5C12 30.5 3 19 3 11.5a9 9 0 0118 0" fill="none" stroke="#0003" stroke-width="0" /><circle cx="12" cy="11.5" r="4.2" fill="#fff"/><circle cx="12" cy="11.5" r="2.2" fill="var(--k)" opacity=".55"/><ellipse cx="8" cy="7" rx="2" ry="1.3" fill="#fff9" transform="rotate(-30 8 7)"/></svg></button>`},
  board(st,tok,s,mine,rot,dests,col){const occ={};st.pl.forEach((c,qs)=>tok[qs].forEach((x,j)=>{if(x<0)return;const k=lcell(c,j,x);(occ[k]=occ[k]||[]).push([qs,j])}));
   const src=(R,C)=>{let r=R,c=C;for(let i=0;i<rot;i++){const t=r;r=14-c;c=t}return r*15+c};let h='';
   for(let R=0;R<15;R++)for(let C=0;C<15;C++){const k=src(R,C),b=BG[k]||{c:'ctr'},list=occ[k]||[];
@@ -1125,13 +1130,25 @@ const Ludo={
    const inY=j=>qs>=0&&tok[qs][j]===-1,dest0=qs===s&&dests[lcell(ci,0,0)];
    h+=`<div class="lyard" style="grid-area:${R0+1}/${C0+1}/span 6/span 6;--k:${k}"><div class="lyin">${[0,1,2,3].map(j=>`<div class="lspot">${inY(j)?this.tokBtn(st,qs,j,s,mine,false):''}</div>`).join('')}</div></div>`}
   return h},
+ hopRun(){const U=this.ui,gen=U.gen=(U.gen||0)+1;U.anim=true;
+  const draw=(t,r)=>{const c=U.cur,lb=c&&document.body.contains(c.el)&&c.el.querySelector('.lb');if(!lb)return false;U.frame=t;U.frot=r;lb.innerHTML=this.board(c.st,t,c.s,c.mine,r,{},c.col);return true};
+  const finish=()=>{U.anim=null;U.hp=null;U.frame=null;const c=U.cur,lb=c&&document.body.contains(c.el)&&c.el.querySelector('.lb');if(lb)lb.innerHTML=this.board(c.st,c.tok,c.s,c.mine,c.rot,c.dests,c.col)};
+  const next=()=>{if(gen!==U.gen)return;const h=U.q.shift();if(!h)return finish();U.hp={q:h.q,j:h.j};
+   const fast=U.q.length?170:260;let i=0;
+   const step=()=>{if(gen!==U.gen)return;if(i>=h.path.length){U.hp=null;return next()}
+    const last=i===h.path.length-1,t=JSON.parse(JSON.stringify(last?h.tok:h.prev));t[h.q][h.j]=h.path[i++];
+    if(!draw(t,h.rot)){U.q=[];U.anim=null;U.hp=null;U.frame=null;return}SND.play('hop');setTimeout(step,fast)};
+   step()};
+  setTimeout(next,90)},
+ hopStop(){const U=this.ui;U.gen=(U.gen||0)+1;U.q=[];U.anim=null;U.hp=null;U.frame=null},
  view(el,st,ctx){const s=st.cur,col=LP[st.pl[s]],mine=ctx.mine.has(s)&&!st.over,U=this.ui;
   if(!mine||!st.rolled||!st.mv.includes(this.pend))this.pend=null;let tok=st.tok;
   const vSeat=ctx.solo?[...ctx.mine][0]:(ctx.mine.size>1?s:null),vCol=vSeat!=null&&st.pl[vSeat]!=null?st.pl[vSeat]:3,rot=((3-vCol)%4+4)%4;
   if(this.pend!=null){tok=JSON.parse(JSON.stringify(st.tok));const pos=tok[s][this.pend],np=pos<0?0:pos+st.d;victims(st,s,np).forEach(([q,j])=>tok[q][j]=-1);tok[s][this.pend]=np}
   // hop animation: find a token that moved forward since the last frame we showed
-  let hop=null;if(U.last&&U.last.length===tok.length&&!U.anim){for(let q=0;q<tok.length&&!hop;q++)for(let j=0;j<4;j++){const a0=U.last[q][j],b0=tok[q][j];if(b0>a0&&b0-a0<=6&&(a0>=0||b0===0)){hop={q,j,path:a0<0?[0]:Array.from({length:b0-a0},(_,i)=>a0+1+i)};break}}}
-  U.last=JSON.parse(JSON.stringify(tok));
+  let hop=null;if(U.last&&U.last.length===tok.length){for(let q=0;q<tok.length&&!hop;q++)for(let j=0;j<4;j++){const a0=U.last[q][j],b0=tok[q][j];if(b0>a0&&b0-a0<=6&&(a0>=0||b0===0)){hop={q,j,path:a0<0?[0]:Array.from({length:b0-a0},(_,i)=>a0+1+i)};break}}}
+  const prev=U.last;U.last=JSON.parse(JSON.stringify(tok));U.q=U.q||[];
+  if(hop)U.q.push({q:hop.q,j:hop.j,path:hop.path,prev:JSON.parse(JSON.stringify(prev)),tok:JSON.parse(JSON.stringify(tok)),rot});
   const dests={};if(mine&&st.rolled&&this.pend==null)st.mv.forEach(j=>{const pos=st.tok[s][j],np=pos<0?0:pos+st.d;dests[lcell(st.pl[s],j,np)]=1});
   const tickMode=mine&&st.rolled&&this.pend!=null;
   const dieFace=U.rolling?U.face:(st.rolled||st.pass?st.d:0);
@@ -1142,17 +1159,14 @@ const Ludo={
   const six=st.rolled&&st.d===6&&!st.over?`<div class="lsix" style="--k:${col.k}">Six! ${mine?'Move a token, then roll again.':esc(st.names[s])+' rolls again after this move.'}</div>`:'';
   const btn=tickMode?`<button class="die tick" style="--k:${col.k}" aria-label="Confirm move"><svg viewBox="0 0 100 100"><path d="M24 52l17 17 36-38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="ltick"></small></button>`
    :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
-  const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.rolled?'Tap a bouncing token':'';
-  el.innerHTML=`${meOut}${warnB}${six}${outs.length&&!st.over?`<div class="lout">Removed: ${outs.map(i=>esc(st.names[i])).join(', ')}</div>`:''}<div class="lb">${this.board(st,tok,s,mine,rot,hop?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
-  if(hop){U.anim=true;U.hp={q:hop.q,j:hop.j};const frames=hop.path.slice(0,-1);let i=0;const lb=el.querySelector('.lb');
-   const step=()=>{if(i>=frames.length||!document.body.contains(lb)){U.anim=null;U.hp=null;if(document.body.contains(lb))lb.innerHTML=this.board(st,tok,s,mine,rot,dests,col);return}
-    const t2=JSON.parse(JSON.stringify(tok));SND.play('hop');t2[hop.q][hop.j]=frames[i++];lb.innerHTML=this.board(st,t2,s,mine,rot,{},col);setTimeout(step,300)};
-   const t0=JSON.parse(JSON.stringify(tok));t0[hop.q][hop.j]=hop.path[0]-1>=0?hop.path[0]-1:-1;if(frames.length){lb.innerHTML=this.board(st,t0,s,mine,rot,{},col);setTimeout(step,120)}else{U.anim=null;U.hp=null}}
+  const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.pass?'No token can move. Passing the turn…':mine&&st.rolled?'Tap a bouncing token':'';
+  el.innerHTML=`${meOut}${warnB}${six}${outs.length&&!st.over?`<div class="lout">Removed: ${outs.map(i=>esc(st.names[i])).join(', ')}</div>`:''}<div class="lb">${U.anim&&U.frame?this.board(st,U.frame,s,mine,U.frot,{},col):this.board(st,U.q.length?U.q[0].prev:tok,s,mine,U.q.length?U.q[0].rot:rot,U.q.length?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
+  U.cur={el,st,tok,s,mine,rot,dests,col};if(U.q.length&&!U.anim)this.hopRun();
   const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
   clearTimeout(U.timer);clearInterval(U.tick);
   if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
   el.querySelector('.die').onclick=()=>{if(tickMode)return confirm();if(U.rolling)return;U.rolling=true;let n=0;const spin=setInterval(()=>{U.face=1+Math.floor(Math.random()*6);const d=el.querySelector('.die');if(d)d.innerHTML=dieSvg(U.face);if(++n>=7){clearInterval(spin);U.rolling=false;ctx.act({t:'roll',me:1})}},75)};
-  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){this.pend=+t.dataset.i;this.view(el,st,ctx)}}}
+  el.querySelector('.lb').onclick=e=>{const t=e.target.closest('.tok');if(t&&!t.disabled){if(this.pend!=null&&this.pend!==+t.dataset.i)this.hopStop();this.pend=+t.dataset.i;this.view(el,st,ctx)}}}
 };
 /* ================= azul game module ================= */
 const AZC=['#1f56b8','#f0b429','#c4472f','#23232b','#1f9e83'],AZN=['Cobalt','Saffron','Terracotta','Onyx','Jade'];
