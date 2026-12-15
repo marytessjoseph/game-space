@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.150">
-<meta name="gs-news" content="Cascadia got a cleaner screen: swipe between boards, ✓ and ↶ right on your board, a 🌲 nature-token button you can tap any time, and pinch to zoom. Also new: dark mode, a folk tune on the home page, and birthday gifts.">
+<meta name="gs-version" content="2026-12-15.151">
+<meta name="gs-news" content="Codenames is back! Phase 10 is taking a break for now. Cascadia also got a cleaner screen with swipeable boards and pinch-to-zoom.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1055,15 +1055,15 @@ const IC={
 };
 const ALL_GAMES=[
  {id:'pictionary',name:'Pictionary',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
- {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min',hidden:true},
+ {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'2–7 players (a bot joins with 2)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
  {id:'carcassonne',name:'Carcassonne',desc:'Lay tiles to build cities, roads and monasteries, and claim them with your meeples.',pl:'2–5 players',a:'#c98a3a',ready:true,tm:'30–45 min'},
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#c8382b',ready:true,tm:'30–60 min'},
- {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#2f7a46',ready:true,ic:'phase',tm:'60+ min'}
+ {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#2f7a46',ready:true,ic:'phase',tm:'60+ min',hidden:true}
 ];
-/* hidden:true keeps a game's code but removes it from every menu and link. Codenames hidden Dec 2026; delete hidden:true to bring it back. */
+/* hidden:true keeps a game's code but removes it from every menu and link. Phase 10 hidden Dec 2026 (Codenames brought back the same month); delete hidden:true to bring it back. */
 const GAMES=ALL_GAMES.filter(g=>!g.hidden);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
