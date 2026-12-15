@@ -17,6 +17,11 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 1. `git pull` right before you start editing, and again right before you commit.
 2. If a pull or `git stash pop` conflicts, keep both sides' work; never throw away another chat's commit. Before every commit run `grep -n '^<<<<<<<\|^>>>>>>>' index.html` and make sure it prints nothing (the `gs-news` line often conflicts: merge both news items into one sentence).
 3. Commit small and push soon after testing; don't sit on unpushed work.
+4. Publish with this exact sequence, which stops if anything clashed:
+   ```
+   git stash && git pull && git stash pop && ! grep -n '^<<<<<<<\|^>>>>>>>' index.html && git add -A && git commit ... && git -c push.negotiate=true push
+   ```
+   If it stops, open the conflict, keep both sides, then commit and push.
 
 ## Where things are (search these markers in index.html)
 | Area | Marker / name |
