@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.154">
-<meta name="gs-news" content="Codenames is back! Phase 10 is taking a break for now. Cascadia, 7 Wonders and Carcassonne: at the end of a game, watch the scores get counted step by step (Skip any time), then see who came 1st, 2nd and 3rd. 7 Wonders also lets you pick a new level when you play again.">
+<meta name="gs-version" content="2026-12-15.155">
+<meta name="gs-news" content="7 Wonders: at the end of a game, watch each player’s score counted card by card, every war token, coin and science symbol, then see who came 1st, 2nd and 3rd.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -670,6 +670,22 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .sw-me span{display:flex;align-items:center;gap:4px}.sw-me svg.swi{height:22px;width:auto}
 .sw-pop{position:fixed;inset:0;z-index:9999;background:#000b;display:grid;place-items:center;padding:20px}.sw-popc{width:min(72vw,250px);text-align:center}.sw-popc .swc{width:100%}.sw-popc p{color:#fff;font-weight:700;margin-top:12px}
 html.dark .sw-tb{background:#2a2f3a;color:#ece6da}html.dark .sw-tb[aria-pressed=true]{background:var(--k);color:#fff}
+.swe-box:has(.swp-hd){padding-top:0;padding-bottom:0}.swe-box:has(.swp-hd) .swe-acts{position:sticky;bottom:0;margin:10px -12px 0;padding:10px 12px 12px;background:linear-gradient(#161b2b00,#161b2b 30%)}
+.swp-hd{position:sticky;top:0;z-index:2;margin:0 -12px 8px!important;border-radius:0 0 12px 12px!important;background:#2b3550!important;box-shadow:0 6px 14px #0006;padding-top:12px!important;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 10px;padding:8px 10px;border-radius:12px;background:#ffffff10;border-left:6px solid var(--k);margin-bottom:8px}
+.swp-n{grid-column:1/-1;font-size:12px;color:#b9c0d4;font-weight:700}.swp-hd>b{font-family:var(--hd);font-size:22px;color:#fff}.swp-hd>small{grid-column:1;color:#cfd6ea;font-size:12.5px}
+.swp-tot{grid-row:2/4;grid-column:2;text-align:center;background:#ffd58a;color:#2b241b;border-radius:12px;padding:4px 12px;min-width:70px}.swp-tot small{display:block;font-size:11px;font-weight:800}.swp-tot b{font-size:26px;line-height:1}.swp-tot b.bump{display:inline-block;animation:sweBump .35s ease}
+.swp-wall{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:0 0 10px;padding:8px;border-radius:12px;background:#00000040;max-height:132px;overflow:auto}
+.swp-c{font-style:normal;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;background:linear-gradient(#fbf3df,#e8d6b0);color:#2b241b;border-left:5px solid var(--c,#c9a86a);opacity:.5;transition:opacity .3s}.swp-c.swp-sg{background:#3a2c1c;color:#ffd58a;border-left-color:#ffd58a}
+.swp-c.used{opacity:1}.swp-c.hit{animation:swpHit .7s ease}@keyframes swpHit{30%{transform:scale(1.25);box-shadow:0 0 0 3px #ffd58a,0 0 18px #ffd58a}}
+.swp-secs{display:flex;flex-direction:column;gap:6px;text-align:left}
+.swp-sec{padding:7px 9px;border-radius:10px;background:#ffffff0d;opacity:.3;transition:opacity .3s,background .3s}.swp-sec.on{opacity:1}.swp-sec.now{background:#ffd58a26}
+.swp-sl{display:flex;align-items:center;gap:7px;font-size:14.5px}.swp-st{margin-left:auto;font-size:18px;color:#ffd58a;opacity:0;transition:opacity .3s}.swp-sec.done .swp-st{opacity:1}.swp-st.neg{color:#ff8a80}
+.swp-items{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.swp-it{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:999px;background:#ffffff14;font-size:12.5px;font-weight:700;color:#e6e9f2;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}.swp-it.on{opacity:1;transform:none}
+.swp-it.note{background:none;font-weight:600;color:#b9c0d4;padding-left:4px}.swp-it.swp-none{background:none;color:#8a93a8;font-weight:600}
+.swp-v{min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:#2e7d4f;color:#fff;display:inline-grid;place-items:center;font-size:12.5px}.swp-v.neg{background:#c0392b}
+.swp-tok{font-style:normal;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:radial-gradient(circle at 35% 30%,#7bd88f,#2e7d4f);box-shadow:inset 0 -2px 0 #0004}.swp-tok.loss{background:radial-gradient(circle at 35% 30%,#ff8a80,#a8281c)}
+.swp-it svg.swi{height:18px;width:auto;vertical-align:middle}
 .sw-resb{text-align:center;margin:4px 0 10px}
 .swe-ov{position:fixed;inset:0;z-index:9999;background:#0b0e1ae8;display:grid;place-items:center;padding:12px;animation:swbIn .3s ease}
 .swe-box{width:min(96vw,620px);max-height:92vh;overflow:auto;text-align:center;color:#fff;padding:16px 12px 14px;border-radius:18px;background:linear-gradient(160deg,#2b3550,#161b2b);border:2px solid #ffd58a55;box-shadow:0 20px 50px #000a}
@@ -2391,6 +2407,30 @@ function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-
  return t.join(' ')}
 function swCardDesc(c){let t=swDesc(c.eff);if(c.chain)t+=` Free to build if you already have ${c.chain}.`;const nx=SWCARDS.flat().filter(x=>x[5]===c.name).map(x=>x[0]);if(nx.length)t+=` Later, it lets you build ${[...new Set(nx)].join(' and ')} for free.`;return t}
 const SWTYPES=[['brown','Raw materials','Make Wood, Stone, Clay or Ore every turn, so you can build without buying.'],['grey','Goods','Make Glass, Papyrus or Cloth every turn.'],['yellow','Trade','Coins, cheaper buying from neighbours, or bonus coins and points.'],['red','Military','Shields. You fight both neighbours at the end of every age.'],['blue','Points','Simply worth points at the end.'],['green','Science','Symbols that score more the more you collect.'],['purple','Guilds','Age III only. Score points for what your neighbours (or you) have built.']];
+function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),sc=swScore(st,i),AG={1:'Age I',3:'Age II',5:'Age III'};
+ const what=k=>k==='wonder'?'wonder stages':k==='defeat'?'defeats':SWCOLN[k]?SWCOLN[k].split(' ')[0]+' cards':k;
+ const chip=(v,label)=>`<b class="swp-v${v<0?' neg':''}">${v>0?'+'+v:v}</b><span>${label}</span>`;
+ const secs=[];
+ secs.push({k:'mil',label:'Military',ic:swShield(18),items:p.mil.map(v=>({v,txt:`<i class="swp-tok ${v>0?'win':'loss'}">${v>0?'+'+v:v}</i><span>${v>0?(AG[v]||'')+' win':'defeat'}</span>`}))});
+ secs.push({k:'coin',label:'Coins',ic:swCoin('',18),items:[{v:Math.floor(p.coins/3),txt:`${chip(Math.floor(p.coins/3),`${p.coins} coins ÷ 3`)}`}]});
+ secs.push({k:'won',label:'Wonder',ic:'🏛',items:p.stages.map((_,k)=>{const v=W.st[k][1].vp||0;return{v,ref:['s'+k],txt:chip(v,'Stage '+(k+1))}})});
+ const civ=[],com=[],gu=[];
+ p.cards.forEach((c,j)=>{const e=c.eff;
+  if(c.col==='blue')civ.push({v:e.vp||0,ref:['c'+j],txt:chip(e.vp||0,c.name)});
+  if(e.vpper){const n=swCount(st,i,e.per),v=e.vpper*n;com.push({v,ref:['c'+j],txt:chip(v,`${c.name}: ${e.vpper} × ${n} ${what(e.per)}`)})}
+  if(e.guild){const own=e.self?swCount(st,i,e.guild):0,nb=swCount(st,L,e.guild)+swCount(st,R,e.guild),n=own+nb,v=e.vp*n;gu.push({v,ref:['c'+j],txt:chip(v,`${c.name}: ${e.vp} × ${n} ${what(e.guild)}${e.self?' (yours + neighbours)':' (neighbours)'}`)})}
+  if(e.ship){const n=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple');gu.push({v:n,ref:['c'+j],txt:chip(n,`${c.name}: 1 × ${n} brown, grey & purple`)})}});
+ secs.push({k:'civ',label:'Civilian (blue)',ic:`<i class="swe-dot" style="background:${SWCOL.blue}"></i>`,items:civ});
+ secs.push({k:'com',label:'Commerce (yellow)',ic:`<i class="swe-dot" style="background:${SWCOL.yellow}"></i>`,items:com});
+ secs.push({k:'guild',label:'Guilds (purple)',ic:`<i class="swe-dot" style="background:${SWCOL.purple}"></i>`,items:gu});
+ // science: same best choice for free symbols as the real score
+ const cnt={compass:0,gear:0,tablet:0},refs={compass:[],gear:[],tablet:[]},wr=[];let wild=0;
+ p.cards.forEach((x,j)=>{if(x.eff.sci==='any'){wild++;wr.push('c'+j)}else if(x.eff.sci){cnt[x.eff.sci]++;refs[x.eff.sci].push('c'+j)}});p.stages.forEach((_,k)=>{if(W.st[k][1].sci){wild++;wr.push('s'+k)}});
+ let best=-1,bc=null;const score=(a,b,d)=>a*a+b*b+d*d+7*Math.min(a,b,d);const rec=(w,a,b,d)=>{if(!w){const v=score(a,b,d);if(v>best){best=v;bc=[a,b,d]}return}rec(w-1,a+1,b,d);rec(w-1,a,b+1,d);rec(w-1,a,b,d+1)};rec(wild,cnt.compass,cnt.gear,cnt.tablet);
+ const sci=[];if(best>0){['compass','gear','tablet'].forEach((k,x)=>{const n=bc[x];if(n)sci.push({v:n*n,ref:refs[k].concat(n>cnt[k]?wr:[]),txt:`${chip(n*n,`${n} × ${swEff({sci:k})} → ${n} × ${n}`)}`})});const sets=Math.min(...bc);if(sets)sci.push({v:7*sets,ref:[],txt:chip(7*sets,`${sets} full set${sets>1?'s':''} × 7`)});if(wild)sci.push({v:0,ref:wr,cls:'note',txt:`<span>includes ${wild} free-choice symbol${wild>1?'s':''}, used where it scores most</span>`})}
+ secs.push({k:'sci',label:'Science (green)',ic:`<i class="swe-dot" style="background:${SWCOL.green}"></i>`,items:sci});
+ secs.forEach(x=>{x.total=sc[x.k];const sum=x.items.reduce((a,b)=>a+b.v,0);if(sum!==x.total)x.items=[{v:x.total,txt:chip(x.total,x.label)}]});
+ return secs}
 function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round(R*(k-1)/T),to=Math.round(R*k/T),done=k>=T,url=phUrl(SWWPH[W.n],700);
  const d=document.createElement('div');d.id='swbuild';d.className='swb-ov';
  d.innerHTML=`<div class="swb-box"><b class="swb-t">${done?'🎉 '+W.n+' is complete!':'🏛 Stage '+k+' of '+T+' built!'}</b><div class="swb-art"><div class="swb-ghost" style="background-image:url('${url}')"></div><div class="swb-grid"></div><span class="swb-man" aria-hidden="true">👷</span></div><p class="swb-s">${done?'Every stage is finished. Your wonder stands complete!':'Builders are laying the '+(k===1?'foundation':'next level')+' of '+W.n+'…'}</p><button class="btn swb-skip">Skip</button></div>`;
@@ -2440,23 +2480,33 @@ const Wonders={
   const show=h=>{let o=$('swend');if(!o){o=document.createElement('div');o.id='swend';o.className='swe-ov';o.innerHTML='<div class="swe-box"></div>';document.body.appendChild(o);addEventListener('hashchange',()=>{clr();$('swend')?.remove()},{once:true});
     o.onclick=e=>{const b=e.target.closest('[data-e],[data-lv]');if(!b)return;const a=b.dataset.e;
      if(b.dataset.lv){const n=b.dataset.lv;close();LEVEL=n;store.set('gs-level-'+G.id,n);if(S.cfg)S.cfg.level=n;document.querySelectorAll('.lvtag,[data-lvtag]').forEach(x=>x.textContent=n);if(!S.net)startLocal(S.kind,S.cfg);else if(S.host)hostStart();return}
-     if(a==='skip'||a==='board')board();else if(a==='rew'||a==='anim')anim();else if(a==='next')board();else if(a==='pod')pod();else if(a==='again')lv();
+     if(a==='skip'||a==='pod')pod();else if(a==='board')board();else if(a==='rew')playP(cur);else if(a==='anim')playP(0);else if(a==='nextp')cur<P-1?playP(cur+1):pod();else if(a==='again')lv();
      else if(a==='see')close();else if(a==='exit'){close();if(S.net)try{leave()}catch(e){}location.hash='#home'}}}
    clr();o.firstChild.innerHTML=h;o.firstChild.scrollTop=0};
-  const anim=()=>{show(`<b class="swe-h">Counting the points…</b><p class="swe-cap" id="swecap">Let’s see how everyone scored.</p>${tbl(false,seats,false)}<div class="swe-acts"><button class="btn sec" data-e="skip">Skip ⏭</button><button class="btn sec" data-e="rew">↺ Rewatch</button><button class="btn" data-e="next">Next ▶</button></div>`);
-   const box=$('swend'),run={};seats.forEach(i=>run[i]=0);const STEP=1150;
-   CATS.forEach(([k,l,ic,d],r)=>tm.push(setTimeout(()=>{const tr=box.querySelector(`tr[data-r="${r}"]`);if(!tr)return;box.querySelectorAll('tr.now').forEach(x=>x.classList.remove('now'));tr.classList.add('on','now');box.querySelector('#swecap').innerHTML=`<span class="swe-ic">${ic}</span> <b>${l}:</b> ${d}`;try{SND.play('card')}catch(e){}
-     [...tr.querySelectorAll('td[data-v]')].forEach((td,j)=>{const v=+td.dataset.v,i=seats[j],from=run[i];run[i]+=v;td.textContent='0';countUp(td,0,v,420);const tt=box.querySelector(`.swe-tot td[data-i="${i}"]`);tm.push(setTimeout(()=>{countUp(tt,from,run[i],300);if(tt){tt.classList.remove('bump');void tt.offsetWidth;tt.classList.add('bump')}},460))});
-     tr.scrollIntoView({block:'nearest',behavior:'smooth'})},400+r*STEP)));
-   tm.push(setTimeout(()=>{box.querySelectorAll('tr.now').forEach(x=>x.classList.remove('now'));const w=rank[0];box.querySelectorAll('.swe-tot td[data-i]').forEach(td=>td.classList.toggle('lead',+td.dataset.i===w));box.querySelector('#swecap').innerHTML=`👑 <b>${esc(nm(w))}</b> ${nm(w)==='You'?'have':'has'} the most points!`;box.querySelector('[data-e=next]')?.classList.add('swe-pulse');try{SND.play('win')}catch(e){}},400+CATS.length*STEP+400))};
-  const board=()=>show(`<b class="swe-h">Final scores</b><p class="swe-cap">Ranked from first to last.</p>${tbl(true,rank,true)}<div class="swe-acts">${back('anim')}<button class="btn sec" data-e="rew">↺ Rewatch</button><button class="btn" data-e="pod">Who won? ▶</button></div>`);
+  const order=rank.slice().reverse();let cur=0;
+  const playP=n=>{cur=n;const i=order[n],p=st.p[i],W=swW(p),secs=swBreak(st,i);
+   const wall=p.cards.map((c,j)=>`<i class="swp-c" data-ref="c${j}" style="--c:${SWCOL[c.col]}">${esc(c.name)}</i>`).join('')+p.stages.map((_,k)=>`<i class="swp-c swp-sg" data-ref="s${k}">🏛 Stage ${k+1}</i>`).join('');
+   show(`<div class="swp-hd" style="--k:${col(i)}"><span class="swp-n">Counting player ${n+1} of ${P}${n===P-1?' — the highest score':''}</span><b>${esc(nm(i))}</b><small>${esc(W.n)} · ${p.side==='B'?'Night':'Day'} side · ${p.cards.length} cards</small><div class="swp-tot"><small>Total</small><b id="swptot">0</b></div></div>
+    <div class="swp-wall">${wall||'<small>No cards built</small>'}</div>
+    <div class="swp-secs">${secs.map((x,si)=>`<div class="swp-sec" data-s="${si}"><div class="swp-sl"><span class="swe-ic">${x.ic}</span><b>${x.label}</b><b class="swp-st${x.total<0?' neg':''}">${x.total}</b></div><div class="swp-items">${x.items.map((it,ii)=>`<span class="swp-it ${it.cls||''}" data-ii="${ii}">${it.txt}</span>`).join('')||'<span class="swp-it swp-none">nothing here</span>'}</div></div>`).join('')}</div>
+    <div class="swe-acts"><button class="btn sec" data-e="skip">Skip ⏭</button><button class="btn sec" data-e="rew">↺ Rewatch</button><button class="btn" data-e="nextp">${n<P-1?'Next ▶':'Results ▶'}</button></div>`);
+   const box=$('swend'),tot=box.querySelector('#swptot');let run=0,t=500;
+   const hit=refs=>(refs||[]).forEach(r=>{const el=box.querySelector(`.swp-c[data-ref="${r}"]`);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit','used')}});
+   secs.forEach((x,si)=>{const sec=box.querySelector(`.swp-sec[data-s="${si}"]`);
+    tm.push(setTimeout(()=>{box.querySelectorAll('.swp-sec.now').forEach(e=>e.classList.remove('now'));sec.classList.add('on','now');sec.scrollIntoView({block:'nearest',behavior:'smooth'})},t));t+=350;
+    const its=[...sec.querySelectorAll('.swp-it')];
+    its.forEach((el,ii)=>{const it=x.items[ii];tm.push(setTimeout(()=>{el.classList.add('on');if(it){hit(it.ref);if(it.v){const from=run;run+=it.v;countUp(tot,from,run,250);tot.classList.remove('bump');void tot.offsetWidth;tot.classList.add('bump');try{SND.play('pop')}catch(e){}}}},t));t+=it&&it.v?420:260});
+    tm.push(setTimeout(()=>sec.classList.add('done'),t));t+=350});
+   tm.push(setTimeout(()=>{box.querySelectorAll('.swp-sec.now').forEach(e=>e.classList.remove('now'));tot.textContent=sc[i].total;box.querySelector('[data-e=nextp]')?.classList.add('swe-pulse');try{SND.play('card')}catch(e){}},t+200));
+   tm.push(setTimeout(()=>{n<P-1?playP(n+1):pod()},t+3200))};
+  const board=()=>show(`<b class="swe-h">Final scores</b><p class="swe-cap">Ranked from first to last.</p>${tbl(true,rank,true)}<div class="swe-acts">${back('pod')}<button class="btn sec" data-e="anim">↺ Rewatch counting</button></div>`);
   const pod=()=>{const top=rank.slice(0,3),pos=[1,0,2].filter(k=>k<top.length),w=rank[0],tie=P>1&&sc[rank[0]].total===sc[rank[1]].total,canAgain=!S.net||S.host;
    show(`<b class="swe-h">${nm(w)==='You'?'🎉 You win!':'🏆 '+esc(nm(w))+' wins!'}</b><div class="swe-pod">${pos.map(k=>{const i=top[k];return `<div class="swe-pc p${k+1}" style="--k:${col(i)}"><span class="swe-m">${MED[k]}</span><b>${esc(nm(i))}</b><em>${sc[i].total} points</em><div class="swe-blk">${['1st','2nd','3rd'][k]}</div></div>`}).join('')}</div>${rank.length>3?`<ol class="swe-rest" start="4">${rank.slice(3).map(i=>`<li><b>${esc(nm(i))}</b> · ${sc[i].total} points</li>`).join('')}</ol>`:''}${tie?'<p class="swe-cap">Tied on points — the player with more coins wins.</p>':''}
-    <div class="swe-acts">${back('board')}${canAgain?'<button class="btn" data-e="again">🔁 Play again</button>':''}<button class="btn sec" data-e="exit">🚪 Exit</button></div>${canAgain?'':'<p class="swe-cap">Waiting for the host to start a new game…</p>'}<button class="lnk swe-see" data-e="see">👀 See the boards</button>`);
+    <div class="swe-acts"><button class="btn sec" data-e="board">📋 Score table</button>${canAgain?'<button class="btn" data-e="again">🔁 Play again</button>':''}<button class="btn sec" data-e="exit">🚪 Exit</button></div>${canAgain?'':'<p class="swe-cap">Waiting for the host to start a new game…</p>'}<button class="lnk swe-see" data-e="anim">↺ Watch the counting again</button><button class="lnk swe-see" data-e="see">👀 See the boards</button>`);
    try{confettiPop()}catch(e){}};
   const lv=()=>{const d=LVDESC['seven-wonders']||LVDESC._,cur=LEVEL||st.level||store.get('gs-level-'+G.id,'')||'Medium';
    show(`<b class="swe-h">🔁 Play again</b><p class="swe-cap">Same players. Choose the level for the next game:</p><div class="swe-lv">${LEVELS.map((L,i)=>`<button class="lv${cur===L.n?' on':''}" data-lv="${L.n}" style="--c:${L.c}"><span class="bars">${[0,1,2,3].map(k=>`<i class="${k<=i?'f':''}"></i>`).join('')}</span><b>${L.n}</b><span>${esc(d[i])}</span></button>`).join('')}</div><div class="swe-acts">${back('pod')}<button class="btn sec" data-e="exit">🚪 Exit</button></div>`)};
-  anim()},
+  playP(0)},
  swPop(html){$('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popw">${html}</div></div>`);$('swpop').onclick=()=>$('swpop').remove()},
  tableau(st,i){const p=st.p[i],W=swW(p),res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});const sc=swScore(st,i).total,sh=swShields(st,i);
   const groups=SWGRP.map(([col,lbl])=>[col,lbl,p.cards.map((c,j)=>[c,j]).filter(([c])=>c.col===col)]).filter(g=>g[2].length);
