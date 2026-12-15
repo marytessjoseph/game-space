@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.143">
-<meta name="gs-news" content="Each game now opens with how you want to play. Pick the level in the next step, or inside the room if you’re hosting.">
+<meta name="gs-version" content="2026-12-15.144">
+<meta name="gs-news" content="New: Game Space is now in dark mode (switch in ⚙️ Settings), a folk tune on the home page, and you can add your birthday in your account for a little gift on the day.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -59,10 +59,11 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .lvpick{margin:14px 0 4px}.lvpick>p{margin:0 0 6px;font-weight:700}.lvrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lvb{--c:#2f78a8;display:grid;justify-items:center;gap:5px;padding:9px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--p1);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .lvb .bars{display:flex;gap:2px}.lvb .bars i{width:9px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.lvb .bars i.f{background:var(--c)}.lvb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--p1));box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent)}
 .lvd{display:block;margin-top:6px;color:var(--soft);font-size:13.5px;min-height:2.6em}.lvshow{margin:12px 0 2px}
+.bdrow{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:4px}.bdgift{display:grid;gap:4px;margin:12px 0 16px;padding:12px;border-radius:14px;background:color-mix(in srgb,#f5b301 16%,var(--p2));border:1.5px dashed #e0a200}
 </style>
 </head>
 <body>
-<script>try{var t=localStorage.getItem("gs-theme"),mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(t?t!=="light":(!mq||mq.matches))document.documentElement.classList.add("dark");if(mq&&mq.addEventListener)mq.addEventListener("change",function(e){if(!localStorage.getItem("gs-theme"))document.documentElement.classList.toggle("dark",e.matches)})}catch(e){document.documentElement.classList.add("dark")}</script>
+<script>try{if(localStorage.getItem("gs-dark2")!=="1"){localStorage.setItem("gs-theme","dark");localStorage.setItem("gs-dark2","1")}if(localStorage.getItem("gs-theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="tsh" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1" dy="2.2" stdDeviation="1.4" flood-color="#0a1530" flood-opacity=".55"/></filter>
 <filter id="bev3d" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
@@ -3095,7 +3096,7 @@ function lvlOf(xp){const lv=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lv-1)**2,hi=40
 function badgesOf(s){const G=s.g,sum=(f,keys)=>(keys||Object.keys(G)).reduce((t,k)=>t+((G[k]||{})[f]||0),0),cat=c=>Object.keys(GCAT).filter(k=>GCAT[k]===c);
  const B=[['first','🥇','First win','Win any game',sum('w'),1],['explorer','🧭','Explorer','Play all '+GAMES.length+' games',GAMES.filter(g=>(G[g.id]||{}).p).length,GAMES.length],['party','🎉','Party star',GAMES.some(g=>g.id==='codenames')?'Win 10 Pictionary or Codenames games':'Win 10 Pictionary games',sum('w',cat('party')),10],
   ['board','♟️','Pro board gamer','Win 15 board games',sum('w',cat('board')),15],['card','🃏','Pro card player','Win 15 card games',sum('w',cat('card')),15],['gm','👑','Grandmaster','Win 10 chess games',(G.chess||{}).w||0,10],
-  ['regular','🎮','Regular','Play 50 games',sum('p'),50],['pro','🏆','Pro player','Reach level 12',lvlOf(s.xp).lv,12]];
+  ['regular','🎮','Regular','Play 50 games',sum('p'),50],['bday','🎂','Birthday star','Open Game Space on your birthday (add it in Account)',s.bd||0,1],['pro','🏆','Pro player','Reach level 12',lvlOf(s.xp).lv,12]];
  return B.map(([id,ic,name,how,have,need])=>({id,ic,name,how,have:Math.min(have,need),need,got:have>=need}))}
 function acctPop(){const old=$('acctpop');if(old){old.remove();return}const n=displayName(),g=isGuest(),L=lvlOf(statsGet().xp),d=document.createElement('div');d.id='acctpop';d.className='setpop';
  const it=(k,ic,t,sub)=>`<button type="button" class="setrow" data-ac="${k}"><span class="seti" aria-hidden="true">${ic}</span><span class="setl"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="setgo" aria-hidden="true">›</span></button>`;
@@ -3113,6 +3114,22 @@ function achPage(fromMenu){$('modal')?.remove();statsSync();const s=statsGet(),L
  <h4>Badges</h4><div class="acbadges">${B.map(b=>`<div class="badge${b.got?' got':''}" title="${esc(b.how)}"><span class="bi">${b.ic}</span><b>${esc(b.name)}</b><small>${b.got?'Earned!':esc(b.how)+` (${b.have}/${b.need})`}</small></div>`).join('')}</div>
  <p class="muted acsmall">You earn 10 XP for every game you finish and 30 more when you win, against bots or in rooms.${isGuest()?' As a guest, these are saved on this device only.':''}</p></div>`;
  document.body.appendChild(M);M.addEventListener('click',e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-back]')){M.remove();acctPop()}})}
+/* ---- birthday (optional, month + day only) ---- */
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function bdayHTML(pre,val){const[mm,dd]=(val||'').split('-');return `<div class="bdrow"><select class="field" id="${pre}M" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((x,i)=>`<option value="${String(i+1).padStart(2,'0')}"${+mm===i+1?' selected':''}>${x}</option>`).join('')}</select><select class="field" id="${pre}D" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}"${+dd===i+1?' selected':''}>${i+1}</option>`).join('')}</select></div>`}
+function bdayRead(pre){const m=$(pre+'M')?.value,d=$(pre+'D')?.value;return m&&d?m+'-'+d:''}
+function myBday(){const m=(USER&&USER.user_metadata)||{};return m.birthday||store.get('gs-bday','')}
+function bdayCheck(){const b=myBday();if(!b)return;const now=new Date(),key=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),yr=now.getFullYear();
+ const today=b===key||(b==='02-29'&&key==='02-28'&&!(new Date(yr,1,29).getDate()===29));if(!today||store.get('gs-bday-done','')===String(yr))return;store.set('gs-bday-done',String(yr));
+ const st=statsGet();st.xp=(st.xp||0)+500;st.bd=(st.bd||0)+1;statsSave(st);const nm=displayName();
+ const m=document.createElement('div');m.id='bdpop';m.className='modal';m.innerHTML=`<div class="mbox ratebox bdbox"><div class="rateic">🎂</div><h3>Happy birthday, ${esc(nm)}!</h3><p>Everyone at Game Space hopes you have a wonderful day.</p><div class="bdgift"><b>🎁 Your birthday gift</b><span>+500 XP and the 🎂 <b>Birthday star</b> badge</span></div><button class="btn" data-x="1">Thank you!</button></div>`;
+ document.body.appendChild(m);try{confettiPop()}catch(e){}try{SND.play('win')}catch(e){}m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()})}
+/* ---- welcome back after 10+ days away ---- */
+function welcomeBack(){const last=+store.get('gs-lastseen','0')||0,now=Date.now();store.set('gs-lastseen',String(now));
+ try{if(USER&&!isGuest()&&sbClient){const m=USER.user_metadata||{},day=new Date().toISOString().slice(0,10);if(m.last_seen!==day)sbClient.auth.updateUser({data:{last_seen:day}}).then(r=>{if(r&&r.data&&r.data.user)USER=r.data.user}).catch(()=>{})}}catch(e){}
+ if(!last)return false;const days=Math.floor((now-last)/864e5);if(days<10)return false;
+ const m=document.createElement('div');m.id='wbpop';m.className='modal';m.innerHTML=`<div class="mbox ratebox"><div class="rateic">👋</div><h3>We missed you, ${esc(displayName())}!</h3><p>It’s been ${days} days since your last visit. Hope everything is okay! Pick a game and let’s play.</p><button class="btn" data-x="1">Let’s play</button></div>`;
+ document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()});return true}
 function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=isGuest(),m=(USER&&USER.user_metadata)||{};
  const em=USER&&USER.email?(USER.email.endsWith(UDOM)?USER.email.slice(0,-UDOM.length):USER.email):'',ids=((USER&&USER.identities)||[]).map(i=>i.provider);
  const conn=[['google','Google'],['facebook','Facebook'],['discord','Discord']].map(([p,t])=>`<button type="button" class="btn sec acconn" data-link="${p}" ${ids.includes(p)?'disabled':''}>${ids.includes(p)?'✓ '+t+' connected':'Connect '+t}</button>`).join('');
@@ -3120,20 +3137,22 @@ function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=
  M.innerHTML=`<div class="mbox accbox">${fromMenu?backBtn:''}<button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
  <div class="achead${fromMenu?' hasback':''}"><span class="av big">${esc((n[0]||'G').toUpperCase())}</span><div><h3>${esc(n)}</h3><small class="muted">${g?'Playing as a guest':'Signed in'}</small></div></div>
  ${msg?`<p class="acmsg">${esc(msg)}</p>`:''}
- ${g||!USER?`<h4>Save your progress</h4><p class="muted">You’re playing as a guest. Create a free account to keep your name, stats and badges on every device.</p><button type="button" class="btn" data-ac2="create">Create account</button>`
+ ${g||!USER?`<h4>Save your progress</h4><p class="muted">You’re playing as a guest. Create a free account to keep your name, stats and badges on every device.</p><button type="button" class="btn" data-ac2="create">Create account</button><h4>Birthday <small class="muted">(optional)</small></h4><p class="muted">Add it and we’ll wish you and send a small gift on the day.</p>${bdayHTML('gsBd',store.get('gs-bday',''))}<button type="button" class="btn sec" data-ac2="gbd" style="margin-top:8px">Save birthday</button>`
  :`<h4>Your details</h4><div class="acform">
   <label>Display name<input class="field" id="acName" maxlength="24" value="${esc(m.name||n)}"></label>
   <label>Username or email <small>(what you sign in with)</small><input class="field" id="acId" maxlength="80" value="${esc(em)}"></label>
   <label>Phone <small>(optional)</small><input class="field" id="acPhone" type="tel" maxlength="20" value="${esc(m.phone||'')}" placeholder="+1 555 123 4567"></label>
+  <label>Birthday <small>(optional — we’ll wish you and send a small gift)</small>${bdayHTML('acBd',m.birthday||'')}</label>
   <label>New password <small>(leave empty to keep it)</small><input class="field" id="acPw" type="password" minlength="6" autocomplete="new-password"></label>
   <button type="button" class="btn" data-ac2="save">Save changes</button></div>
   <h4>Connected accounts <small class="muted">(optional)</small></h4><div class="acconns">${conn}</div><p class="muted acsmall">Connect another account to sign in with it too.</p>`}</div>`;
  document.body.appendChild(M);
  M.addEventListener('click',async e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-back]')){M.remove();return acctPop()}const b=e.target.closest('[data-ac2],[data-link]');if(!b)return;
   if(b.dataset.ac2==='create'){M.remove();return showAuth('create',true)}
+  if(b.dataset.ac2==='gbd'){store.set('gs-bday',bdayRead('gsBd'));return accountPage('Saved!',fromMenu)}
   try{const au=(await sb()).auth;
    if(b.dataset.link){const r=await au.linkIdentity({provider:b.dataset.link,options:{redirectTo:location.href.split('#')[0]}});if(r.error)throw r.error;return}
-   if(b.dataset.ac2==='save'){b.disabled=true;const name=$('acName').value.trim(),id=$('acId').value.trim(),ph=$('acPhone').value.trim(),pw=$('acPw').value;const up={data:{name:name||n,phone:ph}};
+   if(b.dataset.ac2==='save'){b.disabled=true;const name=$('acName').value.trim(),id=$('acId').value.trim(),ph=$('acPhone').value.trim(),pw=$('acPw').value;const up={data:{name:name||n,phone:ph,birthday:bdayRead('acBd')}};
     if(id&&id!==em)up.email=toEmail(id);if(pw){if(pw.length<6){b.disabled=false;return accountPage('Your new password needs at least 6 characters.',fromMenu)}up.password=pw}
     const r=await au.updateUser(up);if(r.error)throw r.error;USER=r.data.user;if(name)store.set('gs-name',name);acctChip();accountPage('Saved!',fromMenu)}}
   catch(err){const t=String(err&&err.message||err);accountPage(/provider is not enabled|not enabled|Unsupported provider|manual linking/i.test(t)?'That sign-in option isn’t switched on for Game Space yet.':/already|registered|exists/i.test(t)?'That username or email is already taken.':'Couldn’t save that: '+t,fromMenu)}})}
@@ -3312,7 +3331,7 @@ function roomOffer(){document.querySelectorAll('.rejoin').forEach(x=>x.remove())
  setTimeout(()=>{if(!G||G.id!==r.g||S)return;const d=document.createElement('div');d.className='rejoin';d.innerHTML=`<span>👥 Your room <b>${esc(r.code)}</b> may still be open.</span><button class="btn" type="button">${r.host?'Back to my room':'Rejoin room'}</button><button class="lnk" type="button">Dismiss</button>`;
   el.before(d);d.querySelector('.btn').onclick=()=>{d.remove();rejoinRoom(r)};d.querySelector('.lnk').onclick=()=>{roomForget();d.remove()}},120)}
 $('roomBtn')?.addEventListener('click',roomDetails);
-function showApp(){$('auth').hidden=true;acctChip();route();setTimeout(askInstall,1800);setTimeout(fbCheck,3000)}
+function showApp(){$('auth').hidden=true;acctChip();route();setTimeout(()=>{if(!welcomeBack())bdayCheck();else{const iv=setInterval(()=>{if(!$('wbpop')){clearInterval(iv);setTimeout(bdayCheck,500)}},400)}},1200);setTimeout(askInstall,1800);setTimeout(fbCheck,3000)}
 function askInstall(){if(store.get('gs-instask','')||isStandalone()||$('modal')||$('setpop')||$('acctpop')||(typeof sceneId!=='undefined'&&sceneId!=='home')||(S&&S.st))return;store.set('gs-instask','1');
  const m=document.createElement('div');m.id='modal';m.className='modal';m.innerHTML=`<div class="mbox ihow"><h3>Add Game Space to your home screen?</h3><p class="muted">It opens full screen like an app, with one tap. You can always do this later from ⚙️ Settings.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="iaYes">Yes, add it</button><button class="btn sec" id="iaNo">Not now</button></div></div>`;
  document.body.appendChild(m);m.onclick=e=>{if(e.target.id==='iaYes'){m.remove();$('instBtn').click()}else if(e.target===m||e.target.id==='iaNo')m.remove()}}
@@ -3328,13 +3347,14 @@ function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
  let f;
  if(authTab==='phone')f=phoneStep?`<label for="pc">Enter the 6-digit code sent to ${esc(phoneNo)}</label><input class="field" id="pc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" data-x="pverify">Verify and sign in</button>`
    :`<label for="ph">Phone number with country code</label><input class="field" id="ph" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"><button class="btn" data-x="psend">Send code</button>`;
- else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password">${upgrade?'':REM()}<button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
+ else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label>Birthday <small class="muted">(optional)</small></label>${bdayHTML('suBd',authBd)}<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password">${upgrade?'':REM()}<button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
  else f=`<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off">${authNew?'<label for="an">Display name <small class="muted">(new players)</small></label><input class="field" id="an" maxlength="16" autocomplete="nickname">':''}<label for="ap">Password</label><input class="field" id="ap" type="password" autocomplete="current-password">${REM()}${authNew?'<div class="arow"><button class="btn" data-x="create" id="newbtn" disabled>Create account</button><button class="btn sec" data-x="signin">Try sign in again</button></div>':'<button class="btn" data-x="signin">Sign in</button>'}`;
  b.innerHTML=`${tabs}<form class="af" id="af">${f}<p class="amsg" id="amsg" role="status"></p></form>${upgrade?'':`${CFG.google||CFG.phone?`<div class="div">or</div><div class="af">${CFG.google?`<button class="gbtn" data-x="google">${GSVG}Continue with Google</button>`:''}${CFG.phone?`<button class="lnk" data-x="${authTab==='phone'?'email':'phone'}">${authTab==='phone'?'Use email or username instead':'Use phone number instead'}</button>`:''}</div>`:''}`}`;keepAuth()}
 const amsg=(t,ok,html)=>{const m=$('amsg');if(m){if(html)m.innerHTML=t;else m.textContent=t;m.className='amsg'+(ok?' ok':'')}};
+let authBd='';
 function keepAuth(){const i=$('ai'),p=$('ap'),n=$('an');if(i)i.value=authId;if(p)p.value=authPw;if(n){n.value=authName;if($('newbtn'))$('newbtn').disabled=!authName.trim()}if(authTab==='create'&&authId&&$('an')&&!$('an').value)setTimeout(()=>$('an')?.focus(),0)}
 $('authBody').addEventListener('input',e=>{if(e.target.id==='ai'){authId=e.target.value;if(authNew&&authTab==='in'){authNew=false;renderAuth();$('ai').focus()}}if(e.target.id==='ap')authPw=e.target.value;if(e.target.id==='an'){authName=e.target.value;if($('newbtn'))$('newbtn').disabled=!authName.trim()}});
-$('authBody').addEventListener('change',e=>{if(e.target.id==='rem'){remember=e.target.checked;store.set('gs-remember',remember?'1':'0');if(!remember)store.set('gs-lastid','')}});
+$('authBody').addEventListener('change',e=>{if(/^suBd/.test(e.target.id))authBd=bdayRead('suBd')||authBd;if(e.target.id==='rem'){remember=e.target.checked;store.set('gs-remember',remember?'1':'0');if(!remember)store.set('gs-lastid','')}});
 $('authBody').addEventListener('submit',e=>e.preventDefault());
 $('authBody').addEventListener('click',async e=>{
  const t=e.target.closest('[data-t]');if(t){authTab=t.dataset.t;authNew=false;renderAuth();return}
@@ -3347,7 +3367,7 @@ $('authBody').addEventListener('click',async e=>{
   if(a==='google'){r=await au.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
   else if(a==='signin'){if(!v('ai')||!v('ap'))return amsg('Enter your email or username and password.'),done();r=await au.signInWithPassword({email:toEmail(v('ai')),password:$('ap').value})}
   else if(a==='create'){const id=v('ai'),pw=$('ap').value,name=v('an')||id.split('@')[0];if(!id||pw.length<6)return amsg('Enter an email or username and a password of 6+ characters.'),done();
-   r=upgrade?await au.updateUser({email:toEmail(id),password:pw,data:{name}}):await au.signUp({email:toEmail(id),password:pw,options:{data:{name}}});
+   const bd=bdayRead('suBd');r=upgrade?await au.updateUser({email:toEmail(id),password:pw,data:{name,birthday:bd}}):await au.signUp({email:toEmail(id),password:pw,options:{data:{name,birthday:bd}}});
    if(!r.error&&!r.data.session&&!upgrade){const r2=await au.signInWithPassword({email:toEmail(id),password:pw});if(!r2.error)return done();
     amsg('Account created, but Supabase is set to require email confirmation. Turn off “Confirm email” in Supabase so players go straight in.');return done()}
    if(!r.error&&upgrade){USER=r.data.user;upgrade=false;store.set('gs-name',name);showApp();return}
@@ -3498,7 +3518,23 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   if(b===0||b===8)kick(t,.12,95);if(b%4===2)tek(t,.03);if(b===12&&sec==='B')clap(t,.045);shaker(t,b%2?.008:.014);
   if(g===15&&b===8)try{ccHey(t,musG,.5)}catch(e){}
  }
- function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='intro',sb=g;for(const[n,l]of CCSONG){if(sb<l){sec=n;break}sb-=l}
+ /* Home page: an original, unhurried folk tune. 8 bars: A (bars 1-4) and B (5-8), D major.
+   Tin whistle melody, finger-picked guitar, soft bodhrán, a fiddle drone under the B part. */
+const HMMEL=[[4,null,4,5,4,2,0,null],[3,null,3,4,5,4,3,2],[5,null,4,2,4,null,2,1],[1,2,4,2,1,null,0,null],
+ [7,null,6,7,8,7,6,4],[5,null,6,7,6,5,4,null],[4,5,6,4,5,4,2,1],[2,null,1,null,0,null,null,null]];
+const HMCH=[0,3,5,4,3,0,1,4];
+function hmFolk(T,t,s16){const bar=Math.floor(step/16)%8,b=step%16,R=Math.random,ch=HMCH[bar],N=(d,o=0)=>mf(note(T,d,o)),loop=Math.floor(step/128);
+ // guitar: bass on 1 and 3, finger-picked chord tones on the off-beats
+ if(b===0||b===8)tone(N(ch,-2),t,s16*7,{type:'triangle',v:.07,a:.005,dest:musG});
+ if(b%2===0&&b%8!==0)pluck(N(ch+[0,2,4,7,4,2,4,2][(b/2)%8],-1),t,s16*3,.03);
+ // bodhrán: soft heartbeat with a little tap
+ if(b===0)kick(t,.07,85);if(b===8)kick(t,.05,95);if(b===6||b===14)tek(t,.02);
+ // fiddle drone under the B part
+ if(bar>=4&&b===0){strings(N(ch,-1),t,s16*16,.016,900)}
+ // tin whistle melody (8th notes), held through rests; second time round an octave higher in places
+ if(b%2===0){const m=HMMEL[bar],i=b/2,d=m[i];if(d!=null){let len=1;while(i+len<8&&m[i+len]===null)len++;const up=loop%2===1&&bar<4?1:0;flute(N(d,1+up),t,s16*2*len*.95,.034);if(R()<.25&&len===1&&b%4===0)flute(N(d+1,1+up),t+s16*.25,s16*.4,.015)}}
+}
+function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='intro',sb=g;for(const[n,l]of CCSONG){if(sb<l){sec=n;break}sb-=l}
   const len=CCSONG.find(x=>x[0]===sec)[1],last=sb===len-1,ch=CCCH[sec][sb%4],K=sec==='chorus2'?2:0,X=f=>f*Math.pow(2,K/12);
   const NN=(d,o=0)=>X(mf(note(T,ch+d,o))),MM=(d,o=0)=>X(mf(note(T,d,o))),R=Math.random,chorus=sec==='chorus'||sec==='chorus2';
   // drums
@@ -3523,7 +3559,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   if(sec==='break'){if(sb%2===0&&b%4===0&&b<12)flute(MM([4,5,4,2][b/4],1),t,s16*2.6,.04);if(sb%2===1&&(b===0||b===4))ccVox(t,musG,.9,MM(b?0:4,0),s16*3.4,b?'oh':'ay');if(sb%2===1&&b===12)ccHey(t,musG,.5)}
   if(sec==='intro'&&sb===3&&b===12)ccHey(t,musG,.5);
  }
- const TH={home:{bpm:84,root:60,sc:[0,2,4,7,9],pr:[0,3,1,4],st:'calm'},
+ const TH={home:{bpm:92,root:62,sc:[0,2,4,5,7,9,11],pr:[0,3,5,4],st:'homefolk'},
   pictionary:{bpm:112,root:65,sc:[0,2,4,5,7,9,11],pr:[0,3,4,4],st:'doodle'},
   azul:{bpm:118,root:62,sc:[0,1,4,5,7,8,10],pr:[0,1,0,6],st:'mosaic'},
   cascadia:{bpm:66,root:62,sc:[0,2,4,7,9],pr:[0,3,4,1],st:'nature'},
@@ -3545,6 +3581,7 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
     case 'spy':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.025,a:.3,dest:musG}));if(b%2===0)tone(N([0,4,2,5,0,2,4,6][(b/2)%8],-2),t,s16*1.6,{type:'triangle',v:.08,dest:musG});if(b%4===2)pluck(N(4,0),t,s16*.6,.03,'square');{const sw=b%2?s16*.33:0;if(b%2===0||R()<.5)hat(t+sw,.02)}break;
     case 'jazz':{const sw=b%2?s16*.33:0;if(b%4===0)tone(N([0,2,4,5][(b/4)%4],-2),t,s16*3.6,{type:'triangle',v:.08,dest:musG});if(b%4===2||b===7||b===15)[0,2,4,6].forEach(k=>tone(N(k,0),t+sw,s16*1.5,{v:.016,a:.01,dest:musG}));hat(t+sw,b%4===0?.025:.012);if(b%8===4&&R()<.7)pluck(N(Math.floor(R()*7),1),t+sw,s16*2,.03,['triangle','sine','square'][VAR%3]);break}
     case 'folk':ccFolk(T,t,s16);break;
+    case 'homefolk':hmFolk(T,t,s16);break;
     case 'polka':swPolka(T,t,s16);break;
     case 'medieval':if(b===0){strings(N(0,-2),t,s16*16,.025,600);strings(N(4,-2),t,s16*16,.018,600)}if(b%2===0&&(b%4===0||R()<.55))pluck(N([0,2,4,2,0,4,5,4][(b/2)%8],0),t,s16*1.4,.045,'sawtooth');if(b%8===0&&R()<.7)flute(N([4,5,7,4][bar],1),t,s16*4,.03);if(b===0||b===6||b===8)kick(t,.08,110);if(b===12||b===14)tek(t,.03);break;
     default:if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16*.98,{v:.035,a:.4,dest:musG}));if(b%8===0)tone(N(0,-2),t,s16*7,{type:'triangle',v:.09,a:.02,dest:musG});if(b%2===0&&(b%4===0||R()<.55))tone(N([0,2,4,2,1,4,2,0][(b/2)%8],0),t,s16*2.4,{type:'triangle',v:.045,dest:musG})}
