@@ -6,8 +6,13 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
+<<<<<<< Updated upstream
 <meta name="gs-version" content="2026-12-15.148">
 <meta name="gs-news" content="New: Game Space is now in dark mode (switch in ⚙️ Settings), a folk tune on the home page, and you can add your birthday in your account for a little gift on the day.">
+=======
+<meta name="gs-version" content="2026-12-15.146">
+<meta name="gs-news" content="Cascadia got a cleaner screen: swipe between boards, ✓ and ↶ right on your board, a 🌲 nature-token button you can tap any time, and pinch to zoom.">
+>>>>>>> Stashed changes
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -62,6 +67,29 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .lvb b{font-weight:800}
 .lvlist .lvrow{grid-template-columns:1fr;gap:6px}.lvlist .lvb{grid-template-columns:62px 1fr;grid-template-rows:auto auto;justify-items:start;align-items:center;column-gap:10px;row-gap:1px;padding:8px 12px;text-align:left}.lvlist .lvb .bars{grid-row:1;grid-column:1}.lvlist .lvb b{grid-row:2;grid-column:1;font-size:14.5px}.lvlist .lvb small{grid-row:1/3;grid-column:2;font-weight:500;font-size:13px;line-height:1.35;color:var(--soft)}.lvlist .lvb[aria-pressed=true] small{color:var(--ink)}.lvshow{margin:12px 0 2px}
 .bdrow{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:4px}.bdgift{display:grid;gap:4px;margin:12px 0 16px;padding:12px;border-radius:14px;background:color-mix(in srgb,#f5b301 16%,var(--p2));border:1.5px dashed #e0a200}
+/* ---- Cascadia v2 ---- */
+#stage:has(#bd .ca-v2) .tools{display:none}#bd:has(.ca-v2) > .sline{display:none}#stage:has(#bd .ca-v2){padding-top:4px}
+.ca-v2 .ca{display:flex;flex-direction:column;gap:8px}.ca-v2 .ca-side{margin-top:0}
+.ca-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.ca-chips::-webkit-scrollbar{display:none}
+.ca-chip{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--p1);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .25s,border-color .25s}
+.ca-chip i{width:10px;height:10px;border-radius:50%;background:var(--k)}.ca-chip b{font-weight:900}.ca-chip.on{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.ca-chip.turn{background:#2e9d5a;border-color:#2e9d5a;color:#fff;box-shadow:0 0 0 3px #2e9d5a44}.ca-chip.turn i{background:#fff}
+.ca-msg{margin:0;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.3}
+.ca-v2 .ca-disp{gap:6px}.ca-v2 .ca-pair{padding:5px 3px 4px;gap:1px;border-radius:12px}.ca-v2 .ca-mini{width:min(56px,90%)}.ca-v2 .ca-tok svg{width:30px;height:30px}.ca-v2 .ca-tokn{font-size:11.5px}
+.ca-v2 .ca-pair.free{outline:2px dashed #3fae5a;outline-offset:-4px}.ca-v2 .ca-pair em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal;font-weight:800;background:#2e9d5a;color:#fff;padding:1px 5px;border-radius:999px}
+.ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
+.ca-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.ca-car::-webkit-scrollbar{display:none}
+.ca-card{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;border-radius:16px}.ca-card.act .ca-board{box-shadow:inset 0 0 40px #0008,0 0 0 2px #2e9d5a}
+.ca-ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:2px 4px 6px}.ca-ch>b{font-size:14px;color:var(--k)}
+.ca-brk{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:13px;font-weight:700;color:var(--soft)}.ca-brk span{display:inline-flex;align-items:center;gap:3px}.ca-brk svg{width:20px;height:20px}.ca-brk .tot{color:#fff;background:var(--k);border-radius:999px;padding:0 9px}
+.ca-v2 .ca-board{position:relative;margin-top:0;overflow:hidden;touch-action:pan-y;min-height:0;height:min(62vh,calc(100vw - 20px));display:block;padding:0}
+.ca-v2 .ca-board.zoomed{touch-action:none}.ca-zw{width:100%;height:100%;transform-origin:0 0}.ca-zw>svg{width:100%;height:100%;display:block}
+.ca-ctl{position:absolute;display:flex;gap:8px;z-index:2}.ca-ctl.tr{top:8px;right:8px}.ca-ctl.tl{top:8px;left:8px;flex-direction:column;align-items:flex-start}.ca-ctl.br{bottom:8px;right:8px}.ca-ctl.bl{bottom:8px;left:8px}.ca-ctl.bl2{bottom:54px;left:8px}
+.ca-cb{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px #0007;position:relative}
+.ca-cb.ok{background:#2e9d5a}.ca-cb.ok:disabled{background:#2e9d5a55;border-color:#ffffff66;color:#ffffff88;cursor:default}.ca-cb.un{background:#c0392b}.ca-cb.wide{width:auto;border-radius:999px;padding:0 14px;font-size:13.5px}
+.ca-cb.nat{background:#24543a}.ca-cb.nat.on{background:#3fae5a;box-shadow:0 0 0 4px #3fae5a66}.ca-cb sup{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#f5b301;color:#1d2433;font-size:11px;display:grid;place-items:center}
+.ca-nmenu{display:grid;gap:6px;background:#1d2433f2;border:1px solid #ffffff33;border-radius:14px;padding:8px;box-shadow:0 8px 20px #0008}.ca-nmenu button{border:0;border-radius:10px;padding:9px 12px;background:#2e9d5a;color:#fff;font:inherit;font-weight:700;font-size:13.5px;text-align:left;cursor:pointer}.ca-nmenu button+button{background:#34405c}
+@media(min-width:900px){.ca-v2 .ca-board{height:min(62vh,640px)}.ca-v2 .ca-mini{width:min(70px,90%)}}
 </style>
 </head>
 <body>
@@ -1542,61 +1570,103 @@ const Cascadia={
    if(t.k)top+=`<g pointer-events="none"><circle cx="${cx}" cy="${cy+s*.62}" r="${s*.17}" fill="#1f5f2c" stroke="#fff" stroke-width="1.2"/><path d="M${cx} ${cy+s*.5}l${s*.09} ${s*.12}h${-s*.05}l${s*.07} ${s*.09}h${-s*.22}l${s*.07} ${-s*.09}h${-s*.05}z" fill="#9be38a"/></g>`}
   if(layer==='hab')return `<g ${extra}>${hab}</g>`;if(layer==='top')return `<g ${extra} pointer-events="${extra?'auto':'none'}">${top}</g>`;
   return `<g ${extra}><g>${hab}</g>${top}</g>`},
- view(el,st,ctx){
-  const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,tk=st.turn+'-'+st.cur;
-  if(U.turnKey!==tk||!me){U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null}
-  const mySeat=ctx.solo?[...ctx.mine][0]:st.cur;if(U.view==null||U.view>=st.n||(me&&U.stage!=='pick'))U.view=me?st.cur:(U.view??mySeat);
-  const viewing=me&&U.stage!=='pick'?st.cur:U.view,P=st.p[viewing];let env=P.env;
-  const tile=U.sel?st.dT[U.sel.ti]:null,an=U.sel?st.dA[U.sel.ki]:null;
-  if(U.pos&&tile)env=caPlace(env,tile,U.pos[0],U.pos[1],tile.k?0:U.rot);
-  if(U.stage==='token'&&U.pt&&U.pt!=='none'&&env[U.pt])env={...env,[U.pt]:{...env[U.pt],a:an}};
+ boardSvg(st,i,U,me,an,tile){
+  const P=st.p[i],act=me&&i===st.cur;let env=P.env;
+  if(act&&U.pos&&tile)env=caPlace(env,tile,U.pos[0],U.pos[1],tile.k?0:U.rot);
+  if(act&&U.stage==='token'&&U.pt&&U.pt!=='none'&&env[U.pt])env={...env,[U.pt]:{...env[U.pt],a:an}};
   const s=30,W=Math.sqrt(3)*s,xy=(q,r)=>[W*(q+r/2),1.5*s*r];
-  const slots=me&&U.stage==='place'?caSlots(P.env):[];
+  const slots=act&&U.stage==='place'&&tile?caSlots(P.env):[];
   const keys=Object.keys(env).concat(slots);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const[x,y]=xy(...hp(k));x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
   const pad=s*1.15,vb=`${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}`;
-  let gh='',g='';for(const k in env){const[x,y]=xy(...hp(k));const ok=me&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));const hx=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');const chosen=U.pt&&U.pt!=='none';
+  let gh='',g='';const chosen=U.pt&&U.pt!=='none';
+  for(const k in env){const[x,y]=xy(...hp(k));const ok=act&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));const hx=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');
    gh+=this.hexSvg(env[k],x,y,s-1,'','hab');g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}"${chosen?'':' class="ca-ok"'}`:'','top');
    if(ok&&chosen&&k===U.pt)g+=`<circle pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#fff" stroke-width="5.5"/><circle class="ca-done" pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#22c55e" stroke-width="3.2"/>`;
    else if(ok&&chosen)g+=`<polygon points="${hx}" fill="#ffffff01" stroke="none" data-tok="${k}" style="cursor:pointer"/>`;
    else if(ok)g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6.5" stroke-opacity=".95" stroke-linejoin="round"/><polygon points="${hx}" fill="${ANI[an].c}22" stroke="${ANI[an].c}" stroke-width="3" stroke-dasharray="5 4" data-tok="${k}" class="ca-ok"/><g class="ca-ghost" pointer-events="none" opacity=".75">${aniDisc(an,x,y,(s-1)*.34)}</g>`;
-   if(U.pos&&U.stage==='place'&&k===hk(...U.pos))g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polygon class="ca-done" points="${hx}" fill="#ffffff01" stroke="#22c55e" stroke-width="3.2" stroke-linejoin="round" data-unpos="1" style="cursor:pointer"/>`}
-  slots.forEach(k=>{const[x,y]=xy(...hp(k));const sel=U.pos&&hk(...U.pos)===k;if(sel)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
+   if(act&&U.pos&&U.stage==='place'&&k===hk(...U.pos))g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polygon class="ca-done" points="${hx}" fill="#ffffff01" stroke="#22c55e" stroke-width="3.2" stroke-linejoin="round" data-unpos="1" style="cursor:pointer"/>`}
+  slots.forEach(k=>{const[x,y]=xy(...hp(k));if(U.pos&&hk(...U.pos)===k)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g>${gh}</g>${g}</svg>`},
+ view(el,st,ctx){
+  const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,tk=st.turn+'-'+st.cur;
+  if(U.turnKey!==tk||!me){const was=U.turnKey;U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null;U.nmenu=false;if(me&&was!==tk)U.jump=true}
+  U.z=U.z||{};
+  const mySeat=ctx.solo?[...ctx.mine][0]:([...ctx.mine][0]??0);if(U.view==null||U.view>=st.n)U.view=me?st.cur:mySeat;if(U.jump){U.view=st.cur}
+  const tile=U.sel&&U.sel.ti!=null?st.dT[U.sel.ti]:null,an=U.sel&&U.sel.ki!=null?st.dA[U.sel.ki]:null;
   const sc=st.over?st.over.sc:caScore(st);
-  const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const on=U.sel&&(U.sel.ti===i||U.sel.ki===i);
-   return `<button class="ca-pair${on?' on':''}" data-pair="${i}" ${me&&(U.stage==='pick'||(U.stage==='place'&&!U.free))?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44" width="40" height="40">${aniDisc(a,0,0,20)}</svg>`:''}</span>${a!=null?`<b class="ca-tokn" style="color:color-mix(in srgb,${ANI[a].c} 72%,#000)">${ANI[a].n}</b>`:''}${U.free&&U.sel&&U.sel.ti===i?'<em>tile</em>':''}${U.free&&U.sel&&U.sel.ki===i&&U.sel.ki!==U.sel.ti?'<em>token</em>':''}</button>`}).join('');
-  const trip=caTriple(st),n=P.nature;
-  let ctl='';
-  if(me&&U.stage==='pick')ctl=`<p class="az-hint">${U.free?(U.sel&&U.sel.ki==null?'Now tap the pair whose token you want.':'Tap the pair whose tile you want.'):'Tap a tile + token pair.'}</p><div class="row ca-row">${trip>=0&&!st.w3?`<button class="btn sec" data-ca="wipe3">Replace 3 ${ANI[trip].n} tokens</button>`:''}${st.p[st.cur].nature>0?(U.free?'':`<button class="btn ca-nat-btn${U.ntm?' on':''}" data-ca="ntm">🌲 Use nature token (${st.p[st.cur].nature})</button>`)+(U.ntm&&!U.free?`<div class="ca-ntm"><button class="btn sec" data-ca="free">Pick any tile + any token</button><button class="btn sec" data-ca="nwipe">Swap all 4 wildlife tokens</button></div>`:''):''}</div>`;
-  else if(me&&U.stage==='place')ctl=`<p class="az-hint">${U.pos?'Rotate if you like, then tap ✓ Tile.':'Tap a glowing + space next to your tiles.'}</p><div class="row ca-row">${U.pos&&!tile.k?'<button class="btn sec" data-ca="rl">⟲ Rotate</button><button class="btn sec" data-ca="rr">⟳ Rotate</button>':''}${U.pos?'<button class="btn ca-tick" data-ca="ok">✓ Tile</button>':''}<button class="btn sec" data-ca="back">Back</button></div>`;
-  else if(me&&U.stage==='token')ctl=U.pt?doneBar(U.pt==='none'?`Return the ${ANI[an].n} and end your turn?`:`Place the ${ANI[an].n} here? Tap another tile to move it.`).replace('✓ Done',U.pt==='none'?'✓ Done':'✓ Token'):`<p class="az-hint">Tap a glowing tile to place the ${ANI[an].n}${Object.keys(env).some(k=>caTokOk(env,k,an))?'':' (no tile can hold it)'}, or return it.</p><div class="row ca-row"><button class="btn sec" data-ca="skip">Return the ${ANI[an].n}</button><button class="btn sec" data-ca="back">Back</button></div>`;
-  const tabs=st.n>1?`<div class="opts ca-tabs">${st.p.map((_,i)=>`<button class="opt" data-view="${i}" aria-pressed="${i===viewing}" style="--a:${this.colorOf(i)}">${esc(st.names[i])} · ${sc[i].total}</button>`).join('')}</div>`:'';
-  const W5=sc[viewing].w;
-  const brk=`<div class="ca-sc">${ANI.map((a,i)=>`<span><b style="color:${a.c}">${a.n}</b> ${W5[i]}</span>`).join('')}<span><b>Habitats</b> ${sc[viewing].hab}${sc[viewing].b?' +'+sc[viewing].b:''}</span><span class="ca-natc"><b>🌲 Nature</b> ${P.nature}</span><span class="tot"><b>Total</b> ${sc[viewing].total}</span></div>`;
+  // one score strip: every player, whose turn it is glows green; tap to jump to their board
+  const chips=`<div class="ca-chips">${st.p.map((_,i)=>`<button type="button" class="ca-chip${i===st.cur&&!st.over?' turn':''}${i===U.view?' on':''}" data-view="${i}" style="--k:${this.colorOf(i)}"><i></i>${esc(ctx.mine.has(i)&&!ctx.solo&&ctx.mine.size===1?'You':st.names[i])}<b>${sc[i].total}</b></button>`).join('')}</div>`;
+  const msg=st.over?'':noYT(this.status(st,ctx)).replace(/^[·\s]+/,'');
+  // market (centre tiles)
+  const freeTok=U.free&&U.sel&&U.sel.ti!=null;
+  const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const onT=U.sel&&U.sel.ti===i,onK=U.sel&&U.sel.ki===i;
+   const can=me&&(U.stage==='pick'||(U.stage==='place'));
+   return `<button class="ca-pair${onT||onK?' on':''}${U.free?' free':''}" data-pair="${i}" ${can?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44">${aniDisc(a,0,0,20)}</svg>`:''}</span>${a!=null?`<b class="ca-tokn" style="color:color-mix(in srgb,${ANI[a].c} 72%,#000)">${ANI[a].n}</b>`:''}${U.free&&onT?'<em>tile</em>':''}${U.free&&onK&&!onT?'<em>animal</em>':''}${U.free&&onK&&onT?'<em>both</em>':''}</button>`}).join('');
+  const trip=caTriple(st);
+  let hint='';
+  if(me){if(U.stage==='pick')hint=U.free?'🌲 Tap the tile you want, then any animal.':'Tap a tile + animal pair.';
+   else if(U.stage==='place')hint=U.free&&an==null?'🌲 Now tap the animal you want from any pair.':!U.pos?'Tap a glowing + next to your tiles.':(tile&&!tile.k?'Rotate if you like, then tap ✓.':'Tap ✓ to place the tile.');
+   else if(U.stage==='token')hint=U.pt==='none'?`Tap ✓ to give back the ${ANI[an].n}.`:U.pt?`Tap ✓ to place the ${ANI[an].n}, or tap another tile.`:`Tap a glowing tile for the ${ANI[an].n}${Object.keys(st.p[st.cur].env).some(k=>caTokOk(st.p[st.cur].env,k,an))?'':' (no tile can hold it)'}.`}
+  const extra=me&&U.stage==='pick'&&trip>=0&&!st.w3?`<button class="btn sec ca-w3" data-ca="wipe3">Replace 3 ${ANI[trip].n}</button>`:'';
+  // per-player boards in a swipe carousel
+  const card=i=>{const P=st.p[i],act=me&&i===st.cur,W5=sc[i].w,n=P.nature;
+   const brk=`<div class="ca-brk">${ANI.map((a,k)=>`<span title="${a.n}"><svg viewBox="-22 -22 44 44">${aniDisc(k,0,0,20)}</svg>${W5[k]}</span>`).join('')}<span title="Habitats">🏞️ ${sc[i].hab}${sc[i].b?'+'+sc[i].b:''}</span><span title="Nature tokens">🌲 ${n}</span><span class="tot">${sc[i].total}</span></div>`;
+   let ov='';
+   if(act&&U.stage!=='pick'||act&&U.free){
+    const okOn=U.stage==='place'?!!U.pos&&an!=null:U.stage==='token'?!!U.pt:false;
+    ov+=`<div class="ca-ctl tr">${U.stage!=='pick'?`<button type="button" class="ca-cb ok" data-ca="ok" ${okOn?'':'disabled'} aria-label="Confirm">✓</button>`:''}<button type="button" class="ca-cb un" data-ca="back" aria-label="Undo">↶</button></div>`}
+   if(act&&U.stage==='place'&&U.pos&&tile&&!tile.k)ov+=`<div class="ca-ctl br"><button type="button" class="ca-cb" data-ca="rl" aria-label="Rotate left">⟲</button><button type="button" class="ca-cb" data-ca="rr" aria-label="Rotate right">⟳</button></div>`;
+   if(act&&U.stage==='token'&&U.pt!=='none')ov+=`<div class="ca-ctl bl"><button type="button" class="ca-cb wide" data-ca="skip">Give back ${ANI[an].n}</button></div>`;
+   if(act&&n>0&&U.stage!=='token')ov+=`<div class="ca-ctl tl"><button type="button" class="ca-cb nat${U.free?' on':''}" data-ca="nat" aria-label="Use a nature token">🌲<sup>${n}</sup></button>${U.nmenu?`<div class="ca-nmenu"><button type="button" data-ca="free">${U.free?'✕ Stop using the nature token':'Pick any tile + any animal'}</button>${U.stage==='pick'&&!U.free?'<button type="button" data-ca="nwipe">Swap all 4 animals</button>':''}</div>`:''}</div>`;
+   if((U.z[i]||{}).s>1.05)ov+=`<div class="ca-ctl bl2"><button type="button" class="ca-cb" data-zr="${i}" aria-label="Reset zoom">⤢</button></div>`;
+   return `<div class="ca-card${act?' act':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch"><b>${esc(st.names[i]==='You'||(ctx.mine.has(i)&&ctx.mine.size===1)?'Your board':st.names[i]+'’s board')}</b>${brk}</div><div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div>${ov}</div></div>`};
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
   if(U.gOpen==null)U.gOpen=innerWidth>=1000;
-  el.innerHTML=`<div class="ca-lay"><div class="ca">${st.over?'':`<div class="ca-disp">${disp}</div>${ctl}`}<div class="ca-key">${ANI.map((a,i)=>`<span><svg viewBox="-22 -22 44 44" width="30" height="30">${aniDisc(i,0,0,20)}</svg>${a.n}</span>`).join('')}</div>${tabs}<div class="ca-board"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g>${gh}</g>${g}</svg></div>${brk}${fin}
+  const prevScroll=el.querySelector('.ca-car')?.scrollLeft;
+  el.innerHTML=`<div class="ca-lay ca-v2"><div class="ca">${chips}${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
    </div><details class="ca-side" ${U.gOpen?'open':''}><summary><span>Scoring guidelines</span><i class="ca-cv" aria-hidden="true"></i></summary><div class="ca-sbody">${caGuideBody(st.cards||'A')}</div></details></div>`;
   {const d=el.querySelector('.ca-side'),sb=el.querySelector('.ca-sbody');d.ontoggle=()=>{U.gOpen=d.open};if(U.gScroll)sb.scrollTop=U.gScroll;sb.onscroll=()=>{U.gScroll=sb.scrollTop}}
   {const mine=[...ctx.mine];this._nat=this._nat||{};mine.forEach(i=>{const v=st.p[i].nature,old=this._nat[i];this._nat[i]=v;if(old!=null&&v>old&&!st.over)setTimeout(()=>natFly(el,ctx.mine.size>1&&!ctx.solo?st.names[i]+' got a nature token!':'You got a nature token!'),250)})}
+  // carousel: keep position, jump to the active board when your turn starts, track which board is showing
+  const car=el.querySelector('.ca-car'),go=(i,sm)=>{const c=car.children[i];if(c)car.scrollTo({left:c.offsetLeft-car.offsetLeft,behavior:sm?'smooth':'auto'})};
+  if(U.jump){U.jump=false;go(U.view,false)}else if(prevScroll!=null)car.scrollLeft=prevScroll;else go(U.view,false);
+  car.onscroll=()=>{clearTimeout(U.sct);U.sct=setTimeout(()=>{const w=car.clientWidth||1,i=Math.round(car.scrollLeft/w);if(i!==U.view&&i>=0&&i<st.n){U.view=i;el.querySelectorAll('.ca-chip').forEach((c,k)=>c.classList.toggle('on',k===i))}},90)};
+  // pinch to zoom (and drag to move when zoomed) on each board; double-tap resets
+  const apply=(zb)=>{const i=+zb.dataset.zb,z=U.z[i]||{s:1,x:0,y:0},w=zb.querySelector('.ca-zw');w.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;zb.classList.toggle('zoomed',z.s>1.05)};
+  el.querySelectorAll('[data-zb]').forEach(zb=>{apply(zb);const i=+zb.dataset.zb,pts=new Map();let st0=null,moved=false,lastTap=0;
+   const clamp=z=>{z.s=Math.min(4,Math.max(1,z.s));const r=zb.getBoundingClientRect(),mx=r.width*(z.s-1),my=r.height*(z.s-1);z.x=Math.min(0,Math.max(-mx,z.x));z.y=Math.min(0,Math.max(-my,z.y));if(z.s===1){z.x=0;z.y=0}return z};
+   zb.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;const z=U.z[i]||{s:1,x:0,y:0};const a=[...pts.values()];
+    if(a.length===2){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),r=zb.getBoundingClientRect();st0={d,s:z.s,x:z.x,y:z.y,mx:(a[0].x+a[1].x)/2-r.left,my:(a[0].y+a[1].y)/2-r.top}}else st0={px:e.clientX,py:e.clientY,x:z.x,y:z.y,s:z.s}});
+   zb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()];let z=U.z[i]||{s:1,x:0,y:0};
+    if(a.length>=2&&st0.d){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ns=st0.s*d/st0.d,k=ns/st0.s;z={s:ns,x:st0.mx-(st0.mx-st0.x)*k,y:st0.my-(st0.my-st0.y)*k};moved=true;e.preventDefault()}
+    else if(a.length===1&&st0.s>1.05&&st0.px!=null){const dx=e.clientX-st0.px,dy=e.clientY-st0.py;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;z={s:st0.s,x:st0.x+dx,y:st0.y+dy};e.preventDefault()}else return;
+    U.z[i]=clamp(z);apply(zb)});
+   const up=e=>{pts.delete(e.pointerId);if(pts.size===0){st0=null;const now=Date.now();if(!moved&&now-lastTap<300&&(U.z[i]||{}).s>1.05){U.z[i]={s:1,x:0,y:0};apply(zb);this.view(el,st,ctx)}lastTap=now}else{const a=[...pts.values()],z=U.z[i]||{s:1,x:0,y:0};st0={px:a[0].x,py:a[0].y,x:z.x,y:z.y,s:z.s}}};
+   zb.addEventListener('pointerup',up);zb.addEventListener('pointercancel',up);
+   zb.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+   zb.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=zb.getBoundingClientRect(),z=U.z[i]||{s:1,x:0,y:0},ns=z.s*(e.deltaY<0?1.12:1/1.12),k=ns/z.s,mx=e.clientX-r.left,my=e.clientY-r.top;U.z[i]=clamp({s:ns,x:mx-(mx-z.x)*k,y:my-(my-z.y)*k});apply(zb)},{passive:false})});
   el.querySelector('.ca').onclick=e=>{
-   const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;return this.view(el,st,ctx)}
+   const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;el.querySelectorAll('.ca-chip').forEach((c,k)=>c.classList.toggle('on',k===U.view));go(U.view,true);return}
+   const zr=e.target.closest('[data-zr]');if(zr){U.z[+zr.dataset.zr]={s:1,x:0,y:0};return this.view(el,st,ctx)}
    if(!me)return;const b=e.target.closest('[data-ca]'),pr=e.target.closest('[data-pair]'),sl=e.target.closest('[data-slot]'),to=e.target.closest('[data-tok]');
-   if(pr&&U.stage==='place'&&!U.free){const i=+pr.dataset.pair;if(!st.dT[i])return;if(U.sel&&U.sel.ti===i){U.stage='pick';U.sel=null;U.pos=null;return this.view(el,st,ctx)}U.sel={ti:i,ki:i};U.rot=0;return this.view(el,st,ctx)}
-   if(pr&&U.stage==='pick'){const i=+pr.dataset.pair;if(!st.dT[i]&&!U.free)return;
-    if(U.free){if(!U.sel){if(!st.dT[i])return;U.sel={ti:i,ki:null};return this.view(el,st,ctx)}U.sel.ki=i}else U.sel={ti:i,ki:i};
-    U.stage='place';U.pos=null;U.rot=0;return this.view(el,st,ctx)}
+   if(pr){const i=+pr.dataset.pair;U.nmenu=false;
+    if(U.free){ // nature token: first a tile, then any animal
+     if(!U.sel||U.sel.ti==null){if(!st.dT[i])return;U.sel={ti:i,ki:null};U.stage='place';U.pos=null;U.rot=0;return this.view(el,st,ctx)}
+     if(U.sel.ti===i&&U.sel.ki==null){U.sel.ki=i;return this.view(el,st,ctx)}
+     if(U.sel.ki==null||U.stage==='place'){U.sel.ki=i;return this.view(el,st,ctx)}return}
+    if(!st.dT[i])return;if(U.sel&&U.sel.ti===i&&U.stage==='place'){U.stage='pick';U.sel=null;U.pos=null;return this.view(el,st,ctx)}
+    if(U.stage==='pick'||U.stage==='place'){U.sel={ti:i,ki:i};U.stage='place';U.pos=null;U.rot=0;U.view=st.cur;go(st.cur,true);return this.view(el,st,ctx)}return}
    if(sl){U.pos=hp(sl.dataset.slot);return this.view(el,st,ctx)}
    if(e.target.closest('[data-unpos]')&&U.stage==='place'){U.pos=null;return this.view(el,st,ctx)}
    if(to&&U.stage==='token'){U.pt=to.dataset.tok;return this.view(el,st,ctx)}
-   const cf=e.target.closest('[data-cf]');if(cf){if(cf.dataset.cf==='no'){U.pt=null;return this.view(el,st,ctx)}const pt=U.pt;U.pt=null;const[tq,tr]=pt&&pt!=='none'?hp(pt):[null,null];
-    return ctx.act({t:'play',ti:U.sel.ti,ki:U.sel.ki,free:U.free,q:U.pos[0],r:U.pos[1],rot:tile.k?0:U.rot,tq,tr})}
    if(!b)return;const c=b.dataset.ca;
-   if(c==='wipe3'||c==='nwipe')return ctx.act({t:c});
-   if(c==='free'){U.free=!U.free;U.sel=null;return this.view(el,st,ctx)}
-   if(c==='ntm'){U.ntm=!U.ntm;return this.view(el,st,ctx)}
+   if(c==='wipe3'||c==='nwipe'){U.nmenu=false;return ctx.act({t:c})}
+   if(c==='nat'){U.nmenu=!U.nmenu;return this.view(el,st,ctx)}
+   if(c==='free'){U.nmenu=false;U.free=!U.free;if(U.free){if(U.sel)U.sel={ti:U.sel.ti,ki:U.sel.ki};}else if(U.sel&&U.sel.ti!=null)U.sel.ki=U.sel.ti;return this.view(el,st,ctx)}
    if(c==='rl'||c==='rr'){U.rot=(U.rot+(c==='rr'?1:5))%6;return this.view(el,st,ctx)}
-   if(c==='ok'){U.stage='token';return this.view(el,st,ctx)}
-   if(c==='back'){U.pt=null;if(U.stage==='token')U.stage='place';else{U.stage='pick';U.sel=null;U.pos=null}return this.view(el,st,ctx)}
+   if(c==='ok'){if(U.stage==='place'&&U.pos&&an!=null){U.stage='token';U.pt=null;return this.view(el,st,ctx)}
+    if(U.stage==='token'&&U.pt){const pt=U.pt;U.pt=null;const[tq,tr]=pt!=='none'?hp(pt):[null,null];return ctx.act({t:'play',ti:U.sel.ti,ki:U.sel.ki,free:!!(U.free&&U.sel.ki!==U.sel.ti),q:U.pos[0],r:U.pos[1],rot:tile.k?0:U.rot,tq,tr})}return}
+   if(c==='back'){U.nmenu=false;if(U.stage==='token'){if(U.pt)U.pt=null;else U.stage='place'}else if(U.stage==='place'){if(U.pos)U.pos=null;else if(U.free&&U.sel&&U.sel.ki!=null&&U.sel.ki!==U.sel.ti)U.sel.ki=null;else{U.stage='pick';U.sel=null;U.pos=null}}else if(U.free){U.free=false;U.sel=null}return this.view(el,st,ctx)}
    if(c==='skip'){U.pt='none';return this.view(el,st,ctx)}}}
 };
 /* ================= phase 10 game module ================= */
@@ -2947,12 +3017,12 @@ function dockPlace(){const dk=$('tdock');if(!dk)return;const hb=document.querySe
  document.body.style.setProperty('--dockpad',(dk.offsetHeight+12)+'px')}
 (()=>{const f=()=>requestAnimationFrame(dockPlace);window.visualViewport?.addEventListener('resize',f);window.visualViewport?.addEventListener('scroll',f);addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();
 function swChatBtn(on){let b=$('swChat');if(!on){b?.remove();return}if(b)return;const h=document.querySelector('#gp .bar .homeb');if(!h)return;b=document.createElement('button');b.id='swChat';b.type='button';b.className='swchat';b.setAttribute('aria-label','Quick messages');b.title='Quick messages';b.textContent='💬';h.before(b);b.onclick=()=>{const p=document.querySelector('#tdock .td-emo');if(p){p.hidden=!p.hidden;dockPlace()}}}
-function turnDock(k,M,st,ctx){swChatBtn((k==='seven-wonders'||k==='azul')&&!!S&&!!S.st&&!st.over);let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d?.remove();document.body.classList.remove('hasdock');return}const t=M.turn(st);if(t<0&&k!=='seven-wonders'){d?.remove();document.body.classList.remove('hasdock');return}
+function turnDock(k,M,st,ctx){swChatBtn((k==='seven-wonders'||k==='azul'||k==='cascadia')&&!!S&&!!S.st&&!st.over);let d=$('tdock');if(!S||!S.st||st.over||!M.turn){d?.remove();document.body.classList.remove('hasdock');return}const t=M.turn(st);if(t<0&&k!=='seven-wonders'){d?.remove();document.body.classList.remove('hasdock');return}
  if(!d){d=document.createElement('div');d.id='tdock';d.className='tdock';document.body.appendChild(d);d.addEventListener('click',dockClick)}document.body.classList.add('hasdock');
  const mineTurn=t>=0&&ctx.mine.has(t),me=ctx.solo?[...ctx.mine][0]:t,col=t>=0&&M.colorOf?M.colorOf(t):'var(--a)';let sc='';try{const L=SCORELINE[k]&&SCORELINE[k](st);if(L&&L[me]!=null)sc=L[me][1]}catch(e){}
  const who=t<0?'Everyone chooses a card':mineTurn?(ctx.mine.size>1&&!ctx.solo?`${esc(st.names[t])}’s turn`:'Your turn'):`${esc(st.names[t])}’s turn`;
  const key=k+'|'+t+'|'+mineTurn+'|'+sc+'|'+(DOCKKEY.split('|')[4]||'');
- d.style.setProperty('--k',col);d.classList.toggle('mine',mineTurn);d.classList.toggle('swmini',k==='seven-wonders'||k==='azul');
+ d.style.setProperty('--k',col);d.classList.toggle('mine',mineTurn);d.classList.toggle('swmini',k==='seven-wonders'||k==='azul'||k==='cascadia');
  if(d.dataset.k!==key){d.dataset.k=key;d.innerHTML=`<div class="td-main"><span class="td-ring" id="tdR" role="img" aria-label="Time left"><i></i></span><b class="td-who">${who}</b></div>
   <div class="td-btns">${ACTA[k]?`<button type="button" class="btn sec td-ic" data-dk="go" aria-label="${mineTurn?'Go to my move':'Show the board'}" title="${mineTurn?'Go to my move':'Show the board'}">${mineTurn?'🎯':'👀'}</button>`:''}<button type="button" class="btn sec td-ic td-em" data-dk="em" aria-label="Quick messages" title="Quick messages">💬</button></div><div class="td-emo" hidden>${EMOTES.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')}</div>`}
  clearInterval(DOCKTK);const tick=()=>{const T=$('tdR');if(!T||!S||!S.st||stage.hidden||$('gp').hidden){dockOff();return}dockPlace();const s0=S.st,now=Date.now(),el=now-(s0.tAt||now),lim=(s0.turnSec||0)*1000;
