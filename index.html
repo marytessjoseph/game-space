@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.151">
-<meta name="gs-news" content="Codenames is back! Phase 10 is taking a break for now. Cascadia also got a cleaner screen with swipeable boards and pinch-to-zoom.">
+<meta name="gs-version" content="2026-12-15.152">
+<meta name="gs-news" content="Codenames is back! Phase 10 is taking a break for now. Cascadia: at the end of a game, watch each board get scored step by step, then see who came 1st, 2nd and 3rd.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -347,6 +347,19 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .ca-pair em{position:absolute;top:4px;left:6px;font-size:10px;font-style:normal;font-weight:700;color:#6b3f17}
 .ca-mini{width:min(72px,100%);height:auto}
 .ca-tok{width:40px;height:40px;display:grid;place-items:center}.ca-tok svg{display:block}
+.careel{padding:10px}
+.cr-box{width:min(560px,96vw);max-height:96vh;display:flex;flex-direction:column;gap:8px;background:linear-gradient(170deg,#f7ecd6,#e9d7b4);border:3px solid var(--k);border-radius:18px;padding:12px;box-shadow:0 10px 40px #0006;color:#3a2614}
+.cr-top{display:flex;justify-content:space-between;align-items:center;font-size:18px}.cr-top b{color:color-mix(in srgb,var(--k) 70%,#000)}.cr-pg{font-size:13px;opacity:.7}
+.cr-board{height:min(44vh,380px);background:#fffaf0aa;border-radius:12px;display:grid;place-items:center;overflow:hidden}.cr-board svg{width:100%;height:100%}
+.cr-on{animation:crPulse .9s ease-in-out infinite}@keyframes crPulse{50%{fill-opacity:.15;stroke-width:6}}
+.cr-sum{display:flex;gap:10px;align-items:stretch}
+.cr-list{flex:1;list-style:none;margin:0;padding:0;max-height:min(24vh,190px);overflow:auto;font-size:14px}
+.cr-list li{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:8px;animation:crIn .35s ease-out}.cr-list li.now{background:#fff6}
+.cr-list li b{margin-left:auto;font-size:15px}.cr-ic{width:22px;height:22px;display:grid;place-items:center}.cr-ic svg{width:22px;height:22px}
+@keyframes crIn{from{opacity:0;transform:translateX(-10px)}}
+.cr-tot{min-width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffaf0;border:2px solid var(--k);border-radius:14px;padding:6px}
+.cr-tot small{font-size:12px;opacity:.7}.cr-tot b{font-size:34px;line-height:1}.cr-tot.fin{animation:crPop .5s ease-out}@keyframes crPop{50%{transform:scale(1.18)}}
+.cr-acts{display:flex;gap:10px;justify-content:center}.cr-acts .btn{min-width:110px}
 .ca-tokn{font-size:12px;font-weight:800;line-height:1;margin-top:-1px;letter-spacing:.2px;text-shadow:0 1px 0 #fffaf0}
 .ca-row{justify-content:center}.ca-row .btn{min-height:42px;font-size:14px}
 .ca-tabs{justify-content:center;margin-top:12px}.ca-tabs .opt{min-height:38px;font-size:13px}.ca-tabs .opt[aria-pressed=true]{color:#fff;background:var(--a);border-color:var(--a)}
@@ -1408,6 +1421,10 @@ function caGroups(env,an){const seen=new Set(),gs=[];for(const k in env){if(env[
  while(st.length){const c=st.pop();g.push(c);caNb(env,c).forEach(n=>{if(env[n].a===an&&!seen.has(n)){seen.add(n);st.push(n)}})}gs.push(g)}return gs}
 const caTab=(t,n)=>t[Math.min(n,t.length-1)];
 function caLos(env,k){const[q,r]=hp(k),out=[];HD.forEach(([a,b],d)=>{if(d>2)return;let cq=q,cr=r,between=[];for(let i=0;i<14;i++){cq+=a;cr+=b;const n=hk(cq,cr),T=env[n];if(!T)break;if(T.a===3){if(between.length)out.push({to:n,between});break}between.push(T.a)}});return out}
+function caHabTiles(env){const best=[[],[],[],[],[]];
+ for(let h=0;h<5;h++){const seen=new Set();for(const k in env){if(seen.has(k)||!env[k].e.includes(h))continue;const grp=[],st=[k];seen.add(k);
+  while(st.length){const c=st.pop();grp.push(c);const[q,r]=hp(c);HD.forEach(([a,b],i)=>{const n=hk(q+a,r+b),T=env[n];if(T&&!seen.has(n)&&env[c].e[i]===h&&T.e[(i+3)%6]===h){seen.add(n);st.push(n)}})}
+  if(grp.length>best[h].length)best[h]=grp}}return best}
 function caWild(env,cards='A'){const s=[0,0,0,0,0],C=cards,an=a=>Object.keys(env).filter(k=>env[k].a===a);
  const bears=caGroups(env,0).map(g=>g.length);
  if(C==='A')s[0]=caTab([0,4,11,19,27],bears.filter(x=>x===2).length);
@@ -1589,6 +1606,36 @@ const Cascadia={
    if(t.k)top+=`<g pointer-events="none"><circle cx="${cx}" cy="${cy+s*.62}" r="${s*.17}" fill="#1f5f2c" stroke="#fff" stroke-width="1.2"/><path d="M${cx} ${cy+s*.5}l${s*.09} ${s*.12}h${-s*.05}l${s*.07} ${s*.09}h${-s*.22}l${s*.07} ${-s*.09}h${-s*.05}z" fill="#9be38a"/></g>`}
   if(layer==='hab')return `<g ${extra}>${hab}</g>`;if(layer==='top')return `<g ${extra} pointer-events="${extra?'auto':'none'}">${top}</g>`;
   return `<g ${extra}><g>${hab}</g>${top}</g>`},
+ gameExit:true,
+ endReel(st,ctx,done){const sc=st.over.sc,n=st.n,M=this;let i=-1,tm=null,live=true;
+  document.getElementById('careel')?.remove();const m=document.createElement('div');m.id='careel';m.className='modal careel';document.body.appendChild(m);
+  const who=j=>st.names[j]==='You'||(ctx.mine.has(j)&&ctx.mine.size===1)?'Your board':st.names[j]+'’s board';
+  const hexPts=(x,y)=>[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k-30);return `${(x+29*Math.cos(a)).toFixed(1)},${(y+29*Math.sin(a)).toFixed(1)}`}).join(' ');
+  const xy=(q,r)=>[Math.sqrt(3)*30*(q+r/2),45*r];
+  const steps=j=>{const env=st.p[j].env,S=sc[j],out=[];
+   ANI.forEach((a,k)=>out.push({ic:`<svg viewBox="-22 -22 44 44">${aniDisc(k,0,0,20)}</svg>`,t:a.n,v:S.w[k],c:a.c,keys:Object.keys(env).filter(x=>env[x].a===k),d:900}));
+   const ht=caHabTiles(env);HAB.forEach((h,k)=>out.push({ic:'🏞️',t:h.n+' (biggest area)',v:S.hs[k],c:h.c,keys:ht[k],d:750}));
+   if(S.b)out.push({ic:'🏅',t:'Habitat bonus',v:S.b,c:'#b8862b',keys:[],d:900});
+   if(S.nat)out.push({ic:'🌲',t:'Nature tokens',v:S.nat,c:'#2f7a46',keys:[],d:900});return out};
+  const stop=()=>{live=false;clearTimeout(tm);m.remove()};
+  const nextPlayer=()=>{if(!live)return;i++;if(i>=n){stop();done();return}
+   m.innerHTML=`<div class="cr-box" style="--k:${M.colorOf(i)}"><div class="cr-top"><b>${esc(who(i))}</b><span class="cr-pg">${i+1} of ${n}</span></div>
+    <div class="cr-board">${M.boardSvg(st,i,{},false,null,null)}</div>
+    <div class="cr-sum"><ul class="cr-list"></ul><div class="cr-tot"><small>Score</small><b>0</b></div></div>
+    <div class="cr-acts"><button type="button" class="btn sec" data-cr="skip">Skip ⏭</button><button type="button" class="btn sec" data-cr="close">Close ✕</button></div></div>`;
+   const svg=m.querySelector('.cr-board svg');if(svg){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','cr-hi');g.setAttribute('pointer-events','none');svg.appendChild(g)}
+   tm=setTimeout(()=>run(steps(i),0),800)};
+  const run=(L,k)=>{if(!live)return;const tot=m.querySelector('.cr-tot b'),list=m.querySelector('.cr-list'),g=m.querySelector('.cr-hi');
+   if(k>=L.length){if(g)g.innerHTML='';tot.textContent=sc[i].total;tot.parentElement.classList.add('fin');tm=setTimeout(nextPlayer,1800);return}
+   const S=L[k],env=st.p[i].env,on=new Set(S.keys);
+   if(g)g.innerHTML=Object.keys(env).map(x=>{const[cx,cy]=xy(...hp(x)),pts=hexPts(cx,cy);return on.has(x)?`<polygon points="${pts}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polygon class="cr-on" points="${pts}" fill="#ffe08a33" stroke="${S.c}" stroke-width="4" stroke-linejoin="round"/>`:S.keys.length?`<polygon points="${pts}" fill="#0b120a" opacity=".5"/>`:''}).join('');
+   list.querySelectorAll('li.now').forEach(x=>x.classList.remove('now'));
+   list.insertAdjacentHTML('beforeend',`<li class="now"><span class="cr-ic">${S.ic}</span><span>${esc(S.t)}</span><b style="color:color-mix(in srgb,${S.c} 75%,#000)">+${S.v}</b></li>`);list.scrollTop=list.scrollHeight;
+   const from=+tot.textContent,to=from+S.v,t0=performance.now();const tick=now=>{if(!live)return;const f=Math.min(1,(now-t0)/450);tot.textContent=Math.round(from+(to-from)*f);if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+   if(S.v>0)try{SND.play('tick')}catch(e){}
+   tm=setTimeout(()=>run(L,k+1),S.d)};
+  m.onclick=e=>{const b=e.target.closest('[data-cr]');if(!b)return;if(b.dataset.cr==='skip'){stop();done()}else stop()};
+  nextPlayer()},
  boardSvg(st,i,U,me,an,tile){
   const P=st.p[i],act=me&&i===st.cur;let env=P.env;
   if(act&&U.pos&&tile)env=caPlace(env,tile,U.pos[0],U.pos[1],tile.k?0:U.rot);
@@ -2861,29 +2908,29 @@ function showToss(T,M){if(!T||TOSSSEEN===T.id||Date.now()-T.at>9000)return;TOSSS
  setTimeout(()=>{const r=$('tossres');if(r){r.innerHTML=`<b>${esc(T.names[T.k])}</b> ${T.what}!`;r.classList.add('in')}try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}},TOSSMS-900);
  setTimeout(()=>m.remove(),TOSSMS+500);m.onclick=e=>{if(e.target===m&&Date.now()>+T.at+TOSSMS-900)m.remove()}}
 let OVK='';
-function overPop(k,M,st,ctx){if(!st.over){OVK='';return}if(AZBUSY)return;const key=k+'|'+JSON.stringify(st.over).slice(0,200)+'|'+(st.names||[]).join();if(key===OVK)return;OVK=key;
- {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){if(!M.ownCheer)setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}try{rateAfterGame(k)}catch(e){}}
+function overPop(k,M,st,ctx){let cheer=null;if(!st.over){OVK='';return}if(AZBUSY)return;const key=k+'|'+JSON.stringify(st.over).slice(0,200)+'|'+(st.names||[]).join();if(key===OVK)return;OVK=key;
+ {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);cheer=()=>setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){if(!M.ownCheer)setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);if(!M.endReel)cheer();try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}try{rateAfterGame(k)}catch(e){}}
  let title=String(M.status(st,ctx)).replace(/<[^>]+>/g,'');let rows=[];try{rows=SCORELINE[k]?SCORELINE[k](st):[]}catch(e){}
  if(!/win|draw|stalemate|tie/i.test(title)&&rows[st.over.w])title=rows[st.over.w][0]==='You'?'You win!':rows[st.over.w][0]+' wins!';
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
  const order=rows.map((r,i)=>({r,i})),lowWins=k==='phase-10';if(k!=='chess'&&k!=='codenames'&&k!=='ludo')order.sort((a,b)=>(lowWins?0:num(b.r[1])-num(a.r[1]))||(a.i===w?-1:b.i===w?1:0));
  if(k==='ludo'||k==='phase-10')order.sort((a,b)=>(a.i===w?-1:b.i===w?1:0));
- const table=M.overTable?M.overTable(st):order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
+ const table=M.overTable?M.overTable(st):order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${M.gameExit?['🥇 1st','🥈 2nd','🥉 3rd','4th','5th'][n]:i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
  const galItems=k==='pictionary'&&M.gal?Object.keys(M.gal).sort((a,b)=>a-b).map(x=>M.gal[x]):[];
  const LV=['Easy','Medium','Hard','Pro'],li=LV.indexOf(LEVEL||st.level),nextLv=li>=0&&li<3?LV[li+1]:null;
- const pop=()=>{$('ovpop')?.remove();const m=document.createElement('div');m.id='ovpop';m.className='modal ovm';
+ const pop=()=>{if(cheer&&M.endReel){cheer();cheer=null}$('ovpop')?.remove();const m=document.createElement('div');m.id='ovpop';m.className='modal ovm';
   m.innerHTML=`<div class="mbox ovbox"><div class="ov-burst">🎉</div><h3>${esc(title)}</h3>${table}<div class="ov-acts">${(!S.net||S.host)?`<button class="btn ov-main" data-ov="again">↻ Play again${k==='codenames'&&S.cfg&&S.cfg.role?' (swap roles)':''}</button>`:'<p class="muted">Waiting for the host to start a new game…</p>'}
    ${nextLv&&!S.net?`<button class="btn sec" data-ov="next">Next level: ${nextLv} →</button>`:''}
-   ${!S.net?'<button class="btn sec" data-ov="modes">Change players or mode</button>':''}
+   ${!S.net&&!M.gameExit?'<button class="btn sec" data-ov="modes">Change players or mode</button>':''}
    ${galItems.length?'<button class="btn sec" data-ov="reel">🎬 Watch drawings</button>':''}
-   <div class="ov-row"><button class="lnk" data-ov="x">See the board</button><button class="lnk" data-ov="exit">Exit to home</button></div></div></div>`;
+   <div class="ov-row"><button class="lnk" data-ov="x">${M.gameExit?'Close':'See the board'}</button><button class="lnk" data-ov="exit">${M.gameExit?'Exit game':'Exit to home'}</button></div></div></div>`;
   document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-ov]');if(e.target===m||b){m.remove();const o=b&&b.dataset.ov;
    if(o==='again'){if(k==='codenames'&&S.cfg&&S.cfg.role)S.cfg.role=S.cfg.role==='Spymaster'?'Guesser':'Spymaster';if(!S.net)startLocal(S.kind,S.cfg);else if(S.host)hostStart()}
    if(o==='next'){LEVEL=nextLv;store.set('gs-level-'+G.id,nextLv);if(S.cfg)S.cfg.level=nextLv;startLocal(S.kind,S.cfg);document.querySelectorAll('.lvtag,[data-lvtag]').forEach(x=>x.textContent=nextLv)}
    if(o==='modes'){toModes()}
-   if(o==='exit'){if(S.net)try{leave()}catch(e){}location.hash='#home'}
+   if(o==='exit'){if(S.net)try{leave()}catch(e){}if(M.gameExit){if(location.hash!=='#'+k)location.hash='#'+k;else route()}else location.hash='#home'}
    if(o==='reel')pxReel(galItems,pop)}};try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}};
- setTimeout(()=>galItems.length?pxReel(galItems,pop):pop(),k==='chess'?2100:700)}
+ setTimeout(()=>galItems.length?pxReel(galItems,pop):M.endReel?M.endReel(st,ctx,pop):pop(),k==='chess'?2100:M.endReel?1200:700)}
 for(const k in MODS){const M=MODS[k],v=M.view;M.view=function(el,st,c){v.call(this,el,st,c);const sl=scoreLine(k,this,st);if(sl)el.insertAdjacentHTML('afterbegin',sl);guideFor(this,st,c);if(st.toss)showToss(st.toss,this);turnToast(k,this,st,c);turnDock(k,this,st,c);overPop(k,this,st,c)}}
 
 
