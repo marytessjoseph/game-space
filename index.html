@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.149">
+<meta name="gs-version" content="2026-12-15.150">
 <meta name="gs-news" content="Cascadia got a cleaner screen: swipe between boards, ✓ and ↶ right on your board, a 🌲 nature-token button you can tap any time, and pinch to zoom. Also new: dark mode, a folk tune on the home page, and birthday gifts.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -910,7 +910,14 @@ html.dark .sl em{filter:brightness(1.6) saturate(1.1)}
 .azwc.pop{animation:azPop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes azPop{from{transform:scale(.2) rotate(-30deg)}}
 .azplus{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-style:normal;font-weight:800;color:#2bb35a;text-shadow:0 1px 0 #fff;animation:azUp 1s ease-out forwards;pointer-events:none}@keyframes azUp{to{transform:translate(-50%,-26px);opacity:0}}
 .azfl{display:flex;gap:6px;min-height:34px}.azft{position:relative;width:30px;height:30px;opacity:.85}.azft svg{width:100%;height:100%}.azft em{position:absolute;bottom:-14px;left:0;right:0;font-style:normal;font-size:12px;font-weight:800;color:#c2453a}.azft.hit{animation:azShake .4s}@keyframes azShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.azsnote{min-height:22px;font-size:14px}.azsum{display:grid;gap:8px;width:100%}.azsr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:17px;text-align:left}
+.azsnote{min-height:22px;font-size:14px}
+.azsh{flex-wrap:wrap}.azsctl{display:flex;gap:6px}.azsctl .btn{min-height:36px;padding:0 10px;font-size:13px}.azsctl .azsx{width:36px;padding:0}
+.azsstep{text-align:left;font-size:12.5px;color:var(--soft);margin:4px 0 2px}
+.azspn i,.azsn i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}.azsn i{margin-right:6px;vertical-align:0}.azsn em{font-style:normal;margin-right:6px}
+.azsr.win{background:color-mix(in srgb,#e8b324 22%,transparent);box-shadow:0 0 0 2px #e8b324}
+.azwc.hl{box-shadow:0 0 0 3px #e8b324,0 0 14px #e8b324;z-index:1;animation:azBump .5s}
+.azsfoot{display:flex;gap:8px}.azsfoot .btn{flex:1}
+.azpod td small{display:block;font-size:11.5px;color:var(--soft);font-weight:600}.azsum{display:grid;gap:8px;width:100%}.azsr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:17px;text-align:left}
 .azsd.up{color:#2bb35a;font-weight:800}.azsd.down{color:#c2453a;font-weight:800}.azst{font-size:20px}.azsfoot{margin-top:14px}.azsfoot .btn{width:100%}
 .cc{display:grid;gap:12px}.cc-pls{display:flex;flex-wrap:wrap;gap:8px}.cc-pl{flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:var(--p1);border:1px solid var(--line)}.cc-pl.on{border:2px solid var(--k);box-shadow:0 0 14px color-mix(in srgb,var(--k) 40%,transparent)}
 .cc-dot{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}.cc-pl small{display:flex;gap:2px;flex-wrap:wrap}.cc-pl small i{width:7px;height:10px;border-radius:3px 3px 1px 1px;background:var(--k)}.cc-sc{margin-left:auto;font-weight:800;font-size:18px}.cc-left{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:var(--p1);border:1px solid var(--line);font-size:13px}.cc-left b{font-size:18px}
@@ -1217,23 +1224,38 @@ function azTake(st,a){const p=st.p[st.cur],src=a.src===-1?st.ctr:st.fac[a.src];
  st.msg=`${st.names[st.cur]} took ${k} ${AZN[a.c]}${a.line<0?' to the floor':''}.`;return true}
 
 let AZBUSY=false;
-function azScoreAnim(st){if($('azsc'))return;AZBUSY=true;DEAL_UNTIL=Date.now()+600000;const L=st.rlog,m=document.createElement('div');m.id='azsc';m.className='modal azscm';
- const colAt=(r,j)=>[0,1,2,3,4].find(c=>wcol(r,c)===j);
- m.innerHTML=`<div class="mbox azscb"><div class="azsh"><h3>${L.final?'Final scoring':'Round '+L.round+' scoring'}</h3><button type="button" class="btn sec" data-azs="skip">Skip ⏭</button></div><div class="azsbody"></div><div class="azsfoot" hidden><button type="button" class="btn" data-azs="close">${L.final?'See the results':'Next round ▶'}</button></div></div>`;
- document.body.appendChild(m);const body=m.querySelector('.azsbody');let timers=[],done=false;
- const later=(f,t)=>timers.push(setTimeout(f,t));
- const close=()=>{timers.forEach(clearTimeout);m.remove();AZBUSY=false;DEAL_UNTIL=0;try{draw();if(S&&S.host)loop()}catch(e){}};
- const summary=()=>{done=true;timers.forEach(clearTimeout);body.innerHTML=`<div class="azsum">${L.pl.map((P,i)=>{const d=P.after-P.before;return `<div class="azsr"><span class="azsn">${esc(st.names[i])}</span><span class="azsd ${d>=0?'up':'down'}">${d>=0?'+':''}${d}</span><b class="azst">${P.after}</b></div>`}).join('')}</div>`;m.querySelector('.azsfoot').hidden=false;m.querySelector('[data-azs=skip]').hidden=true;SND.play('ding')};
- m.addEventListener('click',e=>{const b=e.target.closest('[data-azs]');if(!b)return;if(b.dataset.azs==='skip')summary();else close()});
- let t=200;L.pl.forEach((P,i)=>{const wall=st.p[i].wall.map(r=>r.slice());P.moves.forEach(mv=>wall[mv.r][mv.j]=0);
-  later(()=>{if(done)return;body.innerHTML=`<div class="azsp"><div class="azspn"><b>${esc(st.names[i])}</b><span class="azsc0">${P.before}</span></div><div class="azwall">${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTileSvg(colAt(r,j)):`<span class="azghost">${azTileSvg(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTileSvg(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
-   if(!P.moves.length&&!P.floor.length)body.querySelector('.azsnote').textContent='No tiles to place this round.'},t);
-  t+=500;let run=P.before;
-  P.moves.forEach(mv=>{later(()=>{if(done)return;const c=body.querySelector(`[data-rc="${mv.r}-${mv.j}"]`);if(!c)return;c.className='azwc on pop';c.innerHTML=azTileSvg(mv.c)+`<i class="azplus">+${mv.pts}</i>`;run+=mv.pts;const sc=body.querySelector('.azsc0');if(sc){sc.textContent=run;sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}SND.play('tiles')},t);t+=650});
-  P.floor.forEach((f,k)=>{later(()=>{if(done)return;const ft=body.querySelector(`[data-fk="${k}"]`);if(ft)ft.classList.add('hit');run=Math.max(0,run+f.pen);const sc=body.querySelector('.azsc0');if(sc){sc.textContent=run;sc.classList.add('neg');setTimeout(()=>sc.classList.remove('neg'),380)}SND.play('thud')},t);t+=420});
-  if(P.bonus&&P.bonus.b){later(()=>{if(done)return;const n=body.querySelector('.azsnote');const parts=[];if(P.bonus.rows)parts.push(`${P.bonus.rows} full row${P.bonus.rows>1?'s':''} ×2`);if(P.bonus.cols)parts.push(`${P.bonus.cols} full column${P.bonus.cols>1?'s':''} ×7`);if(P.bonus.cols5)parts.push(`${P.bonus.cols5} full colour${P.bonus.cols5>1?'s':''} ×10`);n.innerHTML=`<b>Bonus +${P.bonus.b}</b> · ${parts.join(' · ')}`;const sc=body.querySelector('.azsc0');if(sc)sc.textContent=P.after;SND.play('sparkle')},t);t+=1100}
-  t+=900});
- later(()=>{if(!done)summary()},t)}
+// rank players: highest score first, ties broken by more full rows
+function azRank(st){const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;return st.p.map((p,i)=>i).sort((a,b)=>(st.p[b].score-st.p[a].score)||(rows(st.p[b])-rows(st.p[a]))||a-b)}
+const AZMED=['🥇','🥈','🥉','4th'],AZPLACE=['1st','2nd','3rd','4th'];
+function azScoreAnim(st){if($('azsc'))return;AZBUSY=true;DEAL_UNTIL=Date.now()+600000;const L=st.rlog,fin=!!L.final,m=document.createElement('div');m.id='azsc';m.className='modal azscm';
+ const colAt=(r,j)=>[0,1,2,3,4].find(c=>wcol(r,c)===j),col=i=>Azul.colorOf(i);
+ m.innerHTML=`<div class="mbox azscb"><div class="azsh"><h3>${fin?'Final scoring':'Round '+L.round+' scoring'}</h3><div class="azsctl">
+   <button type="button" class="btn sec" data-azs="back" title="Back to the previous player">↶ Back</button><button type="button" class="btn sec" data-azs="skip" title="Skip to the totals">Skip ⏭</button><button type="button" class="btn sec azsx" data-azs="close" aria-label="Close" title="Close">✕</button></div></div>
+  <div class="azsstep"></div><div class="azsbody"></div><div class="azsfoot" hidden><button type="button" class="btn sec" data-azs="again">↻ Replay</button><button type="button" class="btn" data-azs="close">${fin?'See who won 🏆':'Next round ▶'}</button></div></div>`;
+ document.body.appendChild(m);const body=m.querySelector('.azsbody'),step=m.querySelector('.azsstep');let timers=[],cur=0;
+ const stop=()=>{timers.forEach(clearTimeout);timers=[]};const later=(f,t)=>timers.push(setTimeout(f,t));
+ const close=()=>{stop();m.remove();AZBUSY=false;DEAL_UNTIL=0;try{draw();if(S&&S.host)loop()}catch(e){}};
+ const ctl=(sum)=>{m.querySelector('[data-azs=skip]').hidden=sum;m.querySelector('[data-azs=back]').hidden=!sum&&cur===0;m.querySelector('.azsfoot').hidden=!sum};
+ const summary=()=>{stop();cur=L.pl.length;ctl(true);step.textContent=fin?'Final standings':'Scores after round '+L.round;
+  const ord=fin?azRank(st):L.pl.map((_,i)=>i).sort((a,b)=>L.pl[b].after-L.pl[a].after);
+  body.innerHTML=`<div class="azsum">${ord.map((i,n)=>{const P=L.pl[i],d=P.after-P.before;return `<div class="azsr${fin&&n===0?' win':''}" style="--k:${col(i)}"><span class="azsn">${fin?`<em>${AZMED[n]}</em>`:''}<i></i>${esc(st.names[i])}</span><span class="azsd ${d>=0?'up':'down'}">${d>=0?'+':''}${d}</span><b class="azst">${P.after}</b></div>`}).join('')}</div>`;SND.play('ding')};
+ const play=i=>{stop();cur=i;ctl(false);const P=L.pl[i],fw=st.p[i].wall,wall=fw.map(r=>r.slice());P.moves.forEach(mv=>wall[mv.r][mv.j]=0);
+  step.textContent=`Player ${i+1} of ${L.pl.length}`;
+  body.innerHTML=`<div class="azsp" style="--k:${col(i)}"><div class="azspn"><i></i><b>${esc(st.names[i])}</b><span class="azsc0">${P.before}</span></div><div class="azwall">${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTileSvg(colAt(r,j)):`<span class="azghost">${azTileSvg(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTileSvg(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
+  const sc=()=>body.querySelector('.azsc0'),note=t=>{const n=body.querySelector('.azsnote');if(n)n.innerHTML=t},bump=v=>{const e=sc();if(!e)return;e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
+  if(!P.moves.length&&!P.floor.length&&!(fin&&P.bonus&&P.bonus.b))note('No tiles to place this round.');
+  let t=500,run=P.before;
+  P.moves.forEach(mv=>{later(()=>{const c=body.querySelector(`[data-rc="${mv.r}-${mv.j}"]`);if(!c)return;c.className='azwc on pop';c.innerHTML=azTileSvg(mv.c)+`<i class="azplus">+${mv.pts}</i>`;run+=mv.pts;bump(run);note(`Row ${mv.r+1} tile: <b>+${mv.pts}</b>${mv.pts>1?' (joins its neighbours)':''}`);SND.play('tiles')},t);t+=750});
+  P.floor.forEach((f,k)=>{later(()=>{const ft=body.querySelector(`[data-fk="${k}"]`);if(ft)ft.classList.add('hit');run=Math.max(0,run+f.pen);const e=sc();if(e){e.textContent=run;e.classList.add('neg');setTimeout(()=>e.classList.remove('neg'),380)}note(`Floor line: <b>${f.pen}</b>`);SND.play('thud')},t);t+=480});
+  if(fin){const hl=(cells,txt,pts)=>{later(()=>{body.querySelectorAll('.azwc.hl').forEach(c=>c.classList.remove('hl'));cells.forEach(([r,j])=>body.querySelector(`[data-rc="${r}-${j}"]`)?.classList.add('hl'));run+=pts;bump(run);note(`${txt}: <b>+${pts}</b>`);SND.play('sparkle')},t);t+=1100};
+   for(let r=0;r<5;r++)if(fw[r].every(Boolean))hl([0,1,2,3,4].map(j=>[r,j]),`Full row ${r+1}`,2);
+   for(let j=0;j<5;j++)if(fw.every(row=>row[j]))hl([0,1,2,3,4].map(r=>[r,j]),`Full column ${j+1}`,7);
+   for(let c=0;c<5;c++)if([0,1,2,3,4].every(r=>fw[r][wcol(r,c)]))hl([0,1,2,3,4].map(r=>[r,wcol(r,c)]),`All five ${AZN[c]}`,10);
+   later(()=>{body.querySelectorAll('.azwc.hl').forEach(c=>c.classList.remove('hl'));const b=P.bonus&&P.bonus.b;note(b?`Bonus total <b>+${b}</b> · final score <b>${P.after}</b>`:`No end-of-game bonuses · final score <b>${P.after}</b>`);bump(P.after)},t);t+=900}
+  t+=900;later(()=>i+1<L.pl.length?play(i+1):summary(),t)};
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-azs]');if(!b)return;const a=b.dataset.azs;
+  if(a==='skip')summary();else if(a==='back')play(Math.max(0,cur-1));else if(a==='again')play(0);else close()});
+ later(()=>play(0),200)}
 function azEndRound(st){let done=false;const log={id:st.round+':'+Date.now(),round:st.round,at:Date.now(),pl:[]};
  st.p.forEach(p=>{const L0={before:p.score,moves:[],floor:[],bonus:null};for(let r=0;r<5;r++){const L=p.lines[r];if(L.n===r+1){const j=wcol(r,L.c);p.wall[r][j]=1;const pts=azAdj(p.wall,r,j);p.score+=pts;L0.moves.push({r,j,c:L.c,pts});for(let k=0;k<r;k++)st.lid.push(L.c);p.lines[r]={c:-1,n:0}}}
   p.floor.forEach((t,i)=>{p.score+=AZPEN[i];L0.floor.push({t,pen:AZPEN[i]});if(t<5)st.lid.push(t)});p.floor=[];p.score=Math.max(0,p.score);L0.after=p.score;log.pl.push(L0);if(p.wall.some(row=>row.every(Boolean)))done=true});
@@ -1251,6 +1273,8 @@ const Azul={
  apply(st0,a){if(st0.over||a.t!=='take')return null;const st=JSON.parse(JSON.stringify(st0));if(!azTake(st,a))return null;
   if(st.fac.every(f=>!f.length)&&!st.ctr.length)azEndRound(st);else st.cur=(st.cur+1)%st.n;return st},
  auto:()=>null,
+ // final results: 1st, 2nd, 3rd… with medals (used by the end-of-game pop-up)
+ overTable(st){const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;return `<table class="ov-t azpod">${azRank(st).map((i,n)=>`<tr class="${n===0?'win':''}"><td>${AZMED[n]}</td><td><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])}<small>${AZPLACE[n]} place${rows(st.p[i])?` · ${rows(st.p[i])} full row${rows(st.p[i])>1?'s':''}`:''}</small></td><td>${st.p[i].score}</td></tr>`).join('')}</table>`},
  bot(st,lvl){const p=st.p[st.cur];let best=-1e9,bm=null;const ms=this.moves(st);
   if(lvl==='Easy'){const ok=ms.filter(m=>m.line>=0);const pool=ok.length?ok:ms;return pool[Math.floor(Math.random()*pool.length)]}
   const avail=c=>st.fac.flat().concat(st.ctr).filter(t=>t===c).length;
