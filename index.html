@@ -3069,7 +3069,11 @@ panel.addEventListener('click',e=>{if(e.target.closest('[data-g=n]')&&panel.quer
 function renderPNames(){const box=panel.querySelector('.pnames')||(()=>{const d=document.createElement('div');d.className='pnames';const go=panel.querySelector('[data-go]');go?go.before(d):panel.appendChild(d);return d})();
  const nb=panel.querySelector('[data-g=n] [aria-pressed=true]'),n=nb?+nb.dataset.v:2,old=[...box.querySelectorAll('input')].map(i=>i.value);let saved=[];try{saved=JSON.parse(store.get('gs-pnames','[]'))}catch(e){}
  box.innerHTML=`<p>Players’ names <small class="muted">(a spinning wheel picks who goes first)</small></p>`+Array.from({length:n},(_,i)=>`<label class="pn-row"><span>${i+1}</span><input class="field pname" maxlength="16" placeholder="Player ${i+1}" value="${esc(old[i]??saved[i]??'')}"></label>`).join('')}
-function setupHTML(m){const h=setupHTMLb(m);if(!hasLv()||!/^(bot|pass|online)$/.test(m)||!online()&&m==='online')return h;const pk=lvPick(lvDef());return h.replace(/(<button class="btn"[^>]*data-go="(local|match)")/,pk+'$1')}
+function setupHTML(m){const h=setupHTMLb(m);if(!hasLv()||!/^(bot|pass|online)$/.test(m)||!online()&&m==='online')return h;return h.replace(/<button class="btn"([^>]*)data-go="(local|match)">[^<]*<\/button>/,'<button class="btn"$1data-go="lvnext" data-next="$2">Next →</button>')}
+/* step 2 of the play pop-up: choose the level */
+function lvStep(next){const cfg=panelCfg(),size=panel.querySelector('[data-g=size] [aria-pressed=true]')?.dataset.v;if(next==='match'&&!saveName()){$('nm').focus();$('nm').placeholder='Enter your name first';return}
+ panel._cfg=cfg;panel._size=size;const t=panel.querySelector('h3')?.textContent||'';
+ panel.innerHTML=`<button type="button" class="pclose" aria-label="Close">✕</button><h3>${esc(t)}</h3>${lvPick(lvDef()).replace('<p>Level</p>','<p>Choose a level</p>')}<div class="row" style="margin-top:14px"><button class="btn sec" data-go="lvback">← Back</button><button class="btn" data-go="${next==='match'?'match2':'local2'}">${next==='match'?'Find a match':'Start game'}</button></div>`}
 function setupHTMLb(m){const px=false&&G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
@@ -3105,6 +3109,8 @@ panel.addEventListener('click',e=>{
  const lb=e.target.closest('[data-lvp]');if(lb){lvSet(lb.closest('.lvpick'),lb.dataset.lvp);return}
  const o=e.target.closest('.opt');if(o){o.parentNode.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));return}
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
+ if(go==='lvnext')return lvStep(g.dataset.next);if(go==='lvback')return pickMode(panel.dataset.m);
+ if(go==='local2'){panelLv();return startLocal(panel.dataset.m,panel._cfg||{})}if(go==='match2'){panelLv();return quickMatch(panel._size||2)}
  if(go==='local'){panelLv();startLocal(panel.dataset.m,panelCfg())}
  else if(go==='screen')createRoom(true);
  else{if(!saveName()){$('nm').focus();$('nm').placeholder='Enter your name first';return}
