@@ -6,11 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<<<<<<< Updated upstream
-<meta name="gs-version" content="2026-12-15.147">
-=======
-<meta name="gs-version" content="2026-12-15.146">
->>>>>>> Stashed changes
+<meta name="gs-version" content="2026-12-15.148">
 <meta name="gs-news" content="New: Game Space is now in dark mode (switch in ⚙️ Settings), a folk tune on the home page, and you can add your birthday in your account for a little gift on the day.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -62,14 +58,9 @@ html.ingame #btns{display:none!important}.hdg{gap:5px;padding:0 12px;font-size:1
 html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.roomb{margin-left:0}html.ingame .tools:has(#st:empty){display:none}
 .lvpick{margin:14px 0 4px}.lvpick>p{margin:0 0 6px;font-weight:700}.lvrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lvb{--c:#2f78a8;display:grid;justify-items:center;gap:5px;padding:9px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--p1);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .lvb .bars{display:flex;gap:2px}.lvb .bars i{width:9px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.lvb .bars i.f{background:var(--c)}.lvb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--p1));box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent)}
-<<<<<<< Updated upstream
-.lvlist .lvrow{grid-template-columns:1fr;gap:6px}.lvlist .lvb{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:10px;row-gap:2px;padding:8px 12px;text-align:left}.lvlist .lvb .bars{grid-row:1/3}.lvlist .lvb b{font-size:15px}.lvlist .lvb small{font-weight:600;font-size:12.5px;color:var(--soft);line-height:1.3}
 .lvd{display:block;margin-top:6px;color:var(--soft);font-size:13.5px;min-height:2.6em}.lvshow{margin:12px 0 2px}
-=======
-.lvd{display:block;margin-top:6px;color:var(--soft);font-size:13.5px;min-height:2.6em}
 .lvb b{font-weight:800}
 .lvlist .lvrow{grid-template-columns:1fr;gap:6px}.lvlist .lvb{grid-template-columns:62px 1fr;grid-template-rows:auto auto;justify-items:start;align-items:center;column-gap:10px;row-gap:1px;padding:8px 12px;text-align:left}.lvlist .lvb .bars{grid-row:1;grid-column:1}.lvlist .lvb b{grid-row:2;grid-column:1;font-size:14.5px}.lvlist .lvb small{grid-row:1/3;grid-column:2;font-weight:500;font-size:13px;line-height:1.35;color:var(--soft)}.lvlist .lvb[aria-pressed=true] small{color:var(--ink)}.lvshow{margin:12px 0 2px}
->>>>>>> Stashed changes
 .bdrow{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:4px}.bdgift{display:grid;gap:4px;margin:12px 0 16px;padding:12px;border-radius:14px;background:color-mix(in srgb,#f5b301 16%,var(--p2));border:1.5px dashed #e0a200}
 </style>
 </head>
@@ -3062,13 +3053,8 @@ function leave(keepPanel){clearTimers();dockOff();$('modal')?.remove();$('roompo
 const LEVELS=[{n:'Easy',c:'#4f9a3e'},{n:'Medium',c:'#2f78a8'},{n:'Hard',c:'#d07a1e'},{n:'Pro',c:'#b8343a'}];
 const LVDESC={
  ludo:['Bots move at random.','Bots play simply, with some luck.','Bots chase captures and safe squares.','Bots also dodge danger and hunt you. No undo.'],
-<<<<<<< Updated upstream
  azul:['Bots grab tiles at random. Relaxed, good for learning.','Bots play sensibly but often slip up.','Bots almost always pick the best-scoring move.','Bots also plan ahead and avoid rows they can’t finish. No undo.'],
- carcassonne:['Roads, cities and monasteries. No farmers. Relaxed bots.','The full basic game with farmers. Steady bots.','Adds the River expansion. Sharp bots.','River, expert bots. No undo.'],
-=======
- azul:['Bots pick casually and rarely punish you.','Bots fill rows sensibly.','Bots score neighbours on the wall.','Bots plan colours and avoid traps. No undo.'],
  carcassonne:['Cities, roads and monasteries only. No farmers. Relaxed bots.','The full basic game: adds farmers in the fields. Steady bots.','Adds the River tiles at the start, plus farmers. Sharp bots.','River and farmers, expert bots. No undo.'],
->>>>>>> Stashed changes
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
  'seven-wonders':['Bots pick cards at random.','Bots build sensibly, with some luck.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
  pictionary:['Simple words like “cat” and “sun”. 60 seconds. Bots guess slowly.','Everyday objects. 45 seconds.','Tricky things like “lighthouse”. 35 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 25 seconds.'],
@@ -3086,14 +3072,8 @@ $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');i
 const hasLv=()=>G&&G.id!=='pictionary';
 function lvDef(){return store.get('gs-level-'+G.id,'')||'Medium'}
 function lvPick(cur,attr){const d=LVDESC[G.id]||LVDESC._,i=Math.max(0,LEVELS.findIndex(L=>L.n===cur));
-<<<<<<< Updated upstream
- // Azul: every level shows its own one-line description under the name
- if(G.id==='azul')return `<div class="lvpick lvlist" ${attr||''}><p>Level</p><div class="lvrow">${LEVELS.map((L,k)=>`<button type="button" class="lvb" data-lvp="${L.n}" style="--c:${L.c}" aria-pressed="${L.n===cur}"><span class="bars">${[0,1,2,3].map(q=>`<i class="${q<=k?'f':''}"></i>`).join('')}</span><b>${L.n}</b><small>${esc(d[k])}</small></button>`).join('')}</div></div>`;
- return `<div class="lvpick" ${attr||''}><p>Level</p><div class="lvrow">${LEVELS.map((L,k)=>`<button type="button" class="lvb" data-lvp="${L.n}" style="--c:${L.c}" aria-pressed="${L.n===cur}"><span class="bars">${[0,1,2,3].map(q=>`<i class="${q<=k?'f':''}"></i>`).join('')}</span>${L.n}</button>`).join('')}</div><small class="lvd">${esc(d[i])}</small></div>`}
-=======
- const list=G.id==='carcassonne';
+ const list=G.id==='carcassonne'||G.id==='azul';
  return `<div class="lvpick${list?' lvlist':''}" ${attr||''}><p>Level</p><div class="lvrow">${LEVELS.map((L,k)=>`<button type="button" class="lvb" data-lvp="${L.n}" style="--c:${L.c}" aria-pressed="${L.n===cur}"><span class="bars">${[0,1,2,3].map(q=>`<i class="${q<=k?'f':''}"></i>`).join('')}</span><b>${L.n}</b>${list?`<small>${esc(d[k]||'')}</small>`:''}</button>`).join('')}</div>${list?'':`<small class="lvd">${esc(d[i])}</small>`}</div>`}
->>>>>>> Stashed changes
 function lvSet(box,n){const d=LVDESC[G.id]||LVDESC._,i=LEVELS.findIndex(L=>L.n===n);box.querySelectorAll('[data-lvp]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lvp===n)));const t=box.querySelector('.lvd');if(t)t.textContent=d[i]||''}
 function opts(g,label,vals,def){return `<p>${label}</p><div class="opts" data-g="${g}">${vals.map(v=>`<button class="opt" data-v="${v}" aria-pressed="${v==def}">${v}</button>`).join('')}</div>`}
 const nameField=()=>`<p style="margin-top:10px">Your name</p><div class="row" style="margin-top:6px"><input class="field" id="nm" maxlength="16" placeholder="Your name" value="${esc(store.get('gs-name','')||(isGuest()?'':displayName()))}"></div>`;
