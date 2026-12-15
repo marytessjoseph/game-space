@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-11.141">
+<meta name="gs-version" content="2026-12-15.142">
 <meta name="gs-news" content="Online rooms fixed: taking turns hosting now works every time, and “I’m ready” reaches the host instantly. 7 Wonders got a cleaner table and cheerful new polka music.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -973,9 +973,9 @@ const IC={
  codes:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="5" width="12" height="12" rx="2"/><rect x="23" y="5" width="12" height="12" rx="2" fill="currentColor"/><rect x="5" y="23" width="12" height="12" rx="2" fill="currentColor" opacity=".5"/><rect x="23" y="23" width="12" height="12" rx="2"/></svg>',
  azul:'<svg viewBox="0 0 40 40" fill="currentColor"><rect x="5" y="5" width="13" height="13" rx="2"/><rect x="22" y="5" width="13" height="13" rx="2" opacity=".55"/><rect x="5" y="22" width="13" height="13" rx="2" opacity=".55"/><rect x="22" y="22" width="13" height="13" rx="2"/><circle cx="28.5" cy="28.5" r="3" fill="#07080f"/></svg>'
 };
-const GAMES=[
+const ALL_GAMES=[
  {id:'pictionary',name:'Pictionary',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
- {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
+ {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min',hidden:true},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'2–7 players (a bot joins with 2)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
  {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
@@ -983,6 +983,8 @@ const GAMES=[
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#c8382b',ready:true,tm:'30–60 min'},
  {id:'phase-10',name:'Phase 10',desc:'Complete ten card phases before anyone else.',pl:'2–6 players',a:'#2f7a46',ready:true,ic:'phase',tm:'60+ min'}
 ];
+/* hidden:true keeps a game's code but removes it from every menu and link. Codenames hidden Dec 2026; delete hidden:true to bring it back. */
+const GAMES=ALL_GAMES.filter(g=>!g.hidden);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const icon=g=>IC[g.ic||g.id];
@@ -2603,7 +2605,7 @@ const SCENE={
  pictionary:`<rect width="400" height="300" fill="#fbf6ec"/><g opacity=".5">${Array.from({length:16},(_,i)=>`<path d="M0 ${18+i*18}h400" stroke="#cfe0ee" stroke-width="1"/>`).join('')}<path d="M40 0v300" stroke="#efb7b7" stroke-width="1.5"/></g><g filter="url(#wash)" opacity=".35" fill="none" stroke-linecap="round"><path d="M260 60c20-30 60-30 70 0s-30 50-60 30" stroke="#e5383b" stroke-width="5"/><path d="M80 220l40-50 30 30 30-20 50 40" stroke="#25a35a" stroke-width="5"/></g>`
 };
 const SCENE_DEFS='<defs><filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.2"/></filter></defs>';
-function homeWall(){const ids=['ludo','azul','cascadia','seven-wonders','phase-10','codenames','pictionary','carcassonne'];
+function homeWall(){const ids=['ludo','azul','cascadia','seven-wonders','phase-10',...(GAMES.some(g=>g.id==='codenames')?['codenames']:[]),'pictionary','carcassonne'];
  const DK=document.documentElement.classList.contains('dark'),BGC=DK?'#141a2b':'#f6cfb2',W=Math.max(320,innerWidth),H=Math.max(480,innerHeight);
  let seed=20261208;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
  const pts=[],minD=40,target=Math.round(W*H/2300);let tries=0;
@@ -2626,7 +2628,7 @@ const ARCI={
  'phase-10':()=>[['#e04f3e',3],['#3a8fd9',7],['#3f8f55',5],['#f2b705',10],['#7a4fd0','W'],['#1d1d1f','S']].map(([c,n])=>`<svg viewBox="0 0 70 100" width="100%" height="100%"><rect x="3" y="3" width="64" height="94" rx="9" fill="#fff" stroke="${c}" stroke-width="5"/><text x="35" y="64" text-anchor="middle" font-size="34" font-weight="800" fill="${c}" font-family="Georgia">${n}</text></svg>`),
  codenames:()=>[['#c2453a','AGENT'],['#2f5f9a','SPY'],['#d8c9a6','CODE'],['#c2453a','MOON'],['#2f5f9a','KEY'],['#3a3a3a','???']].map(([c,w])=>`<svg viewBox="0 0 120 70" width="100%" height="100%"><rect x="3" y="3" width="114" height="64" rx="10" fill="${c}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="60" y="44" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${w}</text></svg>`),
  pictionary:()=>{const d=(c,p)=>`<svg viewBox="0 0 100 100" width="100%" height="100%"><path class="arcdraw" d="${p}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;return[d('#ff6a5a','M15 70Q30 20 50 50T85 30'),d('#ffd24a','M50 10l12 28 30 3-23 19 7 30-26-16-26 16 7-30L8 41l30-3z'),d('#5aa0ff','M20 60a30 30 0 1 1 60 0z M50 60v30'),d('#4fe08a','M20 80h60M30 80V45l20-20 20 20v35'),d('#ff4fa3','M25 40a12 12 0 1 1 24 0a12 12 0 1 1 24 0q0 20-24 40Q25 60 25 40z'),`<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M20 80l8-22 44-44 14 14-44 44z" fill="#ffd24a" stroke="#fff" stroke-width="3"/><path d="M20 80l8-22 14 14z" fill="#f3d9a4"/></svg>`]}};
-function arcScene(id){const el=$('scene');if(!el)return;let items;if(ARCI[id])items=ARCI[id]();else items=Object.keys(ARCI).flatMap(k=>ARCI[k]().slice(0,2));
+function arcScene(id){const el=$('scene');if(!el)return;let items;if(ARCI[id])items=ARCI[id]();else items=Object.keys(ARCI).filter(k=>!(ALL_GAMES.find(g=>g.id===k)||{}).hidden).flatMap(k=>ARCI[k]().slice(0,2));
  let seed=id.length*977+13;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const n=Math.min(22,Math.max(14,Math.round(innerWidth/70)));let h='';
  for(let i=0;i<n;i++){const it=items[i%items.length],sz=Math.round(38+R()*58),dur=(26+R()*30).toFixed(1),del=(-R()*56).toFixed(1),x=(R()*100).toFixed(1),r=Math.round(R()*360),sw=Math.round(20+R()*60)*(R()<.5?-1:1);
   h+=`<div class="arcit" style="--x:${x}vw;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--r:${r}deg;--sw:${sw}px">${it}</div>`}
@@ -3080,7 +3082,7 @@ function statsRecord(k,won){const s=statsGet(),g=s.g[k]=s.g[k]||{p:0,w:0};const 
 function natToast(msg){const d=document.createElement('div');d.className='lvtoast';d.textContent=msg;document.body.appendChild(d);SND.play('sparkle');setTimeout(()=>d.classList.add('out'),3200);setTimeout(()=>d.remove(),3700)}
 function lvlOf(xp){const lv=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lv-1)**2,hi=40*lv**2;const title=lv>=20?'Legend':lv>=12?'Pro':lv>=8?'Expert':lv>=5?'Skilled':lv>=3?'Regular':'Rookie';return{lv,lo,hi,title,pct:Math.round(100*(xp-lo)/(hi-lo))}}
 function badgesOf(s){const G=s.g,sum=(f,keys)=>(keys||Object.keys(G)).reduce((t,k)=>t+((G[k]||{})[f]||0),0),cat=c=>Object.keys(GCAT).filter(k=>GCAT[k]===c);
- const B=[['first','🥇','First win','Win any game',sum('w'),1],['explorer','🧭','Explorer','Play all 8 games',Object.keys(GCAT).filter(k=>(G[k]||{}).p).length,8],['party','🎉','Party star','Win 10 Pictionary or Codenames games',sum('w',cat('party')),10],
+ const B=[['first','🥇','First win','Win any game',sum('w'),1],['explorer','🧭','Explorer','Play all '+GAMES.length+' games',GAMES.filter(g=>(G[g.id]||{}).p).length,GAMES.length],['party','🎉','Party star',GAMES.some(g=>g.id==='codenames')?'Win 10 Pictionary or Codenames games':'Win 10 Pictionary games',sum('w',cat('party')),10],
   ['board','♟️','Pro board gamer','Win 15 board games',sum('w',cat('board')),15],['card','🃏','Pro card player','Win 15 card games',sum('w',cat('card')),15],['gm','👑','Grandmaster','Win 10 chess games',(G.chess||{}).w||0,10],
   ['regular','🎮','Regular','Play 50 games',sum('p'),50],['pro','🏆','Pro player','Reach level 12',lvlOf(s.xp).lv,12]];
  return B.map(([id,ic,name,how,have,need])=>({id,ic,name,how,have:Math.min(have,need),need,got:have>=need}))}
@@ -3131,7 +3133,7 @@ const FBSHOW=10;let FBADMIN=null,FBADMIN_FOR=null;
 const fbMine=()=>{try{return JSON.parse(store.get('gs-fbmine','[]'))}catch(e){return[]}},fbSeen=()=>{try{return JSON.parse(store.get('gs-fbseen','[]'))}catch(e){return[]}};
 const fbKeys=()=>{try{return JSON.parse(store.get('gs-fbkeys','{}'))||{}}catch(e){return{}}};
 const fbAgo=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/60000));return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-const fbGname=g=>g==='general'?'Whole app':(GAMES.find(x=>x.id===g)||{}).name||g;
+const fbGname=g=>g==='general'?'Whole app':(ALL_GAMES.find(x=>x.id===g)||{}).name||g;
 const fbOwn=r=>fbMine().includes(r.id)||!!(USER&&r.user_id&&r.user_id===USER.id);
 async function fbHash(k){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
 async function fbAdminCheck(c){const uid=USER&&!isGuest()?USER.id:null;if(FBADMIN_FOR!==uid){FBADMIN_FOR=uid;FBADMIN=false;if(uid){try{const a=await c.from('admins').select('user_id').eq('user_id',uid);FBADMIN=!!(a.data&&a.data.length)}catch(e){}}}return FBADMIN}
