@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-15.155">
-<meta name="gs-news" content="7 Wonders: at the end of a game, watch each player’s score counted card by card, every war token, coin and science symbol, then see who came 1st, 2nd and 3rd.">
+<meta name="gs-version" content="2026-12-16.156">
+<meta name="gs-news" content="7 Wonders and Carcassonne: at the end of a game, watch each player’s score counted item by item (every card in 7 Wonders; every road, city, monastery and farm in Carcassonne), then see who came 1st, 2nd and 3rd.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -987,7 +987,13 @@ html:has(#bd .cc-solo) body.hasdock #stage{margin-top:0}
 .cc-fit .cc-left{flex:none;padding:6px 10px}
 .cc-fit .cc-left b{font-size:16px}
 .cc-fit .cc-pl{flex:1 1 0}.cc-scard{overflow-x:auto}.cc-scard table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.cc-scard th{padding:2px 2px 6px;font-size:10.5px;font-weight:700;color:var(--soft);vertical-align:bottom}.cc-scard th img{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto 1px}.cc-scard td{padding:7px 3px;border-top:1px solid var(--line)}.cc-scard td:first-child{text-align:left;font-weight:700;white-space:nowrap}.cc-scard td:first-child i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.cc-scard td b{display:block;font-size:16px}.cc-scard td small{display:block;font-size:10px;color:var(--soft);white-space:nowrap}.cc-scard td.tot{font-size:20px;font-weight:900}.cc-scard tr.win td{background:color-mix(in srgb,#f2b705 14%,transparent)}.cc-scard p{margin:8px 0 0;font-size:11.5px;color:var(--soft);text-align:left}
-.cc-fit .cc-bw{position:relative}.cc-fs{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;width:min(94%,460px);display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:16px;background:color-mix(in srgb,#141824 92%,transparent);color:#fff;box-shadow:0 8px 24px #0006;animation:ccFsIn .3s ease-out}.cc-fs>div{flex:1;min-width:0;display:grid;gap:1px}.cc-fs small{font-size:11.5px;opacity:.75;font-weight:700;letter-spacing:.02em}.cc-fs span{font-size:14.5px;line-height:1.3}.cc-fs .btn{flex:none;min-height:36px;padding:0 14px}@keyframes ccFsIn{from{opacity:0;transform:translate(-50%,-8px)}}
+.cc-fit .cc-bw{position:relative}.cc.cc-fit{position:relative}.cc-fso{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:12px;background:color-mix(in srgb,#0b0e16 62%,transparent);backdrop-filter:blur(2px);animation:ccFsIn .3s ease-out}
+.cc-fsc{width:min(100%,470px);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--p1);border:3px solid var(--pl,#f2b705);box-shadow:0 18px 50px #000a}.cc-fsc.fin{--pl:#f2b705}
+.cc-fsh{display:flex;align-items:center;gap:9px}.cc-fsh i{width:16px;height:16px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px #fff}.cc-fsh b{font-size:20px;color:var(--pl)}.cc-fsh small{margin-left:auto;color:var(--soft);font-weight:700;font-size:12px}
+.cc-fsl{flex:1;min-height:60px;overflow-y:auto;display:grid;gap:5px;align-content:start;scroll-behavior:smooth}.cc-fsr{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:6px 8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13.5px;line-height:1.3}.cc-fsr img{width:30px;height:30px;object-fit:contain}.cc-fsr b{font-size:17px;font-weight:900;color:#2e9e44}.cc-fsr.bad b{color:var(--soft)}.cc-fsr em{display:block;font-style:normal;font-size:12px;color:var(--soft)}.cc-fsr u{text-decoration:none;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:8px;background:#f2b70533;color:#c58f00;margin-right:3px}.cc-fsr.new{animation:ccRowIn .35s ease-out}@keyframes ccRowIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.cc-fsr.rank{grid-template-columns:40px 1fr auto;font-size:16px;font-weight:800;padding:10px 12px}.cc-fsr.rank .md{font-size:24px}.cc-fsr.rank i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 2px #ffffffaa}.cc-fsr.rank b{color:var(--ink);font-size:22px}
+.cc-fst{display:flex;justify-content:space-between;align-items:baseline;padding:8px 6px 0;border-top:2px solid var(--line)}.cc-fst span{font-weight:800;color:var(--soft)}.cc-fst b{font-size:32px;font-weight:900;color:var(--pl)}.cc-fse{color:var(--soft);text-align:center;padding:14px}
+.cc-fsb{display:flex;gap:8px}.cc-fsb .btn{flex:1}.cc-fs{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;width:min(94%,460px);display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:16px;background:color-mix(in srgb,#141824 92%,transparent);color:#fff;box-shadow:0 8px 24px #0006;animation:ccFsIn .3s ease-out}.cc-fs>div{flex:1;min-width:0;display:grid;gap:1px}.cc-fs small{font-size:11.5px;opacity:.75;font-weight:700;letter-spacing:.02em}.cc-fs span{font-size:14.5px;line-height:1.3}.cc-fs .btn{flex:none;min-height:36px;padding:0 14px}@keyframes ccFsIn{from{opacity:0;transform:translate(-50%,-8px)}}
 .cc-fsg rect{animation:ccFsGlow .9s ease-in-out infinite alternate}@keyframes ccFsGlow{from{fill-opacity:.15}to{fill-opacity:.45}}.cc-fsp{transform-box:fill-box;transform-origin:center;animation:ccFsPop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes ccFsPop{from{transform:scale(.2);opacity:0}}
 .cc-sc.bump{animation:ccBump .5s ease-out}@keyframes ccBump{40%{transform:scale(1.45);color:#f2b705}}.cc-pl .cc-sc{display:inline-block}
 .cc-mc{display:inline-flex!important;align-items:center;gap:2px;font-weight:800;font-size:13px;color:var(--soft)}.cc-fit .cc-pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -2648,19 +2654,20 @@ function ccMonDone(b,key){const[x,y]=key.split(',').map(Number);let n=0;for(let 
 function ccWinners(me){const c={};me.forEach(m=>c[m.p]=(c[m.p]||0)+1);const mx=Math.max(0,...Object.values(c));return Object.keys(c).filter(p=>c[p]===mx).map(Number)}
 function ccBag(river){const bag=[];for(const t in CCT)if(CCT[t].n)for(let i=0;i<CCT[t].n;i++)bag.push(t);bag.splice(bag.indexOf('D'),1);return shuf(bag)}
 function ccAdd(st,p,k,pts,end){st.score[p]+=pts;if(!st.bd)st.bd=st.score.map(()=>({}));const o=st.bd[p][k]||(st.bd[p][k]={g:0,e:0,n:0});o[end?'e':'g']+=pts;o.n++}
+function ccLog(st,e,me){if(!st.log)st.log=[];if(me&&me.length){const c={};me.forEach(m=>c[m.p]=(c[m.p]||0)+1);e.cnt=c;e.lose=Object.keys(c).map(Number).filter(p=>!e.w.includes(p))}st.log.push(e)}
 function ccScoreEvents(st,key){// after placing at key: complete features score
  const b=st.b,ev=[];const T=b[key],fs=ccF(T.t,T.r),done=new Set();
  fs.forEach((f,i)=>{if(f.k!=='c'&&f.k!=='r')return;const id=key+'#'+i;if(done.has(id))return;const g=ccGroup(b,key,i);g.feats.forEach(([k,j])=>done.add(k+'#'+j));if(g.open)return;
-  const pts=f.k==='c'?2*g.cells.size+2*g.sh:g.cells.size;if(g.me.length){const w=ccWinners(g.me);w.forEach(p=>ccAdd(st,p,f.k,pts,0));ev.push({k:f.k,pts,w,cells:[...g.cells]});g.me.forEach(m=>{delete b[m.key].m;st.mp[m.p]++})}});
- const[x,y]=key.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const k=ccKey(x+dx,y+dy),M=b[k];if(!M||!M.m)continue;const mf=ccF(M.t,M.r)[M.m.f];if(mf.k!=='m')continue;if(ccMonDone(b,k)===8){ccAdd(st,M.m.p,'m',9,0);ev.push({k:'m',pts:9,w:[M.m.p],cells:[k]});st.mp[M.m.p]++;delete M.m}}
+  const pts=f.k==='c'?2*g.cells.size+2*g.sh:g.cells.size;if(g.me.length){const w=ccWinners(g.me);w.forEach(p=>ccAdd(st,p,f.k,pts,0));ccLog(st,{k:f.k,pts,w,t:g.cells.size,sh:g.sh||0,end:0},g.me);ev.push({k:f.k,pts,w,cells:[...g.cells]});g.me.forEach(m=>{delete b[m.key].m;st.mp[m.p]++})}});
+ const[x,y]=key.split(',').map(Number);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const k=ccKey(x+dx,y+dy),M=b[k];if(!M||!M.m)continue;const mf=ccF(M.t,M.r)[M.m.f];if(mf.k!=='m')continue;if(ccMonDone(b,k)===8){ccAdd(st,M.m.p,'m',9,0);ccLog(st,{k:'m',pts:9,w:[M.m.p],t:9,end:0});ev.push({k:'m',pts:9,w:[M.m.p],cells:[k]});st.mp[M.m.p]++;delete M.m}}
  return ev}
 function ccFinal(st){const b=st.b,done=new Set(),fin=[];
  for(const k in b){const T=b[k];if(!T.m)continue;const f=ccF(T.t,T.r)[T.m.f];const id=k+'#'+T.m.f;if(done.has(id))continue;
-  if(f.k==='m'){const pts=1+ccMonDone(b,k);ccAdd(st,T.m.p,'m',pts,1);const[mx,my]=k.split(',').map(Number),cl=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(b[ccKey(mx+dx,my+dy)])cl.push(ccKey(mx+dx,my+dy));fin.push({k:'m',pts,w:[T.m.p],cells:cl,at:k});done.add(id);continue}
+  if(f.k==='m'){const pts=1+ccMonDone(b,k);ccAdd(st,T.m.p,'m',pts,1);const[mx,my]=k.split(',').map(Number),cl=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(b[ccKey(mx+dx,my+dy)])cl.push(ccKey(mx+dx,my+dy));ccLog(st,{k:'m',pts,w:[T.m.p],t:pts,end:1});fin.push({k:'m',pts,w:[T.m.p],cells:cl,at:k});done.add(id);continue}
   const g=ccGroup(b,k,T.m.f);g.feats.forEach(([a,j])=>done.add(a+'#'+j));const w=ccWinners(g.me);let pts=0;
   if(g.kind==='c')pts=g.cells.size+g.sh;else if(g.kind==='r')pts=g.cells.size;
   else if(g.kind==='f'){const cs=new Set();g.adj.forEach(([a,ci])=>{const cg=ccGroup(b,a,ci);if(!cg.open)cs.add([...cg.feats].map(z=>z.join('#')).sort()[0])});pts=3*cs.size}
-  w.forEach(p=>ccAdd(st,p,g.kind,pts,1));fin.push({k:g.kind,pts,w,cells:[...g.cells],n:g.kind==='f'?pts/3:0})}
+  w.forEach(p=>ccAdd(st,p,g.kind,pts,1));ccLog(st,{k:g.kind,pts,w,t:g.cells.size,sh:g.sh||0,n:g.kind==='f'?pts/3:0,end:1},g.me);fin.push({k:g.kind,pts,w,cells:[...g.cells],n:g.kind==='f'?pts/3:0})}
  fin.sort((a,b)=>'rcmf'.indexOf(a.k)-'rcmf'.indexOf(b.k));return fin}
 function ccMeepleOpts(st,key){const b=st.b,T=b[key],fs=ccF(T.t,T.r),out=[];fs.forEach((f,i)=>{if(f.k==='w')return;if(f.k==='f'&&!st.farm)return;if(f.k==='m'){out.push(i);return}const g=ccGroup(b,key,i);if(!g.me.length)out.push(i)});return out}
 function ccRM(st,t){if(!CCT[t].f.some(f=>f.k==='w'))return 0;return ccPlacements(st.b,t,2).length?2:1}
@@ -2743,24 +2750,43 @@ function ccDot(X,Y,i,k,n,sel){return `<g class="cc-opt${sel===i?' sel':''}${sel>
 const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
 Object.assign(Carcassonne,{
  ui:{rot:0,pend:null,m:-1,zoom:1},
- finalShow(st,ctx){const fin=(st.over.fin||[]).filter(e=>e.w&&e.w.length&&e.cells&&e.cells.length),top=Math.max(...st.score),won=[...ctx.mine].some(i=>st.score[i]===top);
-  if(!fin.length){AZBUSY=false;setTimeout(()=>SND.play(won?'ccfest':'ccscore'),350);try{draw()}catch(e){}return}
-  const pre=st.score.slice();fin.forEach(e=>e.w.forEach(p=>pre[p]-=e.pts));const sh=this._show={st,fin,i:-1,sc:pre,won,t:[]};AZBUSY=true;
-  let t=1000;fin.forEach((e,i)=>{sh.t.push(setTimeout(()=>{sh.i=i;e.w.forEach(p=>sh.sc[p]+=e.pts);SND.play(e.k==='f'?'ccturn':'ccpick');this.showPaint()},t));t+=e.k==='f'?1250:950});
-  sh.t.push(setTimeout(()=>{sh.i=fin.length;sh.sc=st.score.slice();this.showPaint()},t));sh.t.push(setTimeout(()=>this.showEnd(),t+1300));this.showPaint()},
- showEnd(){const sh=this._show;if(!sh)return;sh.t.forEach(clearTimeout);this._show=null;AZBUSY=false;SND.play(sh.won?'ccfest':'ccscore');try{draw();if(S&&S.host)loop()}catch(e){}},
- showPaint(){const sh=this._show,el=document.querySelector('#bd .cc-fit');if(!sh||!el)return;const g=this._geo,st=sh.st,K={r:'Unfinished road',c:'Unfinished city',m:'Monastery',f:'Farm'};
-  el.querySelectorAll('.cc-pl .cc-sc').forEach((x,i)=>{if(x.textContent!==String(sh.sc[i])){x.textContent=sh.sc[i];x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}});
-  const lite=c=>c==='#262a33'?'#d7dce6':c,e=sh.fin[sh.i],who=e?e.w.map(p=>`<b style="color:${lite(this.colorOf(p))}">${esc(st.names[p])}</b>`).join(' & '):'';
-  const msg=sh.i<0?'Game over! Adding the end-of-game points…':e?`${K[e.k]}${e.k==='f'?` (${e.n} finished ${e.n===1?'city':'cities'})`:''} · ${who} <b>+${e.pts}</b>`:'All points added!';
-  let bar=el.querySelector('.cc-fs');if(!bar){bar=document.createElement('div');bar.className='cc-fs';el.querySelector('.cc-bw').appendChild(bar)}
-  bar.innerHTML=`<div><small>Final scoring${e?` · ${sh.i+1} / ${sh.fin.length}`:''}</small><span>${msg}</span></div><button class="btn sec" data-ccskip>Skip ›</button>`;bar.querySelector('[data-ccskip]').onclick=()=>this.showEnd();
-  const svg=el.querySelector('#ccb svg');if(!svg||!g)return;let hg=svg.querySelector('#ccfsg');if(hg)hg.remove();if(!e)return;
-  const c=this.colorOf(e.w[0]),xs=[],ys=[];let h='';e.cells.forEach(k=>{const[x,y]=k.split(',').map(Number);xs.push(x);ys.push(y);h+=`<rect x="${(x-g.x0)*100+3}" y="${(y-g.y0)*100+3}" width="94" height="94" rx="6" fill="${c}" fill-opacity=".3" stroke="${lite(c)}" stroke-width="6"/>`});
-  const cx=(xs.reduce((a,b)=>a+b,0)/xs.length-g.x0+.5)*100,cy=(ys.reduce((a,b)=>a+b,0)/ys.length-g.y0+.5)*100;
-  h+=`<g class="cc-fsp"><circle cx="${cx}" cy="${cy}" r="34" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" font-family="Inter,sans-serif">+${e.pts}</text></g>`;
-  svg.insertAdjacentHTML('beforeend',`<g id="ccfsg" class="cc-fsg" pointer-events="none">${h}</g>`);
-  const B=el.querySelector('#ccb');if(B)B.scrollTo({left:cx/100*g.S-B.clientWidth/2,top:cy/100*g.S-B.clientHeight/2,behavior:'smooth'})},
+ finalShow(st,ctx){const top=Math.max(...st.score),won=[...ctx.mine].some(i=>st.score[i]===top);
+  const lines=st.names.map((_,p)=>this.scoreLines(st,p)),order=st.names.map((_,i)=>i).sort((a,b)=>st.score[a]-st.score[b]);
+  this._show={st,won,lines,order,pi:0,li:0,tot:0,phase:'p',t:null};AZBUSY=true;this.showPaint();this.showStep(900)},
+ scoreLines(st,p){const nm=i=>esc(st.names[i]),L=[],log=st.log||[],ic={c:'city',r:'house',m:'monastery',f:'farmer'};
+  const add=(k,txt,pts,end,bad)=>L.push({k,ic:ic[k],txt,pts,end,bad});
+  const shared=e=>e.w.length>1?` <em>shared with ${e.w.filter(x=>x!==p).map(nm).join(' & ')}</em>`:'';
+  const beat=e=>{const o=e.w[0],c=e.cnt||{};return ` <em>${nm(o)} had more (${c[o]||'?'} vs ${c[p]||'?'})</em>`};
+  const grp=[['c',0],['r',0],['m',0],['c',1],['r',1],['m',1],['f',1]];
+  grp.forEach(([k,end])=>log.filter(e=>e.k===k&&(e.end?1:0)===end&&(e.w.includes(p)||(e.lose||[]).includes(p))).forEach(e=>{const win=e.w.includes(p),pts=win?e.pts:0,sh=e.sh?` + ${e.sh} shield${e.sh>1?'s':''}`:'';
+   let t;if(k==='c')t=end?`Unfinished city · ${e.t} tile${e.t>1?'s':''}${sh} → ${e.t}${e.sh?' + '+e.sh:''}`:`Finished city · ${e.t} tiles${sh} → 2 × ${e.t+e.sh}`;
+   else if(k==='r')t=`${end?'Unfinished':'Finished'} road · ${e.t} tile${e.t>1?'s':''} → 1 each`;
+   else if(k==='m')t=end?`Monastery · ${e.t} of 9 tiles around it`:`Finished monastery · all 9 tiles`;
+   else t=e.n?`Farm next to ${e.n} finished ${e.n>1?'cities':'city'} → 3 each`:`Farm · no finished city next to it`;
+   add(k,t+(win?shared(e):beat(e)),pts,end,!win)}));
+  const sum=L.reduce((a,x)=>a+x.pts,0),miss=st.score[p]-sum;if(miss)L.unshift({k:'x',ic:'city',txt:'Points from earlier in the game',pts:miss,end:0});
+  if(!L.length)L.push({k:'x',ic:'house',txt:'No points this game',pts:0,end:0});return L},
+ showStep(d){const sh=this._show;if(!sh)return;clearTimeout(sh.t);sh.t=setTimeout(()=>{const sh2=this._show;if(!sh2)return;
+   if(sh2.phase==='p'){const p=sh2.order[sh2.pi],L=sh2.lines[p];
+    if(sh2.li<L.length){const x=L[sh2.li];sh2.li++;sh2.tot+=x.pts;SND.play(x.pts>0?'ccpick':'ccturn');this.showPaint();this.showStep(sh2.li<L.length?(L.length>12?420:560):1500)}
+    else if(sh2.pi<sh2.order.length-1){sh2.pi++;sh2.li=0;sh2.tot=0;this.showPaint();this.showStep(700)}
+    else{sh2.phase='r';SND.play('ccscore');this.showPaint();this.showStep(2600)}}
+   else this.showEnd()},d)},
+ showEnd(){const sh=this._show;if(!sh)return;clearTimeout(sh.t);this._show=null;AZBUSY=false;SND.play(sh.won?'ccfest':'ccscore');try{draw();if(S&&S.host)loop()}catch(e){}},
+ showNext(){const sh=this._show;if(!sh)return;if(sh.phase==='p'){const p=sh.order[sh.pi],L=sh.lines[p];if(sh.li<L.length){sh.li=L.length;sh.tot=sh.st.score[p];this.showPaint();this.showStep(900);return}}this.showStep(0)},
+ showPaint(){const sh=this._show,el=document.querySelector('#bd .cc-fit');if(!sh||!el)return;const st=sh.st,lite=c=>c==='#262a33'?'#d7dce6':c;
+  el.querySelectorAll('.cc-pl .cc-sc').forEach((x,i)=>{const done=sh.phase==='r'||sh.order.indexOf(i)<sh.pi,cur=sh.phase==='p'&&sh.order[sh.pi]===i;x.textContent=done?st.score[i]:cur?sh.tot:'?'});
+  let ov=el.querySelector('.cc-fso');if(!ov){ov=document.createElement('div');ov.className='cc-fso';el.appendChild(ov)}
+  if(sh.phase==='p'){const p=sh.order[sh.pi],L=sh.lines[p].slice(0,sh.li),c=this.colorOf(p);
+   ov.innerHTML=`<div class="cc-fsc" style="--pc:${c};--pl:${lite(c)}"><div class="cc-fsh"><i></i><b>${esc(st.names[p])}</b><small>Player ${sh.pi+1} of ${sh.order.length}</small></div>
+    <div class="cc-fsl">${L.map((x,j)=>`<div class="cc-fsr${x.bad?' bad':''}${j===L.length-1?' new':''}"><img src="img/cc-${x.ic}.webp" alt=""><span>${x.end?'<u>end</u> ':''}${x.txt}</span><b>${x.pts>0?'+'+x.pts:x.bad?'0':'0'}</b></div>`).join('')||'<div class="cc-fse">Counting…</div>'}</div>
+    <div class="cc-fst"><span>Total</span><b>${sh.tot}</b></div>
+    <div class="cc-fsb"><button class="btn sec" data-ccnext>${sh.li<sh.lines[p].length?'Show all ›':sh.pi<sh.order.length-1?'Next player ›':'See results ›'}</button><button class="btn sec" data-ccskip>Skip</button></div></div>`;
+   const l=ov.querySelector('.cc-fsl');if(l)l.scrollTop=l.scrollHeight}
+  else{const rk=st.names.map((_,i)=>i).sort((a,b)=>st.score[b]-st.score[a]);
+   ov.innerHTML=`<div class="cc-fsc fin"><div class="cc-fsh"><b>Final scores</b></div><div class="cc-fsl">${rk.map(i=>{const r=st.score.filter(v=>v>st.score[i]).length;return `<div class="cc-fsr rank"><span class="md">${['🥇','🥈','🥉'][r]||(r+1)+'th'}</span><span><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])}</span><b>${st.score[i]}</b></div>`}).join('')}</div>
+    <div class="cc-fsb"><button class="btn" data-ccskip>See results ›</button></div></div>`}
+  const n=ov.querySelector('[data-ccnext]');if(n)n.onclick=()=>this.showNext();ov.querySelectorAll('[data-ccskip]').forEach(b=>b.onclick=()=>this.showEnd())},
  overTable(st){const K=[['c','city','Cities'],['r','house','Roads'],['m','monastery','Monast.'],['f','farmer','Farms']].filter(x=>x[0]!=='f'||st.farm),bd=st.bd||st.score.map(()=>({}));
   const ord=st.score.map((v,i)=>i).sort((a,b)=>st.score[b]-st.score[a]),top=Math.max(...st.score);
   return `<div class="cc-scard"><table><thead><tr><th></th>${K.map(([k,ic,n])=>`<th><img src="img/cc-${ic}.webp" alt=""><span>${n}</span></th>`).join('')}<th><span>Total</span></th></tr></thead><tbody>${ord.map(i=>`<tr class="${st.score[i]===top?'win':''}"><td><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])} ${(()=>{const r=st.score.filter(v=>v>st.score[i]).length;return ['🥇','🥈','🥉'][r]||(r+1)+'th'})()}</td>${K.map(([k])=>{const o=bd[i][k];return `<td><b>${o?o.g+o.e:0}</b>${o&&o.e?`<small>${o.g?o.g+' + ':''}${o.e} end</small>`:''}</td>`}).join('')}<td class="tot">${st.score[i]}</td></tr>`).join('')}</tbody></table><p>“end” = points added when the game finished: unfinished cities, roads and monasteries${st.farm?', and farms':''}.</p></div>`},
