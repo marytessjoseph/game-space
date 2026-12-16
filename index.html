@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.161">
-<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself, so games are faster. 7 Wonders and Carcassonne: watch each player’s score counted at the end of a game. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
+<meta name="gs-version" content="2026-12-16.162">
+<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself, so games are faster. Carcassonne: at the end of a game, watch every meeple score right on the board, then Play again, Exit game or go Home. 7 Wonders: watch each player’s score counted at the end. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1020,8 +1020,11 @@ html:has(#bd .cc-solo) body.hasdock #stage{margin-top:0}
 .cc-fit .cc-sc{font-size:16px}
 .cc-fit .cc-left{flex:none;padding:6px 10px}
 .cc-fit .cc-left b{font-size:16px}
-.cc-fit .cc-pl{flex:1 1 0}.cc-scard{overflow-x:auto}.cc-scard table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.cc-scard th{padding:2px 2px 6px;font-size:10.5px;font-weight:700;color:var(--soft);vertical-align:bottom}.cc-scard th img{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto 1px}.cc-scard td{padding:7px 3px;border-top:1px solid var(--line)}.cc-scard td:first-child{text-align:left;font-weight:700;white-space:nowrap}.cc-scard td:first-child i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.cc-scard td b{display:block;font-size:16px}.cc-scard td small{display:block;font-size:10px;color:var(--soft);white-space:nowrap}.cc-scard td.tot{font-size:20px;font-weight:900}.cc-scard tr.win td{background:color-mix(in srgb,#f2b705 14%,transparent)}.cc-scard p{margin:8px 0 0;font-size:11.5px;color:var(--soft);text-align:left}
-.cc-fit .cc-bw{position:relative}.cc.cc-fit{position:relative}.cc-fso{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:12px;background:color-mix(in srgb,#0b0e16 62%,transparent);backdrop-filter:blur(2px);animation:ccFsIn .3s ease-out}
+.cc-fit .cc-pl{flex:1 1 0}.cc-scard{overflow-x:auto}.cc-scard table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}.cc-scard th{padding:2px 2px 6px;font-size:10.5px;font-weight:700;color:var(--soft);vertical-align:bottom}.cc-scard th img{display:block;width:30px;height:30px;object-fit:contain;margin:0 auto 1px}.cc-scard td{padding:7px 3px;border-top:1px solid var(--line)}.cc-scard td:first-child{text-align:left;font-weight:700;white-space:nowrap}.cc-scard td:first-child i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 2px #ffffff99}.cc-scard td b{display:block;font-size:16px}.cc-scard td small{display:block;font-size:10px;color:var(--soft);white-space:nowrap}.cc-scard td.tot{font-size:20px;font-weight:900}.cc-scard tr.win td{background:color-mix(in srgb,#f2b705 14%,transparent)}.cc-scard p{margin:8px 0 0;font-size:11.5px;color:var(--soft);text-align:left}
+.cc-fit .cc-bw{position:relative}.cc.cc-fit{position:relative}.cc-esc{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;width:min(96%,560px);display:grid;grid-template-columns:40px 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,#141824 94%,transparent);color:#fff;border:3px solid var(--pc,#f2b705);box-shadow:0 10px 30px #0008;animation:ccFsIn .3s ease-out}.cc-esc img{width:40px;height:40px;object-fit:contain}.cc-esm{display:grid;gap:2px;min-width:0}.cc-esm span{font-size:14.5px;line-height:1.3}.cc-esm small{font-size:13px;opacity:.85;line-height:1.3}.cc-esp{font-size:26px;font-weight:900;color:var(--pc,#f2b705)}.cc-esc .btn{min-height:36px;padding:0 12px}.cc-esn{position:absolute;right:12px;top:-11px;font-style:normal;font-size:11px;font-weight:800;background:var(--pc,#f2b705);color:#111;border-radius:9px;padding:1px 7px}
+.cc-esr{animation:ccFsPop .45s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}.cc-esb{animation:ccFsPop .5s .2s both cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.cc-endb{max-width:520px}.cc-endb .cc-scard{margin:4px 0 10px}.cc-enda{display:grid;gap:8px;margin:6px 0}.cc-endb .lvpick{margin:8px 0}
+.cc-fso{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:12px;background:color-mix(in srgb,#0b0e16 62%,transparent);backdrop-filter:blur(2px);animation:ccFsIn .3s ease-out}
 .cc-fsc{width:min(100%,470px);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--p1);border:3px solid var(--pl,#f2b705);box-shadow:0 18px 50px #000a}.cc-fsc.fin{--pl:#f2b705}
 .cc-fsh{display:flex;align-items:center;gap:9px}.cc-fsh i{width:16px;height:16px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px #fff}.cc-fsh b{font-size:20px;color:var(--pl)}.cc-fsh small{margin-left:auto;color:var(--soft);font-weight:700;font-size:12px}
 .cc-fsl{flex:1;min-height:60px;overflow-y:auto;display:grid;gap:5px;align-content:start;scroll-behavior:smooth}.cc-fsr{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:6px 8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13.5px;line-height:1.3}.cc-fsr img{width:30px;height:30px;object-fit:contain}.cc-fsr b{font-size:17px;font-weight:900;color:#2e9e44}.cc-fsr.bad b{color:var(--soft)}.cc-fsr em{display:block;font-style:normal;font-size:12px;color:var(--soft)}.cc-fsr u{text-decoration:none;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:8px;background:#f2b70533;color:#c58f00;margin-right:3px}.cc-fsr.new{animation:ccRowIn .35s ease-out}@keyframes ccRowIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
@@ -2696,11 +2699,11 @@ function ccScoreEvents(st,key){// after placing at key: complete features score
  return ev}
 function ccFinal(st){const b=st.b,done=new Set(),fin=[];
  for(const k in b){const T=b[k];if(!T.m)continue;const f=ccF(T.t,T.r)[T.m.f];const id=k+'#'+T.m.f;if(done.has(id))continue;
-  if(f.k==='m'){const pts=1+ccMonDone(b,k);ccAdd(st,T.m.p,'m',pts,1);const[mx,my]=k.split(',').map(Number),cl=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(b[ccKey(mx+dx,my+dy)])cl.push(ccKey(mx+dx,my+dy));ccLog(st,{k:'m',pts,w:[T.m.p],t:pts,end:1});fin.push({k:'m',pts,w:[T.m.p],cells:cl,at:k});done.add(id);continue}
+  if(f.k==='m'){const pts=1+ccMonDone(b,k);ccAdd(st,T.m.p,'m',pts,1);const[mx,my]=k.split(',').map(Number),cl=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)if(b[ccKey(mx+dx,my+dy)])cl.push(ccKey(mx+dx,my+dy));ccLog(st,{k:'m',pts,w:[T.m.p],t:pts,end:1});fin.push({k:'m',pts,w:[T.m.p],cells:cl,at:k,me:[{p:T.m.p,key:k}]});done.add(id);continue}
   const g=ccGroup(b,k,T.m.f);g.feats.forEach(([a,j])=>done.add(a+'#'+j));const w=ccWinners(g.me);let pts=0;
   if(g.kind==='c')pts=g.cells.size+g.sh;else if(g.kind==='r')pts=g.cells.size;
-  else if(g.kind==='f'){const cs=new Set();g.adj.forEach(([a,ci])=>{const cg=ccGroup(b,a,ci);if(!cg.open)cs.add([...cg.feats].map(z=>z.join('#')).sort()[0])});pts=3*cs.size}
-  w.forEach(p=>ccAdd(st,p,g.kind,pts,1));ccLog(st,{k:g.kind,pts,w,t:g.cells.size,sh:g.sh||0,n:g.kind==='f'?pts/3:0,end:1},g.me);fin.push({k:g.kind,pts,w,cells:[...g.cells],n:g.kind==='f'?pts/3:0})}
+  else if(g.kind==='f'){const cs=new Set(),cc=[];g.adj.forEach(([a,ci])=>{const cg=ccGroup(b,a,ci);if(!cg.open){const id=[...cg.feats].map(z=>z.join('#')).sort()[0];if(!cs.has(id)){cs.add(id);cc.push([...cg.cells])}}});pts=3*cs.size;g.cc=cc}
+  w.forEach(p=>ccAdd(st,p,g.kind,pts,1));ccLog(st,{k:g.kind,pts,w,t:g.cells.size,sh:g.sh||0,n:g.kind==='f'?pts/3:0,end:1},g.me);fin.push({k:g.kind,pts,w,cells:[...g.cells],n:g.kind==='f'?pts/3:0,sh:g.sh||0,me:g.me.map(m=>({p:m.p,key:m.key})),cc:g.cc||[]})}
  fin.sort((a,b)=>'rcmf'.indexOf(a.k)-'rcmf'.indexOf(b.k));return fin}
 function ccMeepleOpts(st,key){const b=st.b,T=b[key],fs=ccF(T.t,T.r),out=[];fs.forEach((f,i)=>{if(f.k==='w')return;if(f.k==='f'&&!st.farm)return;if(f.k==='m'){out.push(i);return}const g=ccGroup(b,key,i);if(!g.me.length)out.push(i)});return out}
 function ccRM(st,t){if(!CCT[t].f.some(f=>f.k==='w'))return 0;return ccPlacements(st.b,t,2).length?2:1}
@@ -2783,43 +2786,58 @@ function ccDot(X,Y,i,k,n,sel){return `<g class="cc-opt${sel===i?' sel':''}${sel>
 const CCKN={c:'Knight · city',r:'Thief · road',m:'Monk · monastery',f:'Farmer · field'};
 Object.assign(Carcassonne,{
  ui:{rot:0,pend:null,m:-1,zoom:1},
- finalShow(st,ctx){const top=Math.max(...st.score),won=[...ctx.mine].some(i=>st.score[i]===top);
-  const lines=st.names.map((_,p)=>this.scoreLines(st,p)),order=st.names.map((_,i)=>i).sort((a,b)=>st.score[a]-st.score[b]);
-  this._show={st,won,lines,order,pi:0,li:0,tot:0,phase:'p',t:null};AZBUSY=true;this.showPaint();this.showStep(900)},
- scoreLines(st,p){const nm=i=>esc(st.names[i]),L=[],log=st.log||[],ic={c:'city',r:'house',m:'monastery',f:'farmer'};
-  const add=(k,txt,pts,end,bad)=>L.push({k,ic:ic[k],txt,pts,end,bad});
-  const shared=e=>e.w.length>1?` <em>shared with ${e.w.filter(x=>x!==p).map(nm).join(' & ')}</em>`:'';
-  const beat=e=>{const o=e.w[0],c=e.cnt||{};return ` <em>${nm(o)} had more (${c[o]||'?'} vs ${c[p]||'?'})</em>`};
-  const grp=[['c',0],['r',0],['m',0],['c',1],['r',1],['m',1],['f',1]];
-  grp.forEach(([k,end])=>log.filter(e=>e.k===k&&(e.end?1:0)===end&&(e.w.includes(p)||(e.lose||[]).includes(p))).forEach(e=>{const win=e.w.includes(p),pts=win?e.pts:0,sh=e.sh?` + ${e.sh} shield${e.sh>1?'s':''}`:'';
-   let t;if(k==='c')t=end?`Unfinished city · ${e.t} tile${e.t>1?'s':''}${sh} → ${e.t}${e.sh?' + '+e.sh:''}`:`Finished city · ${e.t} tiles${sh} → 2 × ${e.t+e.sh}`;
-   else if(k==='r')t=`${end?'Unfinished':'Finished'} road · ${e.t} tile${e.t>1?'s':''} → 1 each`;
-   else if(k==='m')t=end?`Monastery · ${e.t} of 9 tiles around it`:`Finished monastery · all 9 tiles`;
-   else t=e.n?`Farm next to ${e.n} finished ${e.n>1?'cities':'city'} → 3 each`:`Farm · no finished city next to it`;
-   add(k,t+(win?shared(e):beat(e)),pts,end,!win)}));
-  const sum=L.reduce((a,x)=>a+x.pts,0),miss=st.score[p]-sum;if(miss)L.unshift({k:'x',ic:'city',txt:'Points from earlier in the game',pts:miss,end:0});
-  if(!L.length)L.push({k:'x',ic:'house',txt:'No points this game',pts:0,end:0});return L},
- showStep(d){const sh=this._show;if(!sh)return;clearTimeout(sh.t);sh.t=setTimeout(()=>{const sh2=this._show;if(!sh2)return;
-   if(sh2.phase==='p'){const p=sh2.order[sh2.pi],L=sh2.lines[p];
-    if(sh2.li<L.length){const x=L[sh2.li];sh2.li++;sh2.tot+=x.pts;SND.play(x.pts>0?'ccpick':'ccturn');this.showPaint();this.showStep(sh2.li<L.length?(L.length>12?420:560):1500)}
-    else if(sh2.pi<sh2.order.length-1){sh2.pi++;sh2.li=0;sh2.tot=0;this.showPaint();this.showStep(700)}
-    else{sh2.phase='r';SND.play('ccscore');this.showPaint();this.showStep(2600)}}
-   else this.showEnd()},d)},
- showEnd(){const sh=this._show;if(!sh)return;clearTimeout(sh.t);this._show=null;AZBUSY=false;SND.play(sh.won?'ccfest':'ccscore');try{draw();if(S&&S.host)loop()}catch(e){}},
- showNext(){const sh=this._show;if(!sh)return;if(sh.phase==='p'){const p=sh.order[sh.pi],L=sh.lines[p];if(sh.li<L.length){sh.li=L.length;sh.tot=sh.st.score[p];this.showPaint();this.showStep(900);return}}this.showStep(0)},
- showPaint(){const sh=this._show,el=document.querySelector('#bd .cc-fit');if(!sh||!el)return;const st=sh.st,lite=c=>c==='#262a33'?'#d7dce6':c;
-  el.querySelectorAll('.cc-pl .cc-sc').forEach((x,i)=>{const done=sh.phase==='r'||sh.order.indexOf(i)<sh.pi,cur=sh.phase==='p'&&sh.order[sh.pi]===i;x.textContent=done?st.score[i]:cur?sh.tot:'?'});
-  let ov=el.querySelector('.cc-fso');if(!ov){ov=document.createElement('div');ov.className='cc-fso';el.appendChild(ov)}
-  if(sh.phase==='p'){const p=sh.order[sh.pi],L=sh.lines[p].slice(0,sh.li),c=this.colorOf(p);
-   ov.innerHTML=`<div class="cc-fsc" style="--pc:${c};--pl:${lite(c)}"><div class="cc-fsh"><i></i><b>${esc(st.names[p])}</b><small>Player ${sh.pi+1} of ${sh.order.length}</small></div>
-    <div class="cc-fsl">${L.map((x,j)=>`<div class="cc-fsr${x.bad?' bad':''}${j===L.length-1?' new':''}"><img src="img/cc-${x.ic}.webp" alt=""><span>${x.end?'<u>end</u> ':''}${x.txt}</span><b>${x.pts>0?'+'+x.pts:x.bad?'0':'0'}</b></div>`).join('')||'<div class="cc-fse">Counting…</div>'}</div>
-    <div class="cc-fst"><span>Total</span><b>${sh.tot}</b></div>
-    <div class="cc-fsb"><button class="btn sec" data-ccnext>${sh.li<sh.lines[p].length?'Show all ›':sh.pi<sh.order.length-1?'Next player ›':'See results ›'}</button><button class="btn sec" data-ccskip>Skip</button></div></div>`;
-   const l=ov.querySelector('.cc-fsl');if(l)l.scrollTop=l.scrollHeight}
-  else{const rk=st.names.map((_,i)=>i).sort((a,b)=>st.score[b]-st.score[a]);
-   ov.innerHTML=`<div class="cc-fsc fin"><div class="cc-fsh"><b>Final scores</b></div><div class="cc-fsl">${rk.map(i=>{const r=st.score.filter(v=>v>st.score[i]).length;return `<div class="cc-fsr rank"><span class="md">${['🥇','🥈','🥉'][r]||(r+1)+'th'}</span><span><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])}</span><b>${st.score[i]}</b></div>`}).join('')}</div>
-    <div class="cc-fsb"><button class="btn" data-ccskip>See results ›</button></div></div>`}
-  const n=ov.querySelector('[data-ccnext]');if(n)n.onclick=()=>this.showNext();ov.querySelectorAll('[data-ccskip]').forEach(b=>b.onclick=()=>this.showEnd())},
+ endReel(st,ctx,done){done()},
+ endShow(st,ctx,again){if(!st.over)return;const anim=again||this._live;this._live=false;this.esStop();
+  if(!anim||!(st.over.fin||[]).every(e=>e.me)){this.esBoard(st,ctx,!again);return}
+  const order=st.names.map((_,i)=>i).sort((a,b)=>st.score[a]-st.score[b]),steps=[],fin=st.over.fin;
+  order.forEach(p=>{const endPts=fin.filter(e=>e.w.includes(p)).reduce((a,e)=>a+e.pts,0),bd=(st.bd||[])[p]||{},g=k=>bd[k]?bd[k].g:0;
+   steps.push({p,intro:1,pts:st.score[p]-endPts,det:[['c','cities'],['r','roads'],['m','monasteries']].filter(([k])=>g(k)).map(([k,n])=>`${n} ${g(k)}`).join(' · ')});
+   fin.filter(e=>e.me.some(m=>m.p===p)).forEach(e=>steps.push({p,e,win:e.w.includes(p),pts:e.w.includes(p)?e.pts:0}))});
+  const sc=st.names.map(()=>null);this._es={st,ctx,steps,i:-1,sc,t:null};this.esPaint();this.esNext(700)},
+ esStop(){const es=this._es;if(es){clearTimeout(es.t);this._es=null}const el=document.querySelector('#bd .cc-fit');if(el){el.querySelector('.cc-esc')?.remove();el.querySelector('#ccesg')?.remove()}},
+ esNext(d){const es=this._es;if(!es)return;clearTimeout(es.t);es.t=setTimeout(()=>{const e2=this._es;if(!e2)return;e2.i++;
+   if(e2.i>=e2.steps.length){const st=e2.st,ctx=e2.ctx;this.esStop();this.esBoard(st,ctx,true);return}
+   const x=e2.steps[e2.i];e2.sc[x.p]=(x.intro?0:e2.sc[x.p]||0)+x.pts;SND.play(x.intro?'ccturn':x.pts>0?'ccscore':'ccwood');this.esPaint();
+   this.esNext(x.intro?2100:x.e.k==='f'?3300:2600)},d)},
+ esPaint(){const es=this._es,el=document.querySelector('#bd .cc-fit');if(!es||!el)return;const st=es.st,g=this._geo,lite=c=>c==='#262a33'?'#d7dce6':c,nm=i=>esc(st.names[i]);
+  el.querySelectorAll('.cc-pl .cc-sc').forEach((x,i)=>{const v=es.sc[i]==null?'?':String(es.sc[i]);if(x.textContent!==v){x.textContent=v;if(v!=='?'){x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump')}}});
+  const x=es.steps[es.i];let cap=el.querySelector('.cc-esc');if(!cap){cap=document.createElement('div');cap.className='cc-esc';el.querySelector('.cc-bw').appendChild(cap)}
+  const svg=el.querySelector('#ccb svg');svg&&svg.querySelector('#ccesg')?.remove();
+  if(!x){cap.innerHTML=`<div class="cc-esm"><span><b>Game over!</b> Let’s see how everyone’s meeples scored…</span></div><button class="btn sec" data-esskip>Skip ›</button>`}
+  else{const c=this.colorOf(x.p),L=lite(c),who=`<b style="color:${L}">${nm(x.p)}</b>`,ROLE={c:'Knight',r:'Thief',m:'Monk',f:'Farmer'},IC={c:'city',r:'house',m:'monastery',f:'farmer'};let ic='city',head,det;
+   if(x.intro){head=`${who} · points from roads, cities and monasteries finished during the game`;det=x.det||'none finished during the game';ic='house'}
+   else{const e=x.e,mine=e.me.filter(m=>m.p===x.p).length,cnt={};e.me.forEach(m=>cnt[m.p]=(cnt[m.p]||0)+1);ic=IC[e.k];
+    const what={c:'an unfinished city',r:'an unfinished road',m:'a monastery',f:'a farm'}[e.k];head=`${who} · ${ROLE[e.k]}${mine>1?'s':''} on ${what}`;
+    if(!x.win){const top=e.w.map(nm).join(' & ');det=`Outnumbered: ${top} ${e.w.length>1||st.names[e.w[0]]==='You'?'have':'has'} ${cnt[e.w[0]]} ${ROLE[e.k].toLowerCase()}${cnt[e.w[0]]>1?'s':''}, ${nm(x.p)} ${mine}. ${nm(x.p)} gets nothing`}
+    else{const t=e.cells.length;det=e.k==='c'?`${t} tile${t>1?'s':''}${e.sh?` + ${e.sh} shield${e.sh>1?'s':''}`:''} = ${e.pts} point${e.pts!==1?'s':''}`:e.k==='r'?`${t} tile${t>1?'s':''} × 1 = ${e.pts} point${e.pts!==1?'s':''}`:e.k==='m'?`${e.pts} of 9 tiles around it = ${e.pts} point${e.pts!==1?'s':''}`:e.n?`${e.n} finished ${e.n>1?'cities':'city'} next to it × 3 = ${e.pts} points`:'No finished city next to it = 0 points';
+     if(e.w.length>1)det+=` · shared (${e.w.map(i=>nm(i)+' '+cnt[i]).join(' – ')})`}}
+   cap.style.setProperty('--pc',L);cap.innerHTML=`<img src="img/cc-${ic}.webp" alt=""><div class="cc-esm"><span>${head}</span><small>${det}</small></div><b class="cc-esp">${x.pts>0?'+'+x.pts:'0'}</b><button class="btn sec" data-esskip>Skip ›</button><i class="cc-esn">${es.i+1}/${es.steps.length}</i>`;
+   if(svg&&g&&x.e){const e=x.e,fc=x.win?c:'#8a8f99',xs=[],ys=[];let h='';
+    e.cells.forEach(k=>{const[a,b2]=k.split(',').map(Number);xs.push(a);ys.push(b2);h+=`<rect x="${(a-g.x0)*100+3}" y="${(b2-g.y0)*100+3}" width="94" height="94" rx="6" fill="${fc}" fill-opacity=".34" stroke="${x.win?L:'#bbb'}" stroke-width="5"/>`});
+    (e.cc||[]).forEach(cl=>{let sx=0,sy=0;cl.forEach(k=>{const[a,b2]=k.split(',').map(Number);sx+=a;sy+=b2;h+=`<rect x="${(a-g.x0)*100+6}" y="${(b2-g.y0)*100+6}" width="88" height="88" rx="6" fill="#f2b705" fill-opacity=".18" stroke="#f2b705" stroke-width="5" stroke-dasharray="12 7"/>`});
+     const qx=(sx/cl.length-g.x0+.5)*100,qy=(sy/cl.length-g.y0+.5)*100;h+=`<g class="cc-esb"><circle cx="${qx}" cy="${qy}" r="17" fill="#f2b705" stroke="#fff" stroke-width="3"/><text x="${qx}" y="${qy+6}" text-anchor="middle" font-size="18" font-weight="900" fill="#3a2a00" font-family="Inter,sans-serif">3</text></g>`});
+    e.me.forEach(m=>{const T=st.b[m.key];if(!T||!T.m)return;const[mx,my]=m.key.split(',').map(Number),[ax,ay]=ccRot(ccAnchor(CCT[T.t].f[T.m.f]),T.r),X=(mx-g.x0)*100+ax,Y=(my-g.y0)*100+ay,ok=e.w.includes(m.p);
+     h+=`<g class="cc-esr"><circle cx="${X}" cy="${Y-4}" r="30" fill="none" stroke="${ok?'#2ecc71':'#e74c3c'}" stroke-width="6"/><circle cx="${X+24}" cy="${Y-28}" r="13" fill="${ok?'#2ecc71':'#e74c3c'}" stroke="#fff" stroke-width="3"/><text x="${X+24}" y="${Y-22.5}" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Inter,sans-serif">${ok?'✓':'✗'}</text></g>`});
+    const cx=(xs.reduce((a,b2)=>a+b2,0)/xs.length-g.x0+.5)*100,cy=(ys.reduce((a,b2)=>a+b2,0)/ys.length-g.y0+.5)*100;
+    h+=`<g class="cc-fsp"><circle cx="${cx}" cy="${cy-46}" r="30" fill="${x.win?c:'#6b7280'}" stroke="#fff" stroke-width="5"/><text x="${cx}" y="${cy-35}" text-anchor="middle" font-size="${x.pts>9?26:30}" font-weight="900" fill="#fff" font-family="Inter,sans-serif">${x.pts>0?'+'+x.pts:'0'}</text></g>`;
+    svg.insertAdjacentHTML('beforeend',`<g id="ccesg" class="cc-fsg" pointer-events="none">${h}</g>`);
+    const B=el.querySelector('#ccb');if(B)B.scrollTo({left:cx/100*g.S-B.clientWidth/2,top:cy/100*g.S-B.clientHeight/2+30,behavior:'smooth'})}}
+  cap.querySelector('[data-esskip]').onclick=()=>{const st=es.st,ctx=es.ctx;this.esStop();this.esBoard(st,ctx,true)}},
+ esBoard(st,ctx,cheer){$('ccend')?.remove();try{draw()}catch(e){}const top=Math.max(...st.score),wn=st.names.map((_,i)=>i).filter(i=>st.score[i]===top),won=[...ctx.mine].some(i=>st.score[i]===top);
+  const title=wn.length>1?'It’s a tie!':ctx.mine.size===1&&ctx.mine.has(wn[0])?'You win!':esc(st.names[wn[0]])+' wins!',canAgain=!S.net||S.host;
+  const m=document.createElement('div');m.id='ccend';m.className='modal ovm';
+  const main=()=>`<div class="mbox ovbox cc-endb"><div class="ov-burst">🏆</div><h3>${title}</h3>${this.overTable(st)}
+   <div class="cc-enda">${canAgain?'<button class="btn" data-ce="again">🔁 Play again</button>':'<p class="muted">Waiting for the host to start a new game…</p>'}<button class="btn sec" data-ce="exit">🚪 Exit game</button><button class="btn sec" data-ce="home">🏠 Home</button></div>
+   <div class="ov-row"><button class="lnk" data-ce="anim">↺ Watch the scoring again</button><button class="lnk" data-ce="x">See the board</button></div></div>`;
+  const lv=()=>{const d=LVDESC.carcassonne||LVDESC._,cur=LEVEL||st.level||store.get('gs-level-'+G.id,'')||'Medium';
+   return `<div class="mbox ovbox cc-endb"><h3>🔁 Play again</h3><p class="muted">Same players. Choose the level for the next game:</p><div class="lvpick lvlist"><div class="lvrow">${LEVELS.map((L,k)=>`<button type="button" class="lvb" data-ce="lv" data-n="${L.n}" style="--c:${L.c}" aria-pressed="${L.n===cur}"><span class="bars">${[0,1,2,3].map(q=>`<i class="${q<=k?'f':''}"></i>`).join('')}</span><b>${L.n}</b><small>${esc(d[k]||'')}</small></button>`).join('')}</div></div><div class="ov-row"><button class="lnk" data-ce="back">‹ Back</button></div></div>`};
+  m.innerHTML=main();document.body.appendChild(m);
+  const close=()=>m.remove(),out=h=>{close();if(S.net)try{leave()}catch(e){}if(location.hash!==h)location.hash=h;else route()};
+  m.onclick=ev=>{const b=ev.target.closest('[data-ce]');if(ev.target===m){close();return}if(!b)return;const a=b.dataset.ce;
+   if(a==='x')close();else if(a==='again')m.innerHTML=lv();else if(a==='back')m.innerHTML=main();
+   else if(a==='lv'){const n=b.dataset.n;close();LEVEL=n;store.set('gs-level-'+G.id,n);if(S.cfg)S.cfg.level=n;document.querySelectorAll('.lvtag,[data-lvtag]').forEach(x=>x.textContent=n);if(!S.net)startLocal(S.kind,S.cfg);else if(S.host)hostStart()}
+   else if(a==='exit')out('#carcassonne');else if(a==='home')out('#home');else if(a==='anim'){close();this.endShow(st,ctx,true)}};
+  if(cheer){SND.play(won?'win':'lose');if(won){SND.play('ccfest');try{confettiPop()}catch(e){}}else SND.play('ccscore')}},
  overTable(st){const K=[['c','city','Cities'],['r','house','Roads'],['m','monastery','Monast.'],['f','farmer','Farms']].filter(x=>x[0]!=='f'||st.farm),bd=st.bd||st.score.map(()=>({}));
   const ord=st.score.map((v,i)=>i).sort((a,b)=>st.score[b]-st.score[a]),top=Math.max(...st.score);
   return `<div class="cc-scard"><table><thead><tr><th></th>${K.map(([k,ic,n])=>`<th><img src="img/cc-${ic}.webp" alt=""><span>${n}</span></th>`).join('')}<th><span>Total</span></th></tr></thead><tbody>${ord.map(i=>`<tr class="${st.score[i]===top?'win':''}"><td><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])} ${(()=>{const r=st.score.filter(v=>v>st.score[i]).length;return ['🥇','🥈','🥉'][r]||(r+1)+'th'})()}</td>${K.map(([k])=>{const o=bd[i][k];return `<td><b>${o?o.g+o.e:0}</b>${o&&o.e?`<small>${o.g?o.g+' + ':''}${o.e} end</small>`:''}</td>`}).join('')}<td class="tot">${st.score[i]}</td></tr>`).join('')}</tbody></table><p>“end” = points added when the game finished: unfinished cities, roads and monasteries${st.farm?', and farms':''}.</p></div>`},
@@ -2855,15 +2873,15 @@ Object.assign(Carcassonne,{
   const tileBig=(r,dots)=>`<svg viewBox="0 0 100 100" width="124" height="124" aria-label="Tile">${ccTilePic(t,r)}${dots||''}</svg>`;
   const cardDots=U.pend?opts.map(i=>{const[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);return ccDot(ax,ay,i,CCT[t].f[i].k,onum[i],U.m)}).join(''):'';
   const spots0=new Set(pls.map(p=>ccKey(p.x,p.y))).size;
-  const side=st.over?(this._show||this._live?`<div class="cc-card"><div class="cc-lab">Final scoring</div><small class="muted">Adding up the points left on the board…</small></div>`:`<div class="cc-card"><div class="cc-lab">Final scorecard</div>${this.overTable(st)}</div>`):me&&t?`<div class="cc-card cc-mine" style="--pc:${this.colorOf(st.cur)}"><div class="cc-lab">Your turn · your tile</div><div class="cc-tile">${ways.length>1?`<button class="cc-tbtn" data-cc="rot" aria-label="Turn tile">${tileBig(U.pend.r,cardDots)}<i>↻ ${wi+1}/${ways.length}</i></button>`:tileBig(U.pend?U.pend.r:0,cardDots)}<div class="cc-tb"><small>${U.pend?(ways.length>1?`<b>Fits ${ways.length} ways here.</b> Tap the tile to turn it. `:'')+(opts.length?'Tap a coloured dot to see that meeple spot blink. ':'')+'Tap another glowing square to move it.':`<b>Tap a glowing square</b> on the map to put your tile there. ${spots0} square${spots0===1?'':'s'} fit.`}</small></div></div>
+  const side=st.over?(this._es||this._live?`<div class="cc-card"><div class="cc-lab">Final scoring</div><small class="muted">Counting each meeple’s points…</small></div>`:`<div class="cc-card"><div class="cc-lab">Game over</div><div class="cc-enda"><button class="btn" data-ccend="board">🏆 Show scoreboard</button><button class="btn sec" data-ccend="anim">↺ Watch the scoring again</button></div>${this.overTable(st)}</div>`):me&&t?`<div class="cc-card cc-mine" style="--pc:${this.colorOf(st.cur)}"><div class="cc-lab">Your turn · your tile</div><div class="cc-tile">${ways.length>1?`<button class="cc-tbtn" data-cc="rot" aria-label="Turn tile">${tileBig(U.pend.r,cardDots)}<i>↻ ${wi+1}/${ways.length}</i></button>`:tileBig(U.pend?U.pend.r:0,cardDots)}<div class="cc-tb"><small>${U.pend?(ways.length>1?`<b>Fits ${ways.length} ways here.</b> Tap the tile to turn it. `:'')+(opts.length?'Tap a coloured dot to see that meeple spot blink. ':'')+'Tap another glowing square to move it.':`<b>Tap a glowing square</b> on the map to put your tile there. ${spots0} square${spots0===1?'':'s'} fit.`}</small></div></div>
    ${U.pend?`<div class="cc-mo">${opts.length?opts.map(i=>{const k=CCT[t].f[i].k,[nm,wh]=CCKN[k].split(' · ');return `<button class="btn sec${U.m===i?' on':''}" data-mo="${i}" style="--mc:${CCMC[k]}"><span class="cc-md">${onum[i]}</span>${ccPieceSvg(k,this.colorOf(st.cur))}${nm}${onum[i]?' '+onum[i]:''}</button>`}).join(''):`<small class="muted">${st.mp[st.cur]?'No free spot for a meeple on this tile.':'You have no meeples left.'}</small>`}</div>
    <div class="cc-act one"><button class="btn" data-cc="ok">${U.m>=0?'✓ Done · place '+CCKN[CCT[t].f[U.m].k].split(' · ')[0]+(onum[U.m]?' '+onum[U.m]:''):'✓ Done · no meeple'}</button></div>`:''}</div>`
    :t?`<div class="cc-card cc-their" style="--a:${this.colorOf(st.cur)}"><div class="cc-lab">${esc(st.names[st.cur])}’s tile</div><div class="cc-tile">${tileBig(0)}<div class="cc-tb"><small>${esc(st.names[st.cur])} ${st.names[st.cur]==='You'?'are':'is'} placing this tile…</small></div></div></div>`:'';
   el.innerHTML=`<div class="cc cc-fit${this.isNet()?'':' cc-solo'}"><div class="cc-pls">${players}<div class="cc-left"><b>${left}</b> left</div></div>
    <div class="cc-main"><div class="cc-bw"><div class="cc-zoom"><button class="btn sec" data-cc="zo" aria-label="Zoom out">−</button><button class="btn sec" data-cc="zi" aria-label="Zoom in">+</button></div><div class="cc-board" id="ccb"><svg viewBox="0 0 ${W*100} ${H*100}" width="${W*S}" height="${H*S}" role="img" aria-label="Map">${ccTintDefs(st.names.map((_,i)=>this.colorOf(i)))}${svg}</svg></div></div>
    <aside class="cc-side">${side}${st.last&&st.last.ev.length?`<div class="cc-ev">${st.last.ev.map(e=>`<span class="cc-evl"><img src="img/cc-${CCIC[e.k]}-anim.webp" alt="">${e.w.map(p=>esc(st.names[p])).join(' & ')} +${e.pts} (${({c:'city',r:'road',m:'monastery'})[e.k]})</span>`).join('')}</div>`:''}</aside></div></div>`;
-  this.fit(el);if(!st.over)this._live=true;else if(this._live){this._live=false;AZBUSY=true;setTimeout(()=>this.finalShow(st,ctx),50)}const B=el.querySelector('#ccb');if(B&&!this._show){const focus=U.pend||(st.last&&{x:+st.last.key.split(',')[0],y:+st.last.key.split(',')[1]})||{x:0,y:0};const fx=(focus.x-x0+.5)*S,fy=(focus.y-y0+.5)*S;if(U.scK!==st.turnNo+':'+U.zoom){U.scK=st.turnNo+':'+U.zoom;B.scrollLeft=fx-B.clientWidth/2;B.scrollTop=fy-B.clientHeight/2}else if(U.sl!=null){B.scrollLeft=U.sl;B.scrollTop=U.st2}B.onscroll=()=>{U.sl=B.scrollLeft;U.st2=B.scrollTop}}
-  if(this._show)this.showPaint();
+  this.fit(el);if(!st.over){this._live=true;$('ccend')?.remove()}const B=el.querySelector('#ccb');if(B&&!this._es){const focus=U.pend||(st.last&&{x:+st.last.key.split(',')[0],y:+st.last.key.split(',')[1]})||{x:0,y:0};const fx=(focus.x-x0+.5)*S,fy=(focus.y-y0+.5)*S;if(U.scK!==st.turnNo+':'+U.zoom){U.scK=st.turnNo+':'+U.zoom;B.scrollLeft=fx-B.clientWidth/2;B.scrollTop=fy-B.clientHeight/2}else if(U.sl!=null){B.scrollLeft=U.sl;B.scrollTop=U.st2}B.onscroll=()=>{U.sl=B.scrollLeft;U.st2=B.scrollTop}}
+  if(this._es)this.esPaint();el.querySelectorAll('[data-ccend]').forEach(b=>b.onclick=()=>b.dataset.ccend==='anim'?this.endShow(st,ctx,true):this.esBoard(st,ctx,false));
   el.firstChild.onclick=e=>{const b=e.target.closest('[data-cc],[data-sx],[data-mo]');if(!b)return;
    if(b.dataset.cc==='zi'){U.zoom=Math.min(1.8,U.zoom+.2);return this.view(el,st,ctx)}if(b.dataset.cc==='zo'){U.zoom=Math.max(.5,U.zoom-.2);return this.view(el,st,ctx)}
    if(!me)return;
