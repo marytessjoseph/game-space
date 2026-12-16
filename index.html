@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.157">
-<meta name="gs-news" content="7 Wonders and Carcassonne: at the end of a game, watch each player’s score counted item by item (every card in 7 Wonders; every road, city, monastery and farm in Carcassonne), then see who came 1st, 2nd and 3rd.">
+<meta name="gs-version" content="2026-12-16.158">
+<meta name="gs-news" content="7 Wonders and Carcassonne: watch each player’s score counted at the end of a game. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -65,6 +65,14 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 /* ---- Cascadia v2 ---- */
 #stage:has(#bd .ca-v2) .tools{display:none}#bd:has(.ca-v2) > .sline{display:none}#stage:has(#bd .ca-v2){padding-top:4px}
 .ca-v2 .ca{display:flex;flex-direction:column;gap:8px}.ca-v2 .ca-side{margin-top:0}
+.ca-bar{display:flex;align-items:center;min-height:54px;padding:5px 8px;border-radius:16px 16px 0 0;background:#2e9d5a22;border:2px solid #2e9d5a;border-bottom:0;position:relative;z-index:3}
+.ca-bar .ca-ctl{position:relative;top:auto;left:auto;right:auto}.ca-bar .ca-ctl.tr{margin-left:auto}.ca-bar .ca-ctl.tl{flex-direction:row}
+.ca-bar.bot{border-radius:0 0 16px 16px;border-top:0;border-bottom:2px solid #2e9d5a}.ca-bar .ca-ctl.br{margin-left:auto}.ca-bar.bot:empty{min-height:10px;padding:0}
+.ca-v2 .ca-card.act .ca-bar~.ca-board,.ca-v2 .ca-card.act .ca-board:has(+.ca-bar){border-radius:0}
+.ca-bar .ca-nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:5;min-width:220px}
+.ca-v2 .ca-card.act .ca-board{border-top-left-radius:0;border-top-right-radius:0;box-shadow:inset 0 0 40px #0008,0 0 0 2px #2e9d5a}
+.ca-pager{display:flex;align-items:center;gap:8px;margin-top:2px}.ca-swipe{flex:0 0 auto;font-size:11.5px;font-weight:700;opacity:.6;white-space:nowrap}
+.ca-pager .ca-chips{flex:1;gap:5px}.ca-pager .ca-chip{min-height:30px;padding:0 9px;font-size:12.5px;gap:5px}.ca-pager .ca-chip i{width:8px;height:8px}
 .ca-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.ca-chips::-webkit-scrollbar{display:none}
 .ca-chip{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--p1);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .25s,border-color .25s}
 .ca-chip i{width:10px;height:10px;border-radius:50%;background:var(--k)}.ca-chip b{font-weight:900}.ca-chip.on{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
@@ -1743,19 +1751,19 @@ const Cascadia={
   // per-player boards in a swipe carousel
   const card=i=>{const P=st.p[i],act=me&&i===st.cur,W5=sc[i].w,n=P.nature;
    const brk=`<div class="ca-brk">${ANI.map((a,k)=>`<span title="${a.n}"><svg viewBox="-22 -22 44 44">${aniDisc(k,0,0,20)}</svg>${W5[k]}</span>`).join('')}<span title="Habitats">🏞️ ${sc[i].hab}${sc[i].b?'+'+sc[i].b:''}</span><span title="Nature tokens">🌲 ${n}</span><span class="tot">${sc[i].total}</span></div>`;
-   let ov='';
+   let ov='',bar='',bot='';
    if(act&&U.stage!=='pick'||act&&U.free){
     const okOn=U.stage==='place'?!!U.pos&&an!=null:U.stage==='token'?!!U.pt:false;
-    ov+=`<div class="ca-ctl tr">${U.stage!=='pick'?`<button type="button" class="ca-cb ok" data-ca="ok" ${okOn?'':'disabled'} aria-label="Confirm">✓</button>`:''}<button type="button" class="ca-cb un" data-ca="back" aria-label="Undo">↶</button></div>`}
-   if(act&&U.stage==='place'&&U.pos&&tile&&!tile.k)ov+=`<div class="ca-ctl br"><button type="button" class="ca-cb" data-ca="rl" aria-label="Rotate left">⟲</button><button type="button" class="ca-cb" data-ca="rr" aria-label="Rotate right">⟳</button></div>`;
-   if(act&&U.stage==='token'&&U.pt!=='none')ov+=`<div class="ca-ctl bl"><button type="button" class="ca-cb wide" data-ca="skip">Give back ${ANI[an].n}</button></div>`;
-   if(act&&n>0&&U.stage!=='token')ov+=`<div class="ca-ctl tl"><button type="button" class="ca-cb nat${U.free?' on':''}" data-ca="nat" aria-label="Use a nature token">🌲<sup>${n}</sup></button>${U.nmenu?`<div class="ca-nmenu"><button type="button" data-ca="free">${U.free?'✕ Stop using the nature token':'Pick any tile + any animal'}</button>${U.stage==='pick'&&!U.free?'<button type="button" data-ca="nwipe">Swap all 4 animals</button>':''}</div>`:''}</div>`;
+    bar+=`<div class="ca-ctl tr">${U.stage!=='pick'?`<button type="button" class="ca-cb ok" data-ca="ok" ${okOn?'':'disabled'} aria-label="Confirm">✓</button>`:''}<button type="button" class="ca-cb un" data-ca="back" aria-label="Undo">↶</button></div>`}
+   if(act&&U.stage==='place'&&U.pos&&tile&&!tile.k)bot+=`<div class="ca-ctl br"><button type="button" class="ca-cb" data-ca="rl" aria-label="Rotate left">⟲</button><button type="button" class="ca-cb" data-ca="rr" aria-label="Rotate right">⟳</button></div>`;
+   if(act&&U.stage==='token'&&U.pt!=='none')bot=`<div class="ca-ctl bl"><button type="button" class="ca-cb wide" data-ca="skip">Give back ${ANI[an].n}</button></div>`;
+   if(act&&n>0&&U.stage!=='token')bar=`<div class="ca-ctl tl"><button type="button" class="ca-cb nat${U.free?' on':''}" data-ca="nat" aria-label="Use a nature token">🌲<sup>${n}</sup></button>${U.nmenu?`<div class="ca-nmenu"><button type="button" data-ca="free">${U.free?'✕ Stop using the nature token':'Pick any tile + any animal'}</button>${U.stage==='pick'&&!U.free?'<button type="button" data-ca="nwipe">Swap all 4 animals</button>':''}</div>`:''}</div>`+bar;
    if((U.z[i]||{}).s>1.05)ov+=`<div class="ca-ctl bl2"><button type="button" class="ca-cb" data-zr="${i}" aria-label="Reset zoom">⤢</button></div>`;
-   return `<div class="ca-card${act?' act':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch"><b>${esc(st.names[i]==='You'||(ctx.mine.has(i)&&ctx.mine.size===1)?'Your board':st.names[i]+'’s board')}</b>${brk}</div><div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div>${ov}</div></div>`};
+   return `<div class="ca-card${act?' act':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch"><b>${esc(st.names[i]==='You'||(ctx.mine.has(i)&&ctx.mine.size===1)?'Your board':st.names[i]+'’s board')}</b>${brk}</div>${act&&!st.over?`<div class="ca-bar">${bar}</div>`:''}<div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div>${ov}</div>${act&&!st.over?`<div class="ca-bar bot">${bot}</div>`:''}</div>`};
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
   if(U.gOpen==null)U.gOpen=innerWidth>=1000;
   const prevScroll=el.querySelector('.ca-car')?.scrollLeft;
-  el.innerHTML=`<div class="ca-lay ca-v2"><div class="ca">${chips}${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
+  el.innerHTML=`<div class="ca-lay ca-v2"><div class="ca">${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div><div class="ca-pager"><span class="ca-swipe" aria-hidden="true">‹ swipe ›</span>${chips}</div>${fin}
    </div><details class="ca-side" ${U.gOpen?'open':''}><summary><span>Scoring guidelines</span><i class="ca-cv" aria-hidden="true"></i></summary><div class="ca-sbody">${caGuideBody(st.cards||'A')}</div></details></div>`;
   {const d=el.querySelector('.ca-side'),sb=el.querySelector('.ca-sbody');d.ontoggle=()=>{U.gOpen=d.open};if(U.gScroll)sb.scrollTop=U.gScroll;sb.onscroll=()=>{U.gScroll=sb.scrollTop}}
   {const mine=[...ctx.mine];this._nat=this._nat||{};mine.forEach(i=>{const v=st.p[i].nature,old=this._nat[i];this._nat[i]=v;if(old!=null&&v>old&&!st.over)setTimeout(()=>natFly(el,ctx.mine.size>1&&!ctx.solo?st.names[i]+' got a nature token!':'You got a nature token!'),250)})}
