@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.160">
-<meta name="gs-news" content="Ludo: the board now has a real home in the middle, so tokens move exactly the number you roll. 7 Wonders and Carcassonne: watch each player’s score counted at the end of a game. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
+<meta name="gs-version" content="2026-12-16.161">
+<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself, so games are faster. 7 Wonders and Carcassonne: watch each player’s score counted at the end of a game. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1280,10 +1280,14 @@ const Ludo={
   const six=st.rolled&&st.d===6&&!st.over?`<div class="lsix" style="--k:${col.k}">Six! ${mine?'Move a token, then roll again.':esc(st.names[s])+' rolls again after this move.'}</div>`:'';
   const btn=tickMode?`<button class="die tick" style="--k:${col.k}" aria-label="Confirm move"><svg viewBox="0 0 100 100"><path d="M24 52l17 17 36-38" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><small id="ltick"></small></button>`
    :`<button class="die${U.rolling?' rolling':''}" style="--k:${col.k}" aria-label="Roll the die" ${mine&&!st.rolled&&!st.pass&&!U.rolling?'':'disabled'}>${dieSvg(dieFace)}</button>`;
-  const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.pass?'No token can move. Passing the turn…':mine&&st.rolled?'Tap a bouncing token':'';
+  const lab=tickMode?'Tap ✓ to finish your move':mine&&!st.rolled&&!st.pass?'Tap the die to roll':mine&&st.pass?'No token can move. Passing the turn…':mine&&st.rolled&&this.pend==null&&st.mv&&new Set(st.mv.map(i=>st.tok[s][i])).size===1?'Only one move — moving it for you…':mine&&st.rolled?'Tap a bouncing token':'';
   el.innerHTML=`${meOut}${warnB}${six}${outs.length&&!st.over?`<div class="lout">Removed: ${outs.map(i=>esc(st.names[i])).join(', ')}</div>`:''}<div class="lb">${U.anim&&U.frame?this.board(st,U.frame,s,mine,U.frot,{},col):this.board(st,U.q.length?U.q[0].prev:tok,s,mine,U.q.length?U.q[0].rot:rot,U.q.length?{}:dests,col)}</div><div class="ldock">${btn}<div class="turn"><span style="color:${col.k}">${st.names[s]==='You'?'Your':esc(st.names[s])+'’s'}</span>${st.over?' game':' turn'}${lab?`<small>${lab}</small>`:''}</div></div>`;
   U.cur={el,st,tok,s,mine,rot,dests,col};if(U.q.length&&!U.anim)this.hopRun();
   const confirm=()=>{clearTimeout(U.timer);clearInterval(U.tick);const i=this.pend;this.pend=null;if(i!=null)ctx.act({t:'mv',i})};
+  // only one token can move (or several stacked on the same square): move it by itself, no tap needed
+  if(mine&&st.rolled&&!st.pass&&!st.over&&this.pend==null&&st.mv&&st.mv.length){const spots=new Set(st.mv.map(i=>st.tok[s][i]));
+   const key=[st.tAt,s,st.d,JSON.stringify(st.tok)].join('|');
+   if(spots.size===1&&U.autoK!==key){U.autoK=key;const i=st.mv[0];setTimeout(()=>{const c=U.cur;if(this.pend!=null||!c||c.st!==st&&[c.st.tAt,c.s,c.st.d,JSON.stringify(c.st.tok)].join('|')!==key)return;ctx.act({t:'mv',i})},550)}}
   clearTimeout(U.timer);clearInterval(U.tick);
   if(tickMode){const end=Date.now()+8000;const upd=()=>{const t=el.querySelector('#ltick');if(t)t.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+'s'};upd();U.tick=setInterval(upd,500);U.timer=setTimeout(()=>{if(this.pend!=null&&document.body.contains(el))confirm()},8000)}
   el.querySelector('.die').onclick=()=>{if(tickMode)return confirm();if(U.rolling)return;U.rolling=true;let n=0;const spin=setInterval(()=>{U.face=1+Math.floor(Math.random()*6);const d=el.querySelector('.die');if(d)d.innerHTML=dieSvg(U.face);if(++n>=7){clearInterval(spin);U.rolling=false;ctx.act({t:'roll',me:1})}},75)};
