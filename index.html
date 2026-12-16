@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.156">
+<meta name="gs-version" content="2026-12-16.157">
 <meta name="gs-news" content="7 Wonders and Carcassonne: at the end of a game, watch each player’s score counted item by item (every card in 7 Wonders; every road, city, monastery and farm in Carcassonne), then see who came 1st, 2nd and 3rd.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -670,6 +670,28 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .sw-me span{display:flex;align-items:center;gap:4px}.sw-me svg.swi{height:22px;width:auto}
 .sw-pop{position:fixed;inset:0;z-index:9999;background:#000b;display:grid;place-items:center;padding:20px}.sw-popc{width:min(72vw,250px);text-align:center}.sw-popc .swc{width:100%}.sw-popc p{color:#fff;font-weight:700;margin-top:12px}
 html.dark .sw-tb{background:#2a2f3a;color:#ece6da}html.dark .sw-tb[aria-pressed=true]{background:var(--k);color:#fff}
+.swe-box:has(.swq){height:min(92vh,760px);display:flex;flex-direction:column;padding:12px 10px 10px;overflow:hidden}
+.swq{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
+.swq-top{display:flex;align-items:center;gap:10px;justify-content:space-between}.swq-top b{font-family:var(--hd);font-size:20px;color:#ffd58a}.swq-top small{color:#b9c0d4;font-weight:700}
+.swq-dots{display:flex;gap:5px}.swq-dots i{width:9px;height:9px;border-radius:50%;background:#ffffff30}.swq-dots i.d{background:#ffd58a99}.swq-dots i.c{background:#ffd58a;transform:scale(1.35)}
+.swq-tot{display:flex;gap:6px}.swq-tot>div{flex:1 1 0;min-width:0;border-radius:12px;background:#ffffff12;border-top:4px solid var(--k);padding:5px 4px;transition:background .4s}.swq-tot span{display:block;font-size:12px;font-weight:800;color:#e6e9f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swq-tot b{display:inline-block;font-size:24px;color:#ffd58a;line-height:1.1}.swq-tot b.bump{animation:sweBump .4s ease}.swq-tot>div.lead{background:#ffd58a;}.swq-tot>div.lead span,.swq-tot>div.lead b{color:#2b241b}.swq-tot>div.lead::before{content:'👑';display:block;font-size:15px;margin-top:-4px}
+.swq-spot{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:16px;background:#ffffff0f;border:2px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 35%,transparent);padding:10px 8px;animation:swqPop .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes swqPop{from{transform:scale(.85);opacity:0}}
+.swq-cat{display:flex;align-items:center;gap:10px;text-align:left;margin-bottom:8px}.swq-cat .swe-ic{width:34px;font-size:26px}.swq-cat .swe-ic svg.swi{height:28px}.swq-cat .swe-dot{width:18px;height:28px}
+.swq-cat b{display:block;font-family:var(--hd);font-size:21px}.swq-cat small{display:block;font-size:12.5px;color:#cfd6ea;line-height:1.25}
+.swq-cols{flex:1;min-height:0;display:flex;gap:6px}
+.swq-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-radius:12px;background:#00000033;border-top:4px solid var(--k);padding:6px 4px}
+.swq-nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.swq-its{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px;align-items:stretch}.swq-its.toks{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:5px}
+.swq-it{opacity:0;transform:translateY(8px) scale(.8);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}.swq-it.on{opacity:1;transform:none}
+span.swq-it{display:flex;align-items:center;gap:4px;text-align:left;padding:3px 5px 3px 3px;border-radius:8px;background:#ffffff14;font-size:11.5px;font-weight:700;color:#e6e9f2;line-height:1.15}
+span.swq-it>b{flex:none;min-width:26px;height:20px;padding:0 4px;border-radius:999px;background:#2e7d4f;color:#fff;display:grid;place-items:center;font-size:12px}span.swq-it.neg>b{background:#c0392b}
+span.swq-it.note{background:none;color:#b9c0d4;font-weight:600;font-size:10.5px}span.swq-it svg.swi{height:16px;width:auto;vertical-align:middle}
+.swq-none{color:#8a93a8;font-size:12px;margin-top:6px}
+.swq-sub{margin-top:6px;font:900 22px var(--hd);color:#ffd58a;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}.swq-sub.on{opacity:1;transform:none}.swq-sub.neg{color:#ff8a80}
+.swq .swe-acts{margin-top:0}
+.swq.tight span.swq-it{font-size:9.5px}.swq.tight span.swq-it>b{min-width:20px;font-size:10.5px}.swq.tight .swq-tot b{font-size:19px}.swq.tight .swq-nm{font-size:11px}
 .swe-box:has(.swp-hd){padding-top:0;padding-bottom:0}.swe-box:has(.swp-hd) .swe-acts{position:sticky;bottom:0;margin:10px -12px 0;padding:10px 12px 12px;background:linear-gradient(#161b2b00,#161b2b 30%)}
 .swp-hd{position:sticky;top:0;z-index:2;margin:0 -12px 8px!important;border-radius:0 0 12px 12px!important;background:#2b3550!important;box-shadow:0 6px 14px #0006;padding-top:12px!important;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 10px;padding:8px 10px;border-radius:12px;background:#ffffff10;border-left:6px solid var(--k);margin-bottom:8px}
 .swp-n{grid-column:1/-1;font-size:12px;color:#b9c0d4;font-weight:700}.swp-hd>b{font-family:var(--hd);font-size:22px;color:#fff}.swp-hd>small{grid-column:1;color:#cfd6ea;font-size:12.5px}
@@ -2414,28 +2436,24 @@ function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-
 function swCardDesc(c){let t=swDesc(c.eff);if(c.chain)t+=` Free to build if you already have ${c.chain}.`;const nx=SWCARDS.flat().filter(x=>x[5]===c.name).map(x=>x[0]);if(nx.length)t+=` Later, it lets you build ${[...new Set(nx)].join(' and ')} for free.`;return t}
 const SWTYPES=[['brown','Raw materials','Make Wood, Stone, Clay or Ore every turn, so you can build without buying.'],['grey','Goods','Make Glass, Papyrus or Cloth every turn.'],['yellow','Trade','Coins, cheaper buying from neighbours, or bonus coins and points.'],['red','Military','Shields. You fight both neighbours at the end of every age.'],['blue','Points','Simply worth points at the end.'],['green','Science','Symbols that score more the more you collect.'],['purple','Guilds','Age III only. Score points for what your neighbours (or you) have built.']];
 function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),sc=swScore(st,i),AG={1:'Age I',3:'Age II',5:'Age III'};
- const what=k=>k==='wonder'?'wonder stages':k==='defeat'?'defeats':SWCOLN[k]?SWCOLN[k].split(' ')[0]+' cards':k;
- const chip=(v,label)=>`<b class="swp-v${v<0?' neg':''}">${v>0?'+'+v:v}</b><span>${label}</span>`;
+ const what=k=>k==='wonder'?'stages':k==='defeat'?'defeats':k;
  const secs=[];
- secs.push({k:'mil',label:'Military',ic:swShield(18),items:p.mil.map(v=>({v,txt:`<i class="swp-tok ${v>0?'win':'loss'}">${v>0?'+'+v:v}</i><span>${v>0?(AG[v]||'')+' win':'defeat'}</span>`}))});
- secs.push({k:'coin',label:'Coins',ic:swCoin('',18),items:[{v:Math.floor(p.coins/3),txt:`${chip(Math.floor(p.coins/3),`${p.coins} coins ÷ 3`)}`}]});
- secs.push({k:'won',label:'Wonder',ic:'🏛',items:p.stages.map((_,k)=>{const v=W.st[k][1].vp||0;return{v,ref:['s'+k],txt:chip(v,'Stage '+(k+1))}})});
+ secs.push({k:'mil',items:p.mil.map(v=>({v,tok:true,lbl:v>0?(AG[v]||''):'lost'}))});
+ secs.push({k:'coin',items:[{v:Math.floor(p.coins/3),lbl:`${p.coins} coins ÷ 3`}]});
+ secs.push({k:'won',items:p.stages.map((_,k)=>({v:W.st[k][1].vp||0,lbl:'Stage '+(k+1)}))});
  const civ=[],com=[],gu=[];
- p.cards.forEach((c,j)=>{const e=c.eff;
-  if(c.col==='blue')civ.push({v:e.vp||0,ref:['c'+j],txt:chip(e.vp||0,c.name)});
-  if(e.vpper){const n=swCount(st,i,e.per),v=e.vpper*n;com.push({v,ref:['c'+j],txt:chip(v,`${c.name}: ${e.vpper} × ${n} ${what(e.per)}`)})}
-  if(e.guild){const own=e.self?swCount(st,i,e.guild):0,nb=swCount(st,L,e.guild)+swCount(st,R,e.guild),n=own+nb,v=e.vp*n;gu.push({v,ref:['c'+j],txt:chip(v,`${c.name}: ${e.vp} × ${n} ${what(e.guild)}${e.self?' (yours + neighbours)':' (neighbours)'}`)})}
-  if(e.ship){const n=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple');gu.push({v:n,ref:['c'+j],txt:chip(n,`${c.name}: 1 × ${n} brown, grey & purple`)})}});
- secs.push({k:'civ',label:'Civilian (blue)',ic:`<i class="swe-dot" style="background:${SWCOL.blue}"></i>`,items:civ});
- secs.push({k:'com',label:'Commerce (yellow)',ic:`<i class="swe-dot" style="background:${SWCOL.yellow}"></i>`,items:com});
- secs.push({k:'guild',label:'Guilds (purple)',ic:`<i class="swe-dot" style="background:${SWCOL.purple}"></i>`,items:gu});
- // science: same best choice for free symbols as the real score
- const cnt={compass:0,gear:0,tablet:0},refs={compass:[],gear:[],tablet:[]},wr=[];let wild=0;
- p.cards.forEach((x,j)=>{if(x.eff.sci==='any'){wild++;wr.push('c'+j)}else if(x.eff.sci){cnt[x.eff.sci]++;refs[x.eff.sci].push('c'+j)}});p.stages.forEach((_,k)=>{if(W.st[k][1].sci){wild++;wr.push('s'+k)}});
- let best=-1,bc=null;const score=(a,b,d)=>a*a+b*b+d*d+7*Math.min(a,b,d);const rec=(w,a,b,d)=>{if(!w){const v=score(a,b,d);if(v>best){best=v;bc=[a,b,d]}return}rec(w-1,a+1,b,d);rec(w-1,a,b+1,d);rec(w-1,a,b,d+1)};rec(wild,cnt.compass,cnt.gear,cnt.tablet);
- const sci=[];if(best>0){['compass','gear','tablet'].forEach((k,x)=>{const n=bc[x];if(n)sci.push({v:n*n,ref:refs[k].concat(n>cnt[k]?wr:[]),txt:`${chip(n*n,`${n} × ${swEff({sci:k})} → ${n} × ${n}`)}`})});const sets=Math.min(...bc);if(sets)sci.push({v:7*sets,ref:[],txt:chip(7*sets,`${sets} full set${sets>1?'s':''} × 7`)});if(wild)sci.push({v:0,ref:wr,cls:'note',txt:`<span>includes ${wild} free-choice symbol${wild>1?'s':''}, used where it scores most</span>`})}
- secs.push({k:'sci',label:'Science (green)',ic:`<i class="swe-dot" style="background:${SWCOL.green}"></i>`,items:sci});
- secs.forEach(x=>{x.total=sc[x.k];const sum=x.items.reduce((a,b)=>a+b.v,0);if(sum!==x.total)x.items=[{v:x.total,txt:chip(x.total,x.label)}]});
+ p.cards.forEach(c=>{const e=c.eff;
+  if(c.col==='blue')civ.push({v:e.vp||0,lbl:c.name});
+  if(e.vpper){const n=swCount(st,i,e.per);com.push({v:e.vpper*n,lbl:`${c.name} (${e.vpper}×${n} ${what(e.per)})`})}
+  if(e.guild){const n=(e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild);gu.push({v:e.vp*n,lbl:`${c.name} (${e.vp}×${n} ${what(e.guild)})`})}
+  if(e.ship){const n=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple');gu.push({v:n,lbl:`${c.name} (1×${n})`})}});
+ secs.push({k:'civ',items:civ},{k:'com',items:com},{k:'guild',items:gu});
+ const cnt={compass:0,gear:0,tablet:0};let wild=0;
+ p.cards.forEach(x=>{if(x.eff.sci==='any')wild++;else if(x.eff.sci)cnt[x.eff.sci]++});p.stages.forEach((_,k)=>{if(W.st[k][1].sci)wild++});
+ let best=-1,bc=[0,0,0];const score=(a,b,d)=>a*a+b*b+d*d+7*Math.min(a,b,d);const rec=(w,a,b,d)=>{if(!w){const v=score(a,b,d);if(v>best){best=v;bc=[a,b,d]}return}rec(w-1,a+1,b,d);rec(w-1,a,b+1,d);rec(w-1,a,b,d+1)};rec(wild,cnt.compass,cnt.gear,cnt.tablet);
+ const sci=[];['compass','gear','tablet'].forEach((k,x)=>{const n=bc[x];if(n)sci.push({v:n*n,lbl:`${n}× ${swEff({sci:k})}`})});const sets=Math.min(...bc);if(sets)sci.push({v:7*sets,lbl:`${sets} set${sets>1?'s':''} ×7`});if(wild&&best>0)sci.push({v:0,note:true,lbl:`incl. ${wild} free symbol${wild>1?'s':''}`});
+ secs.push({k:'sci',items:sci});
+ secs.forEach(x=>{x.total=sc[x.k];const sum=x.items.reduce((a,b)=>a+b.v,0);if(sum!==x.total)x.items=[{v:x.total,lbl:'total'}]});
  return secs}
 function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round(R*(k-1)/T),to=Math.round(R*k/T),done=k>=T,url=phUrl(SWWPH[W.n],700);
  const d=document.createElement('div');d.id='swbuild';d.className='swb-ov';
@@ -2486,25 +2504,21 @@ const Wonders={
   const show=h=>{let o=$('swend');if(!o){o=document.createElement('div');o.id='swend';o.className='swe-ov';o.innerHTML='<div class="swe-box"></div>';document.body.appendChild(o);addEventListener('hashchange',()=>{clr();$('swend')?.remove()},{once:true});
     o.onclick=e=>{const b=e.target.closest('[data-e],[data-lv]');if(!b)return;const a=b.dataset.e;
      if(b.dataset.lv){const n=b.dataset.lv;close();LEVEL=n;store.set('gs-level-'+G.id,n);if(S.cfg)S.cfg.level=n;document.querySelectorAll('.lvtag,[data-lvtag]').forEach(x=>x.textContent=n);if(!S.net)startLocal(S.kind,S.cfg);else if(S.host)hostStart();return}
-     if(a==='skip'||a==='pod')pod();else if(a==='board')board();else if(a==='rew')playP(cur);else if(a==='anim')playP(0);else if(a==='nextp')cur<P-1?playP(cur+1):pod();else if(a==='again')lv();
+     if(a==='skip'||a==='pod')pod();else if(a==='board')board();else if(a==='rew'||a==='anim')playC(0);else if(a==='nextp')cur<6?playC(cur+1):pod();else if(a==='again')lv();
      else if(a==='see')close();else if(a==='exit'){close();if(S.net)try{leave()}catch(e){}location.hash='#home'}}}
    clr();o.firstChild.innerHTML=h;o.firstChild.scrollTop=0};
-  const order=rank.slice().reverse();let cur=0;
-  const playP=n=>{cur=n;const i=order[n],p=st.p[i],W=swW(p),secs=swBreak(st,i);
-   const wall=p.cards.map((c,j)=>`<i class="swp-c" data-ref="c${j}" style="--c:${SWCOL[c.col]}">${esc(c.name)}</i>`).join('')+p.stages.map((_,k)=>`<i class="swp-c swp-sg" data-ref="s${k}">🏛 Stage ${k+1}</i>`).join('');
-   show(`<div class="swp-hd" style="--k:${col(i)}"><span class="swp-n">Counting player ${n+1} of ${P}${n===P-1?' — the highest score':''}</span><b>${esc(nm(i))}</b><small>${esc(W.n)} · ${p.side==='B'?'Night':'Day'} side · ${p.cards.length} cards</small><div class="swp-tot"><small>Total</small><b id="swptot">0</b></div></div>
-    <div class="swp-wall">${wall||'<small>No cards built</small>'}</div>
-    <div class="swp-secs">${secs.map((x,si)=>`<div class="swp-sec" data-s="${si}"><div class="swp-sl"><span class="swe-ic">${x.ic}</span><b>${x.label}</b><b class="swp-st${x.total<0?' neg':''}">${x.total}</b></div><div class="swp-items">${x.items.map((it,ii)=>`<span class="swp-it ${it.cls||''}" data-ii="${ii}">${it.txt}</span>`).join('')||'<span class="swp-it swp-none">nothing here</span>'}</div></div>`).join('')}</div>
-    <div class="swe-acts"><button class="btn sec" data-e="skip">Skip ⏭</button><button class="btn sec" data-e="rew">↺ Rewatch</button><button class="btn" data-e="nextp">${n<P-1?'Next ▶':'Results ▶'}</button></div>`);
-   const box=$('swend'),tot=box.querySelector('#swptot');let run=0,t=500;
-   const hit=refs=>(refs||[]).forEach(r=>{const el=box.querySelector(`.swp-c[data-ref="${r}"]`);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit','used')}});
-   secs.forEach((x,si)=>{const sec=box.querySelector(`.swp-sec[data-s="${si}"]`);
-    tm.push(setTimeout(()=>{box.querySelectorAll('.swp-sec.now').forEach(e=>e.classList.remove('now'));sec.classList.add('on','now');sec.scrollIntoView({block:'nearest',behavior:'smooth'})},t));t+=350;
-    const its=[...sec.querySelectorAll('.swp-it')];
-    its.forEach((el,ii)=>{const it=x.items[ii];tm.push(setTimeout(()=>{el.classList.add('on');if(it){hit(it.ref);if(it.v){const from=run;run+=it.v;countUp(tot,from,run,250);tot.classList.remove('bump');void tot.offsetWidth;tot.classList.add('bump');try{SND.play('pop')}catch(e){}}}},t));t+=it&&it.v?420:260});
-    tm.push(setTimeout(()=>sec.classList.add('done'),t));t+=350});
-   tm.push(setTimeout(()=>{box.querySelectorAll('.swp-sec.now').forEach(e=>e.classList.remove('now'));tot.textContent=sc[i].total;box.querySelector('[data-e=nextp]')?.classList.add('swe-pulse');try{SND.play('card')}catch(e){}},t+200));
-   tm.push(setTimeout(()=>{n<P-1?playP(n+1):pod()},t+3200))};
+  let cur=0;const BR=seats.map(i=>swBreak(st,i));
+  const SPOT=[['mil','Military',swShield(24),'Each war: win +1 / +3 / +5 (Age I / II / III), lose −1'],['coin','Coins',swCoin('',24),'Every 3 coins left = 1 point'],['won','Wonder','🏛','Points from built wonder stages'],['civ','Civilian',dot('blue'),'Blue cards: the points printed on them'],['com','Commerce',dot('yellow'),'Yellow cards that score at the end'],['guild','Guilds',dot('purple'),'Purple cards: points for what you and neighbours built'],['sci','Science',dot('green'),'Same symbols: count × count. Each set of all 3: +7']];
+  const playC=ci=>{cur=ci;const[k,l,ic,d]=SPOT[ci],run=seats.map(i=>SPOT.slice(0,ci).reduce((a,c)=>a+sc[i][c[0]],0)),last=ci===SPOT.length-1;
+   show(`<div class="swq${P>4?' tight':''}"><div class="swq-top"><b>Scoring</b><div class="swq-dots">${SPOT.map((c,x)=>`<i class="${x<ci?'d':x===ci?'c':''}" title="${c[1]}"></i>`).join('')}</div><small>${ci+1} of ${SPOT.length}</small></div>
+    <div class="swq-tot">${seats.map(i=>`<div style="--k:${col(i)}"><span>${esc(nm(i))}</span><b data-t="${i}">${run[i]}</b></div>`).join('')}</div>
+    <div class="swq-spot" style="--c:${k==='civ'?SWCOL.blue:k==='com'?SWCOL.yellow:k==='guild'?SWCOL.purple:k==='sci'?SWCOL.green:k==='mil'?'#c0392b':'#c9a86a'}"><div class="swq-cat"><span class="swe-ic">${ic}</span><span><b>${l}</b><small>${d}</small></span></div>
+     <div class="swq-cols">${seats.map(i=>{const x=BR[i].find(y=>y.k===k);return `<div class="swq-col" style="--k:${col(i)}"><b class="swq-nm">${esc(nm(i))}</b><div class="swq-its${k==='mil'?' toks':''}">${x.items.map((it,ii)=>it.tok?`<i class="swp-tok ${it.v>0?'win':'loss'} swq-it" data-ii="${ii}" title="${it.lbl}">${it.v>0?'+'+it.v:it.v}</i>`:`<span class="swq-it${it.v<0?' neg':''}${it.note?' note':''}" data-ii="${ii}">${it.note?'':`<b>${it.v>0?'+'+it.v:it.v}</b>`}<span>${it.lbl}</span></span>`).join('')||'<span class="swq-none">nothing</span>'}</div><div class="swq-sub${x.total<0?' neg':''}">${x.total>0?'+'+x.total:x.total}</div></div>`}).join('')}</div></div>
+    <div class="swe-acts"><button class="btn sec" data-e="skip">Skip ⏭</button><button class="btn sec" data-e="rew">↺ Rewatch</button><button class="btn" data-e="nextp">${last?'Results ▶':'Next ▶'}</button></div></div>`);
+   const box=$('swend'),cols=[...box.querySelectorAll('.swq-col')],mx=Math.max(0,...BR.map(b=>b.find(y=>y.k===k).items.length));let t=650;
+   for(let r=0;r<mx;r++){tm.push(setTimeout(()=>{cols.forEach(c=>c.querySelector(`.swq-it[data-ii="${r}"]`)?.classList.add('on'));try{SND.play('pop')}catch(e){}},t));t+=k==='mil'?300:420}
+   tm.push(setTimeout(()=>{cols.forEach((c,j)=>{c.querySelector('.swq-sub').classList.add('on');const i=seats[j],tt=box.querySelector(`[data-t="${i}"]`),v=sc[i][k];if(v){countUp(tt,run[i],run[i]+v,450);tt.classList.remove('bump');void tt.offsetWidth;tt.classList.add('bump')}});try{SND.play('card')}catch(e){};if(last){const w=rank[0];tm.push(setTimeout(()=>box.querySelector(`[data-t="${w}"]`)?.parentElement.classList.add('lead'),600))}},t+150));
+   tm.push(setTimeout(()=>{ci<SPOT.length-1?playC(ci+1):pod()},t+(last?2600:2000)))};
   const board=()=>show(`<b class="swe-h">Final scores</b><p class="swe-cap">Ranked from first to last.</p>${tbl(true,rank,true)}<div class="swe-acts">${back('pod')}<button class="btn sec" data-e="anim">↺ Rewatch counting</button></div>`);
   const pod=()=>{const top=rank.slice(0,3),pos=[1,0,2].filter(k=>k<top.length),w=rank[0],tie=P>1&&sc[rank[0]].total===sc[rank[1]].total,canAgain=!S.net||S.host;
    show(`<b class="swe-h">${nm(w)==='You'?'🎉 You win!':'🏆 '+esc(nm(w))+' wins!'}</b><div class="swe-pod">${pos.map(k=>{const i=top[k];return `<div class="swe-pc p${k+1}" style="--k:${col(i)}"><span class="swe-m">${MED[k]}</span><b>${esc(nm(i))}</b><em>${sc[i].total} points</em><div class="swe-blk">${['1st','2nd','3rd'][k]}</div></div>`}).join('')}</div>${rank.length>3?`<ol class="swe-rest" start="4">${rank.slice(3).map(i=>`<li><b>${esc(nm(i))}</b> · ${sc[i].total} points</li>`).join('')}</ol>`:''}${tie?'<p class="swe-cap">Tied on points — the player with more coins wins.</p>':''}
@@ -2512,7 +2526,7 @@ const Wonders={
    try{confettiPop()}catch(e){}};
   const lv=()=>{const d=LVDESC['seven-wonders']||LVDESC._,cur=LEVEL||st.level||store.get('gs-level-'+G.id,'')||'Medium';
    show(`<b class="swe-h">🔁 Play again</b><p class="swe-cap">Same players. Choose the level for the next game:</p><div class="swe-lv">${LEVELS.map((L,i)=>`<button class="lv${cur===L.n?' on':''}" data-lv="${L.n}" style="--c:${L.c}"><span class="bars">${[0,1,2,3].map(k=>`<i class="${k<=i?'f':''}"></i>`).join('')}</span><b>${L.n}</b><span>${esc(d[i])}</span></button>`).join('')}</div><div class="swe-acts">${back('pod')}<button class="btn sec" data-e="exit">🚪 Exit</button></div>`)};
-  playP(0)},
+  playC(0)},
  swPop(html){$('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popw">${html}</div></div>`);$('swpop').onclick=()=>$('swpop').remove()},
  tableau(st,i){const p=st.p[i],W=swW(p),res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});const sc=swScore(st,i).total,sh=swShields(st,i);
   const groups=SWGRP.map(([col,lbl])=>[col,lbl,p.cards.map((c,j)=>[c,j]).filter(([c])=>c.col===col)]).filter(g=>g[2].length);
