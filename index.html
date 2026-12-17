@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.164">
+<meta name="gs-version" content="2026-12-16.165">
 <meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself, so games are faster. Carcassonne: at the end of a game, watch every meeple score right on the board, then Play again, Exit game or go Home. 7 Wonders: watch each player’s score counted at the end. Cascadia: the ✓, undo and 🌲 buttons now sit in their own strip above your board, and you swipe between boards with the bar at the bottom.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -689,6 +689,14 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .sw-me span{display:flex;align-items:center;gap:4px}.sw-me svg.swi{height:22px;width:auto}
 .sw-pop{position:fixed;inset:0;z-index:9999;background:#000b;display:grid;place-items:center;padding:20px}.sw-popc{width:min(72vw,250px);text-align:center}.sw-popc .swc{width:100%}.sw-popc p{color:#fff;font-weight:700;margin-top:12px}
 html.dark .sw-tb{background:#2a2f3a;color:#ece6da}html.dark .sw-tb[aria-pressed=true]{background:var(--k);color:#fff}
+.sw-car{overflow-y:hidden;transition:height .25s ease}
+@media (max-height:740px){.sw-sp .sw-pickside>p{display:none}.sw-sp .sw-age{margin-bottom:4px;font-size:15px}.sw-spv .sw-wimg{height:72px!important}.sw-sp .sw-flip{margin-bottom:6px}.sw-sp .sw-lock{margin-top:8px}.sw-sp .sw-ready{margin-top:6px}}
+.sw-sp .sw-age{margin:0 0 6px;font-size:16px}.sw-sp .sw-pickside{padding:10px 10px 12px}.sw-sp .sw-pickside>p{margin:0 0 8px;font-size:13.5px;line-height:1.35}
+.sw-sp .sw-flip{margin:0 auto 8px}.sw-sp .sw-flip button{padding:7px 14px;font-size:15px}
+.sw-spv{padding:10px!important}.sw-spv-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.sw-spv-h>b{font-family:var(--hd);font-size:19px;color:#ffd58a;line-height:1.1}
+.sw-spv .sw-resc{flex:none;font-size:12.5px}.sw-spv .sw-wimg{height:min(17vh,120px)!important;margin:0 0 8px}
+.sw-spv .sw-stages{gap:6px;margin:0}.sw-spv .sw-stg{padding:5px 3px;min-height:0}.sw-spv .sw-stg em{font-size:12px}.sw-spv .sw-ci svg.swi,.sw-spv .sw-stg .sw-ci svg.swi{height:19px;width:19px}.sw-spv .sw-se svg.swi{height:20px}
+.sw-sp .sw-lock{margin-top:10px;width:100%}.sw-sp .sw-ready{margin-top:8px;gap:5px}.sw-sp .sw-ready span{font-size:12.5px;padding:4px 9px}
 .swe-box:has(.swq){height:min(92vh,760px);display:flex;flex-direction:column;padding:12px 10px 10px;overflow:hidden}
 .swq{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px}
 .swq-top{display:flex;align-items:center;gap:10px;justify-content:space-between}.swq-top b{font-family:var(--hd);font-size:20px;color:#ffd58a}.swq-top small{color:#b9c0d4;font-weight:700}
@@ -2562,6 +2570,10 @@ const Wonders={
    show(`<b class="swe-h">🔁 Play again</b><p class="swe-cap">Same players. Choose the level for the next game:</p><div class="swe-lv">${LEVELS.map((L,i)=>`<button class="lv${cur===L.n?' on':''}" data-lv="${L.n}" style="--c:${L.c}"><span class="bars">${[0,1,2,3].map(k=>`<i class="${k<=i?'f':''}"></i>`).join('')}</span><b>${L.n}</b><span>${esc(d[i])}</span></button>`).join('')}</div><div class="swe-acts">${back('pod')}<button class="btn sec" data-e="exit">🚪 Exit</button></div>`)};
   playC(0)},
  swPop(html){$('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popw">${html}</div></div>`);$('swpop').onclick=()=>$('swpop').remove()},
+ sidePrev(st,i){const p=st.p[i],W=swW(p);
+  return `<div class="sw-tab sw-spv"><div class="sw-spv-h"><b>${W.n}</b><span class="sw-resc">${swR(W.r,20)}<span><small>starts with</small> ${SWR[W.r]}</span></span></div>
+   <div class="sw-wimg" style="background-image:url('${phUrl(SWWPH[W.n],500)}')"></div>
+   <div class="sw-stages" style="grid-template-columns:repeat(${W.st.length},1fr)">${W.st.map((sg,k)=>`<div class="sw-stg"><em>Stage ${k+1}</em><span class="sw-sc">${swCostLbl(sg[0])}</span><span class="sw-se"><small>gives</small>${swEff(sg[1])}</span></div>`).join('')}</div></div>`},
  tableau(st,i){const p=st.p[i],W=swW(p),res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});const sc=swScore(st,i).total,sh=swShields(st,i);
   const groups=SWGRP.map(([col,lbl])=>[col,lbl,p.cards.map((c,j)=>[c,j]).filter(([c])=>c.col===col)]).filter(g=>g[2].length);
   const lite=this.ui&&this.ui.vw!=null&&i!==this.ui.vw;
@@ -2578,9 +2590,9 @@ const Wonders={
   const needReveal=pass&&me!=null&&U.shown!==key+'-'+me&&!st.over;
   const nm=i=>i<st.n?st.names[i]:'Bot '+(i-st.n+1);
   if(st.ready&&!st.ready.every(Boolean)&&!st.over){const s0=mySeats.find(i=>!st.ready[i]),p0=s0!=null?st.p[s0]:null;
-   el.innerHTML=`<div class="sw"><div class="sw-age">Before Age I · choose your wonder board side</div>${p0?`<section class="sw-pickside" style="--k:${this.colorOf(s0)}"><p>${pass&&!ctx.solo?`<b>${esc(nm(s0))}</b>, choose`:'Choose'} which side of your board to play. <b>Day</b> is the standard side; <b>Night</b> has different stages. Flip as often as you like, then lock it in.</p>
+   el.innerHTML=`<div class="sw sw-sp"><div class="sw-age">Before Age I · ${pass&&!ctx.solo&&p0?`<b>${esc(nm(s0))}</b>, choose`:'choose'} your board side</div>${p0?`<section class="sw-pickside" style="--k:${this.colorOf(s0)}"><p><b>Day</b> is the standard side. <b>Night</b> has different stages. Then lock it in.</p>
     <div class="sw-flip" role="group"><button class="${p0.side!=='B'?'on':''}" data-flip="A">☀ Day side</button><button class="${p0.side==='B'?'on':''}" data-flip="B">☾ Night side</button></div>
-    <div class="sw-flipcard${U.flipAnim?' anim':''}">${this.tableau(st,s0)}</div><button class="btn sw-lock" data-sideok="1">✓ Lock in the ${p0.side==='B'?'Night':'Day'} side</button></section>`:'<p class="px-wait">Board locked in. Waiting for the others…</p>'}
+    <div class="sw-flipcard${U.flipAnim?' anim':''}">${this.sidePrev(st,s0)}</div><button class="btn sw-lock" data-sideok="1">✓ Lock in the ${p0.side==='B'?'Night':'Day'} side</button></section>`:'<p class="px-wait">Board locked in. Waiting for the others…</p>'}
     <div class="sw-ready">${st.p.map((_,i)=>`<span class="${st.ready[i]?'ok':''}" style="--k:${this.colorOf(i)}"><i></i>${esc(nm(i))} · ${st.ready[i]?'✓ '+(st.p[i].side==='B'?'Night':'Day'):'choosing…'}</span>`).join('')}</div></div>`;U.flipAnim=false;
    el.firstChild.onclick=e=>{if(s0==null)return;const f=e.target.closest('[data-flip]');if(f){if((p0.side||'A')!==f.dataset.flip){U.flipAnim=true;ctx.act({t:'flip'},s0)}return}if(e.target.closest('[data-sideok]'))ctx.act({t:'sideok'},s0)};return}
   const vw=me!=null?me:(mySeats.length?mySeats[0]:0);U.vw=vw;if(U.view==null||U.view>=st.P)U.view=vw;
@@ -2613,9 +2625,9 @@ const Wonders={
   if(oc&&oc.dataset.k===ck&&oc.children.length===order.length){el.querySelector('.sw-a').innerHTML=top;order.forEach((i,j)=>{const t=document.createElement('div');t.innerHTML=panel(i);oc.children[j].replaceWith(t.firstElementChild)});el.querySelector('.sw-b').innerHTML=bottom;const dk=el.querySelector('.sw-dk');dk.innerHTML=dock;dk.hidden=!dock}
   else{fresh=true;el.innerHTML=`<div class="sw"><div class="sw-a">${top}</div><div class="sw-car" data-k="${ck}">${order.map(panel).join('')}</div><div class="sw-b">${bottom}</div><div class="sw-dk"${dock?'':' hidden'}>${dock}</div></div>`}
   {const hb=document.querySelector('#gp .bar'),sa=el.querySelector('.sw-a');if(sa)sa.style.top=(hb?hb.offsetHeight:0)+'px'}
-  {const car=el.querySelector('.sw-car'),go=sm=>{const pn=car.querySelector(`[data-seat="${U.view}"]`);if(pn)car.scrollTo({left:pn.offsetLeft-(car.clientWidth-pn.offsetWidth)/2,behavior:sm?'smooth':'auto'})};
-   if(fresh){go(false);let t;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;[...car.children].forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best){U.view=+best.dataset.seat;el.querySelectorAll('.sw-tb[data-sv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sv===U.view))}},90)},{passive:true})}
-   else if(U.goTo)go(true);U.goTo=false}
+  {const car=el.querySelector('.sw-car'),fit=()=>{if(innerWidth>=900){car.style.height='';return}const pn=car.querySelector(`[data-seat="${U.view}"]`);if(pn)car.style.height=(pn.offsetHeight+8)+'px'},go=sm=>{const pn=car.querySelector(`[data-seat="${U.view}"]`);if(pn)car.scrollTo({left:pn.offsetLeft-(car.clientWidth-pn.offsetWidth)/2,behavior:sm?'smooth':'auto'});fit()};
+   if(fresh){go(false);let t;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;[...car.children].forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best){U.view=+best.dataset.seat;el.querySelectorAll('.sw-tb[data-sv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sv===U.view));fit()}},90)},{passive:true})}
+   else if(U.goTo)go(true);else fit();U.goTo=false}
   {const hd=el.querySelector('.sw-hand');if(hd&&me!=null&&!locked&&st.turn===0){const dk=st.age+':'+st.hands[me].map(c=>c.id).join(',');if(this._dk!==dk){this._dk=dk;dealIn(hd,el.querySelector('.sw-strip')||hd,{stagger:110,cls:'swfly'})}}}
   // wonder stage built → building animation
   {const W=swW(st.p[vw]),n=st.p[vw].stages.length,gk=W.n+'|'+vw+'|'+st.p[vw].side;if(U.stgK===gk&&n>(U.stgN||0))setTimeout(()=>swBuildAnim(W,n,W.st.length),350);U.stgK=gk;U.stgN=n}
