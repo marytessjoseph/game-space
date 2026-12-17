@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-17.172">
-<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot. Plus grammar fixes across all games (no more “You goes first”).">
+<meta name="gs-version" content="2026-12-17.173">
+<meta name="gs-news" content="Codenames: bot clues now make sense and the whole game fits on one screen. Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot. Plus grammar fixes across all games (no more “You goes first”).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -577,6 +577,31 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 
 .cn-ins{margin:8px 0;padding:10px 12px;border-radius:12px;background:#fffdf8;border:2px solid var(--k);border-left-width:7px;font-size:14px;line-height:1.45;color:#2b241b}
 .cn-mic{min-height:44px;white-space:nowrap}.cn-mic.on{background:linear-gradient(#c8382b,#9e2a20);animation:azGlow 1s infinite}
+/* Codenames: whole game fits one screen (Dec 2026) */
+#stage:has(#bd .cn) .tools{display:none}
+#stage:has(#bd .cn) .boardwrap{margin-bottom:6px}
+.cn-ts{gap:6px}
+.cn-t{display:flex;align-items:baseline;gap:6px;padding:5px 9px;min-width:0;border-radius:10px}
+.cn-t b{display:inline;font-size:15px;white-space:nowrap;flex:none}
+.cn-t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cn-t.on{box-shadow:0 0 0 2px var(--k)}
+.cn-msg{margin:5px 2px 0;font-size:13px;line-height:1.3;color:var(--soft);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cn-cl{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:6px 0;font-size:15px;padding:5px 8px}
+.cn-cl b{font-size:18px}
+.cn-gl{font-size:13px;color:var(--soft)}
+.cn-end{min-height:32px;padding:4px 12px;font-size:13px}
+.cn-ins{margin:6px 0;padding:6px 10px;font-size:12.5px;line-height:1.35;border-left-width:5px}
+.cn-clue{flex-wrap:nowrap;gap:6px}
+.cn-clue #cw{flex:1 1 auto;min-width:0;min-height:40px;padding-top:6px;padding-bottom:6px}
+.cn-clue select{flex:0 0 64px;width:64px;min-height:40px;padding:4px 2px 4px 12px;font-size:16px}
+.cn-clue .btn{min-height:40px;padding:6px 14px}
+.cn-mic{min-height:40px;padding:6px 10px}
+.cn-sug{margin:3px 0 0;font-size:12px}
+.cn-grid{margin:6px 0;padding:7px;gap:5px}
+.cn-grid.fit .cn-c{aspect-ratio:auto;height:var(--cnh)}
+.cn-hist{margin:0 2px;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-rev{margin:6px 0}
+.cn .confirm{margin:6px 0}
 
 /* readable coloured text: thin dark outline so player colours never blend into the background */
 .sl em,.ca-pair em,.sw-age b,.ca-sc b,.px-time,.az-hint,.ca-hint,.p10o b,.px-p b,.hero h2,.lwho b,.lturn,
@@ -2048,37 +2073,45 @@ const Phase10={
   el.querySelectorAll('[data-hit]').forEach(g=>g.onclick=()=>{if(!me||U.sel.length!==1)return;const[p,gi]=g.dataset.hit.split('-').map(Number);const id=U.sel[0];U.sel=[];ctx.act({t:'hit',id,p,g:gi})})}
 };
 /* ================= codenames game module ================= */
-const CNW=('APPLE:fruit,food,tech|BANANA:fruit,food,yellow|ORANGE:fruit,colour,food|LEMON:fruit,yellow,sour|CHERRY:fruit,red,tree|GRAPE:fruit,wine,food|MANGO:fruit,summer,food|PEACH:fruit,summer,colour|'+
-'WHALE:ocean,animal,big|SHARK:ocean,animal,danger|CORAL:ocean,colour,beach|ANCHOR:ocean,ship,news|WAVE:ocean,beach,hand|PIRATE:ocean,ship,movie|SHELL:beach,ocean,egg|SAND:beach,desert,time|'+
-'ROCKET:space,fire,fast|MOON:space,night,cheese|STAR:space,night,movie|PLANET:space,earth,big|COMET:space,fast,fire|ALIEN:space,movie,strange|ORBIT:space,circle,earth|SATURN:space,ring,planet|'+
-'PIANO:music,keys,instrument|GUITAR:music,instrument,rock|DRUM:music,instrument,beat|OPERA:music,theatre,voice|CHOIR:music,voice,church|BAND:music,ring,group|NOTE:music,paper,money|SONG:music,voice,bird|'+
-'SOCCER:sport,ball,team|TENNIS:sport,ball,court|GOLF:sport,ball,club|BOXING:sport,fight,ring|SKI:sport,winter,snow|HOCKEY:sport,winter,ice|MEDAL:sport,gold,army|COACH:sport,team,bus|'+
-'SNOW:winter,weather,white|ICE:winter,cold,drink|STORM:weather,rain,wind|THUNDER:weather,storm,loud|RAINBOW:weather,colour,rain|CLOUD:weather,sky,tech|FROST:winter,cold,white|BLIZZARD:winter,snow,storm|'+
-'KING:royal,castle,chess|QUEEN:royal,castle,chess|CROWN:royal,gold,head|CASTLE:royal,chess,stone|KNIGHT:royal,chess,night|THRONE:royal,chair,castle|PRINCE:royal,castle,frog|DRAGON:castle,fire,magic|'+
-'TEACHER:school,class,job|PENCIL:school,paper,draw|LIBRARY:school,book,quiet|EXAM:school,paper,doctor|CHALK:school,white,draw|RULER:school,royal,measure|LOCKER:school,sport,key|RECESS:school,play,break|'+
-'BANK:money,river,building|COIN:money,gold,round|WALLET:money,pocket,leather|DOLLAR:money,green,paper|CASH:money,paper,green|SAFE:money,lock,key|PRICE:money,shop,tag|GOLD:money,colour,medal|'+
-'DOCTOR:hospital,job,exam|NURSE:hospital,job,care|PILL:hospital,round,medicine|BANDAGE:hospital,white,cut|SURGEON:hospital,knife,job|FEVER:hospital,hot,weather|AMBULANCE:hospital,car,fast|SYRINGE:hospital,needle,medicine|'+
-'OVEN:kitchen,hot,bread|KNIFE:kitchen,danger,cut|SPOON:kitchen,food,silver|KETTLE:kitchen,tea,hot|FORK:kitchen,road,food|PAN:kitchen,hot,flat|BREAD:food,kitchen,toast|CHEESE:food,moon,yellow|'+
-'FOREST:nature,tree,green|OAK:tree,nature,wood|LEAF:tree,green,nature|ROOT:tree,nature,math|BRANCH:tree,bank,nature|PINE:tree,winter,green|MAPLE:tree,leaf,syrup|BAMBOO:tree,panda,green|'+
-'TORCH:fire,light,night|CANDLE:fire,light,birthday|SMOKE:fire,cloud,grey|ASH:fire,tree,grey|MATCH:fire,sport,pair|LAVA:fire,hot,volcano|VOLCANO:fire,mountain,hot|FLAME:fire,hot,light|'+
-'PASSPORT:travel,paper,country|SUITCASE:travel,bag,clothes|HOTEL:travel,building,bed|TICKET:travel,movie,paper|AIRPORT:travel,plane,building|MAP:travel,paper,country|TRAIN:travel,fast,track|CRUISE:travel,ship,ocean|'+
-'ROBOT:tech,metal,movie|LAPTOP:tech,keys,work|MOUSE:tech,animal,small|SCREEN:tech,movie,glass|VIRUS:tech,hospital,small|CABLE:tech,tv,wire|PIXEL:tech,small,screen|KEYBOARD:tech,keys,music|'+
-'WIZARD:magic,hat,movie|WAND:magic,stick,wizard|SPELL:magic,school,word|POTION:magic,drink,medicine|GHOST:magic,night,white|WITCH:magic,night,hat|CRYSTAL:magic,glass,jewel|UNICORN:magic,horse,white|'+
-'COW:farm,animal,milk|TRACTOR:farm,car,green|BARN:farm,building,red|HORSE:farm,animal,chess|SHEEP:farm,animal,white|HAY:farm,yellow,horse|PIG:farm,animal,pink|ROOSTER:farm,bird,morning|'+
-'TIRE:car,round,rubber|ENGINE:car,train,metal|WHEEL:car,round,ship|BRAKE:car,stop,break|GARAGE:car,building,house|HORN:car,music,animal|TRUCK:car,big,road|TAXI:car,yellow,city|'+
-'DIAMOND:jewel,ring,card|RUBY:jewel,red,stone|PEARL:jewel,ocean,white|EMERALD:jewel,green,stone|NECKLACE:jewel,gold,neck|RING:jewel,circle,phone|BRACELET:jewel,hand,gold|SAPPHIRE:jewel,blue,stone|'+
-'OWL:night,bird,animal|BAT:night,animal,sport|DREAM:night,bed,sleep|PILLOW:night,bed,white|LANTERN:night,light,fire|VAMPIRE:night,movie,blood|MIDNIGHT:night,time,clock|NIGHTMARE:night,dream,horse').split('|').map(x=>{const[w,t]=x.split(':');return{w,t:t.split(',')}});
+const CNW=('APPLE:fruit,pie,tree,orchard|BANANA:fruit,yellow,monkey,peel|ORANGE:fruit,juice,citrus,peel|LEMON:fruit,sour,citrus,yellow|CHERRY:fruit,red,pie,blossom|GRAPE:fruit,wine,vine,raisin|MANGO:fruit,tropical,juice,summer|PEACH:fruit,fuzzy,pie,summer|'+
+'WHALE:ocean,sea,mammal,giant|SHARK:ocean,sea,fin,teeth|CORAL:ocean,reef,sea,tropical|ANCHOR:ship,boat,sea,sailor|WAVE:ocean,beach,surf,sea|PIRATE:ship,treasure,sea,parrot|SHELL:beach,sea,oyster,snail|SAND:beach,desert,hourglass,dune|'+
+'ROCKET:space,launch,astronaut,nasa|MOON:space,night,crater,astronaut|STAR:space,night,sky,twinkle|PLANET:space,solar,galaxy,earth|COMET:space,tail,sky,galaxy|ALIEN:space,ufo,martian,galaxy|ORBIT:space,satellite,circle,gravity|SATURN:space,rings,solar,galaxy|'+
+'PIANO:music,keys,instrument,concert|GUITAR:music,strings,instrument,rock|DRUM:music,beat,instrument,rhythm|OPERA:music,singer,theatre,concert|CHOIR:music,singer,church,concert|BAND:music,concert,rock,group|NOTE:music,melody,sheet,letter|SONG:music,singer,melody,lyrics|'+
+'SOCCER:sport,ball,goal,team|TENNIS:sport,ball,racket,court|GOLF:sport,ball,club,hole|BOXING:sport,fight,punch,gloves|SKI:sport,winter,snow,slope|HOCKEY:sport,winter,puck,team|MEDAL:sport,gold,olympics,winner|COACH:sport,team,trainer,bus|'+
+'SNOW:winter,cold,flake,weather|ICE:winter,cold,frozen,skate|STORM:weather,rain,wind,lightning|THUNDER:weather,lightning,loud,rain|RAINBOW:weather,colours,arc,sky|CLOUD:weather,sky,rain,fluffy|FROST:winter,cold,frozen,chill|BLIZZARD:winter,cold,wind,weather|'+
+'KING:royal,chess,majesty,palace|QUEEN:royal,chess,majesty,palace|CROWN:royal,jewels,head,majesty|CASTLE:royal,palace,fortress,tower|KNIGHT:chess,armour,sword,royal|THRONE:royal,seat,palace,majesty|PRINCE:royal,palace,frog,heir|DRAGON:fire,fantasy,wings,legend|'+
+'TEACHER:school,class,lesson,student|PENCIL:school,write,draw,eraser|LIBRARY:school,books,quiet,read|EXAM:school,test,grade,study|CHALK:school,blackboard,draw,dust|RULER:school,measure,inch,straight|LOCKER:school,gym,hallway,key|RECESS:school,playground,break,play|'+
+'BANK:money,loan,savings,vault|COIN:money,cent,metal,flip|WALLET:money,pocket,leather,purse|DOLLAR:money,cent,bill,green|CASH:money,bill,pay,register|SAFE:money,vault,lock,secure|PRICE:money,cost,tag,shop|GOLD:money,metal,treasure,yellow|'+
+'DOCTOR:hospital,medicine,patient,clinic|NURSE:hospital,medicine,patient,care|PILL:medicine,tablet,dose,pharmacy|BANDAGE:hospital,wound,plaster,cut|SURGEON:hospital,operation,scalpel,patient|FEVER:sick,flu,temperature,hot|AMBULANCE:hospital,siren,emergency,patient|SYRINGE:hospital,needle,medicine,vaccine|'+
+'OVEN:kitchen,bake,hot,stove|KNIFE:kitchen,blade,cut,sharp|SPOON:kitchen,soup,cutlery,stir|KETTLE:kitchen,tea,boil,steam|FORK:kitchen,cutlery,dinner,prong|PAN:kitchen,fry,cook,stove|BREAD:food,bake,toast,loaf|CHEESE:food,dairy,yellow,cheddar|'+
+'FOREST:nature,woods,trees,jungle|OAK:tree,wood,acorn,nature|LEAF:tree,green,autumn,nature|ROOT:tree,plant,ground,soil|BRANCH:tree,twig,limb,wood|PINE:tree,cone,needle,christmas|MAPLE:tree,syrup,canada,autumn|BAMBOO:panda,plant,china,green|'+
+'TORCH:fire,light,beam,dark|CANDLE:fire,wax,light,birthday|SMOKE:fire,chimney,grey,cigarette|ASH:fire,grey,dust,burnt|MATCH:fire,stick,light,strike|LAVA:fire,hot,magma,molten|VOLCANO:fire,magma,mountain,eruption|FLAME:fire,hot,light,burn|'+
+'PASSPORT:travel,border,stamp,visa|SUITCASE:travel,luggage,pack,trip|HOTEL:travel,room,stay,trip|TICKET:travel,cinema,concert,pass|AIRPORT:travel,plane,flight,trip|MAP:travel,route,atlas,compass|TRAIN:travel,rail,station,track|CRUISE:travel,ship,ocean,holiday|'+
+'ROBOT:tech,machine,metal,android|LAPTOP:tech,computer,work,wifi|MOUSE:computer,rodent,click,squeak|SCREEN:tech,computer,display,tv|VIRUS:computer,sick,flu,germ|CABLE:tech,wire,tv,plug|PIXEL:tech,image,display,digital|KEYBOARD:computer,keys,typing,tech|'+
+'WIZARD:magic,hat,beard,sorcerer|WAND:magic,stick,fairy,trick|SPELL:magic,word,curse,charm|POTION:magic,drink,brew,bottle|GHOST:halloween,spooky,haunted,night|WITCH:magic,halloween,broom,hat|CRYSTAL:magic,glass,gem,ball|UNICORN:magic,fairy,legend,mythical|'+
+'COW:farm,milk,animal,moo|TRACTOR:farm,field,plough,green|BARN:farm,red,stable,field|HORSE:farm,animal,ride,saddle|SHEEP:farm,animal,wool,lamb|HAY:farm,straw,bale,field|PIG:farm,animal,pink,mud|ROOSTER:farm,bird,morning,crow|'+
+'TIRE:car,rubber,flat,spare|ENGINE:car,motor,machine,fuel|WHEEL:car,spin,bike,steer|BRAKE:car,stop,pedal,slow|GARAGE:car,park,repair,door|HORN:car,beep,loud,trumpet|TRUCK:car,road,delivery,lorry|TAXI:car,yellow,cab,city|'+
+'DIAMOND:jewel,gem,sparkle,cards|RUBY:jewel,gem,red,stone|PEARL:jewel,oyster,sea,white|EMERALD:jewel,gem,green,stone|NECKLACE:jewel,chain,beads,pendant|RING:jewel,wedding,finger,circle|BRACELET:jewel,wrist,charm,bangle|SAPPHIRE:jewel,gem,blue,stone|'+
+'OWL:night,bird,wise,hoot|BAT:night,cave,wings,cricket|DREAM:night,sleep,bed,wish|PILLOW:night,sleep,bed,soft|LANTERN:night,light,glow,lamp|VAMPIRE:night,blood,fangs,halloween|MIDNIGHT:clock,twelve,late,dark|NIGHTMARE:sleep,scary,monster,dark').split('|').map(x=>{const[w,t]=x.split(':');return{w,t:t.split(',')}});
 const CNTEAM=['Red','Blue'],CNCOL=['#e0453a','#2f7de1'];
 function cnRoles(n){const base=[{team:0,spy:true},{team:1,spy:true},{team:0},{team:1}];let hum;
  if(n===1)hum=[{team:0}];else if(n===2)hum=[{team:0},{team:1}];else if(n===3)hum=[{team:0},{team:1},{team:0}];
  else{hum=base.slice();for(let i=4;i<n;i++)hum.push({team:i%2})}
  const bots=base.filter(b=>!hum.some(h=>h.team===b.team&&!!h.spy===!!b.spy)).map(b=>({...b,bot:true}));return hum.concat(bots)}
 const cnHas=(st,i,clue)=>{const c=clue.toLowerCase().trim(),W=CNW.find(x=>x.w===st.words[i]);return!!W&&(W.t.includes(c)||W.t.some(t=>t+'s'===c||c+'s'===t))};
+const cnClash=(st,c)=>{c=c.toUpperCase();return st.words.some(w=>w.includes(c)||c.includes(w)||(c.endsWith('S')&&w.includes(c.slice(0,-1))))};
 function cnBotClue(st,lvl){const T=st.team,cap={Easy:2,Medium:3,Hard:4,Pro:5}[lvl]||3;const tags={};
- st.words.forEach((w,i)=>{if(st.rev[i])return;CNW.find(x=>x.w===w).t.forEach(t=>{(tags[t]=tags[t]||{our:[],bad:0,ass:0});if(st.key[i]===T)tags[t].our.push(i);else{tags[t].bad++;if(st.key[i]===3)tags[t].ass++}})});
- let best=null;for(const t in tags){const g=tags[t];if(!g.our.length||g.ass||g.bad)continue;if(st.words.some(w=>w.toLowerCase()===t))continue;const n=Math.min(cap,g.our.length);if(!best||n>best.n)best={w:t.toUpperCase(),n}}
- if(!best){for(const t in tags){const g=tags[t];if(g.our.length&&!g.ass&&!st.words.some(w=>w.toLowerCase()===t)&&(!best||g.bad<best.bad))best={w:t.toUpperCase(),n:1,bad:g.bad}}}
+ const un=st.words.map((_,i)=>i).filter(i=>!st.rev[i]);un.forEach(i=>CNW.find(x=>x.w===st.words[i]).t.forEach(t=>{if(tags[t])return;const g=tags[t]={our:[],bad:0,ass:0};
+  un.forEach(j=>{if(!cnHas(st,j,t))return;if(st.key[j]===T)g.our.push(j);else{g.bad++;if(st.key[j]===3)g.ass++}})}));
+ let best=null;for(const t in tags){const g=tags[t];if(!g.our.length||g.ass||g.bad||cnClash(st,t))continue;const n=Math.min(cap,g.our.length);if(!best||n>best.n||(n===best.n&&Math.random()<.4))best={w:t.toUpperCase(),n}}
+ if(!best){for(const t in tags){const g=tags[t];if(g.our.length&&!g.ass&&!cnClash(st,t)&&(!best||g.bad<best.bad))best={w:t.toUpperCase(),n:1,bad:g.bad}}}
  return best?{t:'clue',w:best.w,n:best.n}:{t:'clue',w:'HINT',n:1}}
+function cnFit(el){const g=el.querySelector('.cn-grid');if(!g)return;const run=()=>{const box=el.querySelector('.cn');if(!box||!g.isConnected)return;
+  g.classList.remove('fit');g.style.removeProperty('--cnh');const c=g.querySelector('.cn-c');if(!c)return;
+  const room=()=>innerHeight-(box.getBoundingClientRect().bottom+scrollY)-10;let over=-room();
+  if(over<=0){const r=c.getBoundingClientRect(),h=Math.min(Math.floor(r.height+(-over)/5),Math.floor(r.width*.8));if(h>r.height+4){g.style.setProperty('--cnh',h+'px');g.classList.add('fit')}return}
+  let h=Math.floor(c.getBoundingClientRect().height-over/5)-1;for(let k=0;k<3;k++){h=Math.max(24,h);g.style.setProperty('--cnh',h+'px');g.classList.add('fit');over=-room();if(over<=0||h<=24)break;h-=Math.ceil(over/5)}};
+ run();requestAnimationFrame(run);setTimeout(run,350);if(!cnFit.on){cnFit.on=1;addEventListener('resize',()=>{const e=document.querySelector('#bd .cn');if(e)cnFit(e.parentElement)})}}
 function cnBotGuess(st,lvl){const c=st.clue.w,un=st.words.map((_,i)=>i).filter(i=>!st.rev[i]),match=un.filter(i=>cnHas(st,i,c));
  if(lvl==='Easy'&&Math.random()<.25){const safe=un.filter(i=>st.key[i]!==3);return{t:'guess',i:safe[Math.floor(Math.random()*safe.length)]}}
  if(lvl==='Medium'&&Math.random()<.1){const safe=un.filter(i=>st.key[i]!==3);return{t:'guess',i:safe[Math.floor(Math.random()*safe.length)]}}
@@ -2105,8 +2138,8 @@ const Codenames={
   return null},
  auto(st){if(st.over||this.turn(st)!==-1)return null;return st.phase==='clue'?cnBotClue(st,st.level||'Medium'):cnBotGuess(st,st.level||'Medium')},
  bot(st,lvl){return st.phase==='clue'?cnBotClue(st,lvl):cnBotGuess(st,lvl)},
- status(st,ctx){if(st.over)return st.msg;const a=this.actor(st),r=st.roles[a],who=a<st.n?st.names[a]:`${CNTEAM[r.team]} bot`;
-  return `${st.msg} ${st.phase==='clue'?(who==='You'?'Your turn to give a clue.':`Waiting for ${who} to give a clue.`):(who==='You'?'Your turn to guess.':`${who} is guessing.`)} · Red ${this.left(st,0)} left · Blue ${this.left(st,1)} left`},
+ status(st,ctx){if(st.over)return st.msg;const a=this.actor(st),r=st.roles[a],who=ctx&&ctx.mine&&ctx.mine.has(a)?'You':a<st.n?st.names[a]:`${CNTEAM[r.team]} bot`;
+  return `${st.msg} ${st.phase==='clue'?(who==='You'?'Now give your clue.':`Waiting for ${who} to give a clue.`):(who==='You'?'Now make your guess.':`${who} is guessing.`)}`},
  ui:{pend:null,shown:'',key:''},
  view(el,st,ctx){const U=this.ui,a=this.actor(st),actSeat=a<st.n?a:-1,me=ctx.mine.has(actSeat)&&!st.over,key=st.log.length+'-'+st.phase+'-'+st.guessed;
   if(U.key!==key){U.key=key;U.pend=null}
@@ -2115,21 +2148,24 @@ const Codenames={
   const spyView=!!(vr&&vr.spy&&(!pass||st.phase==='clue')&&!needReveal)||st.over;
   const cards=st.words.map((w,i)=>{const k=st.key[i],rv=st.rev[i];const cls=['cn-c',rv?'rv k'+k:'',spyView&&!rv?'sp k'+k:'',U.pend===i?'pd':'',me&&st.phase==='guess'&&!rv?'can':''].join(' ');
    return `<button class="${cls}${w.length>=8?' lw':''}" data-g="${i}" ${me&&st.phase==='guess'&&!rv?'':'disabled'}><span>${w}</span></button>`}).join('');
-  const teams=[0,1].map(t=>`<div class="cn-t" style="--k:${CNCOL[t]}"><b>${CNTEAM[t]} · ${this.left(st,t)} left</b><small>${st.roles.map((r,i)=>r.team===t?`${r.spy?'◆ ':''}${i<st.n?esc(st.names[i]):'Bot'}`:'').filter(Boolean).join(' · ')}</small></div>`).join('');
+  const teams=[0,1].map(t=>`<div class="cn-t${st.team===t&&!st.over?' on':''}" style="--k:${CNCOL[t]}"><b>${CNTEAM[t]} ${this.left(st,t)}</b><small>${st.roles.map((r,i)=>r.team===t?`${r.spy?'◆':''}${i<st.n?esc(st.names[i]):'Bot'}`:'').filter(Boolean).join(' · ')}</small></div>`).join('');
   let ctl='';
-  if(needReveal)ctl=`<div class="p10rev"><p>Pass the device to <b>${esc(st.names[actSeat])}</b> (${CNTEAM[st.team]} spymaster). Guessers, look away!</p><button class="btn" data-rev="1">I’m the spymaster — show the key</button></div>`;
-  else if(me&&st.phase==='clue'){const sug=cnBotClue(st,'Hard'),T=CNTEAM[st.team],O=CNTEAM[1-st.team],mine=Codenames.left(st,st.team);ctl=`<div class="cn-ins" style="--k:${CNCOL[st.team]}"><b>You’re the ${T} spymaster.</b> Give a <b>one-word clue</b> that links as many <b style="color:${CNCOL[st.team]}">${T.toUpperCase()}</b> cards as you can (${mine} left), then pick the number of cards it points to. Stay away from <b style="color:${CNCOL[1-st.team]}">${O}</b> cards, the beige bystanders and above all the <b>black assassin</b>.</div><form class="cn-clue" id="cnf"><input class="field" id="cw" maxlength="20" placeholder="Type a one-word clue" autocomplete="off" value="">${(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn sec cn-mic" id="cnmic" aria-label="Say the clue">🎤 Say it</button>':''}<select class="field" id="cn">${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn">Give clue</button></form>
-   <p class="muted cn-sug">Stuck? Try <button class="lnk" data-sug="${sug.w}|${sug.n}">${sug.w} ${sug.n}</button>${st.roles.some(r=>r.bot&&!r.spy&&r.team===st.team)?' — bot guessers understand topic words like this best.':''}</p>`}
+  if(needReveal)ctl=`<div class="p10rev cn-rev"><p>Pass the device to <b>${esc(st.names[actSeat])}</b> (${CNTEAM[st.team]} spymaster). Guessers, look away!</p><button class="btn" data-rev="1">I’m the spymaster — show the key</button></div>`;
+  else if(me&&st.phase==='clue'){const sug=cnBotClue(st,'Hard'),T=CNTEAM[st.team],mine=Codenames.left(st,st.team);ctl=`<div class="cn-ins" style="--k:${CNCOL[st.team]}">You’re the <b style="color:${CNCOL[st.team]}">${T} spymaster</b>: one word that links your <b style="color:${CNCOL[st.team]}">${T.toLowerCase()}</b> cards (${mine} left), plus how many. Avoid <b style="color:${CNCOL[1-st.team]}">${CNTEAM[1-st.team].toLowerCase()}</b>, beige and the <b>black assassin</b>.</div><form class="cn-clue" id="cnf"><input class="field" id="cw" maxlength="20" placeholder="One-word clue" autocomplete="off" value="">${(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button type="button" class="btn sec cn-mic" id="cnmic" aria-label="Say the clue">🎤</button>':''}<select class="field" id="cn" aria-label="How many cards">${[1,2,3,4,5,6,7,8,9].map(n=>`<option>${n}</option>`).join('')}</select><button class="btn">Give</button></form>
+   <p class="muted cn-sug" id="cnsug">Stuck? Try <button class="lnk" data-sug="${sug.w}|${sug.n}">${sug.w} ${sug.n}</button></p>`}
   else if(me&&st.phase==='guess'&&U.pend!=null)ctl=doneBar(`Guess “${st.words[U.pend]}”?`);
-  else if(me&&st.phase==='guess')ctl=`<div class="row ca-row">${st.guessed>0?'<button class="btn sec" data-endturn="1">End turn</button>':''}<span class="muted">Guesses left: ${st.clue.n+1-st.guessed}</span></div>`;
-  const clue=st.clue?`<div class="cn-cl" style="--k:${CNCOL[st.team]}">Clue: <b>${esc(st.clue.w)}</b> · ${st.clue.n}</div>`:'';
-  el.innerHTML=`<div class="cn"><div class="cn-ts">${teams}</div>${clue}${ctl}<div class="cn-grid${needReveal?' hide':''}">${cards}</div>${st.log.length?`<details class="ca-help"><summary>Clue history</summary><ul>${st.log.map(l=>`<li style="color:${CNCOL[l.team]}">${CNTEAM[l.team]}: ${esc(l.w)} ${l.n}</li>`).join('')}</ul></details>`:''}</div>`;
+  const guessBits=me&&st.phase==='guess'&&U.pend==null?`<span class="cn-gl">${st.clue.n+1-st.guessed} guess${st.clue.n-st.guessed===0?'':'es'} left</span>${st.guessed>0?'<button class="btn sec cn-end" data-endturn="1">End turn</button>':''}`:'';
+  const clue=st.clue&&!needReveal?`<div class="cn-cl" style="--k:${CNCOL[st.team]}"><span>Clue: <b>${esc(st.clue.w)}</b> · ${st.clue.n}</span>${guessBits}</div>`:'';
+  const msg=`<p class="cn-msg">${esc(this.status(st,ctx))}</p>`;
+  const hist=st.log.length?`<p class="cn-hist">Clues: ${st.log.slice().reverse().map(l=>`<b style="color:${CNCOL[l.team]}">${esc(l.w)} ${l.n}</b>`).join(' · ')}</p>`:'';
+  el.innerHTML=`<div class="cn"><div class="cn-ts">${teams}</div>${msg}${clue}${ctl}<div class="cn-grid${needReveal?' hide':''}">${cards}</div>${hist}</div>`;
+  cnFit(el);
   {const mb=el.querySelector('#cnmic');if(mb)mb.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang=navigator.language||'en-US';r.interimResults=false;r.maxAlternatives=3;
    mb.textContent='🎙️ Listening…';mb.classList.add('on');const NUM={one:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9};
    r.onresult=e=>{const txt=e.results[0][0].transcript.trim().toLowerCase().replace(/[.,!?]/g,'');const parts=txt.split(/\s+/);let n=null;const last=parts[parts.length-1];if(/^\d$/.test(last))n=+last;else if(NUM[last])n=NUM[last];const w=(n!=null&&parts.length>1?parts.slice(0,-1):parts).join('');
     $('cw').value=w.toUpperCase();if(n&&n>=1&&n<=9)$('cn').value=String(n);$('cw').focus()};
    r.onerror=()=>{mb.textContent='🎤 Try again'};r.onend=()=>{mb.classList.remove('on');if(mb.textContent.includes('Listening'))mb.textContent='🎤 Say it'};try{r.start()}catch(e){mb.textContent='🎤 Say it'}}}
-  const f=el.querySelector('#cnf');if(f)f.onsubmit=e=>{e.preventDefault();const w=$('cw').value.trim(),n=+$('cn').value;if(!w||/\s/.test(w)){$('cw').focus();return}if(st.words.includes(w.toUpperCase())){$('cw').value='';$('cw').placeholder='Can’t use a word on the board';return}ctx.act({t:'clue',w,n})};
+  const f=el.querySelector('#cnf');if(f)f.onsubmit=e=>{e.preventDefault();const w=$('cw').value.trim(),n=+$('cn').value;if(!w||/\s/.test(w)){$('cw').focus();return}if(cnClash(st,w)){$('cw').value='';$('cw').placeholder='Not a board word or part of one';$('cw').focus();return}ctx.act({t:'clue',w,n})};
   {const gr=el.querySelector('.cn-grid');if(gr&&!st.rev.some(Boolean)&&!st.over){const dk=st.words.join();if(this._dk!==dk){this._dk=dk;dealIn(gr,el.querySelector('.cn-ts'),{stagger:45,cls:'cnfly'})}}}
   el.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.rev){U.shown=key;return this.view(el,st,ctx)}
@@ -3182,7 +3218,7 @@ const SCORELINE={
  'seven-wonders':st=>st.p.map((_,i)=>[i<st.n?st.names[i]:'Bot '+(i-st.n+1),swScore(st,i).total]),
  'phase-10':st=>st.names.map((n,i)=>[n,'Phase '+Math.min(10,st.phase[i])+' · '+st.score[i]+' pts']),
  pictionary:st=>st.names.map((n,i)=>[n,st.score[i]]),
- codenames:st=>[0,1].map(t=>[CNTEAM[t]+' team',Codenames.left(st,t)+' left',CNCOL[t]])};
+};
 function scoreLine(k,M,st){const f=k==='pictionary'?null:SCORELINE[k];if(!f)return '';let rows;try{rows=f(st)}catch(e){return ''}const t=M.turn?M.turn(st):-1,team=k==='codenames'?st.team:null;
  return `<div class="sline" aria-label="Scores">${rows.map((r,i)=>{const cur=!st.over&&(team!=null?i===team:i===t);return `<span class="sl${cur?' cur':''}" style="--k:${r[2]||(M.colorOf?M.colorOf(i):'#555')}"><i></i><b>${esc(String(r[0]))}</b><em>${esc(String(r[1]))}</em></span>`}).join('')}</div>`}
 let LTK='',LTG='',SKIPTOAST=0;
