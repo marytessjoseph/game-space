@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-17.176">
+<meta name="gs-version" content="2026-12-17.177">
 <meta name="gs-news" content="Game Space now works offline, great for flights: play with bots or pass the phone with no internet. Open the app once while online so it can save everything.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -239,6 +239,22 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .field{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:min(100%,260px)}
 .field.code{text-transform:uppercase;letter-spacing:.25em;font-weight:700;width:9.5em}
 .or{color:var(--soft);font-size:14px}
+</style>
+<style>
+.fg{display:flex;flex-direction:column;gap:14px;padding:8px 0 40px}
+.fg-admin{background:#3a2e10;color:#ffe08a;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+.fg-hero{position:relative;overflow:hidden;border-radius:20px;padding:28px 20px;text-align:center;background:linear-gradient(#050a16,#1a2b4a);color:#eaf0f7}
+.fg-moon{position:absolute;right:18px;top:14px;width:54px;height:54px;border-radius:50%;background:#f3e7c4;box-shadow:0 0 40px 14px rgba(243,231,196,.25)}
+.fg-hero h2{position:relative;margin:0;font-size:clamp(40px,11vw,72px);letter-spacing:.04em;color:#f5c04a;text-shadow:0 0 24px rgba(245,192,74,.5),0 3px 0 #6b4a12;font-family:Georgia,serif}
+.fg-tag{margin:8px 0 0;color:#ead9a8;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.fg-tag span{color:#b8c7da;font-size:14px}
+.fg-say{width:44px;height:44px;border-radius:22px;border:0;background:#f5c04a;font-size:18px;cursor:pointer}
+.fg-sub{margin:6px 0 0;color:#b8c7da;font-size:14px}
+.fg section{background:#12203a;color:#eaf0f7;border:1px solid #2b4166;border-radius:16px;padding:16px}
+.fg h3{margin:0 0 8px;color:#f5c04a;font-size:19px}.fg p{margin:6px 0 0;line-height:1.5}
+.fg-grid2,.fg-grid3{display:grid;gap:8px;margin-top:6px}.fg-grid2{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.fg-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fg-row{display:flex;align-items:center;gap:10px;background:#0b1424;border-radius:12px;padding:8px 10px}.fg-row small{display:block;color:#b8c7da;font-size:13px}
+.fg-i{font-size:26px;line-height:1}.fg-ex{background:#0b1424;border-radius:12px;padding:8px 10px}
+.fg-todo{border:2px dashed #f5c04a!important;background:#2a2210!important}
 </style>
 <main id="gp" hidden>
   <div class="bar"><div class="wrap">
@@ -1234,7 +1250,7 @@ const icon=g=>IC[g.ic||g.id];
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const MYID=(()=>{let v=store.get('gs-id','');if(!v){v=Math.random().toString(36).slice(2,10);store.set('gs-id',v)}return v})();
 
-function renderHome(){$('list').innerHTML=GAMES.map(g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`).join('')}
+function renderHome(){$('list').innerHTML=GAMES.map(g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`).join('')+(window.GS_ADMIN?fugaTile():'')}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)location.hash=b.dataset.id});
 
 let G=null,timers=[];
@@ -3649,9 +3665,32 @@ function goBack(){
  location.hash='#home'}
 $('backBtn').onclick=goBack;
 /* ================= routing ================= */
+/* ===== fugadoro (admin-only preview: Tez's own game, in development. Only accounts in the Supabase `admins` table see it.) */
+window.GS_ADMIN=false;
+const FUGA={id:'fugadoro',name:'Fugadoro',pl:'2–15 players',a:'#f5c04a',tm:'15–25 min'};
+function fugaTile(){return `<button class="g" style="--a:${FUGA.a};--i:${GAMES.length}" data-id="fugadoro"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="28" cy="11" r="6" fill="#f3e7c4"/><rect x="7" y="20" width="22" height="14" rx="2" fill="#8a5a2b"/><path d="M7 21 Q18 9 29 21 Z" fill="#b07a3e"/><rect x="7" y="20" width="22" height="3" fill="#f5c04a"/><rect x="16" y="23" width="4" height="5" rx="1" fill="#f5c04a"/></svg></span><span><h2>Fugadoro<span class="chip">Only you · in progress</span></h2><small>${esc(FUGA.pl)}</small><small class="gtm">⏱ ${esc(FUGA.tm)}</small></span><span class="go" aria-hidden="true">›</span></button>`}
+async function fugaAdmin(){let v=false;try{if(online()&&USER&&!isGuest()){const c=await sb();v=!!(await fbAdminCheck(c))}}catch(e){}if(window.GS_ADMIN===v)return;window.GS_ADMIN=v;renderHome();if(location.hash.slice(1)==='fugadoro')route()}
+function fugaSay(){try{const u=new SpeechSynthesisUtterance('Fugadoro');u.lang='it-IT';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function fugaPage(){G=null;$('home').hidden=true;$('gp').hidden=false;$('stage').hidden=true;$('modeSec').hidden=false;document.documentElement.style.setProperty('--a',FUGA.a);setScene('home');
+ $('gpTitle').textContent='Fugadoro';document.title='Fugadoro · Game Space';$('modeSec').querySelector('.hero').hidden=true;$('cont').innerHTML='';$('levels').hidden=true;$('modeWrap').hidden=true;{const r=$('gpReviews');if(r){r.hidden=true;r.innerHTML=''}}
+ const row=(i,t,d)=>`<div class="fg-row"><span class="fg-i">${i}</span><div><b>${t}</b><small>${d}</small></div></div>`;
+ const d=document.createElement('div');d.id='fugaPg';d.className='fg';d.innerHTML=`
+ <div class="fg-admin">🔒 Only you can see this game. It's still being built.</div>
+ <div class="fg-hero"><div class="fg-moon"></div><h2>Fugadoro</h2><p class="fg-tag"><i>the golden escape</i> <button type="button" class="fg-say" aria-label="Hear how to say Fugadoro">🔊</button> <span>FOO-gah-DOH-roh</span></p><p class="fg-sub">2–15 players · everyone plays at the same time</p></div>
+ <section><h3>The story</h3><p>A big tide is coming to the city! The water gets higher every turn. Find shiny treasures, build a path to the boats, and <b>sail away before the water gets you!</b></p></section>
+ <section><h3>Things you pick up</h3><div class="fg-grid3">${row('🪢','Rope','')}${row('🪵','Wood','')}${row('🏮','Lamp','')}</div></section>
+ <section><h3>Places on the board</h3><div class="fg-grid2">${row('🚩','Start','Everyone begins here')}${row('⬛','Street','Walk on it')}${row('🧺','Pick-up spot','Grab rope, wood or a lamp')}${row('💎','Treasure spot','Dig up treasure here')}${row('⛵','Boat dock','Your way out!')}${row('🌊','Flooded','Water! You can’t go here')}${row('💙','Glowing row','Floods next turn')}</div></section>
+ <section><h3>Every turn</h3><p>Everyone <b>secretly</b> picks ONE thing, then “1, 2, 3… go!”</p><div class="fg-grid2">${row('👣','Walk','Up to 2 steps')}${row('🧺','Pick up','1 thing from your spot')}${row('🧱','Build','1 path piece')}${row('⛏️','Dig','Get a treasure')}</div></section>
+ <section><h3>Treasures · Harbour City</h3><div class="fg-grid2">${row('🐚','Shell Necklace · ⭐','Needs 🪢')}${row('🦪','Pearl Box · ⭐⭐','Needs 🪢 🏮')}${row('🌶️','Spice Chest · ⭐⭐','Needs 🪵 🏮')}${row('⚓','Golden Anchor · ⭐⭐⭐','Needs 🪢 🪵 🏮')}</div><p>Stand on a treasure. Have everything it needs? Give those things back and take it!</p></section>
+ <section><h3>Escape and the tide</h3><p>Build your own path from Start to a boat, one piece at a time. Every turn the water floods one more row, and the <b>glowing row</b> floods next.</p></section>
+ <section><h3>Counting stars</h3><p>Each ⭐ is 1 point. Collect 3 <b>different</b> treasures for <b>+3 bonus</b>. Most stars wins!</p><p class="fg-ex">Mia: 🐚 + 🦪 + 🌶️ = 1 + 2 + 2 + 3 bonus = <b>8</b> · Ben: 🦪 + 🦪 = <b>4</b></p></section>
+ <section class="fg-todo"><h3>Still to decide</h3><p>How the game ends · If the water catches you · Tie-breaker · Blocking · Hidden treasures · Two players dig the same treasure · Made-up or real cities · How treasures pick your boat</p></section>`;
+ $('modeSec').appendChild(d);d.querySelector('.fg-say').addEventListener('click',fugaSay);window.scrollTo(0,0);fbBell()}
 function route(){
  $('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();$('rvpop')?.remove();$('ratepop')?.remove();$('roompop')?.remove();try{closePanel()}catch(e){}leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
- if(!g){G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
+ $('fugaPg')?.remove();$('modeSec').querySelector('.hero').hidden=false;
+ if(gid==='fugadoro'&&window.GS_ADMIN)return fugaPage();
+ if(!g){fugaAdmin();G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
  modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));panel.hidden=true;panel.innerHTML='';toModes();
@@ -3990,7 +4029,7 @@ const friendly=m=>/email not confirmed/i.test(m)?'This account was made while em
 $('guestBtn').onclick=async()=>{const b=$('guestBtn');b.disabled=true;
  if(online()){try{const r=await sbClient.auth.signInAnonymously();if(r.error)throw r.error;b.disabled=false;return}catch(e){}}
  LOCALGUEST=true;store.set('gs-localguest','1');b.disabled=false;showApp()};
-async function signOut(){leave();if(LOCALGUEST){LOCALGUEST=false;store.set('gs-localguest','')}if(USER&&sbClient){try{await sbClient.auth.signOut()}catch(e){}}USER=null;location.hash='';showAuth('in')}
+async function signOut(){window.GS_ADMIN=false;leave();if(LOCALGUEST){LOCALGUEST=false;store.set('gs-localguest','')}if(USER&&sbClient){try{await sbClient.auth.signOut()}catch(e){}}USER=null;location.hash='';showAuth('in')}
 
 function newPassword(){$('modal')?.remove();const m=document.createElement('div');m.id='modal';m.className='modal';
  m.innerHTML=`<div class="mbox"><h3>Set a new password</h3><form class="af" id="npf"><label for="np">New password (6+ characters)</label><input class="field" id="np" type="password" autocomplete="new-password"><button class="btn">Save password</button><p class="amsg" id="npm"></p></form></div>`;
