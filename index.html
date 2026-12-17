@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.170">
-<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot.">
+<meta name="gs-version" content="2026-12-16.171">
+<meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot. Plus grammar fixes across all games (no more “You goes first”).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3501,6 +3501,24 @@ function pickLevel(n){LEVEL=n;store.set('gs-level-'+G.id,n);const L=LEVELS.find(
  $('lvlbar').innerHTML=`<span class="chip2" style="--c:${L.c}">Level: ${n}</span><button class="lnk" id="chlv">Change level</button>`;$('chlv').onclick=showLevels}
 function showLevels(){LEVEL=null;panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'));$('modeWrap').hidden=true;$('levels').hidden=false;renderLevels()}
 $('levels').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)pickLevel(b.dataset.lv)});
+/* ================= grammar fixer =================
+   Game messages are built as "<name> <verb>s ..." ("Bot 1 places a tile"). When the name is "You" that reads
+   "You places", "You’s turn", "You wins". This fixes such text everywhere on screen, plus "a Elk" → "an Elk"
+   and "1 turns" → "1 turn". Text people typed (feedback, names in inputs) is never touched. */
+const GVERB={is:'are',was:'were',has:'have',does:'do',goes:'go'};
+const GSTOP=new Set(['always','plus','perhaps','thus','yes','this','us','its','is','was','has','does','goes','as','less','unless','across','towards','afterwards','sometimes','besides','perhaps','series','species']);
+function gBase(w){const lw=w.toLowerCase();if(GVERB[lw])return GVERB[lw];if(GSTOP.has(lw)||lw.length<4)return null;
+ if(/ies$/.test(lw))return w.slice(0,-3)+'y';if(/(ss|sh|ch|x|z|o)es$/.test(lw))return w.slice(0,-2);if(/[^s]s$/.test(lw))return w.slice(0,-1);return null}
+const GPL='points|turns|cards|tiles|tokens|seconds|rounds|coins|players|words|spaces|moves|bots|games|ages|minutes|steps|guesses|tricks|meeples|wins|shields|stars';
+const GTEST=new RegExp(`\\bYou\\b|^\\s+(?:also |now |then |just |still |only |first )?[a-z]+s\\b|\\b[Aa] [AEIOU]|\\b1 (${GPL})\\b`);
+function gfix(t){if(!t||!GTEST.test(t))return t;
+ return t.replace(/\bYou[’']s\b/g,'Your')
+  .replace(/\b(You|you) ((?:also |now |then |just |still |only |first )?)([A-Za-z]+s)\b/g,(m,y,adv,w)=>{const b=gBase(w);return b?y+' '+adv+b:m})
+  .replace(/\b([Aa]) (?=[AEIOU][a-z])/g,(m,a)=>a==='A'?'An ':'an ')
+  .replace(new RegExp(`\\b1 (${GPL})\\b`,'g'),(m,w)=>'1 '+(w==='guesses'?'guess':w.replace(/s$/,'')))}
+function gNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('textarea,input,[contenteditable],.fblist,.fbitem,[data-nogram]'))return;const v=n.nodeValue,pv=n.previousSibling;let f;if(pv&&pv.nodeType===1&&/\bYou$/.test(pv.textContent||'')&&/^\s/.test(v)){const g=gfix('You'+v);f=g.startsWith('Your')&&!v.startsWith('’s')&&!v.startsWith("'s")?gfix(v):g.slice(3)}else f=gfix(v);if(f!==v)n.nodeValue=f;return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName))return;if(!GTEST.test(n.textContent||''))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())gNode(x)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')gNode(m.target);else m.addedNodes.forEach(gNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 /* ================= mode pickers ================= */
 const hasLv=()=>G&&G.id!=='pictionary';
 function lvDef(){return store.get('gs-level-'+G.id,'')||'Medium'}
