@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-17.175">
-<meta name="gs-news" content="Pictionary: just say your guesses out loud — your phone’s microphone listens, so no keyboard covers the drawing. You can also pick Online or Offline guessing before each game. Codenames: bot clues now make sense and the whole game fits on one screen. Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot. Plus grammar fixes across all games (no more “You goes first”).">
+<meta name="gs-version" content="2026-12-17.176">
+<meta name="gs-news" content="Game Space now works offline, great for flights: play with bots or pass the phone with no internet. Open the app once while online so it can save everything.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -115,6 +115,8 @@ html.dark .px-heard{background:#1f2433;color:#ece6da;border-color:#3d4459}
 .px-mode .btn.px-gm{display:flex;flex-direction:column;gap:2px;width:100%;margin-top:10px;padding:10px 14px;min-height:60px}.px-gm b{color:inherit!important;font-size:17px}.px-gm span{font-size:13px;font-weight:500;opacity:.9}
 @media (max-width:819px){.px.fit .px-sb{gap:4px}.px.fit .px-p{padding:3px 8px;font-size:13px}.px.fit .px-bar{margin:4px 0 3px}.px.fit .px-tools{gap:5px;margin:5px 0 0}.px.fit .px-col{width:30px;height:30px}.px.fit .px-er{height:32px;padding:0 9px}.px.fit .px-sz{width:32px;height:32px}.px.fit .px-tools .btn{min-height:32px;padding:0 10px}.px.fit .px-g{margin:6px 0 0}.px.fit .px-rq{margin:5px 0 0}.px.fit .px-sg{margin:0 0 4px;min-height:38px}.px.fit .px-tip{margin:4px 2px 0}}
 @media (min-width:820px){.px.fit .px-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);align-items:stretch}.px.fit .px-r{position:static;min-height:0;overflow:auto;display:flex;flex-direction:column}.px.fit .px-r>*{flex:none}.px.fit .px-chat{flex:1 1 auto;max-height:none;min-height:60px}}
+.offnote{display:none;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#2f78a8 18%,var(--p1));border:1px solid color-mix(in srgb,#2f78a8 45%,transparent);font-size:14px}html.offline .offnote{display:block}
+html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .mode[data-m=screen]{opacity:.45;filter:grayscale(.8);position:relative}html.offline .mode[data-m=room]::after,html.offline .mode[data-m=online]::after,html.offline .mode[data-m=screen]::after{content:'Needs internet';position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#0006;color:#fff}
 </style>
 </head>
 <body>
@@ -255,6 +257,7 @@ html.dark .px-heard{background:#1f2433;color:#ece6da;border-color:#3d4459}
       <div id="cont"></div>
       <div class="levels" id="levels"></div>
       <div id="modeWrap" hidden>
+        <p class="offnote">✈️ You’re offline: <b>play with bots</b> or <b>pass the phone</b>. Rooms and online play need the internet.</p>
       <div class="lvlbar" id="lvlbar"></div>
       <div class="modes">
         <button class="mode" data-m="bot" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="13" width="28" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 6v7" stroke="currentColor" stroke-width="2.5"/><circle cx="22" cy="5" r="2.5" fill="currentColor"/><circle cx="16" cy="23" r="3" fill="currentColor"/><circle cx="28" cy="23" r="3" fill="currentColor"/><path d="M16 30h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Play with bot</b><span>Take on the computer</span></button>
@@ -3617,7 +3620,11 @@ new MutationObserver(()=>{if(!OVQ){OVQ=true;setTimeout(ovSync,0)}}).observe(docu
 addEventListener('popstate',e=>{if(OVSKIP){OVSKIP=false;return}const want=(e.state&&e.state.ov)||0;let l=ovList(),guard=8;while(l.length>want&&guard--){ovClose(l[l.length-1]);l=ovList()}});
 function closePanel(){panel.hidden=true;panel.innerHTML='';modeBtns.forEach(b=>b.setAttribute('aria-pressed','false'))}
 {const bg=document.createElement('div');bg.className='panelbg';bg.hidden=true;document.body.appendChild(bg);bg.addEventListener('click',closePanel);new MutationObserver(()=>{if(!OVQ){OVQ=true;setTimeout(ovSync,0)}bg.hidden=panel.hidden||!panel.classList.contains('pop');document.body.classList.toggle('noscroll',!bg.hidden)}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.classList.contains('pop'))closePanel()})}
-modeBtns.forEach(b=>b.addEventListener('click',()=>pickMode(b.dataset.m)));
+/* offline (e.g. on a plane): bots and pass-the-phone work; modes that need the internet say so */
+const NEEDNET=['room','online','screen'];
+function netSync(){const off=!navigator.onLine;document.documentElement.classList.toggle('offline',off);if(off&&!panel.hidden&&NEEDNET.includes(panel.dataset.m))closePanel()}
+addEventListener('online',netSync);addEventListener('offline',netSync);netSync();
+modeBtns.forEach(b=>b.addEventListener('click',()=>{if(!navigator.onLine&&NEEDNET.includes(b.dataset.m)){natToast('✈️ You’re offline. Play with bots or pass the phone; rooms come back when you’re online.');return}pickMode(b.dataset.m)}));
 function panelLv(){if(!hasLv()){LEVEL=null;return}const b=panel.querySelector('.lvpick [aria-pressed=true]');LEVEL=b?b.dataset.lvp:lvDef();store.set('gs-level-'+G.id,LEVEL)}
 function saveName(){const v=$('nm')?.value.trim();if(v)store.set('gs-name',v.slice(0,16));return !!v}
 function joinFromPanel(){const c=($('jc')?.value||'').trim().toUpperCase();if(c.length!==5){$('jc')?.focus();return}saveName();joinRoom(c)}
@@ -4255,7 +4262,7 @@ function setTheme(dark){document.documentElement.classList.toggle('dark',dark);t
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',dark?'#141824':'#f6cfb2');if(typeof setScene==='function')try{setScene(sceneId)}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-theme]'))setTheme(!document.documentElement.classList.contains('dark'))});
 window.addEventListener('hashchange',()=>{if(USER||LOCALGUEST)route()});boot();
-try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window){let reloaded=false;
+try{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window){let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60*1000)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()})}}catch(e){}
 window.GS={MODS,draw:()=>draw(),act:(a,s)=>act(a,s),ca:{aniDisc,aniArt},Ludo,LT,hostApply:(a,s)=>hostApply(a,s),get S(){return S}};
