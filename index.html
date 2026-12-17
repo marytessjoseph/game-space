@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.168">
+<meta name="gs-version" content="2026-12-16.169">
 <meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -690,6 +690,8 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .sw-me span{display:flex;align-items:center;gap:4px}.sw-me svg.swi{height:22px;width:auto}
 .sw-pop{position:fixed;inset:0;z-index:9999;background:#000b;display:grid;place-items:center;padding:20px}.sw-popc{width:min(72vw,250px);text-align:center}.sw-popc .swc{width:100%}.sw-popc p{color:#fff;font-weight:700;margin-top:12px}
 html.dark .sw-tb{background:#2a2f3a;color:#ece6da}html.dark .sw-tb[aria-pressed=true]{background:var(--k);color:#fff}
+#bd:has(>.sw)>.sline{display:none}
+.sw-tabs:has(.sw-tb:nth-child(6)) .sw-tb{padding:6px 10px;font-size:13px;border-width:1.5px}.sw-tabs:has(.sw-tb:nth-child(6)){gap:5px;flex-wrap:wrap;justify-content:center;overflow:visible}
 .sw-car{overflow-y:hidden;transition:height .25s ease}
 @media (max-height:740px){.sw-sp .sw-pickside>p{display:none}.sw-sp .sw-age{margin-bottom:4px;font-size:15px}.sw-spv .sw-wimg{height:72px!important}.sw-sp .sw-flip{margin-bottom:6px}.sw-sp .sw-lock{margin-top:8px}.sw-sp .sw-ready{margin-top:6px}}
 .sw-sp .sw-age{margin:0 0 6px;font-size:16px}.sw-sp .sw-pickside{padding:10px 10px 12px}.sw-sp .sw-pickside>p{margin:0 0 8px;font-size:13.5px;line-height:1.35}
