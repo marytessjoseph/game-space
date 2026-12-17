@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-16.169">
+<meta name="gs-version" content="2026-12-16.170">
 <meta name="gs-news" content="Ludo: when only one token can move, it now moves by itself. Cascadia: the game fits on one phone screen, names sit above the board (swipe to see others), and the end scoring lights up each bear pair, elk line, salmon run, hawk and fox. 7 Wonders and Carcassonne: watch every score counted at the end. Carcassonne also has bright meeple colours, every player’s name on screen, and the whole city, road or field a meeple would claim lights up when you pick its spot.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1137,6 +1137,10 @@ html.fbnew #avBtn{position:relative}html.fbnew #avBtn::after{content:'';position
 .az-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--k) 35%,#c8c2b8);cursor:pointer;transition:width .2s}
 .az-dots button.on{width:22px;border-radius:999px;background:var(--k)}
 #hdUndo:disabled{opacity:.35;cursor:default}
+/* Azul wall: empty spaces stay in colour but flat; placed tiles are thick and raised */
+.az-fit .az-wall{background:#c9b691;box-shadow:inset 0 2px 5px #0005}
+.az-fit .az-wall .az-t.ghost{filter:saturate(.9) brightness(1.04);opacity:.62;transform:scale(.9)}
+.az-fit .az-wall .az-t:not(.ghost){position:relative;z-index:1;transform:translateY(-3px) scale(1.06);filter:brightness(1.1) saturate(1.2) drop-shadow(0 1px 0 #6b5236) drop-shadow(0 1.5px 0 #523d27) drop-shadow(0 1.5px 0 #3b2a1a) drop-shadow(0 5px 4px #000a);outline:2px solid #ffffffb3;outline-offset:-2px;border-radius:4px}
 @keyframes azSq{50%{transform:scale(1.25) rotate(8deg)}}
 .az-table{scroll-margin-top:70px}
 .ytoast.turnt{place-items:end center;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.ytoast.turnt span{padding:10px 22px;font-size:clamp(18px,4.5vw,24px);box-shadow:0 10px 26px #0007,0 0 0 3px #f4b393}
