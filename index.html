@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-17.180">
+<meta name="gs-version" content="2026-12-17.181">
 <meta name="gs-news" content="Game Space now works offline, great for flights: play with bots or pass the phone with no internet. Open the app once while online so it can save everything. Carcassonne: pinch with two fingers to zoom just the map, tap any meeple to see what it owns in 3D, and a tidier end-of-game scoreboard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3715,10 +3715,10 @@ function fugaPage(){G=null;$('home').hidden=true;$('gp').hidden=false;$('stage')
  <div class="fg-admin">🔒 Only you can see this game. It's still being built.</div>
  <div class="fg-hero"><div class="fg-moon"></div><h2>Fugadoro</h2><p class="fg-tag"><i>the golden escape</i> <button type="button" class="fg-say" aria-label="Hear how to say Fugadoro">🔊</button> <span>FOO-gah-DOH-roh</span></p><p class="fg-sub">2–15 players · everyone plays at the same time</p></div>
  <section><h3>The story</h3><p>A big tide is coming to the city! The water gets higher every turn. Find shiny treasures, build a path to the boats, and <b>sail away before the water gets you!</b></p></section>
- <section><h3>Things you pick up</h3><div class="fg-grid3">${row('🪢','Rope','')}${row('🪵','Wood','')}${row('🏮','Pantham','')}</div></section>
- <section><h3>Places on the board</h3><div class="fg-grid2">${row('🚩','Start','Everyone begins here')}${row('⬛','Street','Walk on it')}${row('🧺','Pick-up spot','Grab rope, wood or a pantham')}${row('💎','Treasure spot','Dig up treasure here')}${row('⛵','Boat dock','Your way out!')}${row('🌊','Flooded','Water! You can’t go here')}${row('💙','Glowing row','Floods next turn')}</div></section>
+ <section><h3>Things you pick up</h3><div class="fg-grid3">${row('🪢','Rope','')}${row('🪵','Wood','')}${row('🔥','Torch','')}</div></section>
+ <section><h3>Places on the board</h3><div class="fg-grid2">${row('🚩','Start','Everyone begins here')}${row('⬛','Street','Walk on it')}${row('🧺','Pick-up spot','Grab rope, wood or a torch')}${row('💎','Treasure spot','Dig up treasure here')}${row('⛵','Boat dock','Your way out!')}${row('🌊','Flooded','Water! You can’t go here')}${row('💙','Glowing row','Floods next turn')}</div></section>
  <section><h3>Every turn</h3><p>Everyone <b>secretly</b> picks ONE thing, then “1, 2, 3… go!”</p><div class="fg-grid2">${row('👣','Walk','Up to 2 steps')}${row('🧺','Pick up','1 thing from your spot')}${row('🧱','Build','1 path piece')}${row('⛏️','Dig','Get a treasure')}</div></section>
- <section><h3>Treasures · Harbour City</h3><div class="fg-grid2">${row('🐚','Shell Necklace · ⭐','Needs 🪢')}${row('🦪','Pearl Box · ⭐⭐','Needs 🪢 🏮')}${row('🌶️','Spice Chest · ⭐⭐','Needs 🪵 🏮')}${row('⚓','Golden Anchor · ⭐⭐⭐','Needs 🪢 🪵 🏮')}</div><p>Stand on a treasure. Have everything it needs? Give those things back and take it!</p></section>
+ <section><h3>Treasures · Harbour City</h3><div class="fg-grid2">${row('🐚','Shell Necklace · ⭐','Needs 🪢')}${row('🦪','Pearl Box · ⭐⭐','Needs 🪢 🔥')}${row('🌶️','Spice Chest · ⭐⭐','Needs 🪵 🔥')}${row('⚓','Golden Anchor · ⭐⭐⭐','Needs 🪢 🪵 🔥')}</div><p>Stand on a treasure. Have everything it needs? Give those things back and take it!</p></section>
  <section><h3>Escape and the tide</h3><p>Build your own path from Start to a boat, one piece at a time. Every turn the water floods one more row, and the <b>glowing row</b> floods next.</p></section>
  <section><h3>Counting stars</h3><p>Each ⭐ is 1 point. Collect 3 <b>different</b> treasures for <b>+3 bonus</b>. Most stars wins!</p><p class="fg-ex">Mia: 🐚 + 🦪 + 🌶️ = 1 + 2 + 2 + 3 bonus = <b>8</b> · Ben: 🦪 + 🦪 = <b>4</b></p></section>
  <section class="fg-todo"><h3>Still to decide</h3><p>How the game ends · If the water catches you · Tie-breaker · Blocking · Hidden treasures · Two players dig the same treasure · Made-up or real cities · How treasures pick your boat</p></section>`;
