@@ -58,4 +58,4 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 4. Tell Tez what changed in a few plain sentences, and what she should check on her phone.
 
 ## Supabase
-URL and public key are in `config.js`. The project is on Supabase's free plan. Tables: `feedback`, `admins`, `ratings`. New tables or rules need SQL that Tez runs; give it to her as one block to paste, and remember new tables need `grant` lines for `anon` and `authenticated`.
+URL and public key are in `config.js`. The project is on Supabase's free plan. Tables: `feedback`, `admins`, `ratings`. Admin page data comes from the function `admin_overview()` (admins only). New tables or rules need SQL that Tez runs; give it to her as one block to paste, and remember new tables need `grant` lines for `anon` and `authenticated`.

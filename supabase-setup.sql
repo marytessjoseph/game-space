@@ -97,3 +97,49 @@ grant execute on function public.fb_edit(uuid, text, text, text), public.fb_dele
 -- Means the team promised to resolve it; Claude reminds Tez if it isn't resolved within 24 hours of the reply.
 alter table public.feedback drop constraint if exists feedback_status_check;
 alter table public.feedback add constraint feedback_status_check check (status in ('open','looking','fixed','planned','different','thanks'));
+
+-- ===== Admin management page (added Dec 2026) =====
+-- One secure function the app calls to show the admin page. Only accounts in public.admins get data;
+-- everyone else gets an error. It returns counts, what's new since a time, and the player list.
+create or replace function public.admin_overview(p_since timestamptz default null)
+returns jsonb language plpgsql stable security definer set search_path = public, auth as $$
+declare res jsonb; since timestamptz := coalesce(p_since, now() - interval '7 days');
+begin
+  if not exists (select 1 from public.admins a where a.user_id = auth.uid()) then
+    raise exception 'Admins only';
+  end if;
+  select jsonb_build_object(
+    'now', now(),
+    'accounts', (select count(*) from auth.users u where not coalesce(u.is_anonymous,false)),
+    'guests', (select count(*) from auth.users u where coalesce(u.is_anonymous,false)),
+    'new_today', (select count(*) from auth.users u where u.created_at > now() - interval '1 day'),
+    'new_week', (select count(*) from auth.users u where u.created_at > now() - interval '7 days'),
+    'active_today', (select count(*) from auth.users u where u.last_sign_in_at > now() - interval '1 day' or coalesce(u.raw_user_meta_data->>'last_seen','') >= to_char(now() at time zone 'utc','YYYY-MM-DD')),
+    'active_week', (select count(*) from auth.users u where u.last_sign_in_at > now() - interval '7 days' or coalesce(u.raw_user_meta_data->>'last_seen','') >= to_char((now() - interval '7 days') at time zone 'utc','YYYY-MM-DD')),
+    'since', since,
+    'new_users_since', (select count(*) from auth.users u where u.created_at > since),
+    'new_feedback_since', (select count(*) from public.feedback f where f.created_at > since),
+    'new_ratings_since', (select count(*) from public.ratings r where r.created_at > since),
+    'feedback_waiting', (select count(*) from public.feedback f where f.reply is null),
+    'avg_rating', (select round(avg(stars)::numeric,1) from public.ratings),
+    'ratings', (select count(*) from public.ratings),
+    'users', coalesce((select jsonb_agg(x order by x->>'created_at' desc) from (
+       select jsonb_build_object(
+         'id', u.id,
+         'login', case when coalesce(u.is_anonymous,false) then null
+                       when u.email like '%@players.gamespace.app' then split_part(u.email,'@',1)
+                       else u.email end,
+         'name', coalesce(u.raw_user_meta_data->>'name', u.raw_user_meta_data->>'full_name'),
+         'type', case when coalesce(u.is_anonymous,false) then 'guest'
+                      when u.email like '%@players.gamespace.app' then 'username'
+                      else coalesce(u.raw_app_meta_data->>'provider','email') end,
+         'created_at', u.created_at,
+         'last_seen', greatest(u.last_sign_in_at, case when (u.raw_user_meta_data->>'last_seen') ~ '^\d{4}-\d{2}-\d{2}$' then (u.raw_user_meta_data->>'last_seen')::date::timestamptz end),
+         'plays', (select coalesce(sum(case when jsonb_typeof(g.value->'p')='number' then (g.value->>'p')::numeric else 0 end),0) from jsonb_each(case when jsonb_typeof(u.raw_user_meta_data->'stats'->'g')='object' then u.raw_user_meta_data->'stats'->'g' else '{}'::jsonb end) g),
+         'admin', exists (select 1 from public.admins a where a.user_id = u.id)
+       ) x from auth.users u order by u.created_at desc limit 1000) t), '[]'::jsonb)
+  ) into res;
+  return res;
+end $$;
+revoke all on function public.admin_overview(timestamptz) from public, anon;
+grant execute on function public.admin_overview(timestamptz) to authenticated;
