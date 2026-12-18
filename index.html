@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-18.189">
+<meta name="gs-version" content="2026-12-18.191">
 <meta name="gs-news" content="New in ⚙️ Settings: “Share Game Space” to invite your friends with one tap.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -131,6 +131,7 @@ button.admt{border:1.5px solid transparent;color:var(--ink);font:inherit;text-al
 .admchip{border:1.5px solid transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}.admchip.gs{color:#1d2433}
 .admfl{margin:0 0 6px;padding:7px 12px;border-radius:12px;background:color-mix(in srgb,#2e9d5a 14%,var(--p2));font-size:13.5px}
 .admtab th:first-child,.admtab td:first-child{position:sticky;left:0;z-index:1;background:var(--p1);box-shadow:2px 0 0 var(--line)}.admtab th:first-child{z-index:2}.admtab tr.new td:first-child{background:color-mix(in srgb,#2e9d5a 10%,var(--p1))}.admtab td:first-child{max-width:46vw;white-space:normal}
+#admlist{z-index:95}.admlb .admtw{max-height:70vh}
 </style>
 </head>
 <body>
@@ -3985,7 +3986,7 @@ async function adminPage(){$('admpop')?.remove();const since=admSince();const M=
  const tile=(n,l,ic,f)=>`<button type="button" class="admt" data-af="${f}"><span>${ic}</span><b>${n??0}</b><small>${l}</small></button>`;
  const news=[];if(d.new_users_since)news.push(`👋 <b>${d.new_users_since}</b> new player${d.new_users_since>1?'s':''} joined`);if(d.new_feedback_since)news.push(`💬 <b>${d.new_feedback_since}</b> new feedback`);if(d.new_ratings_since)news.push(`⭐ <b>${d.new_ratings_since}</b> new rating${d.new_ratings_since>1?'s':''}`);
  const U=d.users||[],newIds=new Set(U.filter(u=>new Date(u.created_at)>new Date(since)).map(u=>u.id));
- const rows=f=>U.filter(f).map(u=>`<tr class="${newIds.has(u.id)?'new':''}"><td><b>${esc(u.name||'—')}</b>${u.admin?' <span class="admtag">admin</span>':''}${newIds.has(u.id)?' <span class="admtag nw">new</span>':''}<small>${esc(u.login||'guest')}</small></td><td>${ADMT[u.type]||esc(u.type||'')}</td><td>${admAgo(u.created_at)}</td><td>${admAgo(u.last_seen)}</td><td>${u.plays||0}</td><td>${u.rated&&u.rated.general?`<span class="admst">★ ${u.rated.general}</span>`:'—'}</td><td class="admrg">${admRated(u.rated)}</td><td><button type="button" class="lnk admid" data-copy="${u.id}" title="Copy user ID">${String(u.id).slice(0,8)}…</button></td></tr>`).join('');
+ const rows=(f,gk)=>U.filter(f).map(u=>`<tr class="${newIds.has(u.id)?'new':''}"><td><b>${esc(u.name||'—')}</b>${gk&&u.rated&&u.rated[gk]!=null?` <span class="admst gs">★ ${u.rated[gk]}</span>`:''}${u.admin?' <span class="admtag">admin</span>':''}${newIds.has(u.id)?' <span class="admtag nw">new</span>':''}<small>${esc(u.login||'guest')}</small></td><td>${ADMT[u.type]||esc(u.type||'')}</td><td>${admAgo(u.created_at)}</td><td>${admAgo(u.last_seen)}</td><td>${u.plays||0}</td><td>${u.rated&&u.rated.general?`<span class="admst">★ ${u.rated.general}</span>`:'—'}</td><td class="admrg">${admRated(u.rated)}</td><td><button type="button" class="lnk admid" data-copy="${u.id}" title="Copy user ID">${String(u.id).slice(0,8)}…</button></td></tr>`).join('');
  M.querySelector('.admbody').innerHTML=`<div class="admnew">${news.length?`<b>Since you last looked (${admAgo(since)}):</b> ${news.join(' · ')}`:`Nothing new since you last looked (${admAgo(since)}).`}</div>
   <div class="admtiles">${tile(d.accounts,'players with accounts','👤','acc')}${tile(d.guests,'guests','🎭','guest')}${tile(d.new_today,'joined today','🆕','newd')}${tile(d.new_week,'joined this week','📈','neww')}${tile(d.active_today,'active today','🔥','actd')}${tile(d.active_week,'active this week','📅','actw')}${tile(d.feedback_waiting,'feedback waiting for a reply','💬','fb')}${tile(d.avg_rating?`★ ${d.avg_rating}`:'—',`average rating (${d.ratings||0})`,'⭐','rated')}</div>
   ${d.by_game&&Object.keys(d.by_game).length?`<div class="admrate"><b>Ratings by game</b><div>${Object.entries(d.by_game).sort((a,b)=>(a[0]==='general'?-1:b[0]==='general'?1:b[1].avg-a[1].avg)).map(([g,v])=>`<button type="button" class="admst admchip${g==='general'?' gs':''}" data-af="g:${esc(g)}">${esc(admGn(g))} ★ ${v.avg} <small>(${v.n})</small></button>`).join('')}</div>${d.ratings_unlinked?`<small class="muted">${d.ratings_unlinked} rating${d.ratings_unlinked>1?'s':''} came from guests who weren’t signed in, so they count in the averages but don’t show under a player.</small>`:''}</div>`:''}
@@ -3996,14 +3997,18 @@ async function adminPage(){$('admpop')?.remove();const since=admSince();const M=
  const FL={acc:['Players with accounts',u=>u.type!=='guest'],guest:['Guests',u=>u.type==='guest'],newd:['Joined today',u=>ago(u.created_at)<day],neww:['Joined this week',u=>ago(u.created_at)<7*day],
   actd:['Active today',u=>ago(u.last_seen)<day],actw:['Active this week',u=>ago(u.last_seen)<7*day],rated:['Players who rated anything',u=>u.rated&&Object.keys(u.rated).length]};
  const fdef=f=>f&&f.startsWith('g:')?[`Rated ${admGn(f.slice(2))}`,u=>u.rated&&u.rated[f.slice(2)]!=null]:FL[f];
- const draw=()=>{const t=q.value.trim().toLowerCase(),fd=!gu.checked&&F?fdef(F):null;
+ const draw=()=>{const t=q.value.trim().toLowerCase(),fd=null;
   const keep=u=>(gu.checked?true:fd?fd[1](u):u.type!=='guest')&&(!t||[u.name,u.login,u.id].some(x=>String(x||'').toLowerCase().includes(t)));
   const list=U.filter(keep);tb.innerHTML=rows(keep)||'<tr><td colspan="8" class="muted">No players match.</td></tr>';
   fl.hidden=!fd&&!gu.checked;fl.innerHTML=gu.checked?`Showing <b>all ${list.length} players</b> (guests included)`:fd?`Showing <b>${esc(fd[0])}</b> · ${list.length} player${list.length===1?'':'s'} <button type="button" class="lnk" data-afx="1">✕ Clear</button>`:'';
-  M.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('on',!gu.checked&&b.dataset.af===F))};
+  };
  q.oninput=draw;gu.onchange=draw;draw();
- M.querySelector('.admbody').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(b){const f=b.dataset.af;if(f==='fb'){M.remove();return feedbackPage()}F=F===f?null:f;gu.checked=false;draw();M.querySelector('.admtw').scrollIntoView({behavior:'smooth',block:'nearest'});return}
-  if(e.target.closest('[data-afx]')){F=null;draw()}});
+ // tapping a tile or a game rating opens a pop-up with just those players
+ const listPop=f=>{const fd=fdef(f);if(!fd)return;const list=U.filter(u=>fd[1](u));$('admlist')?.remove();const P=document.createElement('div');P.id='admlist';P.className='modal';
+  P.innerHTML=`<div class="mbox accbox admbox admlb"><button type="button" class="pclose" data-x="1" aria-label="Close">✕</button><div class="achead"><div><h3>${esc(fd[0])}</h3><small class="muted">${list.length} player${list.length===1?'':'s'}</small></div></div>
+   ${list.length?`<div class="admtw scroll"><table class="admtab"><thead><tr><th>Player</th><th>Sign-in</th><th>Joined</th><th>Last seen</th><th>Games</th><th>Game Space ★</th><th>Game ratings</th><th>User ID</th></tr></thead><tbody>${rows(u=>fd[1](u),f.startsWith('g:')?f.slice(2):null)}</tbody></table></div>`:'<p class="muted">No players here yet.</p>'}</div>`;
+  document.body.appendChild(P);P.addEventListener('click',e=>{if(e.target===P||e.target.closest('[data-x]'))return P.remove();const c=e.target.closest('[data-copy]');if(c)navigator.clipboard?.writeText(c.dataset.copy).then(()=>natToast('User ID copied')).catch(()=>{})})};
+ M.querySelector('.admbody').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(b){const f=b.dataset.af;if(f==='fb'){M.remove();return feedbackPage()}return listPop(f)}});
  M.querySelector('.admbody').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>natToast('User ID copied')).catch(()=>{});return}if(e.target.closest('[data-afb]')){M.remove();feedbackPage()}})}
 async function fbAdminCheck(c){const uid=USER&&!isGuest()?USER.id:null;if(FBADMIN_FOR!==uid){FBADMIN_FOR=uid;FBADMIN=false;if(uid){try{const a=await c.from('admins').select('user_id').eq('user_id',uid);FBADMIN=!!(a.data&&a.data.length)}catch(e){}}}return FBADMIN}
 async function fbLoad(game){const c=await sb();await fbAdminCheck(c);
