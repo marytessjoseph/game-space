@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-17.182">
+<meta name="gs-version" content="2026-12-17.183">
 <meta name="gs-news" content="Game Space now works offline, great for flights: play with bots or pass the phone with no internet. Open the app once while online so it can save everything. Carcassonne: pinch with two fingers to zoom just the map, tap any meeple to see what it owns in 3D, and a tidier end-of-game scoreboard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -255,6 +255,34 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .fg-row{display:flex;align-items:center;gap:10px;background:#0b1424;border-radius:12px;padding:8px 10px}.fg-row small{display:block;color:#b8c7da;font-size:13px}
 .fg-i{font-size:26px;line-height:1}.fg-ex{background:#0b1424;border-radius:12px;padding:8px 10px}
 .fg-todo{border:2px dashed #f5c04a!important;background:#2a2210!important}
+
+.fg-bsec{padding:16px 10px!important;background:radial-gradient(ellipse at 50% 30%,#1f2a27,#090e0d 75%)!important;border-color:#2e3d37!important}
+.fg-bwrap{perspective:1000px;perspective-origin:50% 0;padding:34px 4px 18px;overflow:hidden}
+.fg-board{transform:rotateX(46deg);transform-style:preserve-3d;margin:0 auto;width:min(100%,520px);box-sizing:border-box;padding:10px;border-radius:16px;background-color:#3a3026;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 11px),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 23px);box-shadow:0 12px 0 #1c1712,0 40px 50px rgba(0,0,0,.6)}
+.fg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;transform-style:preserve-3d}
+.fg-t{position:relative;aspect-ratio:1;border-radius:7px;background-color:#3c4240;box-shadow:0 4px 0 #262b29;transform-style:preserve-3d;background-image:radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 2.5px);background-size:9px 9px}
+.fg-c0{background-image:radial-gradient(circle at 25% 70%,rgba(88,118,58,.55) 0 4px,transparent 9px),linear-gradient(115deg,transparent 46%,rgba(0,0,0,.5) 47%,transparent 49%),radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 2.5px);background-size:100% 100%,100% 100%,9px 9px}
+.fg-c1{background-image:radial-gradient(circle at 70% 30%,rgba(88,118,58,.45) 0 3px,transparent 8px),linear-gradient(62deg,transparent 46%,rgba(0,0,0,.5) 47%,transparent 49%),radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 2.5px);background-size:100% 100%,100% 100%,9px 9px}
+.fg-w{background-color:#1f4a4a;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 4px,transparent 4px 14px);background-size:28px 28px;box-shadow:0 4px 0 #12302f,inset 0 3px 0 rgba(255,255,255,.35);animation:fg-tide 3s linear infinite}
+.fg-dk{background-color:#4a3b2a;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 8px);box-shadow:0 4px 0 #2a2118}
+.fg-st{background-color:#6b5a33;box-shadow:0 4px 0 #40361f}
+.fg-ru{background-color:#2c302e;box-shadow:0 4px 0 #191c1b}
+.fg-gl::before{content:"";position:absolute;inset:0;border-radius:7px;background:radial-gradient(circle at 50% 58%,rgba(255,196,96,.5),transparent 62%);animation:fg-flk 3s infinite}
+.fg-wn::after{content:"";position:absolute;inset:0;border-radius:7px;background:rgba(46,155,176,.4);animation:fg-warn 2.6s ease-in-out infinite}
+.fg-sd{position:absolute;left:4%;width:92%;bottom:30%;transform-origin:50% 100%;transform:rotateX(-50deg);z-index:1}.fg-sd svg{display:block;width:100%;height:auto}
+.fg-bd{position:absolute;left:2px;top:1px;font-size:clamp(7px,1.7vw,11px);color:#e8b84a;font-weight:800;white-space:nowrap}
+.fg-sym{position:absolute;right:2px;top:1px;font-size:clamp(9px,2.4vw,15px);background:#0b1211;border:1px solid #e8b84a;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;line-height:1}
+.fg-pw{position:absolute;left:0;right:0;bottom:30%;display:flex;justify-content:center;transform-origin:50% 100%;transform:rotateX(-50deg);z-index:2}.fg-pw i{width:26%;animation:fg-hop 1.8s ease-in-out infinite}.fg-pw svg{display:block;width:100%;height:auto}
+.fg-flk{animation:fg-flk 3s infinite}.fg-glw{animation:fg-glw 2.4s ease-in-out infinite}.fg-bob{animation:fg-bob 2.8s ease-in-out infinite}.fg-wav{transform-box:fill-box;transform-origin:left center;animation:fg-wav 1.6s ease-in-out infinite}
+.fg-dist{font-size:14px;color:#c9d3cc}.fg-note{font-size:13px;color:#ffe08a;background:#3a2e10;border-radius:10px;padding:8px 10px}
+@keyframes fg-flk{0%,100%{opacity:1}45%{opacity:.75}50%{opacity:.45}55%{opacity:.9}}
+@keyframes fg-glw{0%,100%{filter:drop-shadow(0 0 1px #ffd34d)}50%{filter:drop-shadow(0 0 7px #ffd34d)}}
+@keyframes fg-tide{to{background-position:28px 0}}
+@keyframes fg-warn{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes fg-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12%)}}
+@keyframes fg-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes fg-wav{0%,100%{transform:skewY(0)}50%{transform:skewY(-8deg)}}
+@media (prefers-reduced-motion:reduce){.fg *,.fg *::before,.fg *::after{animation:none!important}}
 </style>
 <main id="gp" hidden>
   <div class="bar"><div class="wrap">
@@ -3733,12 +3761,45 @@ const FUGA={id:'fugadoro',name:'Fugadoro',pl:'2–15 players',a:'#f5c04a',tm:'15
 function fugaTile(){return `<button class="g" style="--a:${FUGA.a};--i:${GAMES.length}" data-id="fugadoro"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="28" cy="11" r="6" fill="#f3e7c4"/><rect x="7" y="20" width="22" height="14" rx="2" fill="#8a5a2b"/><path d="M7 21 Q18 9 29 21 Z" fill="#b07a3e"/><rect x="7" y="20" width="22" height="3" fill="#f5c04a"/><rect x="16" y="23" width="4" height="5" rx="1" fill="#f5c04a"/></svg></span><span><h2>Fugadoro<span class="chip">Only you · in progress</span></h2><small>${esc(FUGA.pl)}</small><small class="gtm">⏱ ${esc(FUGA.tm)}</small></span><span class="go" aria-hidden="true">›</span></button>`}
 async function fugaAdmin(){let v=false;try{if(online()&&USER&&!isGuest()){const c=await sb();v=!!(await fbAdminCheck(c))}}catch(e){}if(window.GS_ADMIN===v)return;window.GS_ADMIN=v;renderHome();if(location.hash.slice(1)==='fugadoro')route()}
 function fugaSay(){try{const u=new SpeechSynthesisUtterance('Fugadoro');u.lang='it-IT';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+const FG_ART={
+ house:'<svg viewBox="0 0 64 70" aria-hidden="true"><rect x="40" y="14" width="7" height="10" fill="#2A2420"/><path d="M6 34 L19 22 L23 27 L27 18 L32 12 L44 22 L48 20 L58 34 Z" fill="#2A2E2C"/><path d="M35 23 L42 27 L38 32 L32 29 Z" fill="#0A0E0D"/><rect x="11" y="33" width="42" height="35" rx="1" fill="#5B5F57"/><path d="M11 42 H53 M11 51 H53 M11 60 H53" stroke="#4A4E47" stroke-width="1"/><path d="M46 33 L42 44 L47 52 L43 62" fill="none" stroke="#262A28" stroke-width="1.5"/><rect x="16" y="39" width="9" height="10" fill="#141819"/><path d="M15 41 L26 46 M15 47 L26 42" stroke="#7A5A3A" stroke-width="2.6"/><rect class="fg-flk" x="39" y="39" width="9" height="10" fill="#D9A24E" opacity=".6"/><path d="M27 68 V55 Q32 50 37 55 V68 Z" fill="#101413"/><path d="M25 61 L39 57" stroke="#7A5A3A" stroke-width="2.6"/><path d="M12 34 Q8 44 12 52 Q9 58 11 67 M52 31 Q56 40 53 48" fill="none" stroke="#3F5A2E" stroke-width="2.2"/><g fill="#567A3C"><circle cx="10" cy="44" r="2.6"/><circle cx="12" cy="52" r="2.4"/><circle cx="10" cy="60" r="2.6"/><circle cx="55" cy="40" r="2.4"/></g></svg>',
+ chest:'<svg viewBox="0 0 64 70" aria-hidden="true"><g class="fg-glw"><rect x="13" y="42" width="38" height="25" rx="3" fill="#8a5a2b"/><path d="M13 44 Q32 22 51 44 Z" fill="#b07a3e"/><rect x="13" y="41" width="38" height="4" fill="#E8B84A"/><rect x="29" y="46" width="6" height="9" rx="1" fill="#E8B84A"/></g><path class="fg-flk" d="M50 16 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFF6C8"/></svg>',
+ torch:'<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M29 30 L35 30 L33 68 L31 68 Z" fill="#8C5E3C"/><rect x="27" y="27" width="10" height="5" rx="2" fill="#5A3A1E"/><g class="fg-flk"><path d="M32 6 C39 13 41 19 37 27 L27 27 C23 19 25 13 32 6 Z" fill="#FF7A1A"/><path d="M32 13 C35 17 35 22 34 27 L30 27 C29 22 29 17 32 13 Z" fill="#FFD23F"/></g></svg>',
+ rope:'<svg viewBox="0 0 64 70" aria-hidden="true"><ellipse cx="32" cy="56" rx="17" ry="10" fill="none" stroke="#C98A4B" stroke-width="6"/><ellipse cx="32" cy="52" rx="10" ry="6" fill="none" stroke="#E0A86A" stroke-width="5"/></svg>',
+ wood:'<svg viewBox="0 0 64 70" aria-hidden="true"><rect x="12" y="52" width="40" height="13" rx="6" fill="#8C5E3C"/><rect x="16" y="40" width="34" height="13" rx="6" fill="#A0704A"/><circle cx="16" cy="46" r="5" fill="#E2B98A"/><circle cx="12" cy="58" r="5" fill="#E2B98A"/></svg>',
+ dock:'<svg viewBox="0 0 64 70" aria-hidden="true"><g class="fg-bob"><path d="M10 54 L54 54 L47 66 L17 66 Z" fill="#5A3A1E"/><rect x="31" y="14" width="3" height="40" fill="#3A2A18"/><path d="M34 16 L52 50 L44 46 L40 50 L34 50 Z" fill="#A9A797"/><path d="M31 20 L16 50 L22 46 L26 50 L31 50 Z" fill="#6E6450"/></g></svg>',
+ flag:'<svg viewBox="0 0 64 70" aria-hidden="true"><rect x="22" y="10" width="3" height="58" fill="#2B2B2B"/><path class="fg-wav" d="M25 12 Q36 8 46 14 Q36 20 25 26 Z" fill="#E8B84A"/></svg>',
+ ruin:'<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M8 68 L14 40 L22 46 L26 30 L34 38 L40 26 L46 42 L54 36 L58 68 Z" fill="#4A4E47"/><path d="M14 40 L22 46 L26 30 M40 26 L46 42" fill="none" stroke="#2A2E2C" stroke-width="1.5"/><rect x="18" y="56" width="10" height="6" fill="#5B5F57" transform="rotate(-12 23 59)"/><rect x="36" y="58" width="12" height="6" fill="#3A3E38" transform="rotate(8 42 61)"/><path d="M26 30 L26 20 M40 26 L42 16" stroke="#6B5A4A" stroke-width="2"/><g fill="#567A3C"><circle cx="12" cy="64" r="2.4"/><circle cx="52" cy="62" r="2.6"/></g></svg>'
+};
+const FG_PAWN=c=>`<svg viewBox="0 0 26 44" aria-hidden="true"><ellipse cx="13" cy="42" rx="9" ry="2.5" fill="rgba(0,0,0,.4)"/><path d="M4 41 L13 15 L22 41 Z" fill="${c}"/><circle cx="13" cy="12" r="6" fill="#F1D2B6"/><path d="M5 9 Q13 0 21 9 Z" fill="#3B2A1A"/><rect x="3" y="8" width="20" height="3" rx="1.5" fill="#3B2A1A"/></svg>`;
+function fugaBoard(){
+ const M=['Dsh st Dpe R Dsp st Dan','st H st R st H anchor','H st torch st H st st','shell st H st spice st H','st rope st S st wood st','pearl st R st torch st spice','st H wood st rope R shell','W W W W W W W'].map(r=>r.split(' '));
+ const T={shell:['🐚',1],pearl:['🦪',2],spice:['🌶️',2],anchor:['⚓',3]},DS={Dsh:'🐚',Dpe:'🦪',Dsp:'🌶️',Dan:'⚓'};
+ let h='',n=0;
+ M.forEach((row,r)=>row.forEach((k,c)=>{n++;let cls='fg-t',art='',ex='';
+  if(k==='W'){cls+=' fg-w'}
+  else if(DS[k]){cls+=' fg-dk';art=FG_ART.dock;ex=`<span class="fg-sym">${DS[k]}</span>`}
+  else if(k==='R'){cls+=' fg-ru';art=FG_ART.ruin}
+  else if(k==='S'){cls+=' fg-st';art=FG_ART.flag;ex=`<span class="fg-pw">${['#F28B6B','#6FB7F2','#A6D96A','#B49CF2'].map((c,i)=>`<i style="animation-delay:${-i*.4}s">${FG_PAWN(c)}</i>`).join('')}</span>`}
+  else{cls+=' fg-c'+(n%3);
+   if(k==='H'){art=FG_ART.house;if(n%3===0)cls+=' fg-gl'}
+   else if(k==='torch'){art=FG_ART.torch;cls+=' fg-gl'}
+   else if(k==='rope'||k==='wood')art=FG_ART[k];
+   else if(T[k]){art=FG_ART.chest;ex=`<span class="fg-bd">${T[k][0]}${'★'.repeat(T[k][1])}</span>`}}
+  if(r===6)cls+=' fg-wn';
+  h+=`<div class="${cls}">${ex}${art?`<span class="fg-sd">${art}</span>`:''}</div>`}));
+ return `<div class="fg-board"><div class="fg-grid">${h}</div></div>`}
 function fugaPage(){G=null;$('home').hidden=true;$('gp').hidden=false;$('stage').hidden=true;$('modeSec').hidden=false;document.documentElement.style.setProperty('--a',FUGA.a);setScene('home');
  $('gpTitle').textContent='Fugadoro';document.title='Fugadoro · Game Space';$('modeSec').querySelector('.hero').hidden=true;$('cont').innerHTML='';$('levels').hidden=true;$('modeWrap').hidden=true;{const r=$('gpReviews');if(r){r.hidden=true;r.innerHTML=''}}
  const row=(i,t,d)=>`<div class="fg-row"><span class="fg-i">${i}</span><div><b>${t}</b><small>${d}</small></div></div>`;
  const d=document.createElement('div');d.id='fugaPg';d.className='fg';d.innerHTML=`
  <div class="fg-admin">🔒 Only you can see this game. It's still being built.</div>
  <div class="fg-hero"><div class="fg-moon"></div><h2>Fugadoro</h2><p class="fg-tag"><i>the golden escape</i> <button type="button" class="fg-say" aria-label="Hear how to say Fugadoro">🔊</button> <span>FOO-gah-DOH-roh</span></p><p class="fg-sub">2–15 players · everyone plays at the same time</p></div>
+ <section class="fg-bsec"><h3>The board · Harbour City</h3><div class="fg-bwrap">${fugaBoard()}</div>
+ <div class="fg-grid2">${row('⛵','Boat docks (top)','Each shows a treasure: 🐚 🦪 🌶️ ⚓')}${row('🚩','Start (middle)','Fair distance to every dock')}${row('🧱','Ruins','Blocked: walk around them')}${row('🌊','The sea (bottom)','The tide rises from here. Glowing row floods next')}</div>
+ <p class="fg-dist"><b>Districts:</b> Fisher's Quay (left) 🐚 🦪 · Old Market (right) 🌶️ · Shipyard 🪢 🪵 · Lighthouse Hill (top right) ⚓</p>
+ <p class="fg-note">Preview only, not playable yet. Still to decide: dock symbols, tide speed (every 1 or 2 turns), escape path rule, board size for more players.</p></section>
  <section><h3>The story</h3><p>A big tide is coming to the city! The water gets higher every turn. Find shiny treasures, build a path to the boats, and <b>sail away before the water gets you!</b></p></section>
  <section><h3>Things you pick up</h3><div class="fg-grid3">${row('🪢','Rope','')}${row('🪵','Wood','')}${row('🔥','Torch','')}</div></section>
  <section><h3>Places on the board</h3><div class="fg-grid2">${row('🚩','Start','Everyone begins here')}${row('⬛','Street','Walk on it')}${row('🧺','Pick-up spot','Grab rope, wood or a torch')}${row('💎','Treasure spot','Dig up treasure here')}${row('⛵','Boat dock','Your way out!')}${row('🌊','Flooded','Water! You can’t go here')}${row('💙','Glowing row','Floods next turn')}</div></section>
