@@ -123,6 +123,8 @@ begin
     'feedback_waiting', (select count(*) from public.feedback f where f.reply is null),
     'avg_rating', (select round(avg(stars)::numeric,1) from public.ratings),
     'ratings', (select count(*) from public.ratings),
+    'ratings_unlinked', (select count(*) from public.ratings r where r.user_id is null),
+    'by_game', coalesce((select jsonb_object_agg(q.game, jsonb_build_object('avg', q.a, 'n', q.n)) from (select r.game, round(avg(r.stars)::numeric,1) a, count(*) n from public.ratings r group by r.game) q), '{}'::jsonb),
     'users', coalesce((select jsonb_agg(x order by x->>'created_at' desc) from (
        select jsonb_build_object(
          'id', u.id,
@@ -136,7 +138,8 @@ begin
          'created_at', u.created_at,
          'last_seen', greatest(u.last_sign_in_at, case when (u.raw_user_meta_data->>'last_seen') ~ '^\d{4}-\d{2}-\d{2}$' then (u.raw_user_meta_data->>'last_seen')::date::timestamptz end),
          'plays', (select coalesce(sum(case when jsonb_typeof(g.value->'p')='number' then (g.value->>'p')::numeric else 0 end),0) from jsonb_each(case when jsonb_typeof(u.raw_user_meta_data->'stats'->'g')='object' then u.raw_user_meta_data->'stats'->'g' else '{}'::jsonb end) g),
-         'admin', exists (select 1 from public.admins a where a.user_id = u.id)
+         'admin', exists (select 1 from public.admins a where a.user_id = u.id),
+         'rated', (select jsonb_object_agg(q.game, q.stars) from (select distinct on (r.game) r.game, r.stars from public.ratings r where r.user_id = u.id order by r.game, r.created_at desc) q)
        ) x from auth.users u order by u.created_at desc limit 1000) t), '[]'::jsonb)
   ) into res;
   return res;

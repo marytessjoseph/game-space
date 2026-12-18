@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-18.186">
+<meta name="gs-version" content="2026-12-18.188">
 <meta name="gs-news" content="New in ⚙️ Settings: “Share Game Space” to invite your friends with one tap.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -117,7 +117,7 @@ html.dark .px-heard{background:#1f2433;color:#ece6da;border-color:#3d4459}
 @media (min-width:820px){.px.fit .px-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);align-items:stretch}.px.fit .px-r{position:static;min-height:0;overflow:auto;display:flex;flex-direction:column}.px.fit .px-r>*{flex:none}.px.fit .px-chat{flex:1 1 auto;max-height:none;min-height:60px}}
 .offnote{display:none;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#2f78a8 18%,var(--p1));border:1px solid color-mix(in srgb,#2f78a8 45%,transparent);font-size:14px}html.offline .offnote{display:block}
 html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .mode[data-m=screen]{opacity:.45;filter:grayscale(.8);position:relative}html.offline .mode[data-m=room]::after,html.offline .mode[data-m=online]::after,html.offline .mode[data-m=screen]::after{content:'Needs internet';position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#0006;color:#fff}
-.admbox{width:min(900px,calc(100vw - 16px))}.admnew{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#2e9d5a 16%,var(--p2));margin-bottom:12px;font-size:14.5px}
+.admbox{width:min(1100px,calc(100vw - 16px));max-width:none!important}.admnew{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,#2e9d5a 16%,var(--p2));margin-bottom:12px;font-size:14.5px}
 .admtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:12px}.admt{display:grid;gap:1px;padding:8px 10px;border-radius:14px;background:var(--p2)}.admt span{font-size:18px}.admt b{font-size:24px;line-height:1.1}.admt small{color:var(--soft);font-size:12.5px}
 .admtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.admtools .field{flex:1;min-width:180px}.admg{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
 .admtw{max-height:52vh;overflow:auto;border-radius:12px;border:1px solid var(--line)}.admtab{width:100%;border-collapse:collapse;font-size:13.5px}.admtab th{position:sticky;top:0;background:var(--p1);text-align:left;padding:8px;font-size:12.5px;color:var(--soft)}
@@ -125,6 +125,8 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .admtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#f5b30133;color:#e0a200}.admtag.nw{background:#2e9d5a33;color:#2e9d5a}.admid{font-family:ui-monospace,monospace;font-size:12px}.admfoot{font-size:12px;margin-top:6px}
 .setadm{border:1.5px solid color-mix(in srgb,#f5b301 50%,transparent)}.admdot{min-width:22px;height:22px;border-radius:11px;background:#e5383b;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-right:4px}
 .shmsg{text-align:left;font-size:14px;background:var(--p2);padding:10px 12px;border-radius:12px;word-break:break-word}
+.admst{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#f5b301 18%,var(--p2));margin:1px 2px}.admst.gs{background:#f5b301;color:#1d2433}.admst small{font-weight:600;opacity:.75}
+.admrg{white-space:normal!important;min-width:180px}.admrate{display:grid;gap:6px;padding:10px 12px;border-radius:14px;background:var(--p2);margin-bottom:12px}.admrate>div{display:flex;flex-wrap:wrap;gap:4px}
 </style>
 </head>
 <body>
@@ -3958,6 +3960,8 @@ async function admCheck(){if(!window.GS_ADMIN||!online()||!navigator.onLine)retu
  if(n>before&&admCheck.ran){const bits=[];if(d.new_users_since)bits.push(`${d.new_users_since} new player${d.new_users_since>1?'s':''}`);if(d.new_feedback_since)bits.push(`${d.new_feedback_since} new feedback`);if(d.new_ratings_since)bits.push(`${d.new_ratings_since} new rating${d.new_ratings_since>1?'s':''}`);fbSysNote('🛡️ Admin: '+bits.join(', ')+'.');natToast('🛡️ '+bits.join(', '))}
  admCheck.ran=true}catch(e){}}
 setInterval(admCheck,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)admCheck()});
+const admGn=g=>g==='general'?'Game Space':((typeof ALL_GAMES!=='undefined'?ALL_GAMES:GAMES).find(x=>x.id===g)||{}).name||g;
+const admRated=r=>{const k=Object.keys(r||{}).filter(g=>g!=='general');return k.length?k.map(g=>`<span class="admst">${esc(admGn(g))} ★ ${r[g]}</span>`).join(' '):'—'};
 const admAgo=t=>{if(!t)return '—';const d=(Date.now()-new Date(t))/1000;return d<90?'just now':d<3600?Math.round(d/60)+' min ago':d<86400?Math.round(d/3600)+' h ago':d<86400*45?Math.round(d/86400)+' days ago':new Date(t).toLocaleDateString()};
 const ADMT={google:'Google',username:'Username',guest:'Guest',email:'Email',facebook:'Facebook',discord:'Discord'};
 /* ---- share the app (everyone) ---- */
@@ -3977,13 +3981,14 @@ async function adminPage(){$('admpop')?.remove();const since=admSince();const M=
  const tile=(n,l,ic)=>`<div class="admt"><span>${ic}</span><b>${n??0}</b><small>${l}</small></div>`;
  const news=[];if(d.new_users_since)news.push(`👋 <b>${d.new_users_since}</b> new player${d.new_users_since>1?'s':''} joined`);if(d.new_feedback_since)news.push(`💬 <b>${d.new_feedback_since}</b> new feedback`);if(d.new_ratings_since)news.push(`⭐ <b>${d.new_ratings_since}</b> new rating${d.new_ratings_since>1?'s':''}`);
  const U=d.users||[],newIds=new Set(U.filter(u=>new Date(u.created_at)>new Date(since)).map(u=>u.id));
- const rows=f=>U.filter(f).map(u=>`<tr class="${newIds.has(u.id)?'new':''}"><td><b>${esc(u.name||'—')}</b>${u.admin?' <span class="admtag">admin</span>':''}${newIds.has(u.id)?' <span class="admtag nw">new</span>':''}<small>${esc(u.login||'guest')}</small></td><td>${ADMT[u.type]||esc(u.type||'')}</td><td>${admAgo(u.created_at)}</td><td>${admAgo(u.last_seen)}</td><td>${u.plays||0}</td><td><button type="button" class="lnk admid" data-copy="${u.id}" title="Copy user ID">${String(u.id).slice(0,8)}…</button></td></tr>`).join('');
+ const rows=f=>U.filter(f).map(u=>`<tr class="${newIds.has(u.id)?'new':''}"><td><b>${esc(u.name||'—')}</b>${u.admin?' <span class="admtag">admin</span>':''}${newIds.has(u.id)?' <span class="admtag nw">new</span>':''}<small>${esc(u.login||'guest')}</small></td><td>${ADMT[u.type]||esc(u.type||'')}</td><td>${admAgo(u.created_at)}</td><td>${admAgo(u.last_seen)}</td><td>${u.plays||0}</td><td>${u.rated&&u.rated.general?`<span class="admst">★ ${u.rated.general}</span>`:'—'}</td><td class="admrg">${admRated(u.rated)}</td><td><button type="button" class="lnk admid" data-copy="${u.id}" title="Copy user ID">${String(u.id).slice(0,8)}…</button></td></tr>`).join('');
  M.querySelector('.admbody').innerHTML=`<div class="admnew">${news.length?`<b>Since you last looked (${admAgo(since)}):</b> ${news.join(' · ')}`:`Nothing new since you last looked (${admAgo(since)}).`}</div>
   <div class="admtiles">${tile(d.accounts,'players with accounts','👤')}${tile(d.guests,'guests','🎭')}${tile(d.new_today,'joined today','🆕')}${tile(d.new_week,'joined this week','📈')}${tile(d.active_today,'active today','🔥')}${tile(d.active_week,'active this week','📅')}${tile(d.feedback_waiting,'feedback waiting for a reply','💬')}${tile(d.avg_rating?`★ ${d.avg_rating}`:'—',`average rating (${d.ratings||0})`,'⭐')}</div>
+  ${d.by_game&&Object.keys(d.by_game).length?`<div class="admrate"><b>Ratings by game</b><div>${Object.entries(d.by_game).sort((a,b)=>(a[0]==='general'?-1:b[0]==='general'?1:b[1].avg-a[1].avg)).map(([g,v])=>`<span class="admst${g==='general'?' gs':''}">${esc(admGn(g))} ★ ${v.avg} <small>(${v.n})</small></span>`).join('')}</div>${d.ratings_unlinked?`<small class="muted">${d.ratings_unlinked} rating${d.ratings_unlinked>1?'s':''} came from guests who weren’t signed in, so they count in the averages but don’t show under a player.</small>`:''}</div>`:''}
   <div class="admtools"><input class="field" id="admq" placeholder="Search name, username or email"><label class="admg"><input type="checkbox" id="admgu"> Show guests</label><button type="button" class="btn sec" data-afb="1">💬 Open feedback</button></div>
-  <div class="admtw scroll"><table class="admtab"><thead><tr><th>Player</th><th>Sign-in</th><th>Joined</th><th>Last seen</th><th>Games</th><th>User ID</th></tr></thead><tbody></tbody></table></div><p class="muted admfoot">Times are shown on this device. Tap a user ID to copy it. Showing up to 1,000 newest players.</p>`;
+  <div class="admtw scroll"><table class="admtab"><thead><tr><th>Player</th><th>Sign-in</th><th>Joined</th><th>Last seen</th><th>Games</th><th>Game Space ★</th><th>Game ratings</th><th>User ID</th></tr></thead><tbody></tbody></table></div><p class="muted admfoot">Times are shown on this device. Tap a user ID to copy it. Showing up to 1,000 newest players.</p>`;
  const tb=M.querySelector('tbody'),q=M.querySelector('#admq'),gu=M.querySelector('#admgu');
- const draw=()=>{const t=q.value.trim().toLowerCase();tb.innerHTML=rows(u=>(gu.checked||u.type!=='guest')&&(!t||[u.name,u.login,u.id].some(x=>String(x||'').toLowerCase().includes(t))))||'<tr><td colspan="6" class="muted">No players match.</td></tr>'};
+ const draw=()=>{const t=q.value.trim().toLowerCase();tb.innerHTML=rows(u=>(gu.checked||u.type!=='guest')&&(!t||[u.name,u.login,u.id].some(x=>String(x||'').toLowerCase().includes(t))))||'<tr><td colspan="8" class="muted">No players match.</td></tr>'};
  q.oninput=draw;gu.onchange=draw;draw();
  M.querySelector('.admbody').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>natToast('User ID copied')).catch(()=>{});return}if(e.target.closest('[data-afb]')){M.remove();feedbackPage()}})}
 async function fbAdminCheck(c){const uid=USER&&!isGuest()?USER.id:null;if(FBADMIN_FOR!==uid){FBADMIN_FOR=uid;FBADMIN=false;if(uid){try{const a=await c.from('admins').select('user_id').eq('user_id',uid);FBADMIN=!!(a.data&&a.data.length)}catch(e){}}}return FBADMIN}
