@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.197">
+<meta name="gs-version" content="2026-12-19.198">
 <meta name="gs-news" content="7 Wonders: turn your phone sideways to see the other boards right next to your hand while you pick a card.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -999,6 +999,8 @@ html.dark #gpTitle{filter:brightness(1.75) saturate(1.1)}html.dark .lvtag,html.d
 .px-ty b{font-size:17px}.px-ty span{font-size:13px;opacity:.85}
 .px-ty.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 24%,var(--p2));box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 35%,transparent)}
 .px-go{width:100%;min-height:48px;font-size:17px}
+@media (max-width:560px){.px-setup{margin:6px auto;padding:12px 12px 14px}.px-setup h3{font-size:18px;margin:0 0 4px}.px-setup p{font-size:13px;margin:0 0 8px}.px-types{gap:8px;margin-bottom:12px}.px-types:first-of-type{grid-template-columns:repeat(3,1fr)}.px-types:last-of-type{grid-template-columns:repeat(2,1fr)}.px-ty{padding:8px 10px;gap:1px;border-radius:12px}.px-ty b{font-size:15px}.px-ty span{font-size:12px}.px-go{min-height:46px}}
+@media (max-width:560px) and (max-height:640px){.px-setup p{display:none}}
 .px-prog{height:7px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden;margin:0 0 10px}.px-prog i{display:block;height:100%;background:linear-gradient(90deg,#2bb35a,#9bd84a);transition:width .25s linear}.px-prog.low i{background:linear-gradient(90deg,#e5383b,#ff7a59)}
 .px-time{padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .px-time.low{animation:pxPulse .5s ease-in-out infinite alternate}@keyframes pxPulse{to{transform:scale(1.12)}}
