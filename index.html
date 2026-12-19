@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.198">
-<meta name="gs-news" content="7 Wonders: turn your phone sideways to see the other boards right next to your hand while you pick a card.">
+<meta name="gs-version" content="2026-12-19.199">
+<meta name="gs-news" content="Azul has a stunning new look: glossy tiles that fly into place, an animated palace hall, richer scoring and new music. 7 Wonders: turn your phone sideways to see the other boards right next to your hand.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1296,6 +1296,102 @@ html.fbnew #avBtn{position:relative}html.fbnew #avBtn::after{content:'';position
 .az-fit .az-wall .az-t:not(.ghost){position:relative;z-index:1;transform:translateY(-3px) scale(1.06);filter:brightness(1.1) saturate(1.2) drop-shadow(0 1px 0 #6b5236) drop-shadow(0 1.5px 0 #523d27) drop-shadow(0 1.5px 0 #3b2a1a) drop-shadow(0 5px 4px #000a);outline:2px solid #ffffffb3;outline-offset:-2px;border-radius:4px}
 @keyframes azSq{50%{transform:scale(1.25) rotate(8deg)}}
 .az-table{scroll-margin-top:70px}
+/* ===== Azul new look (Dec 2026): glossy tiles, porcelain plates, velvet centre, gilded boards, palace hall ===== */
+.az-fit .azq,.azscb .azq,.azmv .azq{--e:color-mix(in srgb,var(--c) 50%,#000);position:relative;display:block;flex:none;border-radius:19%;filter:none;outline:0;
+ background:radial-gradient(130% 120% at 28% 18%,color-mix(in srgb,var(--c) 66%,#fff) 0%,var(--c) 40%,color-mix(in srgb,var(--c) 74%,#000) 100%);
+ box-shadow:inset 0 1.5px 0 #ffffff90,inset 0 -2px 2px #00000066,0 2px 0 var(--e),0 3px 0 #0005,0 5px 6px #00000080}
+.azq .azfc{position:absolute;left:7%;top:7%;width:86%;height:86%;background-position:center;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+.azq::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(152deg,#ffffff99 0%,#ffffff26 26%,transparent 42%,transparent 70%,#0000002e 100%)}
+.azq::after{content:'';position:absolute;left:10%;top:7%;width:40%;height:15%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#ffffffe6,#fff0);transform:rotate(-12deg)}
+.azq.fp{--c:#efe6d2;display:grid;place-items:center;container-type:size}.azq.fp b{position:relative;z-index:1;font:900 14px/1 var(--hd);font-size:68cqw;color:#2b2620;text-shadow:0 1px 0 #fff8}
+.az-fit .az-wall .azq.ghost{background:color-mix(in srgb,var(--c) 30%,#d8c9aa);box-shadow:inset 0 2px 3px #00000059,inset 0 -1px 0 #ffffff80;transform:none;opacity:1}
+.az-fit .az-wall .azq.ghost::before,.az-fit .az-wall .azq.ghost::after{display:none}.az-fit .az-wall .azq.ghost .azfc{opacity:.3;left:10%;top:10%;width:80%;height:80%}
+.az-fit .az-wall .azq:not(.ghost){z-index:1;transform:translateY(-1px)}
+.az-fit .azq.azgt{opacity:.55;outline:1.5px dashed #b07a2c;outline-offset:1px;animation:azGhost 1.3s ease-in-out infinite}@keyframes azGhost{50%{opacity:.3}}
+.azhid{visibility:hidden!important}
+#azfx{position:fixed;inset:0;pointer-events:none;z-index:80}.azmv{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform}.azmv>.az-t{width:100%!important;height:100%!important}
+/* the table, plates and centre */
+.az-fit .az-table{border-radius:20px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='600' height='300' fill='%23683a1e'/%3E%3Crect width='600' height='300' filter='url(%23g)' opacity='.85'/%3E%3C/svg%3E") center/cover,#683a1e;
+ box-shadow:0 0 0 2px #e2b45c99,0 0 0 4px #3a1f0e,inset 0 1px 0 #ffffff30,inset 0 0 40px #0007,0 14px 28px #000b}
+.az-fit .az-f{position:relative;background:radial-gradient(circle at 34% 28%,#fffefa 0%,#f3ebdb 45%,#dccfb4 80%,#c3b091 100%);border:0;
+ box-shadow:inset 0 0 0 2px #ffffffb3,inset 0 -5px 9px #00000030,inset 0 5px 7px #ffffffc0,0 2px 0 #b8a37c,0 3px 0 #8f7a55,0 9px 13px #000000a0;transition:transform .25s,opacity .25s}
+.az-fit .az-f::before{content:'';position:absolute;inset:4%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#1f56b8 0 4deg,transparent 4deg 10deg,#1f56b899 10deg 12deg,transparent 12deg 20deg);
+ -webkit-mask:radial-gradient(circle,transparent 64%,#000 65%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 64%,#000 65%,#000 72%,transparent 73%);opacity:.7}
+.az-fit .az-f>*{position:relative;z-index:1}
+.az-fit .az-f.from{transform:scale(1.05);box-shadow:inset 0 0 0 2px #ffffffb3,inset 0 -5px 9px #00000030,0 3px 0 #8f7a55,0 0 0 3px #f3c45a,0 0 18px #f5c55aaa}
+.az-fit.azpick .az-f:not(.from),.az-fit.azpick .az-c:not(.from){opacity:.8}
+.az-fit .az-b{transition:transform .25s cubic-bezier(.3,.7,.3,1.5),opacity .25s,filter .25s}
+@media(hover:hover){.az-fit .az-b:not(:disabled):hover{transform:translateY(-3px) scale(1.08)}}
+.az-fit .az-b .azq.sel{transform:translateY(-4px) scale(1.1);box-shadow:0 0 0 2px #ffe7a8,0 0 14px 2px #ffc85acc,0 8px 8px #0009}
+.az-fit .az-b .azq.away{opacity:.28;transform:scale(.88);box-shadow:none;outline:1.5px dashed #fff8;outline-offset:-1px}
+.az-fit .az-b .azq.dim{opacity:.6;filter:saturate(.7)}
+.az-fit .az-c{position:relative;border-radius:999px;background:radial-gradient(120% 140% at 50% 25%,#2b3f66 0%,#17233d 65%,#0f1729 100%);box-shadow:0 0 0 2px #e2b45c,0 0 0 3px #5a3a14,inset 0 5px 12px #000000b0}
+.az-fit .az-c.from{box-shadow:0 0 0 2px #f3c45a,0 0 0 3px #5a3a14,0 0 16px #f5c55aaa,inset 0 5px 12px #000000b0}
+.az-fit .az-empty{color:#e2b45c99;font:700 12px var(--hd);letter-spacing:2px;text-transform:uppercase}
+.az-fit .az-fb.out,.az-fit .az-cb.out{opacity:1;box-shadow:none}
+.az-fit .az-cb:not(:disabled):hover{box-shadow:none}
+/* player boards: cream stone in a gilded frame */
+.az-fit .az-pb{background:linear-gradient(180deg,#f7f0e1,#e8dcc4);border:0;color:#2b241b;box-shadow:0 0 0 2px #f3d48a,0 0 0 4px #a8772c,0 0 0 5px #4a2c0f,inset 0 2px 0 #fff,0 10px 20px #0009;margin:5px 0 4px}
+.az-fit .az-pb.cur{box-shadow:0 0 0 2px #fff0c2,0 0 0 4px #c8913a,0 0 0 5px #4a2c0f,0 0 18px #e2b45c99,inset 0 2px 0 #fff,0 10px 20px #0009}
+.az-fit .az-h{background:linear-gradient(180deg,color-mix(in srgb,var(--k) 80%,#fff),var(--k) 55%,color-mix(in srgb,var(--k) 75%,#000));box-shadow:inset 0 -2px 0 #e2b45c}
+.az-fit .az-h b{text-shadow:0 1px 2px #0006}
+.az-fit .az-score{background:radial-gradient(circle at 35% 25%,#fff8de,#f0cf7a 55%,#b9862f);color:#3a2a12;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #7a5214,0 2px 4px #0005;font-variant-numeric:tabular-nums}
+.az-fit .az-score small{color:#6b4610}
+.az-fit .az-s{border-radius:19%;background:#a8916b30;box-shadow:inset 0 2px 3px #0000004d,inset 0 -1px 0 #ffffffa0}
+.az-fit .az-wall{background:linear-gradient(160deg,#d6c4a0,#c1aa80);box-shadow:0 0 0 1px #a8772c,inset 0 2px 6px #0007,inset 0 -1px 0 #fff8}
+.az-fit .az-arrow{color:#b08a4a}
+.az-fit .az-pl.ok{animation:none;background:linear-gradient(90deg,#ffd25a00,#ffd25a3d);box-shadow:inset 0 0 0 1.5px #e2b45c;border-radius:7px}
+.az-fit .az-pl.ch{background:linear-gradient(90deg,#ffd25a20,#ffd25a88);box-shadow:inset 0 0 0 2px #fff0c2,0 0 14px #f5c55aaa!important}
+.az-fit .az-pl.ch .azq{animation:azPend 1.2s ease-in-out infinite}@keyframes azPend{50%{filter:brightness(1.15)}}
+.az-fit.azpick .az-pb.cur .az-pl:not(.ok){opacity:.6;filter:saturate(.6)}
+.az-fit .az-fl.ok{box-shadow:inset 0 0 0 1.5px #c4472f99}.az-fit .az-fl.ch{background:#c4472f22;box-shadow:inset 0 0 0 2px #c4472f!important}
+.az-fit .az-fs .az-s{background:#c4472f1f}
+/* chips, info and the choice bar */
+.az-fit .az-chip,.az-fit .az-rules{background:color-mix(in srgb,var(--p1) 82%,transparent);border-color:#e2b45c55;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.az-fit .az-chip.on{border-color:#e2b45c;box-shadow:0 0 0 1px #e2b45c,0 0 14px color-mix(in srgb,var(--k) 55%,transparent)}
+.az-fit .az-chip i{box-shadow:0 0 6px var(--k)}
+.az-fit .az-who{text-shadow:0 1px 6px color-mix(in srgb,var(--p1) 80%,transparent)}
+.az-fit .az-tray{background:linear-gradient(#1c2846f2,#141d36f2);border:1px solid #e2b45c;box-shadow:0 0 16px #e2b45c44,0 8px 18px #0006}
+.az-fit .az-tc{background:#f6ecd8;border-color:transparent}.az-fit .az-tc.on{border-color:#f3c45a;box-shadow:0 0 0 3px #f3c45a55,0 0 12px #f3c45a88}
+.az-fit .az-tc .azq{width:22px;height:22px}
+.az-fit .az-cfm .az-ok{background:linear-gradient(#f6d58a,#c8913a);color:#2b1c06;border:0;box-shadow:inset 0 1px 0 #fff9,0 2px 6px #0005}
+.az-fit .az-dots button.on{box-shadow:0 0 0 1px #e2b45c}
+.azban{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:30;padding:12px 42px 10px;font:800 32px/1 var(--hd);color:#3a2508;white-space:nowrap;pointer-events:none;text-align:center;
+ background:linear-gradient(180deg,#fff4cf,#f0c766 45%,#c38a32);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);filter:drop-shadow(0 8px 14px #000a);animation:azBan 1.7s ease-out forwards}
+.azban small{display:block;font:800 11px Nunito,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#6b4610;margin-bottom:3px}
+@keyframes azBan{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}18%{transform:translate(-50%,-50%) scale(1.05);opacity:1}28%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%)}}
+/* scoring pop-up */
+.azscb .azwall{background:linear-gradient(160deg,#d6c4a0,#c1aa80);box-shadow:0 0 0 2px #a8772c,inset 0 2px 6px #0007}html.dark .azscb .azwall{background:linear-gradient(160deg,#cdb994,#b49c72)}
+.azscb .azwc .azq{width:100%;height:100%}.azscb .azghost .azq{opacity:.5;filter:saturate(.6);box-shadow:inset 0 2px 3px #0005}.azscb .azghost .azq::before,.azscb .azghost .azq::after{display:none}
+.azscb .azft .azq{width:100%;height:100%}
+.azscb .azsc0{background:radial-gradient(circle at 35% 25%,#fff8de,#f0cf7a 55%,#b9862f);color:#3a2a12;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #7a5214}
+.azscb .azsc0.neg{background:#c2453a;color:#fff}
+.azplus{color:#fff3c4;font-size:20px;text-shadow:0 2px 0 #7a4a10,0 0 10px #ffb84d}
+.azspk{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff6c9;box-shadow:0 0 8px #ffd36b;z-index:3;pointer-events:none;animation:azSpk .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes azSpk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* palace hall background (Azul only) */
+.azs{position:absolute;inset:0;overflow:hidden;--azs0:#0b1330;--azs1:#2b2352;--azs2:#d4723c;--azw0:#1a2140;--azw1:#0b0f20;--azc0:#232a4d;--azc1:#0e1226;--azrim:#e2b45c;--azgr:#c9cfe0;--azdado:#05070fa0;--azcl:#f4b38a;--azglow:#ffb46a}
+html:not(.dark) .azs{--azs0:#9ad0f2;--azs1:#d8eefa;--azs2:#fff2d2;--azw0:#ead9b8;--azw1:#cdb084;--azc0:#d8c094;--azc1:#b8995f;--azrim:#b88a3a;--azgr:#f4efe4;--azdado:#5a3e1a40;--azcl:#ffffff;--azglow:#fff2c0}
+.azs>*{position:absolute;inset:0}
+.azs-sky{background:linear-gradient(180deg,var(--azs0),var(--azs1) 45%,var(--azs2) 72%)}
+.azs-cl i{position:absolute;left:0;top:var(--y);width:34vw;height:9vh;border-radius:50%;opacity:.45;background:radial-gradient(closest-side,var(--azcl),transparent),radial-gradient(40% 60% at 30% 60%,var(--azcl),transparent 70%);transform:translateX(-40vw) scale(var(--s));animation:azCl var(--t) linear infinite;animation-delay:var(--d);will-change:transform}
+@keyframes azCl{to{transform:translateX(110vw) scale(var(--s))}}
+.azs-birds b{position:absolute;left:0;top:var(--y);width:22px;height:10px;transform:translateX(-8vw);animation:azBird 36s linear infinite;animation-delay:var(--d)}
+.azs-birds svg{width:100%;height:100%;display:block;fill:#20263acc;transform:scale(var(--z,1))}html:not(.dark) .azs-birds svg{fill:#4a4a5acc}
+.azs-wing{transform-origin:50% 60%;animation:azWing .45s ease-in-out infinite alternate}
+@keyframes azBird{0%{transform:translate(-8vw,0)}35%{transform:translate(108vw,-6vh)}100%{transform:translate(108vw,-6vh)}}
+@keyframes azWing{to{transform:scaleY(.35)}}
+.azs-wall{width:100%;height:100%;filter:blur(1.6px)}
+.azs-ray{left:var(--x)!important;right:auto!important;width:22%;top:-10%!important;height:130%!important;transform-origin:top center;transform:rotate(var(--a));background:radial-gradient(50% 60% at 50% 0%,#ffd9a055 0%,#ffcf8a22 45%,#ffcf8a00 100%)}
+html:not(.dark) .azs-ray{background:radial-gradient(50% 60% at 50% 0%,#fffbe8aa 0%,#fff3cf44 45%,#fff3cf00 100%)}
+.azs-lan{left:var(--x)!important;right:auto!important;top:44px!important;width:44px;height:100px;margin-left:-22px;transform-origin:50% 0;animation:azSway 6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.azs-lan svg{position:relative;width:100%;height:100%;display:block}
+.azs-lan i{position:absolute;left:50%;top:62%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--azglow) 55%,transparent),transparent);animation:azFlick 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes azSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes azFlick{0%{opacity:.55}30%{opacity:.85}45%{opacity:.6}70%{opacity:.95}100%{opacity:.7}}
+.azs-dust{width:100%;height:100%}
+.azs-vig{background:radial-gradient(120% 90% at 50% 45%,transparent 45%,#03050bb0 100%)}html:not(.dark) .azs-vig{background:radial-gradient(120% 90% at 50% 45%,transparent 50%,#5a3e1a40 100%)}
+@media (prefers-reduced-motion:reduce){.azs *,.az-fit .azq,.azban{animation:none!important}}
 .ytoast.turnt{place-items:end center;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.ytoast.turnt span{padding:10px 22px;font-size:clamp(18px,4.5vw,24px);box-shadow:0 10px 26px #0007,0 0 0 3px #f4b393}
 body.hasdock{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .tdock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;width:min(720px,calc(100vw - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 10px 9px 14px;border-radius:18px;background:var(--p1);border:1.5px solid var(--line);box-shadow:0 12px 34px #0007;color:var(--ink)}
@@ -1487,6 +1583,72 @@ const AZF=[ // hand-painted mandala faces (viewBox 0 0 20 20)
  `${azCorner('#e8fff8')}<circle cx="10" cy="10" r="6.6" fill="none" stroke="#e8fff8" stroke-width=".6"/>${azR(6,a=>`<circle cx="10" cy="7" r="3" fill="none" stroke="#e8fff8" stroke-width=".5" transform="rotate(${a} 10 10)"/>`)}<circle cx="10" cy="10" r="3" fill="none" stroke="#e8fff8" stroke-width=".5"/>${azR(12,a=>`<circle cx="10" cy="2.6" r=".42" fill="#f6d77a" transform="rotate(${a} 10 10)"/>`)}<circle cx="10" cy="10" r=".9" fill="#f6d77a"/>`];
 const azTileSvg=(c,cls='')=>c===5?`<svg class="az-t fp ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="#f4efe4"/><text x="10" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#23232b" font-family="Inter,sans-serif">1</text></svg>`
  :`<svg class="az-t ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="${AZC[c]}"/>${AZF[c]}<rect x=".5" y=".5" width="19" height="19" rx="2.6" fill="url(#azgl)"/><rect x="1.1" y="1.1" width="17.8" height="17.8" rx="2.2" fill="none" stroke="#ffffff40" stroke-width=".5"/><rect x=".5" y=".5" width="19" height="19" rx="2.6" fill="none" stroke="#0005"/></svg>`;
+/* ----- Azul look: glossy ceramic tiles (faces are the patterns above, turned into small pictures once) ----- */
+{const s=document.createElement('style');s.textContent=AZF.map((f,i)=>`.azf${i}{background-image:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'>${f}</svg>`)}")}`).join('');document.head.appendChild(s)}
+const azTile=(c,cls='',k='')=>c===5?`<span class="az-t azq fp ${cls}"${k?` data-k="${k}"`:''}><b>1</b></span>`:`<span class="az-t azq ${cls}" style="--c:${AZC[c]}"${k?` data-k="${k}"`:''}><i class="azfc azf${c}"></i></span>`;
+/* ----- Azul motion: tiles fly from where they were to where they land (looks only; never changes the game) ----- */
+function azSnap(root){const m={};root.querySelectorAll('[data-k]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.k]={r,h:e.outerHTML}});return m}
+function azFlyStop(){const f=document.getElementById('azfx');if(f)f.textContent='';document.querySelectorAll('.azhid').forEach(e=>e.classList.remove('azhid'))}
+function azFly(root,snap,pairs){if(!snap||!pairs.length)return;let fx=document.getElementById('azfx');if(!fx){fx=document.createElement('div');fx.id='azfx';document.body.appendChild(fx)}
+ const rm=RMOTION();let i=0,end=0,landed=0;
+ pairs.forEach(([a,b,alt,quiet])=>{const s=snap[a],d=root.querySelector(`[data-k="${b}"]`);if(!s)return;const r2=alt||(d&&d.getBoundingClientRect());if(!r2||!r2.width)return;
+  const dist=Math.hypot(r2.left-s.r.left,r2.top-s.r.top);if(dist<3)return;
+  if(d&&!alt)d.classList.add('azhid');
+  const w=document.createElement('div');w.className='azmv';w.style.width=s.r.width+'px';w.style.height=s.r.height+'px';w.innerHTML=s.h;const el=w.firstChild;el.removeAttribute('data-k');el.classList.remove('away','sel','dim','azhid');fx.appendChild(w);
+  const big=dist>40,arc=big?Math.min(60,dist*.25):0,dur=rm?120:(big?380+Math.min(260,dist*.45):240),delay=rm?0:(big&&!quiet?i++*60:0),sc=r2.width/s.r.width;end=Math.max(end,dur+delay);
+  const T=(x,y,k,sx=1,sy=1)=>`translate(${x}px,${y}px) scale(${k*sx},${k*sy})`;
+  const an=w.animate(big?[{transform:T(s.r.left,s.r.top,1)},{transform:T((s.r.left+r2.left)/2,(s.r.top+r2.top)/2-arc,(1+sc)/2*1.22),offset:.5},{transform:T(r2.left,r2.top,sc,1.06,.9),offset:.86},{transform:T(r2.left,r2.top,sc)}]:[{transform:T(s.r.left,s.r.top,1)},{transform:T(r2.left,r2.top,sc)}],{duration:dur,delay,easing:big?'cubic-bezier(.4,.1,.3,1)':'ease-out',fill:'both'});
+  if(alt)w.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:dur,delay,fill:'both'});
+  an.onfinish=()=>{w.remove();if(d)d.classList.remove('azhid');if(!alt&&!quiet&&landed++<4)try{SND.play('azclack')}catch(e){}}});
+ if(end)DEAL_UNTIL=Math.max(DEAL_UNTIL,Date.now()+end+150)}
+// where the tiles of a move sit now (plate or centre) and where they land on the board
+function azMoveKeys(st,seat,a){const p=st.p[seat],src=a.src===-1?st.ctr:st.fac[a.src],from=[];let n=0;
+ src.forEach((c,k)=>{if(c===a.c)from.push(a.src===-1?`c${c}-${n++}`:`f${a.src}-${k}`)});
+ let fl=p.floor.length;const out=[];if(a.src===-1&&st.fp&&fl<7)out.push(['fp',`l${seat}-${fl++}`]);
+ let put=0;if(a.line>=0){const L=p.lines[a.line];put=Math.min(from.length,a.line+1-L.n);for(let x=0;x<put;x++)out.push([from[x],`r${seat}-${a.line}-${L.n+x}`])}
+ for(let x=put;x<from.length;x++)out.push([from[x],fl<7?`l${seat}-${fl++}`:null]);return out}
+function azLeftKeys(st,a){if(a.src<0)return[];const cnt={};st.ctr.forEach(c=>cnt[c]=(cnt[c]||0)+1);
+ return st.fac[a.src].map((c,k)=>c===a.c?null:[`f${a.src}-${k}`,`c${c}-${(cnt[c]=cnt[c]||0,cnt[c]++)}`,null,1]).filter(Boolean)}
+// work out which single move turned one position into the next (null if it was anything else, such as undo or a new round)
+function azFindMove(P0,S1){if(!P0||P0.round!==S1.round||P0.fac.length!==S1.fac.length||P0.p.length!==S1.p.length)return null;
+ const seat=P0.cur,cnt=a=>{const o={};a.forEach(c=>o[c]=(o[c]||0)+1);return o},c0=cnt(P0.ctr),c1=cnt(S1.ctr);let src=null,c=null;
+ P0.fac.forEach((f,i)=>{if(f.length&&!S1.fac[i].length){src=i;c=f.find(x=>f.filter(y=>y===x).length>((c1[x]||0)-(c0[x]||0)))}});
+ if(src===null)for(const x in c0)if(!c1[x]){src=-1;c=+x}
+ if(src===null||c==null)return null;
+ const p0=P0.p[seat],p1=S1.p[seat];let line=-1;p0.lines.forEach((L,r)=>{if(p1.lines[r].n>L.n)line=r});
+ const t=JSON.parse(JSON.stringify(P0));t.names=t.p.map(()=>'');t.lid=[];if(!azTake(t,{src,c,line}))return null;
+ if(JSON.stringify([t.fac,t.ctr,t.p[seat].lines,t.p[seat].floor])!==JSON.stringify([S1.fac,S1.ctr,p1.lines,p1.floor]))return null;
+ return{seat,src,c,line}}
+function azSpark(cell){if(RMOTION()||!cell)return;for(let k=0;k<10;k++){const e=document.createElement('i'),a=Math.random()*6.28,d=22+Math.random()*26;e.className='azspk';e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d+'px');cell.appendChild(e);setTimeout(()=>e.remove(),750)}}
+/* ----- Azul background: an original palace hall at dusk (day in light mode), drawn once; only small pieces move ----- */
+let AZDUST=0;
+function azScene(el){if(!el)return;const W=1200,H=900;
+ const arch=(x,y,w,h)=>`M${x} ${y+h}V${y+w*.55}C${x} ${y+w*.18} ${x+w*.3} ${y+w*.02} ${x+w/2} ${y-w*.12}C${x+w*.7} ${y+w*.02} ${x+w} ${y+w*.18} ${x+w} ${y+w*.55}V${y+h}Z`;
+ const A=[[90,150,230,430],[485,120,230,460],[880,150,230,430]],S=(o,v)=>`<stop offset="${o}" style="stop-color:var(${v})"/>`;
+ const lantern=`<svg viewBox="0 0 40 90" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="26" stroke="#8a6a30" stroke-width="1.4"/><path d="M14 26h12l3 6H11z" fill="#b8893a"/><path d="M11 32h18l4 14-4 22H11l-4-22z" fill="#6b4a1c"/><path d="M13 35h14l3 11-3 19H13l-3-19z" fill="#ffcf73"/><path d="M20 38l2.5 5 5 .7-3.6 3.5.9 5-4.8-2.4-4.8 2.4.9-5-3.6-3.5 5-.7z" fill="#fff3c4"/><path d="M11 68h18l-3 6H14z" fill="#b8893a"/><circle cx="20" cy="78" r="2.5" fill="#b8893a"/></svg>`;
+ const bird=`<svg viewBox="0 0 24 10" aria-hidden="true"><path class="azs-wing" d="M1 5Q6 0 12 5Q18 0 23 5Q18 3 12 7Q6 3 1 5z"/></svg>`;
+ el.innerHTML=`<div class="azs">
+  <div class="azs-sky"></div>
+  <div class="azs-cl"><i style="--y:16%;--s:1;--d:-20s;--t:95s"></i><i style="--y:28%;--s:.7;--d:-60s;--t:120s"></i><i style="--y:9%;--s:.85;--d:-85s;--t:140s"></i><i style="--y:36%;--s:.6;--d:-35s;--t:110s"></i></div>
+  <div class="azs-birds"><b style="--y:22%;--d:-3s">${bird}</b><b style="--y:26%;--d:-5s;--z:.8">${bird}</b><b style="--y:18%;--d:-24s;--z:.9">${bird}</b></div>
+  <svg class="azs-wall" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+   <linearGradient id="azbgw" x1="0" y1="0" x2="0" y2="1">${S(0,'--azw0')}${S(1,'--azw1')}</linearGradient>
+   <linearGradient id="azbgc" x1="0" y1="0" x2="1" y2="0">${S(0,'--azc1')}${S(.45,'--azc0')}${S(1,'--azc1')}</linearGradient>
+   <pattern id="azbgp" width="70" height="70" patternUnits="userSpaceOnUse"><rect width="70" height="70" style="fill:var(--azgr)"/><svg x="3" y="3" width="64" height="64" viewBox="0 0 20 20"><rect width="20" height="20" rx="1.5" fill="#1f56b8"/>${AZF[0]}</svg></pattern></defs>
+   <path fill-rule="evenodd" fill="url(#azbgw)" d="M0 0H${W}V${H}H0Z ${A.map(a=>arch(...a)).join(' ')}"/>
+   ${A.map(([x,y,w,h])=>`<g fill="none" style="stroke:var(--azrim)" stroke-opacity=".7"><path d="${arch(x,y,w,h)}" stroke-width="5"/><path d="M${x+w/3} ${y+w*.08}V${y+h}M${x+2*w/3} ${y+w*.08}V${y+h}M${x} ${y+h*.55}H${x+w}" stroke-width="3"/></g>`).join('')}
+   ${[30,402,798,1170].map(x=>`<rect x="${x-26}" y="40" width="52" height="560" fill="url(#azbgc)"/><rect x="${x-36}" y="30" width="72" height="18" rx="3" style="fill:var(--azrim)" opacity=".8"/>`).join('')}
+   <rect y="600" width="${W}" height="300" fill="url(#azbgp)"/><rect y="600" width="${W}" height="300" style="fill:var(--azdado)"/>
+   <rect y="590" width="${W}" height="14" style="fill:var(--azrim)" opacity=".85"/><rect y="604" width="${W}" height="4" fill="#000" opacity=".35"/></svg>
+  <div class="azs-ray" style="--x:14%;--a:-20deg"></div><div class="azs-ray" style="--x:44%;--a:-12deg"></div><div class="azs-ray" style="--x:74%;--a:-6deg"></div>
+  <div class="azs-lan" style="--x:24%;--d:0s"><i></i>${lantern}</div><div class="azs-lan" style="--x:76%;--d:-2.5s"><i></i>${lantern}</div>
+  <canvas class="azs-dust"></canvas><div class="azs-vig"></div></div>`;
+ cancelAnimationFrame(AZDUST);if(RMOTION())return;const cv=el.querySelector('.azs-dust'),ctx=cv&&cv.getContext('2d');if(!ctx)return;
+ let W2=0,H2=0,ps=[],last=0;const size=()=>{W2=cv.width=cv.clientWidth;H2=cv.height=cv.clientHeight;ps=Array.from({length:30},()=>({x:Math.random()*W2,y:Math.random()*H2,r:.6+Math.random()*1.3,vx:Math.random()*.2-.08,vy:Math.random()*.11-.06,p:Math.random()*6}))};size();
+ const step=t=>{if(!cv.isConnected)return;AZDUST=requestAnimationFrame(step);if(t-last<40||document.hidden)return;last=t;if(cv.clientWidth!==W2||cv.clientHeight!==H2)size();ctx.clearRect(0,0,W2,H2);
+  const col=document.documentElement.classList.contains('dark')?'255,222,170':'255,250,225';
+  for(const d of ps){d.x+=d.vx;d.y+=d.vy;d.p+=.03;if(d.x<0)d.x=W2;if(d.x>W2)d.x=0;if(d.y<0)d.y=H2;if(d.y>H2)d.y=0;ctx.fillStyle=`rgba(${col},${(.22+.22*Math.sin(d.p)).toFixed(2)})`;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill()}};
+ AZDUST=requestAnimationFrame(step)}
 const AZPEN=[-1,-1,-2,-2,-2,-3,-3];
 const put0=(L,m,k)=>Math.min(k,m.line+1-L.n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1521,11 +1683,11 @@ function azScoreAnim(st){if($('azsc'))return;AZBUSY=true;DEAL_UNTIL=Date.now()+6
   body.innerHTML=`<div class="azsum">${ord.map((i,n)=>{const P=L.pl[i],d=P.after-P.before;return `<div class="azsr${fin&&n===0?' win':''}" style="--k:${col(i)}"><span class="azsn">${fin?`<em>${AZMED[n]}</em>`:''}<i></i>${esc(st.names[i])}</span><span class="azsd ${d>=0?'up':'down'}">${d>=0?'+':''}${d}</span><b class="azst">${P.after}</b></div>`}).join('')}</div>`;SND.play('ding')};
  const play=i=>{stop();cur=i;ctl(false);const P=L.pl[i],fw=st.p[i].wall,wall=fw.map(r=>r.slice());P.moves.forEach(mv=>wall[mv.r][mv.j]=0);
   step.textContent=`Player ${i+1} of ${L.pl.length}`;
-  body.innerHTML=`<div class="azsp" style="--k:${col(i)}"><div class="azspn"><i></i><b>${esc(st.names[i])}</b><span class="azsc0">${P.before}</span></div><div class="azwall">${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTileSvg(colAt(r,j)):`<span class="azghost">${azTileSvg(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTileSvg(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
+  body.innerHTML=`<div class="azsp" style="--k:${col(i)}"><div class="azspn"><i></i><b>${esc(st.names[i])}</b><span class="azsc0">${P.before}</span></div><div class="azwall">${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTile(colAt(r,j)):`<span class="azghost">${azTile(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTile(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
   const sc=()=>body.querySelector('.azsc0'),note=t=>{const n=body.querySelector('.azsnote');if(n)n.innerHTML=t},bump=v=>{const e=sc();if(!e)return;e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
   if(!P.moves.length&&!P.floor.length&&!(fin&&P.bonus&&P.bonus.b))note('No tiles to place this round.');
   let t=500,run=P.before;
-  P.moves.forEach(mv=>{later(()=>{const c=body.querySelector(`[data-rc="${mv.r}-${mv.j}"]`);if(!c)return;c.className='azwc on pop';c.innerHTML=azTileSvg(mv.c)+`<i class="azplus">+${mv.pts}</i>`;run+=mv.pts;bump(run);note(`Row ${mv.r+1} tile: <b>+${mv.pts}</b>${mv.pts>1?' (joins its neighbours)':''}`);SND.play('tiles')},t);t+=750});
+  P.moves.forEach(mv=>{later(()=>{const c=body.querySelector(`[data-rc="${mv.r}-${mv.j}"]`);if(!c)return;c.className='azwc on pop';c.innerHTML=azTile(mv.c)+`<i class="azplus">+${mv.pts}</i>`;azSpark(c);run+=mv.pts;bump(run);note(`Row ${mv.r+1} tile: <b>+${mv.pts}</b>${mv.pts>1?' (joins its neighbours)':''}`);SND.play('azclack');SND.play('azchime')},t);t+=750});
   P.floor.forEach((f,k)=>{later(()=>{const ft=body.querySelector(`[data-fk="${k}"]`);if(ft)ft.classList.add('hit');run=Math.max(0,run+f.pen);const e=sc();if(e){e.textContent=run;e.classList.add('neg');setTimeout(()=>e.classList.remove('neg'),380)}note(`Floor line: <b>${f.pen}</b>`);SND.play('thud')},t);t+=480});
   if(fin){const hl=(cells,txt,pts)=>{later(()=>{body.querySelectorAll('.azwc.hl').forEach(c=>c.classList.remove('hl'));cells.forEach(([r,j])=>body.querySelector(`[data-rc="${r}-${j}"]`)?.classList.add('hl'));run+=pts;bump(run);note(`${txt}: <b>+${pts}</b>`);SND.play('sparkle')},t);t+=1100};
    for(let r=0;r<5;r++)if(fw[r].every(Boolean))hl([0,1,2,3,4].map(j=>[r,j]),`Full row ${r+1}`,2);
@@ -1569,27 +1731,31 @@ const Azul={
   return ''},// Azul shows whose turn it is and the last move inside its own board area
  pick:null,pend:null,tray:null,
  view(el,st,ctx){
+  let azSn=null;try{if(el.querySelector('.az-fit')){azFlyStop();azSn=azSnap(el)}}catch(e){}
   if(st.rlog&&st.rlog.id!==this.rseen){this.rseen=st.rlog.id;if(Date.now()-st.rlog.at<20000){AZBUSY=true;DEAL_UNTIL=Date.now()+600000;setTimeout(()=>azScoreAnim(st,true),400)}}
   const me=ctx.mine.has(st.cur)&&!st.over;if(!me){this.pick=null;this.pend=null;this.tray=null}
   if(this.tray!=null&&!(this.tray===-1?st.ctr.length:(st.fac[this.tray]||[]).length)){this.tray=null;this.pick=null;this.pend=null}
   let sh=st;if(this.pend){const c=JSON.parse(JSON.stringify(st));if(azTake(c,this.pend))sh=c;else this.pend=null}
   const pk=this.pick,p=st.p[st.cur];
   const T=this.tray;
-  const facH=st.fac.map((f,i)=>{const out=T===i;return `<div class="az-f az-fb${out?' out':''}" aria-label="Factory ${i+1}">${out?'<span class="az-moved">taking</span>':f.map(c=>`<button class="az-b" data-src="${i}" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c)}</button>`).join('')}</div>`}).join('');
-  const ctrTiles=T===-1?[]:[...sh.ctr].sort();
-  const ctrH=`<div class="az-cb${T===-1?' out':''}" aria-label="Centre">${T===-1?'<span class="az-moved">taking</span>':ctrTiles.map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${azTileSvg(c)}</button>`).join('')+(sh.fp?azTileSvg(5):'')}</div>`;
+  // tiles stay on their plate while you choose: the colour you're taking shows faded there (it's on your board), the rest dim
+  const tcls=(src,c)=>T!==src?'':pk&&pk.c===c?(this.pend?'away':'sel'):'dim';
+  const facH=st.fac.map((f,i)=>`<div class="az-f az-fb${T===i?' from':''}" aria-label="Factory ${i+1}">${f.map((c,k)=>`<button class="az-b" data-src="${i}" data-c="${c}" ${me?'':'disabled'}>${azTile(c,tcls(i,c),`f${i}-${k}`)}</button>`).join('')}</div>`).join('');
+  const ctrTiles=[...st.ctr].sort(),cn={},fpHere=st.fp&&!(T===-1&&this.pend);
+  const ctrH=`<div class="az-cb" aria-label="Centre">${ctrTiles.map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${azTile(c,tcls(-1,c),`c${c}-${(cn[c]=cn[c]||0,cn[c]++)}`)}</button>`).join('')+(fpHere?azTile(5,'','fp'):'')}</div>`;
   const solo1=ctx.mine.size===1,base=solo1?[...ctx.mine][0]:st.cur;
   const order=Array.from({length:st.n},(_,k)=>(base+k)%st.n);
   const nm=i=>esc(st.names[i]);
   // compact choice area, shown in the info strip while you are taking tiles
   let trayH='';if(me&&T!=null){const src=T===-1?st.ctr:st.fac[T],grp={};src.forEach(c=>grp[c]=(grp[c]||0)+1);
-   trayH=`<div class="az-tray"><div class="az-tg"><small>${T===-1?'Centre':'Factory '+(T+1)}:</small>${Object.keys(grp).map(c=>{c=+c;const on=pk&&pk.c===c;return `<button type="button" class="az-tc${on?' on':''}" data-tc="${c}" aria-label="${grp[c]} ${AZN[c]}">${azTileSvg(c)}<b>×${grp[c]}</b></button>`}).join('')}</div>
+   trayH=`<div class="az-tray"><div class="az-tg"><small>${T===-1?'Centre':'Factory '+(T+1)}:</small>${Object.keys(grp).map(c=>{c=+c;const on=pk&&pk.c===c;return `<button type="button" class="az-tc${on?' on':''}" data-tc="${c}" aria-label="${grp[c]} ${AZN[c]}">${azTile(c)}<b>×${grp[c]}</b></button>`}).join('')}</div>
     <div class="az-cfm"><span>${this.pend?`${AZN[this.pend.c]} → <b>${this.pend.line<0?'floor':'row '+(this.pend.line+1)}</b>`:'Pick a colour'}</span><button type="button" class="btn sec az-x" data-tx="1" aria-label="Put back">✕</button><button type="button" class="btn az-ok" data-cf="yes" ${this.pend?'':'disabled'}>✓ Done</button></div></div>`}
   const board=i=>{const q=sh.p[i],act=i===st.cur&&me&&(pk||this.pend),orig=st.p[i];
-   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,(pk||this.pend).c),chosen=this.pend&&i===st.cur&&this.pend.line===r;
-    return `<div class="az-pl${ok?' ok':''}${chosen?' ch':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?azTileSvg(L.c):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
-   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?azTileSvg(c):azTileSvg(c,'ghost')}).join('')).join('');
-   const fl=AZPEN.map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTileSvg(q.floor[k]):'<span class="az-s"></span>'}</div>`).join('');
+   const pc=(pk||this.pend||{}).c,nTake=act?(T===-1?st.ctr:(st.fac[T]||[])).filter(x=>x===pc).length:0;
+   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,pc),chosen=this.pend&&i===st.cur&&this.pend.line===r,gh=ok&&!chosen?Math.min(nTake,r+1-L.n):0;
+    return `<div class="az-pl${ok?' ok':''}${chosen?' ch':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?azTile(L.c,'',`r${i}-${r}-${k}`):k<L.n+gh?azTile(pc,'azgt'):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
+   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?azTile(c,'',`w${i}-${r}-${j}`):azTile(c,'ghost')}).join('')).join('');
+   const fl=AZPEN.map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTile(q.floor[k],'',`l${i}-${k}`):'<span class="az-s"></span>'}</div>`).join('');
    const chosenF=this.pend&&i===st.cur&&this.pend.line===-1,mine=solo1&&ctx.mine.has(i);
    return `<div class="az-pb${i===st.cur&&!st.over?' cur':''}${mine?' me':''}" style="--k:${Azul.colorOf(i)}" data-seat="${i}"><div class="az-h"><b>${nm(i)}</b>${i===st.cur&&!st.over?'<span class="az-now">playing</span>':''}<span class="az-score">${q.score}${q.bonus?` <small>(+${q.bonus})</small>`:''}</span></div>
     <div class="az-bd"><div class="az-lines">${lines}</div><div class="az-arrow" aria-hidden="true">›</div><div class="az-wall">${wall}</div></div>
@@ -1598,9 +1764,9 @@ const Azul={
   const hint=me?(pk||this.pend?'':'Tap a tile in a factory or the centre to take that colour.'):'';
   const last=esc(st.msg||'');
   const chips=st.names.map((n,i)=>`<div class="az-chip${i===st.cur&&!st.over?' on':''}" style="--k:${Azul.colorOf(i)}"><i></i><span>${esc(n)}</span><b>${st.p[i].score}</b></div>`).join('');
-  el.innerHTML=`<div class="az az-fit az-n${st.n}"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+  el.innerHTML=`<div class="az az-fit az-n${st.n}${me&&T!=null?' azpick':''}"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
    <div class="az-top"><div class="az-chips">${chips}</div><button type="button" class="az-rules" data-a="rules" aria-label="Rules" title="Rules">📖<span>Rules</span></button></div>
-   <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c">${st.ctr.length||sh.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>
+   <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c${T===-1?' from':''}">${st.ctr.length||st.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>
    <div class="az-info" role="status">${trayH||`<div class="az-who" style="--k:${Azul.colorOf(st.cur)}"><span class="az-sq" aria-hidden="true"></span><b>${who}</b><span class="az-tt" data-tt="${st.cur}"></span></div><div class="az-last">${last}</div>${hint?`<div class="az-hint">${hint}</div>`:''}`}</div>
    <div class="az-boards">${order.map(board).join('')}</div>
    ${st.n>1?`<div class="az-dots">${order.map((i,k)=>`<button type="button" data-bd="${k}" aria-label="Show ${esc(st.names[i])}’s board" style="--k:${Azul.colorOf(i)}"></button>`).join('')}</div>`:''}</div>`;
@@ -1620,7 +1786,8 @@ const Azul={
    this.lastCur=turnKey}
   // undo only within the same round
   {const ub=document.querySelector('#btns [data-a=undo]');if(ub&&S&&S.hist){let k=S.hist.length-1;while(k>0&&!S.mine.has(this.turn(S.hist[k])))k--;const tg=S.hist[k];ub.disabled=!tg||tg.round!==st.round||!!st.over;ub.title=ub.disabled?'Undo is only possible within the same round':'Undo'}}
-  {const fs=el.querySelector('.az-facs');if(fs&&st.fac.every(f=>f.length===4)&&!st.ctr.length){const dk=st.round+':'+JSON.stringify(st.fac);if(this._dk!==dk){this._dk=dk;dealIn(fs,el.querySelector('.az-c'),{stagger:160,cls:'azfly',endScale:1.4})}}}
+  {const fs=el.querySelector('.az-facs');if(fs&&st.fac.every(f=>f.length===4)&&!st.ctr.length){const dk=st.round+':'+JSON.stringify(st.fac);if(this._dk!==dk){this._dk=dk;dealIn(fs,el.querySelector('.az-c'),{stagger:160,cls:'azfly',endScale:1.4});if(st.round>1&&!RMOTION()){const b=document.createElement('div');b.className='azban';b.innerHTML=`<small>Round</small>${st.round}`;el.firstChild.appendChild(b);setTimeout(()=>b.remove(),1800)}}}}
+  try{this.anim(el,st,azSn)}catch(e){}
   el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
    if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;this.tray=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
    const best=(src,c)=>{const n=(src===-1?st.ctr:st.fac[src]).filter(x=>x===c).length;let b=-1,bs=1e9;for(let r=0;r<5;r++){if(!azCan(p,r,c))continue;const L=p.lines[r],sp=r+1-L.n,sc=(sp===n?0:sp>n?sp-n:20+(n-sp))-(L.n?.5:0);if(sc<bs){bs=sc;b=r}}return b};
@@ -1628,6 +1795,24 @@ const Azul={
    if(e.target.closest('[data-tx]')){this.tray=null;this.pick=null;this.pend=null;return this.view(el,st,ctx)}
    const tc=e.target.closest('[data-tc]');if(tc&&this.tray!=null){const c=+tc.dataset.tc,src=this.tray;this.pick={src,c};this.pend={src,c,line:best(src,c)};return this.view(el,st,ctx)}
    const l=e.target.closest('[data-line]');if(l&&pk){this.pend={src:pk.src,c:pk.c,line:+l.dataset.line};return this.view(el,st,ctx)}}},
+ // tile flights between two draws: your own choices, and every move made by anyone (bots, online players, pass the phone)
+ anim(el,st,snap){const P0=this._ps,pp=this._pp,cur=this.pend?{...this.pend}:null;
+  this._ps=JSON.parse(JSON.stringify({fac:st.fac,ctr:st.ctr,fp:st.fp,cur:st.cur,round:st.round,p:st.p.map(q=>({lines:q.lines,floor:q.floor,wall:q.wall}))}));this._pp=cur?{...cur,seat:st.cur}:null;
+  if(!snap||!P0||st.over)return;
+  const sig=s=>JSON.stringify([s.fac,s.ctr,s.fp,s.cur,s.round,s.p.map(q=>[q.lines,q.floor])]);
+  const bx=el.querySelector('.az-boards'),br=bx&&bx.getBoundingClientRect();
+  const off=(k,seat)=>{const d=k&&el.querySelector(`[data-k="${k}"]`);if(!d||!br||!d.closest('.az-boards'))return null;const r=d.getBoundingClientRect();if(r.right>br.left+4&&r.left<br.right-4)return null;
+   const ch=el.querySelectorAll('.az-chip')[seat];if(!ch)return null;const c=ch.getBoundingClientRect();return{left:c.left+c.width/2-8,top:c.top+c.height/2-8,width:16,height:16}};
+  let pairs=[];
+  if(sig(P0)===sig(st)){const key=x=>x?[x.src,x.c,x.line].join():'';if(key(pp)===key(cur))return;
+   const kA=pp&&azMoveKeys(P0,P0.cur,pp),kB=cur&&azMoveKeys(P0,P0.cur,cur);
+   if(kA&&kB&&pp.src===cur.src&&pp.c===cur.c)pairs=kA.map((x,i)=>[x[1],kB[i]&&kB[i][1]]);
+   else{if(kA)pairs=kA.map(x=>[x[1],x[0]]);if(kB)pairs=pairs.concat(kB)}}
+  else{const m=azFindMove(P0,st);if(!m)return;
+   const shown=pp&&pp.seat===m.seat&&pp.src===m.src&&pp.c===m.c&&pp.line===m.line;
+   if(!shown)pairs=azMoveKeys(P0,m.seat,m).map(([a,b])=>[a,b,off(b,m.seat)]);
+   pairs=pairs.concat(azLeftKeys(P0,m))}
+  azFly(el,snap,pairs.filter(x=>x[0]&&x[1]))},
  // size everything so the whole game fits on one screen (no page scrolling)
  fit(el){const c=el&&el.querySelector('.az-fit');if(!c)return;
   if(!this._fitOn){this._fitOn=1;const f=()=>{const e=document.querySelector('#bd .az-fit');if(e){this._fk='';this.fit(e.parentNode)}};addEventListener('resize',f);window.visualViewport&&visualViewport.addEventListener('resize',f)}
@@ -3398,7 +3583,8 @@ function arcScene(id){const el=$('scene');if(!el)return;let items;if(ARCI[id])it
  for(let i=0;i<n;i++){const it=items[i%items.length],sz=Math.round(38+R()*58),dur=(26+R()*30).toFixed(1),del=(-R()*56).toFixed(1),x=(R()*100).toFixed(1),r=Math.round(R()*360),sw=Math.round(20+R()*60)*(R()<.5?-1:1);
   h+=`<div class="arcit" style="--x:${x}vw;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--r:${r}deg;--sw:${sw}px">${it}</div>`}
  el.innerHTML=`<div class="arcwrap">${h}</div>`}
-function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(document.documentElement.classList.contains('arcade')){const el=$('scene'),g=GAMES.find(x=>x.id===id);if(el){el.style.setProperty('--glow',g?(g.a||'var(--arc)'):'var(--arc)');arcScene(id)}document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0b0e1c');return}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
+function setScene(id){sceneId=id;try{SND.setTheme(id)}catch(e){}if(id==='azul'){azScene($('scene'));return}// Azul has its own animated palace hall
+ if(document.documentElement.classList.contains('arcade')){const el=$('scene'),g=GAMES.find(x=>x.id===id);if(el){el.style.setProperty('--glow',g?(g.a||'var(--arc)'):'var(--arc)');arcScene(id)}document.querySelector('meta[name=theme-color]')?.setAttribute('content','#0b0e1c');return}if(id==='home'){const el=$('scene'),[W,H,svg]=homeWall();if(el)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">${svg}</svg>`;document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f6cfb2');return}const el=$('scene');if(!el)return;const g=GAMES.find(x=>x.id===id),ac=(g&&(g.accent||g.a||g.color))||'#8a5a2b';
  el.innerHTML=LOGO[id]?`<div class="sc-bg" style="--ac:${ac}"><div class="sc-logo">${LOGO[id]()}</div></div>`:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${SCENE_DEFS}${SCENE[id]||SCENE.home}</svg>`}
 renderHome();setScene('home');
 const SCORELINE={
@@ -4352,6 +4538,8 @@ const SND=(()=>{let ac=null,master,sfxG,musG,timer=null,theme='home',step=0,next
   noise(t+.06,.8,{v:.03*vol,hp:3500,lp:9000,dest});for(let i=0;i<4;i++)tone(2600+Math.random()*2400,t+.1+Math.random()*.6,.12,{v:.025*vol,a:.002,dest})}
  function ccPoppers(t,dest,vol=1){ccPopper(t,dest,vol,1);ccPopper(t+.3,dest,vol*.9,1.15);ccPopper(t+.55,dest,vol,.9)}
  const FX={
+  azclack:t=>{noise(t,.03,{v:.3,hp:2600,lp:5200});tone(2450*(.97+Math.random()*.06),t,.07,{v:.06,a:.001});tone(3870,t,.05,{v:.035,a:.001});tone(260,t,.06,{type:'triangle',v:.12,f2:170,a:.002})},
+  azchime:t=>[0,4,7,12].forEach((k,i)=>tone(659*Math.pow(2,k/12),t+i*.06,.7,{v:.05,a:.008})),
   click:t=>tone(1300,t,.045,{type:'triangle',v:.07}),
   move:t=>{noise(t,.06,{v:.4,hp:250,lp:2200});tone(210,t,.09,{v:.28,f2:170})},
   capture:t=>{noise(t,.13,{v:.55,hp:180,lp:2600});tone(170,t,.16,{v:.38,f2:90});tone(340,t+.07,.12,{type:'triangle',v:.16})},
@@ -4468,7 +4656,7 @@ function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='i
  }
  const TH={home:{bpm:92,root:62,sc:[0,2,4,5,7,9,11],pr:[0,3,5,4],st:'homefolk'},
   pictionary:{bpm:112,root:65,sc:[0,2,4,5,7,9,11],pr:[0,3,4,4],st:'doodle'},
-  azul:{bpm:118,root:62,sc:[0,1,4,5,7,8,10],pr:[0,1,0,6],st:'mosaic'},
+  azul:{bpm:76,root:62,sc:[0,1,4,5,7,8,10],pr:[0,1,0,6],st:'mosaic'},
   cascadia:{bpm:66,root:62,sc:[0,2,4,7,9],pr:[0,3,4,1],st:'nature'},
   'seven-wonders':{bpm:148,root:57,sc:[0,2,3,5,7,8,10],pr:[0,0,0,0],st:'polka'},
   ludo:{bpm:116,root:60,sc:[0,2,4,5,7,9,11],pr:[0,4,5,3],st:'bouncy'},
@@ -4480,7 +4668,12 @@ function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='i
   while(nextT<ac.currentTime+.25){const t=nextT,st=step%64,bar=Math.floor(st/16),deg=T.pr[bar],b=st%16,N=(d,o=0)=>mf(note(T,deg+d,o));
    switch(T.st){
     case 'doodle':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.022,a:.3,dest:musG}));if(b%2===0)pluck(N([0,2,4,7,4,2,5,4][(b/2)%8],R()<.3?1:0),t,s16*1.1,.05);if(b%8===0)tone(N(0,-2),t,s16*3,{type:'triangle',v:.08,dest:musG});if(b%8===4)clap(t,.035);shaker(t,b%2?.01:.018);if(R()<.04)noise(t,.18,{v:.02,hp:2500,lp:5000,dest:musG});break;
-    case 'mosaic':pluck(N([0,2,4,6,4,2,1,2][b%8],b>=8?1:0),t,s16*.9,.04,'triangle');if(b===0)strings(N(0,-1),t,s16*16,.025,900);if(b===0||b===6||b===10)kick(t,.11,90);if([3,7,11,14,15].includes(b))tek(t,.045);if(b%4===2)hat(t,.02);break;
+    case 'mosaic':{// Azul: calm, original and always changing: a pure steady hum, a harp-like melody that wanders the scale, a soft hand drum
+     if(b===0)[[0,-1,.022],[4,-1,.014],[2,0,.009]].forEach(([d,o,v])=>tone(N(d,o),t,s16*16,{v,a:1.2,dest:musG}));
+     if(b===0)tone(190,t,.16,{v:.07,f2:110,dest:musG});if(b===6||(b===12&&R()<.6))tone(190,t,.12,{v:.04,f2:120,dest:musG});if(b===4||b===12)noise(t,.05,{v:.018,hp:1800,lp:2600,dest:musG});
+     if(b%2===0&&Math.floor(step/16)%8!==7&&R()<(b%4?.3:.55)){T.dg=Math.max(3,Math.min(15,(T.dg||7)+[-2,-1,-1,1,1,2,0,3,-3][Math.floor(R()*9)]));const f=mf(note(T,T.dg,-1));
+      tone(f,t,1.4,{type:'triangle',v:.05,a:.004,dest:musG});tone(f*2,t,.7,{v:.014,a:.004,dest:musG});if(R()<.15)tone(mf(note(T,T.dg+2,-1)),t+s16,1,{type:'triangle',v:.03,a:.004,dest:musG})}
+     if(step%128===0)tone(mf(note(T,14,-1)),t,2,{v:.02,dest:musG});break}
     case 'nature':if(b===0){[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.03,a:1.2,dest:musG}));noise(t,s16*16,{v:.012,hp:200,lp:900,dest:musG})}if(b%8===0&&R()<.85)flute(N([0,2,4,3,1][Math.floor(R()*5)],1),t,s16*(R()<.5?6:4),.035);if(R()<.03){const f=2600+R()*1500;tone(f,t,.07,{v:.022,f2:f*1.3,dest:musG});tone(f*1.1,t+.09,.06,{v:.018,f2:f*.9,dest:musG})}if(b%4===0&&R()<.4)tone(N(4,1),t,.6,{v:.012,dest:musG});break;
     case 'ancient':if(b===0){strings(N(0,-2),t,s16*16,.03,700);strings(N(4,-2),t,s16*16,.02,700)}if(b===0||b===8)kick(t,.12,65);if(b===4||b===12||b===14)tek(t,.035);if(b%2===0&&(b%4===0||R()<.6))pluck(N([0,1,4,1,0,6,4,1][(b/2)%8],0),t,s16*1.6,.045,'sawtooth');break;
     case 'tense':if(b===0){strings(N(0,-2),t,s16*16,.045,600);strings(N(2,-1),t,s16*16,.03,800)}if((b===0||(b===10&&R()<.6)))tone(N([0,4,2,6][bar],1),t,s16*6,{v:.05,a:.005,dest:musG});if(b%8===0)tone(55,t,.3,{v:.06,f2:40,dest:musG});break;
