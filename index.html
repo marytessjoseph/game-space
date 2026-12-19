@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.204">
-<meta name="gs-news" content="Cascadia: your whole map now fits on the board (nothing cut off at the bottom), and you can pinch to zoom and drag to move around it.">
+<meta name="gs-version" content="2026-12-19.205">
+<meta name="gs-news" content="Cascadia: your whole map now fits on the board (nothing cut off at the bottom), and you can pinch to zoom and drag to move around it. 7 Wonders: wars at the end of each age are now shown play by play, and you can see everyone’s military tokens.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -928,7 +928,7 @@ html.dark .sw-car>.sw-seat:not(.act){background:#1f2433}
  .sw>.sw-rivw .sw-riv.many .sw-rvc small,.sw>.sw-rivw .sw-riv.many .sw-rvh em{display:none}
  .sw>.sw-rivw .sw-riv.many .sw-rvc i{min-width:15px;height:14px;font-size:10px}
  .sw>.sw-b{grid-column:2;grid-row:1/3;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
- .sw>.sw-b .sw-swipe,.sw>.sw-b .sw-hint{display:none}
+ .sw>.sw-b .sw-swipe{display:none}.sw>.sw-b .sw-hint{margin:0 0 3px;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;text-align:left}
  .sw>.sw-b .sw-war{margin:0 0 3px;font-size:12px}
  .sw>.sw-b .sw-strip{margin:0 0 4px;padding:3px 10px;font-size:12.5px;flex:none}
  .sw>.sw-b .sw-hand{flex:1;min-height:0;padding:0 0 2px;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
@@ -975,7 +975,7 @@ html.swside .sw>.sw-rivw .sw-riv.many svg{width:13px;height:13px}
 html.swside .sw>.sw-rivw .sw-riv.many .sw-rvc small,html.swside .sw>.sw-rivw .sw-riv.many .sw-rvh em{display:none}
 html.swside .sw>.sw-rivw .sw-riv.many .sw-rvc i{min-width:15px;height:14px;font-size:10px}
 html.swside .sw>.sw-b{grid-column:2;grid-row:1/3;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
-html.swside .sw>.sw-b .sw-swipe,html.swside .sw>.sw-b .sw-hint{display:none}
+html.swside .sw>.sw-b .sw-swipe{display:none}html.swside .sw>.sw-b .sw-hint{margin:0 0 3px;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;text-align:left}
 html.swside .sw>.sw-b .sw-war{margin:0 0 3px;font-size:12px}
 html.swside .sw>.sw-b .sw-strip{margin:0 0 4px;padding:3px 10px;font-size:12.5px;flex:none}
 html.swside .sw>.sw-b .sw-hand{flex:1;min-height:0;padding:0 0 2px;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
@@ -1002,6 +1002,37 @@ html.swside .sw>.sw-dk .sw-acts .btn{min-height:36px;padding:2px 6px;font-size:1
 .sw-rvr{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:11px}.sw-rvr>span{display:inline-flex;align-items:center}.sw-rvr s{text-decoration:none;opacity:.6;margin:0 1px}.sw-rvr b{margin-left:1px}
 .sw-zm{display:none;gap:5px}.sw-zm .sw-tb{min-width:30px;justify-content:center}
 .sw-popbd{border-radius:14px}
+/* military tokens, hand-passing badge */
+.swt{font-style:normal;display:inline-flex;align-items:center;gap:1px;min-width:22px;height:18px;padding:0 5px;border-radius:999px;font:800 11px/1 Nunito,sans-serif;color:#fff;justify-content:center;box-shadow:inset 0 -2px 0 #0003}.swt small{font-size:9.5px;opacity:.9;margin-left:1px}
+.swt.w{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a21b 60%,#9a6c0c)}.swt.l{background:radial-gradient(circle at 35% 30%,#ff9a8e,#c3352a 60%,#7d1a12)}.swt.t{background:#6b7280}
+.swt.big{height:24px;min-width:30px;font-size:13.5px;padding:0 7px}
+.sw-rvm{display:flex;gap:3px;flex-wrap:wrap}
+.sw-rvp{font-size:11px;font-weight:800;color:#b36b00;background:#ffe7b3;border-radius:6px;padding:1px 6px;align-self:flex-start}html.dark .sw-rvp{color:#ffd58a;background:#ffd58a22}
+.sw-mlt{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+/* war at the end of an age */
+.sw-warov{position:fixed;inset:0;z-index:9998;background:#000c;display:grid;place-items:center;padding:14px;animation:swfade .3s ease}
+.sw-warbox{width:min(460px,100%);max-height:100%;overflow:auto;background:linear-gradient(#2a1f14,#1a140d);border:2px solid #c9a86a;border-radius:16px;padding:12px 12px 14px;color:#f5ecd9;text-align:center;box-shadow:0 20px 50px #000a}
+.sw-warbox h3{margin:2px 0 2px;font:800 22px var(--hd,Nunito),sans-serif;color:#ffd58a;animation:swwarh .6s ease}
+.sw-warsub{font-size:12.5px;opacity:.85;margin:0 0 10px}
+.sw-wrs{display:grid;gap:7px;margin-bottom:12px}
+.sw-wr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;opacity:0;animation:swwarin .45s ease forwards;animation-delay:var(--d)}
+.sw-wr.mine{background:#ffd58a14;border-radius:12px}
+.sw-wp{display:flex;align-items:center;gap:6px;justify-content:flex-end;padding:5px 6px;border-radius:10px;border:2px solid var(--k);background:#ffffff0d;min-width:0}
+.sw-wr .sw-wp:last-child{flex-direction:row-reverse;justify-content:flex-end}
+.sw-wp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;min-width:0}
+.sw-wsh{display:inline-flex;align-items:center;gap:2px;font-weight:800}.sw-wsh em{font-style:normal;font-size:15px}
+.sw-wp .pop{transform:scale(0);animation:swtokpop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--d) + .45s)}
+.sw-wp.win{box-shadow:0 0 0 2px #ffd58a,0 0 16px #ffd58a66;animation:swwinglow 1s ease calc(var(--d) + .45s) both}
+.sw-wp.lose{opacity:.75}
+.sw-vs{font-size:20px;animation:swclash .5s ease;animation-delay:calc(var(--d) + .1s)}
+.sw-wargo{min-width:140px}
+@keyframes swwarin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes swtokpop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes swclash{0%,100%{transform:none}30%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(1.2) rotate(10deg)}}
+@keyframes swwinglow{from{box-shadow:0 0 0 0 #ffd58a00}}
+@keyframes swwarh{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes swfade{from{opacity:0}}
+html.swside .sw-warbox{width:min(520px,100%);padding:8px 10px 10px}html.swside .sw-warbox h3{font-size:19px}html.swside .sw-warsub{margin-bottom:6px}html.swside .sw-wrs{gap:5px;margin-bottom:8px}html.swside .sw-wp{padding:3px 6px}
 html.swside .sw-popw{width:min(92vh,440px);max-height:calc(86vw - 30px)}html.swside .sw-popc{width:min(34vh,190px)}
 .sw-sidebtn{display:inline-block;margin-top:6px;border:1.5px solid #c9a86a;background:#fffaf0;color:#6b4a1c;border-radius:999px;padding:6px 14px;font:800 13.5px Nunito,sans-serif;cursor:pointer}
 .sw-sidectl{display:none}html.swside .sw-sidectl{display:inline-flex;gap:6px}
@@ -2888,6 +2919,13 @@ addEventListener('resize',()=>setTimeout(swFitH,120));
 // The installed app is set to stay upright; 7 Wonders alone asks to be allowed to turn sideways, and gives it back when you leave.
 let SWORI=false;function swOrient(on){try{const o=screen.orientation;if(!o||!o.lock)return;if(on&&!SWORI){SWORI=true;o.lock('any').catch(()=>{SWORI=false})}else if(!on&&SWORI){SWORI=false;o.unlock()}}catch(e){}}
 addEventListener('hashchange',()=>{if(!/^#seven-wonders/.test(location.hash)){swOrient(false);swSideApply()}});
+// military tokens: +1/+3/+5 for wins, −1 for losses
+function swToks(mil,big){if(!mil||!mil.length)return '';const c={};mil.forEach(v=>c[v]=(c[v]||0)+1);return [5,3,1,-1].filter(v=>c[v]).map(v=>`<i class="swt ${v>0?'w':'l'}${big?' big':''}" title="${v>0?'war won: +'+v+' points':'war lost: −1 point'}">${v>0?'+'+v:'−1'}${c[v]>1?'<small>×'+c[v]+'</small>':''}</i>`).join('')}
+function swWarShow(st,nm,col,me){const D=st.warD;if(!D)return;$('swwar')?.remove();const A=['','I','II','III'][D.age],gap=.9;
+ const side=(i,w,o)=>`<span class="sw-wp${w===i?' win':w===o?' lose':''}${i===me?' me':''}" style="--k:${col(i)}"><b>${esc(nm(i))}</b><span class="sw-wsh">${swShield(22)}<em>${D.sh[i]}</em></span><span class="swt ${w===i?'w':w===o?'l':'t'} big pop">${w===i?'+'+D.win:w===o?'−1':'tie'}</span></span>`;
+ document.body.insertAdjacentHTML('beforeend',`<div class="sw-warov" id="swwar"><div class="sw-warbox"><h3>⚔ War! End of Age ${A}</h3><p class="sw-warsub">Neighbours compare shields. More shields wins <b>+${D.win}</b>, fewer loses <b>−1</b>, a tie gives nothing.</p><div class="sw-wrs">${D.pr.map(([a,b,w],k)=>`<div class="sw-wr${a===me||b===me?' mine':''}" style="--d:${(k*gap).toFixed(2)}s">${side(a,w,b)}<span class="sw-vs">⚔</span>${side(b,w,a)}</div>`).join('')}</div><button class="btn sw-wargo">Continue</button></div></div>`);
+ const ov=$('swwar');ov.onclick=e=>{if(e.target===ov||e.target.closest('.sw-wargo'))ov.remove()};
+ D.pr.forEach(([a,b,w],k)=>{setTimeout(()=>{try{SND.play('thud')}catch(e){}},k*gap*1000+250);if(w>=0)setTimeout(()=>{try{SND.play(w===me?'ding':'pop')}catch(e){}},k*gap*1000+650)})}
 const swW=p=>{const W=SWWON[p.won];return p.side==='B'?{...W,st:W.stB}:W};
 const swN=(st,i,dir)=>(i+(dir==='L'?st.P-1:1))%st.P;
 function swProd(st,i,forTrade){const p=st.p[i],out=[[swW(p).r]];p.cards.forEach(c=>{if(c.eff.prod)c.eff.prod.forEach(o=>out.push(o));if(!forTrade&&c.eff.flex)out.push(c.eff.flex)});
@@ -2925,9 +2963,9 @@ function swResolve(st){ // everyone has picked
  coinsGain.forEach((g,i)=>st.p[i].coins+=g);st.pick=Array(P).fill(null);st.turn++;
  if(st.turn<6){const dir=st.age===2?'R':'L',old=st.hands.slice();st.hands=old.map((_,i)=>old[dir==='L'?(i+1)%P:(i+P-1)%P]);st.msg=`Age ${st.age} · turn ${st.turn+1} of 6`;return}
  st.hands.forEach(h=>st.discard.push(...h));
- const win=[0,1,3,5][st.age],sh=st.p.map((_,i)=>swShields(st,i));const log=[];
- for(let i=0;i<P;i++){const R=swN(st,i,'R');if(sh[i]>sh[R]){st.p[i].mil.push(win);st.p[R].mil.push(-1);log.push(`${st.pnames[i]} beat ${st.pnames[R]}`)}else if(sh[R]>sh[i]){st.p[R].mil.push(win);st.p[i].mil.push(-1);log.push(`${st.pnames[R]} beat ${st.pnames[i]}`)}}
- st.war=log;if(st.age===3){const sc=st.p.map((_,i)=>swScore(st,i));let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&st.p[i].coins>st.p[w].coins))w=i});st.over={w,sc};st.msg='Game over!';return}
+ const win=[0,1,3,5][st.age],sh=st.p.map((_,i)=>swShields(st,i));const log=[],prs=[];
+ for(let i=0;i<P;i++){const R=swN(st,i,'R');prs.push([i,R,sh[i]>sh[R]?i:sh[R]>sh[i]?R:-1]);if(sh[i]>sh[R]){st.p[i].mil.push(win);st.p[R].mil.push(-1);log.push(`${st.pnames[i]} beat ${st.pnames[R]}`)}else if(sh[R]>sh[i]){st.p[R].mil.push(win);st.p[i].mil.push(-1);log.push(`${st.pnames[R]} beat ${st.pnames[i]}`)}}
+ st.war=log;st.warD={age:st.age,win,sh,pr:prs};if(st.age===3){const sc=st.p.map((_,i)=>swScore(st,i));let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&st.p[i].coins>st.p[w].coins))w=i});st.over={w,sc};st.msg='Game over!';return}
  st.age++;st.turn=0;const d=swDeck(st.age,P);st.hands=Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7));st.msg=`Age ${st.age} begins! Wars: ${log.join(', ')||'all peaceful'}.`}
 function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];
  // Easy: a random card, and often just sold for coins even when it could be built (a relaxed, beatable bot).
@@ -3133,7 +3171,7 @@ const Wonders={
    <h5 class="sw-h">Makes every turn</h5><div class="sw-res">${Object.entries(res).map(([k,n])=>`<i>${k.split('/').map(r=>swR(r,18)).join(SWSL)}<span>${k.split('/').map(r=>SWR[r]).join(' or ')}${n>1?' <b>×'+n+'</b>':''}</span></i>`).join('')}</div>
    <h5 class="sw-h">Cards built <b>${p.cards.length}</b>${p.stages.length?` · Wonder stages <b>${p.stages.length}/${W.st.length}</b>`:''}</h5>
    ${groups.length?`<div class="sw-stacks">${groups.map(([col,lbl,cs])=>`<div class="sw-grp" style="--c:${SWCOL[col]}"><div class="sw-gh">${lbl}<b>${cs.length}</b></div>${cs.map(([c,j])=>`<button class="swm" style="--c:${SWCOL[col]}" data-pc="${i}:${j}" aria-label="${c.name}"><span class="swm-e">${swEff(c.eff)}</span><span class="swm-n">${c.name}</span></button>`).join('')}</div>`).join('')}</div>`:'<p class="sw-none">No cards built yet.</p>'}
-   ${p.mil.length?`<small class="sw-ml">Wars: ${p.mil.map(x=>x>0?'+'+x:x).join(' ')}</small>`:''}${p.last?`<small class="sw-ml">Last: ${p.last}</small>`:''}</div>`},
+   ${p.mil.length?`<div class="sw-ml sw-mlt">Military tokens ${swToks(p.mil,true)}</div>`:''}${p.last?`<small class="sw-ml">Last: ${p.last}</small>`:''}</div>`},
  view(el,st,ctx){setTimeout(swSideApply,0);const U=this.ui,key=st.age+'-'+st.turn;if(U.key!==key){U.key=key;U.sel=null;U.pend=null}
   const mySeats=[...ctx.mine].filter(i=>i<st.n);const pass=ctx.mine.size>1;
   let me=mySeats.find(i=>!st.pick[i]);if(me==null)me=pass?null:mySeats[0];
@@ -3170,8 +3208,8 @@ const Wonders={
   const bottom=`<p class="sw-swipe">👆 Swipe the board sideways to see your neighbours<span class="sw-rot"><button class="sw-sidebtn" data-sside="r">🔄 Turn sideways</button><br>See the boards and your hand side by side, then turn your phone to match.</span></p>${war}${strip}${handH}`;
   const others=[Ln,vw,Rn,...order.filter(i=>i!==vw&&i!==Ln&&i!==Rn)].filter((v,k,a)=>v!=null&&a.indexOf(v)===k);
   const chip=i=>{const p=st.p[i],W=swW(p),isMe=i===vw,cnt=SWGRP.map(([c])=>[c,p.cards.filter(x=>x.col===c).length]).filter(x=>x[1]);let prod='';
-   if(!isMe&&(i===Ln||i===Rn)){const rs={};swProd(st,i,false).forEach(o=>{const k=o.join('/');rs[k]=(rs[k]||0)+1});prod=Object.entries(rs).map(([k,n])=>`<span>${k.split('/').map(r=>swR(r,14)).join('<s>/</s>')}${n>1?'<b>×'+n+'</b>':''}</span>`).join('')}
-   return `<button class="sw-rv${isMe?' me':''}" data-rv="${i}" style="--k:${this.colorOf(i)}" aria-label="${esc(nm(i))}: see their board"><span class="sw-rvh"><b>${esc(nm(i))}</b><em>${isMe?'you':i===Ln?'◀ left':i===Rn?'right ▶':''}</em></span><span class="sw-rvs"><span>${swCoin(p.coins,16)}${p.coins}</span><span>${swShield(16)}${swShields(st,i)}</span><span>${swVP('★',16)}${swScore(st,i).total}</span><span>🏛${p.stages.length}/${W.st.length}</span></span><span class="sw-rvc">${cnt.length?cnt.map(([c,n])=>`<i style="--c:${SWCOL[c]}" title="${SWCOLN[c]}">${n}</i>`).join(''):'<small>no cards yet</small>'}</span>${prod?`<span class="sw-rvr">${prod}</span>`:''}</button>`};
+   if(!isMe){const rs={};swProd(st,i,false).forEach(o=>{const k=o.join('/');rs[k]=(rs[k]||0)+1});prod=Object.entries(rs).map(([k,n])=>`<span>${k.split('/').map(r=>swR(r,14)).join('<s>/</s>')}${n>1?'<b>×'+n+'</b>':''}</span>`).join('')}
+   return `<button class="sw-rv${isMe?' me':''}" data-rv="${i}" style="--k:${this.colorOf(i)}" aria-label="${esc(nm(i))}: see their board"><span class="sw-rvh"><b>${esc(nm(i))}</b><em>${isMe?'you':i===Ln?'◀ left':i===Rn?'right ▶':''}</em></span>${!st.over&&!isMe&&i===swN(st,vw,st.age===2?'R':'L')?`<span class="sw-rvp">✋ gets your hand ${st.age===2?'→':'←'}</span>`:''}<span class="sw-rvs"><span>${swCoin(p.coins,16)}${p.coins}</span><span>${swShield(16)}${swShields(st,i)}</span><span>${swVP('★',16)}${swScore(st,i).total}</span><span>🏛${p.stages.length}/${W.st.length}</span></span><span class="sw-rvc">${cnt.length?cnt.map(([c,n])=>`<i style="--c:${SWCOL[c]}" title="${SWCOLN[c]}">${n}</i>`).join(''):'<small>no cards yet</small>'}</span>${p.mil.length?`<span class="sw-rvm">${swToks(p.mil)}</span>`:''}${prod?`<span class="sw-rvr">${prod}</span>`:''}</button>`};
   const riv=st.over?'':`<div class="sw-riv${others.length>4?' many':''}">${others.map(chip).join('')}</div>`;
   const panel=i=>`<section class="sw-seat${i===vw&&!st.over?' act':''}" data-seat="${i}" style="--k:${this.colorOf(i)}"><div class="sw-sh"><b>${esc(nm(i))}${i===vw?' <em class="sw-nb">you</em>':i===Ln?' <em class="sw-nb">◀ your left</em>':i===Rn?' <em class="sw-nb">your right ▶</em>':''}</b><span class="sw-agep">Age ${AGE}</span></div>${this.tableau(st,i)}</section>`;
   const mp=st.p[vw],dock=st.over?'':`${ctl}<div class="sw-me" style="--k:${this.colorOf(vw)}"><b>${esc(nm(vw))}</b><span>${swCoin(mp.coins,20)}${mp.coins} coins</span><span>${swShield(20)}${swShields(st,vw)} military</span><span>${swVP('★',20)}${swScore(st,vw).total} points</span></div>`;
@@ -3184,6 +3222,7 @@ const Wonders={
    if(fresh){go(false);let t;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;[...car.children].forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best){U.view=+best.dataset.seat;el.querySelectorAll('.sw-tb[data-sv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sv===U.view));fit()}},90)},{passive:true})}
    else if(U.goTo)go(true);else fit();U.goTo=false}
   {const hd=el.querySelector('.sw-hand');if(hd&&me!=null&&!locked&&st.turn===0){const dk=st.age+':'+st.hands[me].map(c=>c.id).join(',');if(this._dk!==dk){this._dk=dk;dealIn(hd,el.querySelector('.sw-strip')||hd,{stagger:110,cls:'swfly'})}}}
+  {const D=st.warD,wk=D&&(st.over?D.age===3:st.turn===0&&D.age===st.age-1)?D.age+':'+D.sh.join(','):'';if(wk&&U.warSeen!==wk){U.warSeen=wk;setTimeout(()=>swWarShow(st,nm,i=>this.colorOf(i),vw),600)}}
   // wonder stage built → building animation
   {const W=swW(st.p[vw]),n=st.p[vw].stages.length,gk=W.n+'|'+vw+'|'+st.p[vw].side;if(U.stgK===gk&&n>(U.stgN||0))setTimeout(()=>swBuildAnim(W,n,W.st.length),350);U.stgK=gk;U.stgN=n}
   el.querySelector(':scope>.sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;
