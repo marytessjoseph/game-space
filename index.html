@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.210">
+<meta name="gs-version" content="2026-12-19.211">
 <meta name="gs-news" content="Cascadia: your whole map now fits on the board (nothing cut off at the bottom), and you can pinch to zoom and drag to move around it. 7 Wonders: wars at the end of each age are now shown play by play, and you can see everyone’s military tokens.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1103,6 +1103,14 @@ html.swside .sw>.sw-b .swc{width:130px;flex:none;zoom:var(--hz,.45)}
 html.swside .sw>.sw-b .swc.sel{transform:none}
 html.swside .sw .sw-sidectl{display:contents}
 .sw-pass,.sw-rvwi{display:none}
+.swr{text-align:center}.swr-burst{font-size:40px;line-height:1;animation:swwarh .6s ease}
+.swr-win{margin:2px 0 10px;font:800 19px var(--hd,Nunito),sans-serif;color:#ffd58a}
+.swr-list{list-style:none;margin:0 auto 12px;padding:0;display:grid;gap:6px;max-width:420px;text-align:left}
+.swr-list li{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border:2px solid var(--k);background:#ffffff0f;opacity:0;animation:swwarin .45s ease forwards;animation-delay:var(--d)}
+.swr-list li.p1{background:linear-gradient(90deg,#ffd58a33,#ffffff0f);box-shadow:0 0 0 2px #ffd58a,0 0 18px #ffd58a55;font-size:17px}
+.swr-pos{display:flex;align-items:center;gap:4px;font-size:20px}.swr-pos em{font-style:normal;font-size:12px;font-weight:800;opacity:.8}
+.swr-list b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.swr-pts{font-weight:800;font-size:17px}.swr-pts small{font-size:11px;font-weight:600;opacity:.75}
+.swr-acts{justify-content:center;flex-wrap:wrap}.swr-links{display:flex;justify-content:center;gap:14px;margin-top:6px}
 /* table map: you at the bottom, everyone where they sit */
 .sw-map{display:none;position:relative;width:176px;flex:none;min-height:86px}
 .sw-map::before{content:'';position:absolute;left:20%;right:20%;top:24%;bottom:24%;border-radius:50%;background:radial-gradient(#6b4a2a,#3d2a17);border:2px solid #a8834e;box-shadow:inset 0 2px 6px #0007}
@@ -3253,7 +3261,7 @@ const Wonders={
  ui:{sel:null,pend:null,view:null,shown:'',key:''},
  cardHTML(c,attr='',cls=''){
   return `<button class="swc c-${c.col} ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}</button>`},
- endShow(st,ctx){if(!st.over)return;if($('swbuild')){setTimeout(()=>this.endShow(st,ctx),600);return}
+ endShow(st,ctx,start){if(!st.over)return;if($('swbuild')){setTimeout(()=>this.endShow(st,ctx,start),600);return}
   const M=this,P=st.p.length,sc=st.over.sc,nm=i=>i<st.n?st.names[i]:'Bot '+(i-st.n+1),col=i=>M.colorOf(i),seats=[...Array(P).keys()];
   const rank=seats.slice().sort((a,b)=>sc[b].total-sc[a].total||st.p[b].coins-st.p[a].coins||a-b);
   const dot=c=>`<i class="swe-dot" style="background:${SWCOL[c]}"></i>`;
@@ -3282,13 +3290,16 @@ const Wonders={
    tm.push(setTimeout(()=>{cols.forEach((c,j)=>{c.querySelector('.swq-sub').classList.add('on');const i=seats[j],tt=box.querySelector(`[data-t="${i}"]`),v=sc[i][k];if(v){countUp(tt,run[i],run[i]+v,450);tt.classList.remove('bump');void tt.offsetWidth;tt.classList.add('bump')}});try{SND.play('card')}catch(e){};if(last){const w=rank[0];tm.push(setTimeout(()=>box.querySelector(`[data-t="${w}"]`)?.parentElement.classList.add('lead'),600))}},t+150));
    tm.push(setTimeout(()=>{ci<SPOT.length-1?playC(ci+1):pod()},t+(last?2600:2000)))};
   const board=()=>show(`<b class="swe-h">Final scores</b><p class="swe-cap">Ranked from first to last.</p>${tbl(true,rank,true)}<div class="swe-acts">${back('pod')}<button class="btn sec" data-e="anim">↺ Rewatch counting</button></div>`);
-  const pod=()=>{const top=rank.slice(0,3),pos=[1,0,2].filter(k=>k<top.length),w=rank[0],tie=P>1&&sc[rank[0]].total===sc[rank[1]].total,canAgain=!S.net||S.host;
-   show(`<b class="swe-h">${nm(w)==='You'?'🎉 You win!':'🏆 '+esc(nm(w))+' wins!'}</b><div class="swe-pod">${pos.map(k=>{const i=top[k];return `<div class="swe-pc p${k+1}" style="--k:${col(i)}"><span class="swe-m">${MED[k]}</span><b>${esc(nm(i))}</b><em>${sc[i].total} points</em><div class="swe-blk">${['1st','2nd','3rd'][k]}</div></div>`}).join('')}</div>${rank.length>3?`<ol class="swe-rest" start="4">${rank.slice(3).map(i=>`<li><b>${esc(nm(i))}</b> · ${sc[i].total} points</li>`).join('')}</ol>`:''}${tie?'<p class="swe-cap">Tied on points — the player with more coins wins.</p>':''}
-    <div class="swe-acts"><button class="btn sec" data-e="board">📋 Score table</button>${canAgain?'<button class="btn" data-e="again">🔁 Play again</button>':''}<button class="btn sec" data-e="exit">🚪 Exit</button></div>${canAgain?'':'<p class="swe-cap">Waiting for the host to start a new game…</p>'}<button class="lnk swe-see" data-e="anim">↺ Watch the counting again</button><button class="lnk swe-see" data-e="see">👀 See the boards</button>`);
+  const pod=()=>{const w=rank[0],tie=P>1&&sc[rank[0]].total===sc[rank[1]].total,canAgain=!S.net||S.host,ORD=['1st','2nd','3rd','4th','5th','6th','7th'];
+   show(`<div class="swr"><div class="swr-burst">🎉</div><b class="swe-h">Congratulations!</b><p class="swr-win" style="--k:${col(w)}">${nm(w)==='You'?'🏆 You win!':'🏆 <b>'+esc(nm(w))+'</b> wins!'}</p>
+    <ol class="swr-list">${rank.map((i,n)=>`<li class="p${n+1}" style="--k:${col(i)};--d:${(n*0.18).toFixed(2)}s"><span class="swr-pos">${n<3?MED[n]:''}<em>${ORD[n]}</em></span><b>${esc(nm(i))}</b><span class="swr-pts">${sc[i].total}<small> points</small></span></li>`).join('')}</ol>
+    ${tie?'<p class="swe-cap">Tied on points — the player with more coins wins.</p>':''}
+    <div class="swe-acts swr-acts"><button class="btn sec" data-e="anim">↺ Replay scoring</button>${canAgain?'<button class="btn" data-e="again">🔁 Play again</button>':''}<button class="btn sec" data-e="exit">🚪 Exit</button></div>${canAgain?'':'<p class="swe-cap">Waiting for the host to start a new game…</p>'}
+    <div class="swr-links"><button class="lnk" data-e="board">📋 Score table</button><button class="lnk" data-e="see">👀 See the boards</button></div></div>`);
    try{confettiPop()}catch(e){}};
   const lv=()=>{const d=LVDESC['seven-wonders']||LVDESC._,cur=LEVEL||st.level||store.get('gs-level-'+G.id,'')||'Medium';
    show(`<b class="swe-h">🔁 Play again</b><p class="swe-cap">Same players. Choose the level for the next game:</p><div class="swe-lv">${LEVELS.map((L,i)=>`<button class="lv${cur===L.n?' on':''}" data-lv="${L.n}" style="--c:${L.c}"><span class="bars">${[0,1,2,3].map(k=>`<i class="${k<=i?'f':''}"></i>`).join('')}</span><b>${L.n}</b><span>${esc(d[i])}</span></button>`).join('')}</div><div class="swe-acts">${back('pod')}<button class="btn sec" data-e="exit">🚪 Exit</button></div>`)};
-  playC(0)},
+  start==='pod'?pod():playC(0)},
  swPop(html){$('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popw">${html}</div></div>`);$('swpop').onclick=()=>$('swpop').remove()},
  sidePrev(st,i){const p=st.p[i],W=swW(p);
   return `<div class="sw-tab sw-spv"><div class="sw-spv-h"><b>${W.n}</b><span class="sw-resc">${swR(W.r,20)}<span><small>starts with</small> ${SWR[W.r]}</span></span></div>
@@ -3358,7 +3369,7 @@ const Wonders={
    if(fresh){go(false);let t;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;[...car.children].forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best){U.view=+best.dataset.seat;el.querySelectorAll('.sw-tb[data-sv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sv===U.view));fit()}},90)},{passive:true})}
    else if(U.goTo)go(true);else fit();U.goTo=false}
   {const hd=el.querySelector('.sw-hand');if(hd&&me!=null&&!locked&&st.turn===0){const dk=st.age+':'+st.hands[me].map(c=>c.id).join(',');if(this._dk!==dk){this._dk=dk;dealIn(hd,el.querySelector('.sw-strip')||hd,{stagger:110,cls:'swfly'})}}}
-  {const D=st.warD,wk=D&&(st.over?D.age===3:st.turn===0&&D.age===st.age-1)?D.age+':'+D.sh.join(','):'';if(wk&&U.warSeen!==wk){U.warSeen=wk;setTimeout(()=>swWarShow(st,nm,i=>this.colorOf(i),vw),600)}}
+  {const D=st.warD,wk=D&&!st.over&&st.turn===0&&D.age===st.age-1?D.age+':'+D.sh.join(','):'';if(wk&&U.warSeen!==wk){U.warSeen=wk;setTimeout(()=>swWarShow(st,nm,i=>this.colorOf(i),vw),600)}}
   // wonder stage built → building animation
   {const W=swW(st.p[vw]),n=st.p[vw].stages.length,gk=W.n+'|'+vw+'|'+st.p[vw].side;if(U.stgK===gk&&n>(U.stgN||0))setTimeout(()=>swBuildAnim(W,n,W.st.length),350);U.stgK=gk;U.stgN=n}
   el.querySelector(':scope>.sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -3369,7 +3380,7 @@ const Wonders={
    if(b.dataset.stg){const[si,k]=b.dataset.stg.split(':').map(Number),p=st.p[si],W=swW(p),sg=W.st[k];if(!sg)return;const cm={};sg[0].split('').forEach(r=>cm[r]=(cm[r]||0)+1);const done=k<p.stages.length;
     this.swPop(`<div class="sw-info sw-infow"><b>${W.n} · Stage ${k+1}${done?' ✓ built':''}</b><span class="sw-sc">${swCostLbl(sg[0])}</span>${done?'':`To build it: pay ${Object.entries(cm).map(([r,n])=>n+' '+SWR[r]).join(', ')}, and tuck any card from your hand under the wonder (the card itself is used up). Stages are built in order.`} ${swDesc(sg[1])}<small>tap anywhere to close</small></div>`);return}
    if(b.dataset.guide){this.swPop(`<div class="sw-info sw-guide"><b>What the cards do</b><small>Tap any card in your hand or on a board to see exactly what it does.</small>${SWTYPES.map(([col,lbl,d])=>`<p style="--c:${SWCOL[col]}"><i></i><span><b>${lbl}</b> ${d}</span></p>`).join('')}<b class="sw-gh2">The guilds (purple)</b>${SWGUILDS.map(g=>`<p style="--c:${SWCOL.purple}"><i></i><span><b>${g[0]}</b> ${swDesc(g[2])}</span></p>`).join('')}<b class="sw-gh2">Good to know</b><p><span>Every 3 coins you have at the end = 1 point. If you can’t use a card, sell it for 3 coins.</span></p><small>tap anywhere to close</small></div>`);return}
-   if(b.dataset.res){return this.endShow(st,ctx)}
+   if(b.dataset.res){return this.endShow(st,ctx,'pod')}
    if(b.dataset.rev!=null){U.shown=key+'-'+b.dataset.rev;U.view=+b.dataset.rev;U.goTo=true;return this.view(el,st,ctx)}
    if(me==null||needReveal||locked)return;
    if(b.dataset.cf){const p=U.pend;U.pend=null;if(b.dataset.cf==='yes'&&p){U.sel=null;return ctx.act({t:'pick',id:p.id,as:p.as},me)}return this.view(el,st,ctx)}
