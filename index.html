@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.207">
+<meta name="gs-version" content="2026-12-19.208">
 <meta name="gs-news" content="Cascadia: your whole map now fits on the board (nothing cut off at the bottom), and you can pinch to zoom and drag to move around it. 7 Wonders: wars at the end of each age are now shown play by play, and you can see everyone’s military tokens.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4938,9 +4938,24 @@ function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='i
   if(sec==='break'){if(sb%2===0&&b%4===0&&b<12)flute(MM([4,5,4,2][b/4],1),t,s16*2.6,.04);if(sb%2===1&&(b===0||b===4))ccVox(t,musG,.9,MM(b?0:4,0),s16*3.4,b?'oh':'ay');if(sb%2===1&&b===12)ccHey(t,musG,.5)}
   if(sec==='intro'&&sb===3&&b===12)ccHey(t,musG,.5);
  }
+ // Azul harp: real-sounding plucked strings (simulated string, made once per note) with a soft room echo
+ const AZH={buf:{},rev:null};
+ function azHarpBuf(m,br){const k=m+':'+br;if(AZH.buf[k])return AZH.buf[k];const sr=ac.sampleRate,f=440*Math.pow(2,(m-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*(m<55?2.6:2.1)),b=ac.createBuffer(1,len,sr),o=b.getChannelData(0),d=new Float32Array(N);
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;for(let pass=0;pass<br;pass++)for(let i=0;i<N;i++)d[i]=(d[i]+d[(i+1)%N])*.5;
+  const damp=m<55?.9985:m<70?.997:.995;let pk=0;for(let i=0;i<len;i++){const j=i%N,v=d[j];o[i]=v;d[j]=(v+d[(j+1)%N])*.5*damp;pk=Math.max(pk,Math.abs(v))}
+  for(let i=0;i<len;i++)o[i]=o[i]/(pk||1)*Math.min(1,i/(sr*.004))*(i>len-sr*.25?(len-i)/(sr*.25):1);return AZH.buf[k]=b}
+ function azHarp(m,t,v,br=3){if(!AZH.rev){const sr=ac.sampleRate,L=Math.floor(sr*2.4),ir=ac.createBuffer(2,L,sr);for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let i=0;i<L;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}
+   const cv=ac.createConvolver();cv.buffer=ir;const g=ac.createGain();g.gain.value=.32;cv.connect(g);g.connect(musG);AZH.rev=cv}
+  const s=ac.createBufferSource();s.buffer=azHarpBuf(m,br);const g=ac.createGain();g.gain.value=v;s.connect(g);g.connect(musG);g.connect(AZH.rev);s.start(t)}
+ // a gentle original tune in D major: chords D, Bm, G, A, D, F#m, G, A (root note, and minor or not); melody as [midi, length in eighths], 0 = rest
+ const AZCH=[[50,0],[47,1],[43,0],[45,0],[50,0],[42,1],[43,0],[45,0]];
+ const AZMEL=[[[66,2],[69,2],[66,1],[64,1],[62,2]],[[66,3],[64,1],[62,2],[59,2]],[[62,2],[64,2],[67,2],[66,1],[64,1]],[[64,6],[0,2]],
+  [[69,2],[71,1],[69,1],[66,2],[62,2]],[[64,1],[66,1],[69,2],[66,2],[64,2]],[[62,2],[59,2],[62,2],[64,2]],[[61,2],[64,2],[62,4]]];
+ const AZMEL2=[[[74,2],[69,2],[71,1],[69,1],[66,2]],[[66,2],[64,1],[66,1],[62,4]],[[67,2],[71,2],[74,2],[71,1],[69,1]],[[69,4],[66,2],[64,2]],
+  [[69,2],[71,1],[73,1],[74,2],[69,2]],[[69,2],[66,2],[64,2],[61,2]],[[62,2],[64,2],[67,2],[71,2]],[[69,2],[67,2],[66,4]]];
  const TH={home:{bpm:92,root:62,sc:[0,2,4,5,7,9,11],pr:[0,3,5,4],st:'homefolk'},
   pictionary:{bpm:112,root:65,sc:[0,2,4,5,7,9,11],pr:[0,3,4,4],st:'doodle'},
-  azul:{bpm:64,root:62,sc:[0,2,4,7,9],pr:[0,0,0,0],st:'mosaic'},
+  azul:{bpm:72,root:62,sc:[0,2,4,7,9],pr:[0,0,0,0],st:'mosaic'},
   cascadia:{bpm:66,root:62,sc:[0,2,4,7,9],pr:[0,3,4,1],st:'nature'},
   'seven-wonders':{bpm:148,root:57,sc:[0,2,3,5,7,8,10],pr:[0,0,0,0],st:'polka'},
   ludo:{bpm:116,root:60,sc:[0,2,4,5,7,9,11],pr:[0,4,5,3],st:'bouncy'},
@@ -4952,12 +4967,12 @@ function ccFolk(T,t,s16){const g=Math.floor(step/16)%CCBARS,b=step%16;let sec='i
   while(nextT<ac.currentTime+.25){const t=nextT,st=step%64,bar=Math.floor(st/16),deg=T.pr[bar],b=st%16,N=(d,o=0)=>mf(note(T,deg+d,o));
    switch(T.st){
     case 'doodle':if(b===0)[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.022,a:.3,dest:musG}));if(b%2===0)pluck(N([0,2,4,7,4,2,5,4][(b/2)%8],R()<.3?1:0),t,s16*1.1,.05);if(b%8===0)tone(N(0,-2),t,s16*3,{type:'triangle',v:.08,dest:musG});if(b%8===4)clap(t,.035);shaker(t,b%2?.01:.018);if(R()<.04)noise(t,.18,{v:.02,hp:2500,lp:5000,dest:musG});break;
-    case 'mosaic':{// Azul: calm and gentle. Soft bell-like notes from a five-note scale (nothing clashes), long fades with a quiet echo, a warm hum underneath. No drums.
-     const bar=Math.floor(step/16);
-     if(step%32===0)[[50,57,62,66],[47,54,59,62],[43,50,55,62],[45,52,57,61]][Math.floor(step/32)%4].forEach((m,i)=>tone(mf(m),t,s16*34,{v:i?.011:.016,a:2.2,dest:musG}));
-     if(b%4===0&&bar%4!==3&&R()<.5){const P=[62,64,66,69,71,74,76,78,81];T.mi=Math.max(0,Math.min(P.length-1,(T.mi??3)+[-2,-1,-1,0,1,1,2][Math.floor(R()*7)]));const f=mf(P[T.mi]);
-      tone(f,t,2.4,{v:.038,a:.03,dest:musG});tone(f*2,t,1,{v:.006,a:.03,dest:musG});tone(f,t+.42,1.8,{v:.012,a:.04,dest:musG})}
-     if(step%128===64)tone(mf(86),t,3,{v:.01,a:.02,dest:musG});break}
+    case 'mosaic':{// Azul: a calm harp piece. Harp alone, then the tune, then a variation, then a soft interlude; repeats
+     const bi=Math.floor(step/16),cyc=Math.floor(bi/8)%4,bar=bi%8,[r,mi]=AZCH[bar],e=b/2;
+     if(b%2===0){const third=mi?15:16,pat=[0,7,12,third,19,third,12,7];azHarp(r+pat[e],t,e===0?.11:.075,e===0?2:4)}
+     if(cyc===1||cyc===2){if(b%2===0){const ph=(cyc===1?AZMEL:AZMEL2)[bar];let at=0;for(const[m,l]of ph){if(at===e&&m)azHarp(m+12,t+(R()*.012),.15,2);at+=l}}}
+     else if(cyc===3&&b===0&&bar%2===0)azHarp([74,78,81,76][bar/2]+12,t+s16,.07,1);
+     break}
     case 'nature':if(b===0){[0,2,4].forEach(k=>tone(N(k,-1),t,s16*16,{v:.03,a:1.2,dest:musG}));noise(t,s16*16,{v:.012,hp:200,lp:900,dest:musG})}if(b%8===0&&R()<.85)flute(N([0,2,4,3,1][Math.floor(R()*5)],1),t,s16*(R()<.5?6:4),.035);if(R()<.03){const f=2600+R()*1500;tone(f,t,.07,{v:.022,f2:f*1.3,dest:musG});tone(f*1.1,t+.09,.06,{v:.018,f2:f*.9,dest:musG})}if(b%4===0&&R()<.4)tone(N(4,1),t,.6,{v:.012,dest:musG});break;
     case 'ancient':if(b===0){strings(N(0,-2),t,s16*16,.03,700);strings(N(4,-2),t,s16*16,.02,700)}if(b===0||b===8)kick(t,.12,65);if(b===4||b===12||b===14)tek(t,.035);if(b%2===0&&(b%4===0||R()<.6))pluck(N([0,1,4,1,0,6,4,1][(b/2)%8],0),t,s16*1.6,.045,'sawtooth');break;
     case 'tense':if(b===0){strings(N(0,-2),t,s16*16,.045,600);strings(N(2,-1),t,s16*16,.03,800)}if((b===0||(b===10&&R()<.6)))tone(N([0,4,2,6][bar],1),t,s16*6,{v:.05,a:.005,dest:musG});if(b%8===0)tone(55,t,.3,{v:.06,f2:40,dest:musG});break;
