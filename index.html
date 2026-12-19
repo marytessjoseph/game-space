@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-18.191">
-<meta name="gs-news" content="New in ⚙️ Settings: “Share Game Space” to invite your friends with one tap.">
+<meta name="gs-version" content="2026-12-18.192">
+<meta name="gs-news" content="Cascadia: zoom in and out with the new + and − buttons on your board, a clear banner shows whose turn it is and the turn timer, and your phone buzzes when it’s your turn.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -73,7 +73,9 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-sn{flex:1;min-width:0;display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}.ca-sn::-webkit-scrollbar{display:none}
 .ca-sn .ca-chip{flex:0 1 auto;min-width:0;min-height:30px;padding:0 7px;font-size:12px;gap:3px}.ca-sn .ca-chip i{width:8px;height:8px;flex:0 0 auto}.ca-sn .ca-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72px}
 @media(max-width:600px){.ca-v2 .ca-brk{flex-wrap:nowrap;gap:0 6px;font-size:12px;width:100%;justify-content:space-between}.ca-v2 .ca-brk svg{width:17px;height:17px}.ca-v2 .ca-brk span{gap:2px}.ca-v2 .ca-ch{padding:0 2px 4px}}
-.ca-sn .ca-chip.on{background:#fff2;border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}.ca-sn .ca-chip.turn{background:#2e9d5a;border-color:#2e9d5a;color:#fff}
+.ca-sn .ca-chip.turn{background:var(--p1);border-color:var(--line);color:var(--ink)}.ca-sn .ca-chip.turn:not(.on) i{background:var(--k)}.ca-sn .ca-chip.turn::after{content:'⏳';font-size:11px;margin-left:1px}.ca-sn .ca-chip.on{background:var(--k);border-color:#fff;color:#fff;box-shadow:0 0 0 2px var(--k)}.ca-sn .ca-chip.on i{background:#fff}
+/* whose board is this: owner-coloured frame and a name label in the corner */
+.ca-v2 .ca-card .ca-bar,.ca-v2 .ca-card:not(.act) .ca-bar{border-color:var(--k);background:color-mix(in srgb,var(--k) 14%,var(--p1))}.ca-v2 .ca-card .ca-board,.ca-v2 .ca-card.act .ca-board{box-shadow:inset 0 0 40px #0008,0 0 0 3px var(--k)}.ca-own{position:absolute;top:8px;left:8px;z-index:2;pointer-events:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;background:var(--k);color:#fff;font-weight:900;font-size:13.5px;box-shadow:0 3px 10px #0007;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ca-own i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
 .ca-bar .ca-cb{width:40px;height:40px;font-size:19px}.ca-bar .ca-ctl{gap:5px}
 .ca-v2 .ca-side summary{padding:7px 14px;font-size:14.5px}.ca-v2 .ca-side{border-radius:12px}
 .ca-bar .ca-nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:5;min-width:220px}
@@ -85,6 +87,13 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-chip i{width:10px;height:10px;border-radius:50%;background:var(--k)}.ca-chip b{font-weight:900}.ca-chip.on{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
 .ca-chip.turn{background:#2e9d5a;border-color:#2e9d5a;color:#fff;box-shadow:0 0 0 3px #2e9d5a44}.ca-chip.turn i{background:#fff}
 .ca-msg{margin:0;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.3}
+.ca-turn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:0 auto;padding:7px 16px;border-radius:999px;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 22%,#1d2433);color:#fff;font-size:16px;max-width:100%}
+.ca-turn i{width:12px;height:12px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px #fff;flex:none}.ca-turn b{font-weight:900}
+.ca-turn.mine{background:var(--k);box-shadow:0 0 0 4px color-mix(in srgb,var(--k) 40%,transparent),0 0 18px color-mix(in srgb,var(--k) 55%,transparent);animation:caTurnGlow 1.6s ease-in-out infinite alternate}.ca-turn.mine i{background:#fff}
+@keyframes caTurnGlow{to{box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 25%,transparent),0 0 26px color-mix(in srgb,var(--k) 70%,transparent)}}
+.ca-tt{font-weight:800;font-variant-numeric:tabular-nums;background:#0004;border-radius:999px;padding:1px 9px}.ca-tt:empty{display:none}.ca-tt.low{background:#e5383b;animation:pxPulse .5s infinite alternate}
+.ca-tl{font-size:13px;opacity:.85}
+.ca-zc{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;gap:6px}.ca-zc button{width:40px;height:40px;border-radius:12px;border:2px solid #ffffffcc;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0007;padding:0;font-family:inherit}.ca-zc button:disabled{opacity:.35;cursor:default}
 .ca-v2 .ca-disp{gap:6px}.ca-v2 .ca-pair{padding:5px 3px 4px;gap:1px;border-radius:12px}.ca-v2 .ca-mini{width:min(56px,90%)}.ca-v2 .ca-tok svg{width:30px;height:30px}.ca-v2 .ca-tokn{font-size:11.5px}
 .ca-v2 .ca-pair.free{outline:2px dashed #3fae5a;outline-offset:-4px}.ca-v2 .ca-pair em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal;font-weight:800;background:#2e9d5a;color:#fff;padding:1px 5px;border-radius:999px}
 .ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
@@ -1933,7 +1942,8 @@ const Cascadia={
   const s=30,W=Math.sqrt(3)*s,xy=(q,r)=>[W*(q+r/2),1.5*s*r];
   const slots=act&&U.stage==='place'&&tile?caSlots(P.env):[];
   const keys=Object.keys(env).concat(slots);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const[x,y]=xy(...hp(k));x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
-  const pad=s*1.15,vb=`${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}`;
+  // keep a small board from blowing up: always show at least about 5 tiles across and 4 down
+  const pad=s*1.15,mw=W*5,mh=s*6.5;let bw=x1-x0+pad*2,bh=y1-y0+pad*2,bx=x0-pad,by=y0-pad;if(bw<mw){bx-=(mw-bw)/2;bw=mw}if(bh<mh){by-=(mh-bh)/2;bh=mh}const vb=`${bx} ${by} ${bw} ${bh}`;
   let gh='',g='';const chosen=U.pt&&U.pt!=='none';
   for(const k in env){const[x,y]=xy(...hp(k));const ok=act&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));const hx=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');
    gh+=this.hexSvg(env[k],x,y,s-1,'','hab');g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}"${chosen?'':' class="ca-ok"'}`:'','top');
@@ -1945,14 +1955,19 @@ const Cascadia={
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g>${gh}</g>${g}</svg>`},
  view(el,st,ctx){
   const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,tk=st.turn+'-'+st.cur;
-  if(U.turnKey!==tk||!me){const was=U.turnKey;U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null;U.nmenu=false;if(me&&was!==tk)U.jump=true}
+  if(U.turnKey!==tk||!me){const was=U.turnKey;U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null;U.nmenu=false;if(me&&was!==tk){U.jump=true;// buzz the phone when your turn starts (follows the Vibration setting; skipped when everyone shares one phone)
+    if(!(ctx.mine.size>1&&!ctx.solo))try{VIBE.go([150,80,150])}catch(e){}}}
   U.z=U.z||{};
   const mySeat=ctx.solo?[...ctx.mine][0]:([...ctx.mine][0]??0);if(U.view==null||U.view>=st.n)U.view=me?st.cur:mySeat;if(U.jump){U.view=st.cur}
   const tile=U.sel&&U.sel.ti!=null?st.dT[U.sel.ti]:null,an=U.sel&&U.sel.ki!=null?st.dA[U.sel.ki]:null;
   const sc=st.over?st.over.sc:caScore(st);
   // one score strip: every player, whose turn it is glows green; tap to jump to their board
   const chips=`<div class="ca-chips">${st.p.map((_,i)=>`<button type="button" class="ca-chip${i===st.cur&&!st.over?' turn':''}${i===U.view?' on':''}" data-view="${i}" style="--k:${this.colorOf(i)}"><i></i>${esc(ctx.mine.has(i)&&!ctx.solo&&ctx.mine.size===1?'You':st.names[i])}<b>${sc[i].total}</b></button>`).join('')}</div>`;
-  const msg=st.over?'':noYT(this.status(st,ctx)).replace(/^[·\s]+/,'');
+  // big turn banner in the player's colour, with the turn timer (Cascadia has no shared turn bar)
+  const msg=st.over?'':(st.msg||'');
+  const isBot=!!(S&&S.bots&&S.bots.has(st.cur)),tLeft=Math.ceil((st.total-st.turn)/st.n);
+  const whoT=me&&(ctx.solo||ctx.mine.size===1)?'Your turn':esc(st.names[st.cur])+'’s turn';
+  const turnB=st.over?'':`<div class="ca-turn${me?' mine':''}" role="status" style="--k:${this.colorOf(st.cur)}"><i></i><b>${whoT}</b>${isBot?'<span class="ca-tl">thinking…</span>':''}<span class="ca-tt" data-tt></span><span class="ca-tl">${tLeft} turn${tLeft>1?'s':''} left</span></div>`;
   // market (centre tiles)
   const freeTok=U.free&&U.sel&&U.sel.ti!=null;
   const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const onT=U.sel&&U.sel.ti===i,onK=U.sel&&U.sel.ki===i;
@@ -1974,14 +1989,17 @@ const Cascadia={
    if(act&&U.stage==='place'&&U.pos&&tile&&!tile.k)bot+=`<div class="ca-ctl br"><button type="button" class="ca-cb" data-ca="rl" aria-label="Rotate left">⟲</button><button type="button" class="ca-cb" data-ca="rr" aria-label="Rotate right">⟳</button></div>`;
    if(act&&U.stage==='token'&&U.pt!=='none')bot=`<div class="ca-ctl bl"><button type="button" class="ca-cb wide" data-ca="skip">Give back ${ANI[an].n}</button></div>`;
    if(act&&n>0&&U.stage!=='token')barL=`<div class="ca-ctl tl"><button type="button" class="ca-cb nat${U.free?' on':''}" data-ca="nat" aria-label="Use a nature token">🌲<sup>${n}</sup></button>${U.nmenu?`<div class="ca-nmenu"><button type="button" data-ca="free">${U.free?'✕ Stop using the nature token':'Pick any tile + any animal'}</button>${U.stage==='pick'&&!U.free?'<button type="button" data-ca="nwipe">Swap all 4 animals</button>':''}</div>`:''}</div>`;
-   if((U.z[i]||{}).s>1.05)ov+=`<div class="ca-ctl bl2"><button type="button" class="ca-cb" data-zr="${i}" aria-label="Reset zoom">⤢</button></div>`;
+   {const zs=(U.z[i]||{}).s||1;ov+=`<div class="ca-zc"><button type="button" data-zi="${i}" aria-label="Zoom in" ${zs>=3.95?'disabled':''}>+</button><button type="button" data-zo="${i}" aria-label="Zoom out" ${zs<=1.05?'disabled':''}>−</button>${zs>1.05?`<button type="button" data-zr="${i}" aria-label="Show the whole board" title="Show the whole board">⤢</button>`:''}</div>`}
    const names=`<div class="ca-sn">${st.p.map((_,j)=>`<button type="button" class="ca-chip${j===st.cur&&!st.over?' turn':''}${j===i?' on':''}" data-view="${j}" style="--k:${this.colorOf(j)}"><i></i><span>${esc(ctx.mine.has(j)&&!ctx.solo&&ctx.mine.size===1?'You':st.names[j])}</span></button>`).join('')}</div>`;
-   return `<div class="ca-card${act?' act':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch">${brk}</div><div class="ca-bar">${barL}${names}${bar}</div><div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div>${ov}</div>${act&&!st.over?`<div class="ca-bar bot">${bot}</div>`:''}</div>`};
+   return `<div class="ca-card${act?' act':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch">${brk}</div><div class="ca-bar">${barL}${names}${bar}</div><div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div><div class="ca-own"><i></i>${ctx.mine.has(i)&&(ctx.solo||ctx.mine.size===1)?'Your board':esc(st.names[i])+'’s board'}</div>${ov}</div>${act&&!st.over?`<div class="ca-bar bot">${bot}</div>`:''}</div>`};
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
   if(U.gOpen==null)U.gOpen=innerWidth>=1000;
   const prevScroll=el.querySelector('.ca-car')?.scrollLeft;
-  el.innerHTML=`<div class="ca-lay ca-v2"><div class="ca">${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
+  el.innerHTML=`<div class="ca-lay ca-v2"><div class="ca">${turnB}${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
    </div><details class="ca-side" ${U.gOpen?'open':''}><summary><span>Scoring guidelines</span><i class="ca-cv" aria-hidden="true"></i></summary><div class="ca-sbody">${caGuideBody(st.cards||'A')}</div></details></div>`;
+  {clearInterval(this.tick);const TURN=(st.turnSec||0)*1000;if(TURN>0&&!isBot&&!st.over){const fmt=ms=>{const s2=Math.max(0,Math.ceil(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')};
+   const upd=()=>{const e=el.querySelector('.ca-v2 [data-tt]');if(!e||!document.body.contains(e)){clearInterval(this.tick);return}const left=TURN-(Date.now()-(st.tAt||Date.now()));e.textContent='⏳ '+fmt(left);e.classList.toggle('low',left<10000)};
+   upd();this.tick=setInterval(upd,500)}}
   {const d=el.querySelector('.ca-side'),sb=el.querySelector('.ca-sbody');d.ontoggle=()=>{U.gOpen=d.open};if(U.gScroll)sb.scrollTop=U.gScroll;sb.onscroll=()=>{U.gScroll=sb.scrollTop}}
   {const mine=[...ctx.mine];this._nat=this._nat||{};mine.forEach(i=>{const v=st.p[i].nature,old=this._nat[i];this._nat[i]=v;if(old!=null&&v>old&&!st.over)setTimeout(()=>natFly(el,ctx.mine.size>1&&!ctx.solo?st.names[i]+' got a nature token!':'You got a nature token!'),250)})}
   // carousel: keep position, jump to the active board when your turn starts, track which board is showing
@@ -1996,19 +2014,23 @@ const Cascadia={
   const apply=(zb)=>{const i=+zb.dataset.zb,z=U.z[i]||{s:1,x:0,y:0},w=zb.querySelector('.ca-zw');w.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;zb.classList.toggle('zoomed',z.s>1.05)};
   el.querySelectorAll('[data-zb]').forEach(zb=>{apply(zb);const i=+zb.dataset.zb,pts=new Map();let st0=null,moved=false,lastTap=0;
    const clamp=z=>{z.s=Math.min(4,Math.max(1,z.s));const r=zb.getBoundingClientRect(),mx=r.width*(z.s-1),my=r.height*(z.s-1);z.x=Math.min(0,Math.max(-mx,z.x));z.y=Math.min(0,Math.max(-my,z.y));if(z.s===1){z.x=0;z.y=0}return z};
-   zb.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;const z=U.z[i]||{s:1,x:0,y:0};const a=[...pts.values()];
+   // two fingers on the board belong to the board: stop the page from scrolling so the pinch isn't cancelled
+   const tm=e=>{if(e.touches.length>1||(U.z[i]||{}).s>1.05){if(e.cancelable)e.preventDefault()}};zb.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});zb.addEventListener('touchmove',tm,{passive:false});
+   zb.addEventListener('pointerdown',e=>{if(e.target.closest('.ca-zc'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;const z=U.z[i]||{s:1,x:0,y:0};const a=[...pts.values()];
     if(a.length===2){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),r=zb.getBoundingClientRect();st0={d,s:z.s,x:z.x,y:z.y,mx:(a[0].x+a[1].x)/2-r.left,my:(a[0].y+a[1].y)/2-r.top}}else st0={px:e.clientX,py:e.clientY,x:z.x,y:z.y,s:z.s}});
    zb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()];let z=U.z[i]||{s:1,x:0,y:0};
     if(a.length>=2&&st0.d){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),ns=st0.s*d/st0.d,k=ns/st0.s;z={s:ns,x:st0.mx-(st0.mx-st0.x)*k,y:st0.my-(st0.my-st0.y)*k};moved=true;e.preventDefault()}
     else if(a.length===1&&st0.s>1.05&&st0.px!=null){const dx=e.clientX-st0.px,dy=e.clientY-st0.py;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;z={s:st0.s,x:st0.x+dx,y:st0.y+dy};e.preventDefault()}else return;
     U.z[i]=clamp(z);apply(zb)});
-   const up=e=>{pts.delete(e.pointerId);if(pts.size===0){st0=null;const now=Date.now();if(!moved&&now-lastTap<300&&(U.z[i]||{}).s>1.05){U.z[i]={s:1,x:0,y:0};apply(zb);this.view(el,st,ctx)}lastTap=now}else{const a=[...pts.values()],z=U.z[i]||{s:1,x:0,y:0};st0={px:a[0].x,py:a[0].y,x:z.x,y:z.y,s:z.s}}};
+   const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size===0){st0=null;const now=Date.now();if(!moved&&now-lastTap<300&&(U.z[i]||{}).s>1.05){U.z[i]={s:1,x:0,y:0};apply(zb);this.view(el,st,ctx)}lastTap=now}else{const a=[...pts.values()],z=U.z[i]||{s:1,x:0,y:0};st0={px:a[0].x,py:a[0].y,x:z.x,y:z.y,s:z.s}}};
    zb.addEventListener('pointerup',up);zb.addEventListener('pointercancel',up);
    zb.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
    zb.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=zb.getBoundingClientRect(),z=U.z[i]||{s:1,x:0,y:0},ns=z.s*(e.deltaY<0?1.12:1/1.12),k=ns/z.s,mx=e.clientX-r.left,my=e.clientY-r.top;U.z[i]=clamp({s:ns,x:mx-(mx-z.x)*k,y:my-(my-z.y)*k});apply(zb)},{passive:false})});
   el.querySelector('.ca').onclick=e=>{
    const v=e.target.closest('[data-view]');if(v){U.view=+v.dataset.view;go(U.view,true);return}
    const zr=e.target.closest('[data-zr]');if(zr){U.z[+zr.dataset.zr]={s:1,x:0,y:0};return this.view(el,st,ctx)}
+   const zio=e.target.closest('[data-zi],[data-zo]');if(zio){const i=+(zio.dataset.zi??zio.dataset.zo),zb=el.querySelector(`[data-zb="${i}"]`),r=zb.getBoundingClientRect(),z=U.z[i]||{s:1,x:0,y:0},ns=Math.min(4,Math.max(1,z.s*(zio.dataset.zi!=null?1.4:1/1.4))),k=ns/z.s,mx=r.width/2,my=r.height/2;
+    let nz={s:ns,x:mx-(mx-z.x)*k,y:my-(my-z.y)*k};nz.x=Math.min(0,Math.max(-r.width*(ns-1),nz.x));nz.y=Math.min(0,Math.max(-r.height*(ns-1),nz.y));if(ns<=1.05)nz={s:1,x:0,y:0};U.z[i]=nz;return this.view(el,st,ctx)}
    if(!me)return;const b=e.target.closest('[data-ca]'),pr=e.target.closest('[data-pair]'),sl=e.target.closest('[data-slot]'),to=e.target.closest('[data-tok]');
    if(pr){const i=+pr.dataset.pair;U.nmenu=false;
     if(U.free){ // nature token: first a tile, then any animal
