@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-18.194">
-<meta name="gs-news" content="Cascadia: zoom in and out with the new + and − buttons on your board, a clear banner shows whose turn it is and the turn timer, and your phone buzzes when it’s your turn.">
+<meta name="gs-version" content="2026-12-19.195">
+<meta name="gs-news" content="7 Wonders: Easy and Medium bots are now much easier to beat. Carcassonne: each meeple shows a clear badge for its role, and farmers lie down like in the real game.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2607,9 +2607,13 @@ function swResolve(st){ // everyone has picked
  for(let i=0;i<P;i++){const R=swN(st,i,'R');if(sh[i]>sh[R]){st.p[i].mil.push(win);st.p[R].mil.push(-1);log.push(`${st.pnames[i]} beat ${st.pnames[R]}`)}else if(sh[R]>sh[i]){st.p[R].mil.push(win);st.p[i].mil.push(-1);log.push(`${st.pnames[R]} beat ${st.pnames[i]}`)}}
  st.war=log;if(st.age===3){const sc=st.p.map((_,i)=>swScore(st,i));let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&st.p[i].coins>st.p[w].coins))w=i});st.over={w,sc};st.msg='Game over!';return}
  st.age++;st.turn=0;const d=swDeck(st.age,P);st.hands=Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7));st.msg=`Age ${st.age} begins! Wars: ${log.join(', ')||'all peaceful'}.`}
-function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];if(lvl==='Easy'){const c=h[Math.floor(Math.random()*h.length)],o=swOptions(st,i,c);return o.build?{t:'pick',id:c.id,as:'build',pay:o.build}:{t:'pick',id:c.id,as:'disc'}}
+function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];
+ // Easy: a random card, and often just sold for coins even when it could be built (a relaxed, beatable bot).
+ // Medium: sometimes plays a random card, and weighs its choices loosely, so it makes real mistakes.
+ const rnd=(bp)=>{const c=h[Math.floor(Math.random()*h.length)],o=swOptions(st,i,c);return o.build&&Math.random()<bp?{t:'pick',id:c.id,as:'build',pay:o.build}:{t:'pick',id:c.id,as:'disc'}};
+ if(lvl==='Easy')return rnd(.5);if(lvl==='Medium'&&Math.random()<.3)return rnd(.85);
  const L=swN(st,i,'L'),R=swN(st,i,'R'),mySh=swShields(st,i),nbSh=Math.max(swShields(st,L),swShields(st,R));let best=null;
- const consider=(a,v)=>{v+=lvl==='Medium'?Math.random()*3:Math.random()*.3;if(!best||v>best.v)best={...a,v}};
+ const consider=(a,v)=>{v+=lvl==='Medium'?Math.random()*6:Math.random()*.3;if(!best||v>best.v)best={...a,v}};
  const sciNow=swSci(p);
  h.forEach(c=>{const o=swOptions(st,i,c);if(o.build){const e=c.eff,cost=o.build.coins+o.build.L+o.build.R;let v=-cost*.4;
    if(e.prod)v+=(4-st.age)*1.6*e.prod.length;if(e.flex)v+=2.5;if(e.vp&&c.col==='blue')v+=e.vp;if(e.coins&&!e.per)v+=e.coins/3+(p.coins<3?1:0);if(e.per)v+=2+(e.vpper?2:0);if(e.trade)v+=st.age===1?1.5:.5;
@@ -3029,7 +3033,14 @@ const CCMC={c:'#2f6fe0',r:'#6f7785',m:'#9a6a3f',f:'#2e9e44'};
 function ccTid(c){return 'ccT'+c.replace('#','')}
 function ccTintDefs(cols){return `<defs><filter id="ccLift" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000" flood-opacity=".6"/></filter>${[...new Set(cols)].map(c=>`<filter id="${ccTid(c)}" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feColorMatrix in="SourceGraphic" type="matrix" values=".33 .6 .17 0 .3  .33 .6 .17 0 .3  .33 .6 .17 0 .3  0 0 0 1 0" result="g"/><feFlood flood-color="${c}" result="c"/><feBlend in="g" in2="c" mode="multiply" result="m"/><feComposite in="m" in2="c" operator="arithmetic" k1="0" k2="1" k3=".28" k4="0" result="v"/><feComposite in="v" in2="SourceAlpha" operator="in" result="p"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="d" stdDeviation="2.6" result="gb"/><feFlood flood-color="${c}" flood-opacity=".95"/><feComposite in2="gb" operator="in" result="gl"/><feMerge><feMergeNode in="gl"/><feMergeNode in="o"/><feMergeNode in="p"/></feMerge></filter>`).join('')}</defs>`}
 function ccFlag(x,y,k,s=1){return `<g transform="translate(${x} ${y}) scale(${s})" pointer-events="none"><path d="M0 0V-30" stroke="#5b4630" stroke-width="2.4" stroke-linecap="round"/><path d="M1 -30L19 -24.5L1 -19Z" fill="${CCMC[k]}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>`}
-function ccPieceSvg(k,c,sz=28){return `<svg class="cc-bi" viewBox="0 0 48 48" width="${sz}" height="${sz}" aria-hidden="true"><image href="img/cc-${CCPC[k]}.webp" x="0" y="4" width="40" height="40" filter="url(#${ccTid(c)})"/>${ccFlag(38,30,k,.85)}</svg>`}
+const CCBI={c:'<path d="M-6 7V-3.5H-4V-7H-1.6V-3.5H1.6V-7H4V-3.5H6V7Z"/><path d="M-1.6 7V2.5A1.6 1.6 0 0 1 1.6 2.5V7Z" fill="#000" fill-opacity=".35"/>',
+ r:'<path d="M-2.6-7.2H2.6L1.2-4.2H-1.2Z"/><path d="M-1.4-4.2H1.4C5-2 6.6 1.6 6 4.4 5.4 6.8 3 7.6 0 7.6S-5.4 6.8-6 4.4C-6.6 1.6-5-2-1.4-4.2Z"/><text x="0" y="5.6" text-anchor="middle" font-size="8" font-weight="900" font-family="Arial,sans-serif" fill="#000" fill-opacity=".4">$</text>',
+ m:'<path d="M-1.6-7.5H1.6V-3.6H5.4V-.4H1.6V7.5H-1.6V-.4H-5.4V-3.6H-1.6Z"/>',
+ f:'<path d="M-.9 7.8V-6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="-2.5" cy="-4.2" rx="1.7" ry="2.9" transform="rotate(-30 -2.5 -4.2)"/><ellipse cx="0.7" cy="-4.2" rx="1.7" ry="2.9" transform="rotate(30 .7 -4.2)"/><ellipse cx="-2.5" cy="0" rx="1.7" ry="2.9" transform="rotate(-30 -2.5 0)"/><ellipse cx="0.7" cy="0" rx="1.7" ry="2.9" transform="rotate(30 .7 0)"/><ellipse cx="-.9" cy="-7.4" rx="1.4" ry="2.4"/>'};
+function ccBadge(x,y,k,s=1){return `<g transform="translate(${x} ${y}) scale(${s})" pointer-events="none"><circle r="10.5" fill="${CCMC[k]}" stroke="#fff" stroke-width="2.4"/><g fill="#fff">${CCBI[k]||''}</g></g>`}
+// a piece picture; farmers lie down flat like in the real game
+function ccFig(k,c,x,y,w){const h=`<image href="img/cc-${CCPC[k]||'knight'}.webp" x="${x}" y="${y}" width="${w}" height="${w}" filter="url(#${ccTid(c)})"/>`;return k==='f'?`<g transform="rotate(-90 ${x+w/2} ${y+w*.7})">${h}</g>`:h}
+function ccPieceSvg(k,c,sz=28){return `<svg class="cc-bi" viewBox="0 0 48 48" width="${sz}" height="${sz}" aria-hidden="true">${ccFig(k,c,0,4,40)}${ccBadge(37,36,k,.95)}</svg>`}
 function ccLiftTile(b,k,c,x0,y0,i,ov){const Q=b[k],[X,Y]=k.split(',').map(Number);if(!Q)return `<rect x="${(X-x0)*100+5}" y="${(Y-y0)*100+5}" width="90" height="90" rx="8" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="4" stroke-dasharray="10 7"/>`;
  return `<g class="cc-lift" style="animation-delay:${i*45}ms"><g transform="translate(${(X-x0)*100} ${(Y-y0)*100})"><g filter="url(#ccLift)">${ccTilePic(Q.t,Q.r)}</g>${ov||''}<rect x="2.5" y="2.5" width="95" height="95" rx="5" fill="none" stroke="${c}" stroke-width="6" class="cc-lb"/><rect x="6" y="6" width="88" height="88" rx="3" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/></g></g>`}
 const CCMK={},CCMI={};
@@ -3147,7 +3158,7 @@ Object.assign(Carcassonne,{
   const ways=U.pend?ccWays(pls,t,U.pend.x,U.pend.y):[],wi=ways.indexOf(U.pend&&U.pend.r);
   if(U.pend){const{x,y,r}=U.pend;svg+=`<g transform="translate(${(x-x0)*100} ${(y-y0)*100})" class="cc-pend">${ccTilePic(t,r)}<rect width="100" height="100" fill="none" stroke="#fff" stroke-width="6"/><rect width="100" height="100" fill="none" stroke="var(--a)" stroke-width="3"/></g>`}
   // meeples
-  const mp=(x,y,c,k,cls='')=>`<g class="cc-mp ${cls}" pointer-events="none"><ellipse cx="${x}" cy="${y+13}" rx="19" ry="9" fill="${c}" stroke="#fff" stroke-width="3"/><image href="img/cc-${CCPC[k]||'knight'}.webp" x="${x-24}" y="${y-31}" width="48" height="48" filter="url(#${ccTid(c)})"/>${ccFlag(x+17,y+12,k,1.3)}</g>`;
+  const mp=(x,y,c,k,cls='')=>`<g class="cc-mp ${cls}" pointer-events="none"><ellipse cx="${x}" cy="${y+13}" rx="${k==='f'?24:19}" ry="9" fill="${c}" stroke="#fff" stroke-width="3"/>${ccFig(k,c,x-24,y-31,48)}${ccBadge(x+20,y-20,k,1.25)}</g>`;
   svg+='<!--CCAREA-->';let look='';if(U.look&&!(st.b[U.look]&&st.b[U.look].m))U.look=null;
    if(U.look&&!this._es){const T=st.b[U.look],c=this.colorOf(T.m.p),A=ccArea(st.b,U.look,T.m.f,c,x0,y0),I=A.info,nm=st.names[T.m.p],R={c:'Knight',r:'Thief',m:'Monk',f:'Farmer'}[I.k];svg+=A.h;
     const others=I.cnt?Object.keys(I.cnt).map(Number).filter(p=>p!==T.m.p):[],vs=others.length?` · ${[T.m.p,...others].map(p=>st.names[p]+' '+I.cnt[p]).join(' vs ')}`:'';
@@ -3160,7 +3171,7 @@ Object.assign(Carcassonne,{
    if(U.m>=0&&opts.includes(U.m)){const A=ccArea(s2.b,key,U.m,this.colorOf(st.cur),x0,y0);U.area=A.info;svg=svg.replace('<!--CCAREA-->',A.h)}else U.area=null;
    const PX=(U.pend.x-x0)*100,PY=(U.pend.y-y0)*100,mc=this.colorOf(st.cur);svg+=`<g transform="translate(${PX} ${PY})" class="cc-regs">`;
    opts.slice().sort((a,b2)=>(CCT[t].f[a].k==='f'?0:1)-(CCT[t].f[b2].k==='f'?0:1)).forEach(i=>{const k=CCT[t].f[i].k,on=U.m===i;svg+=`<image class="${on?'cc-regon':'cc-reg'}" href="${on?ccRegImg(t,U.pend.r,i,mc,.55,'#ffffff'):ccRegImg(t,U.pend.r,i,'#ffffff',.3,CCMC[k])}" width="100" height="100" pointer-events="none"/>`});
-   opts.forEach(i=>{const k=CCT[t].f[i].k,[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);svg+=`<image href="img/cc-${CCPC[k]}.webp" x="${ax-12}" y="${ay-17}" width="24" height="24" filter="url(#${ccTid(mc)})" pointer-events="none" opacity="${U.m<0||U.m===i?1:.55}"/>`});
+   opts.forEach(i=>{const k=CCT[t].f[i].k,[ax,ay]=ccRot(ccAnchor(CCT[t].f[i]),U.pend.r);svg+=`<g pointer-events="none" opacity="${U.m<0||U.m===i?1:.55}">${ccFig(k,mc,ax-12,ay-17,24)}${ccBadge(ax+10,ay-11,k,.6)}</g>`});
    svg+=`${opts.length?'<rect data-ccreg="1" width="100" height="100" fill="transparent" style="cursor:pointer"/>':''}</g>`;
    if(ways.length>1)svg+=`<g data-cc="rot" style="cursor:pointer" transform="translate(${PX+84} ${PY+84})"><circle r="15" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M-6 -3a7 7 0 1 1 1 8" fill="none" stroke="#222" stroke-width="2.8" stroke-linecap="round"/><path d="M-9 -7l3 5 5-2" fill="none" stroke="#222" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`}
   const players=st.names.map((n,i)=>`<div class="cc-pl${i===st.cur&&!st.over?' on':''}" style="--k:${this.colorOf(i)}"><span class="cc-dot"></span><b>${esc(n)}</b><small class="cc-mc" title="Meeples left"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="${CCMEEP}" fill="var(--k)"/></svg>${st.mp[i]}</small><span class="cc-sc">${st.score[i]}</span></div>`).join('');
@@ -3690,7 +3701,7 @@ const LVDESC={
  azul:['Bots grab tiles at random. Relaxed, good for learning.','Bots play sensibly but often slip up.','Bots almost always pick the best-scoring move.','Bots also plan ahead and avoid rows they can’t finish. No undo.'],
  carcassonne:['Cities, roads and monasteries only. No farmers. Relaxed bots.','The full basic game: adds farmers in the fields. Steady bots.','Adds the River tiles at the start, plus farmers. Sharp bots.','River and farmers, expert bots. No undo.'],
  cascadia:['Scoring cards A. Relaxed bots.','Scoring cards B. Steady bots.','Scoring cards C. Sharp bots.','Scoring cards D. Expert bots. No undo.'],
- 'seven-wonders':['Bots pick cards at random.','Bots build sensibly, with some luck.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
+ 'seven-wonders':['Relaxed bots: random picks, and they often sell cards instead of building.','Bots build sensibly but make plenty of mistakes.','Bots balance military, science and points.','Bots chase science sets and win wars.'],
  pictionary:['Simple words like “cat” and “sun”. 60 seconds. Bots guess slowly.','Everyday objects. 45 seconds.','Tricky things like “lighthouse”. 35 seconds. Bots guess quickly.','Ideas like “gravity” or “freedom”. 25 seconds.'],
  codenames:['Bot spymasters give safe 1–2 word clues; bot guessers sometimes slip.','Clues for up to 3 words.','Clues for up to 4 words; sharp guessers.','Clues for up to 5 words; perfect guessers.'],
  'phase-10':['Bots discard at random and never take your discards.','Bots collect sensibly, with some luck.','Bots build phases efficiently and use Skips.','Bots also avoid feeding you cards and target the leader.'],
