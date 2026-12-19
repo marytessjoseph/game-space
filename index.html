@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.196">
+<meta name="gs-version" content="2026-12-19.197">
 <meta name="gs-news" content="7 Wonders: turn your phone sideways to see the other boards right next to your hand while you pick a card.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2589,6 +2589,9 @@ function swDeck(age,n){const P=Math.max(3,n);let d=[];SWCARDS[age-1].forEach(([n
 const swLand=()=>matchMedia('(orientation:landscape) and (max-height:560px)').matches;
 function swFitH(){const sw=document.querySelector('#bd .sw:has(>.sw-car)');if(!sw)return;if(!swLand()){sw.style.removeProperty('--swh');return}const hb=document.querySelector('#gp .bar');sw.style.setProperty('--swh',Math.max(240,innerHeight-(hb?hb.offsetHeight:0)-6)+'px');if(scrollY)scrollTo(0,0)}
 addEventListener('resize',()=>setTimeout(swFitH,120));
+// The installed app is set to stay upright; 7 Wonders alone asks to be allowed to turn sideways, and gives it back when you leave.
+let SWORI=false;function swOrient(on){try{const o=screen.orientation;if(!o||!o.lock)return;if(on&&!SWORI){SWORI=true;o.lock('any').catch(()=>{SWORI=false})}else if(!on&&SWORI){SWORI=false;o.unlock()}}catch(e){}}
+addEventListener('hashchange',()=>{if(!/^#seven-wonders/.test(location.hash))swOrient(false)});
 const swW=p=>{const W=SWWON[p.won];return p.side==='B'?{...W,st:W.stB}:W};
 const swN=(st,i,dir)=>(i+(dir==='L'?st.P-1:1))%st.P;
 function swProd(st,i,forTrade){const p=st.p[i],out=[[swW(p).r]];p.cards.forEach(c=>{if(c.eff.prod)c.eff.prod.forEach(o=>out.push(o));if(!forTrade&&c.eff.flex)out.push(c.eff.flex)});
@@ -2875,7 +2878,7 @@ const Wonders={
   const ck=order.join(','),oc=el.querySelector('.sw-car');let fresh=false;
   if(oc&&oc.dataset.k===ck&&oc.children.length===order.length){el.querySelector('.sw-a').innerHTML=top;order.forEach((i,j)=>{const t=document.createElement('div');t.innerHTML=panel(i);oc.children[j].replaceWith(t.firstElementChild)});el.querySelector('.sw-b').innerHTML=bottom;const dk=el.querySelector('.sw-dk');dk.innerHTML=dock;dk.hidden=!dock}
   else{fresh=true;el.innerHTML=`<div class="sw"><div class="sw-a">${top}</div><div class="sw-car" data-k="${ck}">${order.map(panel).join('')}</div><div class="sw-b">${bottom}</div><div class="sw-dk"${dock?'':' hidden'}>${dock}</div></div>`}
-  {const hb=document.querySelector('#gp .bar'),sa=el.querySelector('.sw-a');if(sa)sa.style.top=(hb?hb.offsetHeight:0)+'px';swFitH()}
+  {const hb=document.querySelector('#gp .bar'),sa=el.querySelector('.sw-a');if(sa)sa.style.top=(hb?hb.offsetHeight:0)+'px';swFitH();swOrient(true)}
   {const car=el.querySelector('.sw-car'),fit=()=>{if(innerWidth>=900||swLand()){car.style.height='';return}const pn=car.querySelector(`[data-seat="${U.view}"]`);if(pn)car.style.height=(pn.offsetHeight+8)+'px'},go=sm=>{const pn=car.querySelector(`[data-seat="${U.view}"]`);if(pn)car.scrollTo({left:pn.offsetLeft-(car.clientWidth-pn.offsetWidth)/2,behavior:sm?'smooth':'auto'});fit()};
    if(fresh){go(false);let t;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=null,bd=1e9;[...car.children].forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});if(best){U.view=+best.dataset.seat;el.querySelectorAll('.sw-tb[data-sv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sv===U.view));fit()}},90)},{passive:true})}
    else if(U.goTo)go(true);else fit();U.goTo=false}
