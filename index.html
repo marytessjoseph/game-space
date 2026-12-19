@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.203">
-<meta name="gs-news" content="Azul has a stunning new look: glossy tiles that fly into place, an animated palace hall, richer scoring and new music. 7 Wonders: tap “Turn sideways” to see everyone’s coins, military, points and cards next to your hand, all on one screen (pinch or +/− to zoom). Rooms: invite links now keep working after the host switches apps, and everyone sees the level and turn timer before the game starts.">
+<meta name="gs-version" content="2026-12-19.204">
+<meta name="gs-news" content="Cascadia: your whole map now fits on the board (nothing cut off at the bottom), and you can pinch to zoom and drag to move around it.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -93,7 +93,7 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 @keyframes caTurnGlow{to{box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 25%,transparent),0 0 26px color-mix(in srgb,var(--k) 70%,transparent)}}
 .ca-tt{font-weight:800;font-variant-numeric:tabular-nums;background:#0004;border-radius:999px;padding:1px 9px}.ca-tt:empty{display:none}.ca-tt.low{background:#e5383b;animation:pxPulse .5s infinite alternate}
 .ca-tl{font-size:13px;opacity:.85}
-.ca-zc{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;gap:6px}.ca-zc button{width:40px;height:40px;border-radius:12px;border:2px solid #ffffffcc;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0007;padding:0;font-family:inherit}.ca-zc button:disabled{opacity:.35;cursor:default}
+.ca-zc{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;gap:6px}.ca-zc button{width:40px;height:40px;border-radius:12px;border:2px solid #ffffffcc;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0007;padding:0;font-family:inherit}.ca-zc button:disabled{opacity:.35;cursor:default}.ca-board:not(.zoomed) .ca-zc [data-zr]{display:none}
 .ca-v2 .ca-disp{gap:6px}.ca-v2 .ca-pair{padding:5px 3px 4px;gap:1px;border-radius:12px}.ca-v2 .ca-mini{width:min(56px,90%)}.ca-v2 .ca-tok svg{width:30px;height:30px}.ca-v2 .ca-tokn{font-size:11.5px}
 .ca-v2 .ca-pair.free{outline:2px dashed #3fae5a;outline-offset:-4px}.ca-v2 .ca-pair em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal;font-weight:800;background:#2e9d5a;color:#fff;padding:1px 5px;border-radius:999px}
 .ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
@@ -102,7 +102,7 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:2px 4px 6px}.ca-ch>b{font-size:14px;color:var(--k)}
 .ca-brk{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:13px;font-weight:700;color:var(--soft)}.ca-brk span{display:inline-flex;align-items:center;gap:3px}.ca-brk svg{width:20px;height:20px}.ca-brk .tot{color:#fff;background:var(--k);border-radius:999px;padding:0 9px}
 .ca-v2 .ca-board{position:relative;margin-top:0;overflow:hidden;touch-action:pan-y;min-height:0;height:min(62vh,calc(100vw - 20px));display:block;padding:0}
-.ca-v2 .ca-board.zoomed{touch-action:none}.ca-zw{width:100%;height:100%;transform-origin:0 0}.ca-zw>svg{width:100%;height:100%;display:block}
+.ca-v2 .ca-board.zoomed{touch-action:none}.ca-zw{width:100%;height:100%;transform-origin:0 0}.ca-zw>svg,.ca-v2 .ca-board .ca-zw>svg{width:100%;height:100%;max-height:none;display:block}
 .ca-ctl{position:absolute;display:flex;gap:8px;z-index:2}.ca-ctl.tr{top:8px;right:8px}.ca-ctl.tl{top:8px;left:8px;flex-direction:column;align-items:flex-start}.ca-ctl.br{bottom:8px;right:8px}.ca-ctl.bl{bottom:8px;left:8px}.ca-ctl.bl2{bottom:54px;left:8px}
 .ca-cb{width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px #0007;position:relative}
 .ca-cb.ok{background:#2e9d5a}.ca-cb.ok:disabled{background:#2e9d5a55;border-color:#ffffff66;color:#ffffff88;cursor:default}.ca-cb.un{background:#c0392b}.ca-cb.wide{width:auto;border-radius:999px;padding:0 14px;font-size:13.5px}
@@ -2289,7 +2289,7 @@ const Cascadia={
    if(act&&U.stage==='place'&&U.pos&&tile&&!tile.k)bot+=`<div class="ca-ctl br"><button type="button" class="ca-cb" data-ca="rl" aria-label="Rotate left">⟲</button><button type="button" class="ca-cb" data-ca="rr" aria-label="Rotate right">⟳</button></div>`;
    if(act&&U.stage==='token'&&U.pt!=='none')bot=`<div class="ca-ctl bl"><button type="button" class="ca-cb wide" data-ca="skip">Give back ${ANI[an].n}</button></div>`;
    if(act&&n>0&&U.stage!=='token')barL=`<div class="ca-ctl tl"><button type="button" class="ca-cb nat${U.free?' on':''}" data-ca="nat" aria-label="Use a nature token">🌲<sup>${n}</sup></button>${U.nmenu?`<div class="ca-nmenu"><button type="button" data-ca="free">${U.free?'✕ Stop using the nature token':'Pick any tile + any animal'}</button>${U.stage==='pick'&&!U.free?'<button type="button" data-ca="nwipe">Swap all 4 animals</button>':''}</div>`:''}</div>`;
-   {const zs=(U.z[i]||{}).s||1;ov+=`<div class="ca-zc"><button type="button" data-zi="${i}" aria-label="Zoom in" ${zs>=3.95?'disabled':''}>+</button><button type="button" data-zo="${i}" aria-label="Zoom out" ${zs<=1.05?'disabled':''}>−</button>${zs>1.05?`<button type="button" data-zr="${i}" aria-label="Show the whole board" title="Show the whole board">⤢</button>`:''}</div>`}
+   {const zs=(U.z[i]||{}).s||1;ov+=`<div class="ca-zc"><button type="button" data-zi="${i}" aria-label="Zoom in" ${zs>=3.95?'disabled':''}>+</button><button type="button" data-zo="${i}" aria-label="Zoom out" ${zs<=1.05?'disabled':''}>−</button><button type="button" data-zr="${i}" aria-label="Show the whole board" title="Show the whole board">⤢</button></div>`}
    const names=`<div class="ca-sn">${st.p.map((_,j)=>`<button type="button" class="ca-chip${j===st.cur&&!st.over?' turn':''}${j===i?' on':''}" data-view="${j}" style="--k:${this.colorOf(j)}"><i></i><span>${esc(ctx.mine.has(j)&&!ctx.solo&&ctx.mine.size===1?'You':st.names[j])}</span></button>`).join('')}</div>`;
    const you=ctx.mine.has(i)&&(ctx.solo||ctx.mine.size===1);
    return `<div class="ca-card${act?' act':''}${you?' you':''}" data-card="${i}" style="--k:${this.colorOf(i)}"><div class="ca-ch">${brk}</div><div class="ca-ownrow"><div class="ca-own">${you?'⭐ Your board':'<i></i>'+esc(st.names[i])+'’s board'}</div></div><div class="ca-bar">${barL}${names}${bar}</div><div class="ca-board" data-zb="${i}"><div class="ca-zw">${this.boardSvg(st,i,U,me,an,tile)}</div>${ov}</div>${act&&!st.over?`<div class="ca-bar bot">${bot}</div>`:''}</div>`};
@@ -2312,11 +2312,12 @@ const Cascadia={
     const h=Math.round(Math.max(240,Math.min(innerHeight-y-(st.over?12:58),bs[0].clientWidth*1.35)));bs.forEach(b=>b.style.height=h+'px')};
    fit();if(!this._fitOn){this._fitOn=1;addEventListener('resize',()=>{const e=document.querySelector('.ca-v2');if(e)fit()})}}
   // pinch to zoom (and drag to move when zoomed) on each board; double-tap resets
-  const apply=(zb)=>{const i=+zb.dataset.zb,z=U.z[i]||{s:1,x:0,y:0},w=zb.querySelector('.ca-zw');w.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;zb.classList.toggle('zoomed',z.s>1.05)};
+  const apply=(zb)=>{const i=+zb.dataset.zb,z=U.z[i]||{s:1,x:0,y:0},w=zb.querySelector('.ca-zw');w.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;zb.classList.toggle('zoomed',z.s>1.05);
+   {const zi=zb.querySelector('[data-zi]'),zo=zb.querySelector('[data-zo]');if(zi)zi.disabled=z.s>=3.95;if(zo)zo.disabled=z.s<=1.05}};
   el.querySelectorAll('[data-zb]').forEach(zb=>{apply(zb);const i=+zb.dataset.zb,pts=new Map();let st0=null,moved=false,lastTap=0;
    const clamp=z=>{z.s=Math.min(4,Math.max(1,z.s));const r=zb.getBoundingClientRect(),mx=r.width*(z.s-1),my=r.height*(z.s-1);z.x=Math.min(0,Math.max(-mx,z.x));z.y=Math.min(0,Math.max(-my,z.y));if(z.s===1){z.x=0;z.y=0}return z};
    // two fingers on the board belong to the board: stop the page from scrolling so the pinch isn't cancelled
-   const tm=e=>{if(e.touches.length>1||(U.z[i]||{}).s>1.05){if(e.cancelable)e.preventDefault()}};zb.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});zb.addEventListener('touchmove',tm,{passive:false});
+   const tm=e=>{if(e.touches.length>1||(U.z[i]||{}).s>1.05){if(e.cancelable)e.preventDefault()}};zb.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});zb.addEventListener('touchmove',tm,{passive:false});['gesturestart','gesturechange'].forEach(t=>zb.addEventListener(t,e=>e.preventDefault(),{passive:false}));
    zb.addEventListener('pointerdown',e=>{if(e.target.closest('.ca-zc'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;const z=U.z[i]||{s:1,x:0,y:0};const a=[...pts.values()];
     if(a.length===2){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),r=zb.getBoundingClientRect();st0={d,s:z.s,x:z.x,y:z.y,mx:(a[0].x+a[1].x)/2-r.left,my:(a[0].y+a[1].y)/2-r.top}}else st0={px:e.clientX,py:e.clientY,x:z.x,y:z.y,s:z.s}});
    zb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...pts.values()];let z=U.z[i]||{s:1,x:0,y:0};
