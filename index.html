@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-20.215">
-<meta name="gs-news" content="Feedback channel: messages are now sorted by game. Tap a game to see just its feedback. 7 Wonders: wars at the end of each age are shown play by play, and you can see everyone’s military tokens.">
+<meta name="gs-version" content="2026-12-20.216">
+<meta name="gs-news" content="Feedback channel: messages are now sorted by game. Tap a game to see just its feedback. 7 Wonders: cards now show the little free-build symbols like the real game, and scoring is easier to read with many players.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -833,6 +833,14 @@ span.swq-it.note{background:none;color:#b9c0d4;font-weight:600;font-size:10.5px}
 .swq-sub{margin-top:6px;font:900 22px var(--hd);color:#ffd58a;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}.swq-sub.on{opacity:1;transform:none}.swq-sub.neg{color:#ff8a80}
 .swq .swe-acts{margin-top:0}
 .swq.tight span.swq-it{font-size:9.5px}.swq.tight span.swq-it>b{min-width:20px;font-size:10.5px}.swq.tight .swq-tot b{font-size:19px}.swq.tight .swq-nm{font-size:11px}
+/* 5+ players: one row per player so nothing gets squashed */
+.swq.tight .swq-cols{flex-direction:column;gap:5px;overflow:auto}
+.swq.tight .swq-col{flex:none;display:grid;grid-template-columns:66px minmax(0,1fr) 46px;align-items:center;gap:6px;border-top:0;border-left:4px solid var(--k);padding:5px 6px}
+.swq.tight .swq-nm{margin:0;font-size:12.5px}
+.swq.tight .swq-its{flex-direction:row;flex-wrap:wrap;gap:4px;overflow:visible;align-items:center}
+.swq.tight span.swq-it{font-size:11px}.swq.tight span.swq-it>b{font-size:11.5px}
+.swq.tight .swq-sub{margin:0;font-size:20px;text-align:right}
+.swq.tight .swq-none{font-size:11px}
 .swe-box:has(.swp-hd){padding-top:0;padding-bottom:0}.swe-box:has(.swp-hd) .swe-acts{position:sticky;bottom:0;margin:10px -12px 0;padding:10px 12px 12px;background:linear-gradient(#161b2b00,#161b2b 30%)}
 .swp-hd{position:sticky;top:0;z-index:2;margin:0 -12px 8px!important;border-radius:0 0 12px 12px!important;background:#2b3550!important;box-shadow:0 6px 14px #0006;padding-top:12px!important;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 10px;padding:8px 10px;border-radius:12px;background:#ffffff10;border-left:6px solid var(--k);margin-bottom:8px}
 .swp-n{grid-column:1/-1;font-size:12px;color:#b9c0d4;font-weight:700}.swp-hd>b{font-family:var(--hd);font-size:22px;color:#fff}.swp-hd>small{grid-column:1;color:#cfd6ea;font-size:12.5px}
@@ -958,7 +966,9 @@ html.dark .sw-car>.sw-seat:not(.act){background:#1f2433}
  .sw-car>.sw-seat.act .sw-grp{display:contents}
  .sw-car>.sw-seat.act .sw-gh{display:none}
  .sw-car>.sw-seat.act .swm{width:auto;margin:0;padding:0 4px;border-left-width:4px;border-radius:4px;flex-direction:row;box-shadow:0 1px 2px #0006}
- .sw-car>.sw-seat.act .swm-e{display:none}
+ .sw-car>.sw-seat.act .swm-e{display:inline-flex;align-items:center;margin-right:3px}
+ .sw-car>.sw-seat.act .swm-e svg.swi{height:12px!important;width:auto!important}
+ .sw-car>.sw-seat.act .swm-e .sw-tr svg.swi{height:9px!important}
  .sw-car>.sw-seat.act .swm-n{font-size:10px;line-height:1.35}
  .sw-car>.sw-seat.act .sw-none{font-size:11px;margin:0}
  .sw-car>.sw-seat.act .sw-ml{font-size:10px;margin-top:2px}.sw-car>.sw-seat.act .swt.big{height:17px;min-width:22px;font-size:10.5px;padding:0 5px}
@@ -1060,7 +1070,9 @@ html.swside .sw-car>.sw-seat.act .sw-stacks{display:flex;flex-wrap:wrap;gap:2px}
 html.swside .sw-car>.sw-seat.act .sw-grp{display:contents}
 html.swside .sw-car>.sw-seat.act .sw-gh{display:none}
 html.swside .sw-car>.sw-seat.act .swm{width:auto;margin:0;padding:0 4px;border-left-width:4px;border-radius:4px;flex-direction:row;box-shadow:0 1px 2px #0006}
-html.swside .sw-car>.sw-seat.act .swm-e{display:none}
+html.swside .sw-car>.sw-seat.act .swm-e{display:inline-flex;align-items:center;margin-right:3px}
+html.swside .sw-car>.sw-seat.act .swm-e svg.swi{height:12px!important;width:auto!important}
+html.swside .sw-car>.sw-seat.act .swm-e .sw-tr svg.swi{height:9px!important}
 html.swside .sw-car>.sw-seat.act .swm-n{font-size:10px;line-height:1.35}
 html.swside .sw-car>.sw-seat.act .sw-none{font-size:11px;margin:0}
 html.swside .sw-car>.sw-seat.act .sw-ml{font-size:10px;margin-top:2px}.sw-car>.sw-seat.act .swt.big{height:17px;min-width:22px;font-size:10.5px;padding:0 5px}
@@ -1104,6 +1116,9 @@ html.swside .sw>.sw-b .swc.sel{transform:none}
 html.swside .sw .sw-sidectl{display:contents}
 .sw-pass,.sw-rvwi{display:none}
 .swb-ov.out{opacity:0;transition:opacity .35s ease;pointer-events:none}
+.swc-lk{position:absolute;top:3px;right:3px;z-index:2;min-width:26px;height:26px;padding:0 3px;border-radius:999px;background:#fffaf0;border:2px solid #2b241b;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 4px #0006}
+.swc-lo{position:absolute;bottom:4px;right:4px;z-index:2;padding:0 5px;border-radius:999px;background:#000a;color:#fff;font:800 11px/1.6 Nunito,sans-serif;white-space:nowrap}
+.swm-lo{font-size:11px;margin-left:3px;white-space:nowrap}
 .swr{text-align:center}.swr-burst{font-size:40px;line-height:1;animation:swwarh .6s ease}
 .swr-win{margin:2px 0 10px;font:800 19px var(--hd,Nunito),sans-serif;color:#ffd58a}
 .swr-list{list-style:none;margin:0 auto 12px;padding:0;display:grid;gap:6px;max-width:420px;text-align:left}
@@ -3211,6 +3226,9 @@ function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-
  if(e.sci)t.push(e.sci==='any'?'Counts as any one science symbol (compass, gear or tablet). At the end it becomes whichever one scores you the most.':`A science symbol (${e.sci}). At the end, each kind of symbol scores its count times itself (2 = 4 points, 3 = 9), plus 7 points for every full set of compass + gear + tablet.`);
  if(e.vp&&!e.guild)t.push(`Worth ${pl(e.vp,'point')} at the end of the game.`);
  return t.join(' ')}
+// free-build chains: each "leads to" card gets its own small symbol, shown on both cards (like the real game)
+const SWSYM=['💧','🌙','🎭','📖','🐎','🎯','⚖️','🐫','☀️','🌿','📜','⚓','🔦','⚙️','🪖','🧱','🎓','🔭','⚕️','🦉','🍇','🏺','🪔','🗝️','🪶','🕯️'];
+const SWLINK=(()=>{const m={};let k=0;SWCARDS.flat().forEach(x=>{if(x[5]&&!m[x[5]])m[x[5]]=SWSYM[k++%SWSYM.length]});return m})();
 function swCardDesc(c){let t=swDesc(c.eff);if(c.chain)t+=` Free to build if you already have ${c.chain}.`;const nx=SWCARDS.flat().filter(x=>x[5]===c.name).map(x=>x[0]);if(nx.length)t+=` Later, it lets you build ${[...new Set(nx)].join(' and ')} for free.`;return t}
 const SWTYPES=[['brown','Raw materials','Make Wood, Stone, Clay or Ore every turn, so you can build without buying.'],['grey','Goods','Make Glass, Papyrus or Cloth every turn.'],['yellow','Trade','Coins, cheaper buying from neighbours, or bonus coins and points.'],['red','Military','Shields. You fight both neighbours at the end of every age.'],['blue','Points','Simply worth points at the end.'],['green','Science','Symbols that score more the more you collect.'],['purple','Guilds','Age III only. Score points for what your neighbours (or you) have built.']];
 function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),sc=swScore(st,i),AG={1:'Age I',3:'Age II',5:'Age III'};
@@ -3251,7 +3269,7 @@ const swCostLbl=cost=>{const m={};cost.split('').forEach(r=>m[r]=(m[r]||0)+1);re
 const Wonders={
  min:2,max:7,undo:false,botDelay:900,hidden:true,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c98a1e','#2f6f9f','#b8434f','#4f8a3a','#7a5aa8','#c8582b','#2f7f8f'][i],
- init(n,lv,o){const P=Math.max(3,n),won=shuf([0,1,2,3,4,5,6]).slice(0,P),d=swDeck(1,P),side='A';
+ init(n,lv,o){const P=Math.max(3,n),pool=shuf([0,1,2,3,4,5,6]);let last=-1;try{last=+(localStorage.getItem('gs-sw-last')??-1)}catch(e){}if(pool[0]===last)pool.push(pool.shift());const won=pool.slice(0,P),d=swDeck(1,P),side='A';try{localStorage.setItem('gs-sw-last',won[0])}catch(e){}
   return{n,P,level:lv||'Medium',age:1,turn:0,p:won.map(w=>({won:w,side,coins:3,cards:[],stages:[],mil:[],last:''})),hands:Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7)),pick:Array(P).fill(null),ready:Array(P).fill(false),discard:[],war:[],over:null,msg:'Choose your wonder board side'}},
  turn:()=>-1,
  anyTurn:(st,a)=>a.t==='pick'||a.t==='flip'||a.t==='sideok',
@@ -3268,7 +3286,7 @@ const Wonders={
   return ''},
  ui:{sel:null,pend:null,view:null,shown:'',key:''},
  cardHTML(c,attr='',cls=''){
-  return `<button class="swc c-${c.col} ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}</button>`},
+  return `<button class="swc c-${c.col} ${cls}" style="--c:${SWCOL[c.col]}" ${attr}><span class="swc-ban">${swEff(c.eff)}</span><span class="swc-body"><span class="swc-art">${swArt(c)}</span>${c.cost?`<span class="swc-cost">${swCostIcons(c.cost)}</span>`:''}</span><span class="swc-nm">${c.name}</span>${c.chain?`<span class="swc-ch">free with <b>${c.chain}</b></span>`:''}${c.chain&&SWLINK[c.chain]?`<span class="swc-lk" title="Free if you already built ${c.chain}">${SWLINK[c.chain]}</span>`:''}${SWLINK[c.name]?`<span class="swc-lo" title="Later lets you build a card with this symbol for free">→${SWLINK[c.name]}</span>`:''}</button>`},
  endShow(st,ctx,start){if(!st.over)return;if($('swbuild')){setTimeout(()=>this.endShow(st,ctx,start),600);return}
   const M=this,P=st.p.length,sc=st.over.sc,nm=i=>i<st.n?st.names[i]:'Bot '+(i-st.n+1),col=i=>M.colorOf(i),seats=[...Array(P).keys()];
   const rank=seats.slice().sort((a,b)=>sc[b].total-sc[a].total||st.p[b].coins-st.p[a].coins||a-b);
@@ -3321,7 +3339,7 @@ const Wonders={
    <div class="sw-wimg" style="background-image:url('${phUrl(SWWPH[W.n],500)}')"></div><div class="sw-stages" style="grid-template-columns:repeat(${W.st.length},1fr)">${W.st.map((sg,k)=>{const on=k<p.stages.length;return `<button class="sw-stg${on?' on':''}" data-stg="${i}:${k}" aria-label="Stage ${k+1}: what it does"><em>${on?'✓ Stage '+(k+1):'Stage '+(k+1)}</em>${on?'':`<span class="sw-sc">${swCostLbl(sg[0])}</span>`}<span class="sw-se"><small>${on?'gave':'gives'}</small>${swEff(sg[1])}</span></button>`}).join('')}</div>
    <h5 class="sw-h">Makes every turn</h5><div class="sw-res">${Object.entries(res).map(([k,n])=>`<i>${k.split('/').map(r=>swR(r,18)).join(SWSL)}<span>${k.split('/').map(r=>SWR[r]).join(' or ')}${n>1?' <b>×'+n+'</b>':''}</span></i>`).join('')}</div>
    <h5 class="sw-h">Cards built <b>${p.cards.length}</b>${p.stages.length?` · Wonder stages <b>${p.stages.length}/${W.st.length}</b>`:''}</h5>
-   ${groups.length?`<div class="sw-stacks">${groups.map(([col,lbl,cs])=>`<div class="sw-grp" style="--c:${SWCOL[col]}"><div class="sw-gh">${lbl}<b>${cs.length}</b></div>${cs.map(([c,j])=>`<button class="swm" style="--c:${SWCOL[col]}" data-pc="${i}:${j}" aria-label="${c.name}"><span class="swm-e">${swEff(c.eff)}</span><span class="swm-n">${c.name}</span></button>`).join('')}</div>`).join('')}</div>`:'<p class="sw-none">No cards built yet.</p>'}
+   ${groups.length?`<div class="sw-stacks">${groups.map(([col,lbl,cs])=>`<div class="sw-grp" style="--c:${SWCOL[col]}"><div class="sw-gh">${lbl}<b>${cs.length}</b></div>${cs.map(([c,j])=>`<button class="swm" style="--c:${SWCOL[col]}" data-pc="${i}:${j}" aria-label="${c.name}"><span class="swm-e">${swEff(c.eff)}</span><span class="swm-n">${c.name}</span>${SWLINK[c.name]?`<span class="swm-lo" title="Lets you build a card with this symbol for free">→${SWLINK[c.name]}</span>`:''}</button>`).join('')}</div>`).join('')}</div>`:'<p class="sw-none">No cards built yet.</p>'}
    ${p.mil.length?`<div class="sw-ml sw-mlt">Military tokens ${swToks(p.mil,true)}</div>`:''}${p.last?`<small class="sw-ml">Last: ${p.last}</small>`:''}</div>`},
  view(el,st,ctx){setTimeout(swSideApply,0);const U=this.ui,key=st.age+'-'+st.turn;if(U.key!==key){U.key=key;U.sel=null;U.pend=null}
   const mySeats=[...ctx.mine].filter(i=>i<st.n);const pass=ctx.mine.size>1;
