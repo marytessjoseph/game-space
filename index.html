@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-20.217">
-<meta name="gs-news" content="Cascadia: the board now shows you good moves. Gold spots score points right away, a “no spot” tag warns you when an animal has nowhere to go, and hawks show dotted lines to the hawks they can see.">
+<meta name="gs-version" content="2026-12-20.218">
+<meta name="gs-news" content="Azul now plays up to 10 people: share a board with the partner sitting opposite you, or try the new Grand board with a 6th colour. Cascadia: the board now shows you good moves, with gold spots that score right away.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1592,6 +1592,11 @@ html.fbnew #avBtn{position:relative}html.fbnew #avBtn::after{content:'';position
 .az-fit .az-wall .azq:not(.ghost){z-index:1;transform:translateY(-1px)}
 .az-fit .azq.azgt{opacity:.55;outline:1.5px dashed #b07a2c;outline-offset:1px;animation:azGhost 1.3s ease-in-out infinite}@keyframes azGhost{50%{opacity:.3}}
 .azhid{visibility:hidden!important}
+.az-fit.az-k6 .az-wall{grid-template-columns:repeat(6,var(--t))}.azwall.k6{grid-template-columns:repeat(6,34px)}.azwall.k6 .azwc{width:34px;height:34px}@media(max-width:420px){.azwall.k6{grid-template-columns:repeat(6,30px)}.azwall.k6 .azwc{width:30px;height:30px}}
+.az-fit.az-many .az-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.az-fit.az-many .az-chip{padding:2px 6px;gap:4px;min-width:0}.az-fit.az-many .az-chip span{font-size:11.5px}
+@media(max-width:620px){.az-fit.az-many .az-chip i{display:none}.az-fit.az-many .az-chip{border-left:3px solid var(--k);padding:2px 4px 2px 5px;gap:2px}.az-fit.az-many .az-chip b{font-size:13px}.az-fit.az-many .az-chip span{font-size:11px;letter-spacing:-.2px}.az-fit.az-many .az-rules{padding:4px 6px}.az-fit.az-many .az-rules span{display:none}}
+.az-fit .az-chip.mate{border-style:dashed}
+.azopts .opts{flex-wrap:wrap}
 #azfx{position:fixed;inset:0;pointer-events:none;z-index:80}.azmv{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform}.azmv>.az-t{width:100%!important;height:100%!important}
 /* the table, plates and centre */
 .az-fit .az-table{border-radius:20px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .2 0 0 0 0 .1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='600' height='300' fill='%23683a1e'/%3E%3Crect width='600' height='300' filter='url(%23g)' opacity='.85'/%3E%3C/svg%3E") center/cover,#683a1e;
@@ -1712,7 +1717,7 @@ const ALL_GAMES=[
  {id:'pictionary',name:'Pictionary',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
  {id:'codenames',name:'Codenames',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
  {id:'seven-wonders',name:'7 Wonders',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players (a bot joins if only 2 of you play)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
- {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–4 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
+ {id:'azul',name:'Azul',desc:'Draft coloured tiles and complete your wall.',pl:'2–10 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Cascadia',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
  {id:'carcassonne',name:'Carcassonne',desc:'Lay tiles to build cities, roads and monasteries, and claim them with your meeples.',pl:'2–5 players',a:'#c98a3a',ready:true,tm:'30–45 min'},
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#c8382b',ready:true,tm:'30–60 min'},
@@ -1867,6 +1872,8 @@ const AZF=[ // hand-painted mandala faces (viewBox 0 0 20 20)
  `${azCorner('#f6dcc7')}${azR(12,a=>`<circle cx="10" cy="3.6" r="1.25" fill="none" stroke="#f6dcc7" stroke-width=".55" transform="rotate(${a} 10 10)"/>`)}${azR(6,a=>`<path d="M10 5.4c1.6 1.2 1.6 3 0 4.4-1.6-1.4-1.6-3.2 0-4.4z" fill="#f6dcc7" transform="rotate(${a} 10 10)"/><path d="M10 6.6c.6.6.6 1.4 0 2.1-.6-.7-.6-1.5 0-2.1z" fill="#c4472f" transform="rotate(${a} 10 10)"/>`)}<circle cx="10" cy="10" r="1.5" fill="#3a1a12"/><circle cx="10" cy="10" r=".7" fill="#f6c27a"/>`,
  `${azCorner('#d9b14a')}<circle cx="10" cy="10" r="7.6" fill="none" stroke="#d9b14a" stroke-width=".5" stroke-dasharray=".8 .6"/>${azR(8,a=>`<path d="M10 2.8c1.6 2 1.8 3.8 0 5.6-1.8-1.8-1.6-3.6 0-5.6z" fill="#2fb3a2" transform="rotate(${a} 10 10)"/><path d="M10 4.2c.6.9.7 1.8 0 2.8-.7-1-.6-1.9 0-2.8z" fill="#9ff0e4" transform="rotate(${a} 10 10)"/>`)}${azR(8,a=>`<circle cx="10" cy="4.2" r=".45" fill="#d9b14a" transform="rotate(${a+22.5} 10 10)"/>`)}<circle cx="10" cy="10" r="2" fill="#d9b14a"/><circle cx="10" cy="10" r="1" fill="#23232b"/>`,
  `${azCorner('#e8fff8')}<circle cx="10" cy="10" r="6.6" fill="none" stroke="#e8fff8" stroke-width=".6"/>${azR(6,a=>`<circle cx="10" cy="7" r="3" fill="none" stroke="#e8fff8" stroke-width=".5" transform="rotate(${a} 10 10)"/>`)}<circle cx="10" cy="10" r="3" fill="none" stroke="#e8fff8" stroke-width=".5"/>${azR(12,a=>`<circle cx="10" cy="2.6" r=".42" fill="#f6d77a" transform="rotate(${a} 10 10)"/>`)}<circle cx="10" cy="10" r=".9" fill="#f6d77a"/>`];
+// Grand board (5+ people, optional): a 6th colour, Amethyst. It is colour 6, because 5 already means the first-player token.
+AZC[6]='#7b4fb3';AZN[6]='Amethyst';AZF[6]=`<g fill="none" stroke="#f3e9ff" stroke-width="1.05" stroke-linejoin="round"><path d="M10 2.3L12.1 7.9L17.7 10L12.1 12.1L10 17.7L7.9 12.1L2.3 10L7.9 7.9Z"/><path d="M10 5.6L11.2 8.8L14.4 10L11.2 11.2L10 14.4L8.8 11.2L5.6 10L8.8 8.8Z" opacity=".7"/></g><circle cx="10" cy="10" r="1.6" fill="#f3e9ff"/><g fill="#e2cfff"><circle cx="3.2" cy="3.2" r="1.1"/><circle cx="16.8" cy="3.2" r="1.1"/><circle cx="3.2" cy="16.8" r="1.1"/><circle cx="16.8" cy="16.8" r="1.1"/></g><g stroke="#e2cfff" stroke-width=".6" opacity=".7"><path d="M4.3 4.3L6.4 6.4M15.7 4.3L13.6 6.4M4.3 15.7L6.4 13.6M15.7 15.7L13.6 13.6"/></g>`;
 const azTileSvg=(c,cls='')=>c===5?`<svg class="az-t fp ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="#f4efe4"/><text x="10" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#23232b" font-family="Inter,sans-serif">1</text></svg>`
  :`<svg class="az-t ${cls}" viewBox="0 0 20 20"><rect x=".5" y=".5" width="19" height="19" rx="3" fill="${AZC[c]}"/>${AZF[c]}<rect x=".5" y=".5" width="19" height="19" rx="2.6" fill="url(#azgl)"/><rect x="1.1" y="1.1" width="17.8" height="17.8" rx="2.2" fill="none" stroke="#ffffff40" stroke-width=".5"/><rect x=".5" y=".5" width="19" height="19" rx="2.6" fill="none" stroke="#0005"/></svg>`;
 /* ----- Azul look: glossy ceramic tiles (faces are the patterns above, turned into small pictures once) ----- */
@@ -1888,11 +1895,11 @@ function azFly(root,snap,pairs){if(!snap||!pairs.length)return;let fx=document.g
   an.onfinish=()=>{w.remove();if(d)d.classList.remove('azhid');if(!alt&&!quiet&&landed++<4)try{SND.play('azclack')}catch(e){}}});
  if(end)DEAL_UNTIL=Math.max(DEAL_UNTIL,Date.now()+end+150)}
 // where the tiles of a move sit now (plate or centre) and where they land on the board
-function azMoveKeys(st,seat,a){const p=st.p[seat],src=a.src===-1?st.ctr:st.fac[a.src],from=[];let n=0;
+function azMoveKeys(st,seat,a){const bd=azB(st,seat),p=st.p[bd],FL=azPen(st).length,src=a.src===-1?st.ctr:st.fac[a.src],from=[];let n=0;
  src.forEach((c,k)=>{if(c===a.c)from.push(a.src===-1?`c${c}-${n++}`:`f${a.src}-${k}`)});
- let fl=p.floor.length;const out=[];if(a.src===-1&&st.fp&&fl<7)out.push(['fp',`l${seat}-${fl++}`]);
- let put=0;if(a.line>=0){const L=p.lines[a.line];put=Math.min(from.length,a.line+1-L.n);for(let x=0;x<put;x++)out.push([from[x],`r${seat}-${a.line}-${L.n+x}`])}
- for(let x=put;x<from.length;x++)out.push([from[x],fl<7?`l${seat}-${fl++}`:null]);return out}
+ let fl=p.floor.length;const out=[];if(a.src===-1&&st.fp&&fl<FL)out.push(['fp',`l${bd}-${fl++}`]);
+ let put=0;if(a.line>=0){const L=p.lines[a.line];put=Math.min(from.length,a.line+1-L.n);for(let x=0;x<put;x++)out.push([from[x],`r${bd}-${a.line}-${L.n+x}`])}
+ for(let x=put;x<from.length;x++)out.push([from[x],fl<FL?`l${bd}-${fl++}`:null]);return out}
 function azLeftKeys(st,a){if(a.src<0)return[];const cnt={};st.ctr.forEach(c=>cnt[c]=(cnt[c]||0)+1);
  return st.fac[a.src].map((c,k)=>c===a.c?null:[`f${a.src}-${k}`,`c${c}-${(cnt[c]=cnt[c]||0,cnt[c]++)}`,null,1]).filter(Boolean)}
 // work out which single move turned one position into the next (null if it was anything else, such as undo or a new round)
@@ -1901,9 +1908,9 @@ function azFindMove(P0,S1){if(!P0||P0.round!==S1.round||P0.fac.length!==S1.fac.l
  P0.fac.forEach((f,i)=>{if(f.length&&!S1.fac[i].length){src=i;c=f.find(x=>f.filter(y=>y===x).length>((c1[x]||0)-(c0[x]||0)))}});
  if(src===null)for(const x in c0)if(!c1[x]){src=-1;c=+x}
  if(src===null||c==null)return null;
- const p0=P0.p[seat],p1=S1.p[seat];let line=-1;p0.lines.forEach((L,r)=>{if(p1.lines[r].n>L.n)line=r});
+ const p0=azP(P0,seat),p1=azP(S1,seat);let line=-1;p0.lines.forEach((L,r)=>{if(p1.lines[r].n>L.n)line=r});
  const t=JSON.parse(JSON.stringify(P0));t.names=t.p.map(()=>'');t.lid=[];if(!azTake(t,{src,c,line}))return null;
- if(JSON.stringify([t.fac,t.ctr,t.p[seat].lines,t.p[seat].floor])!==JSON.stringify([S1.fac,S1.ctr,p1.lines,p1.floor]))return null;
+ if(JSON.stringify([t.fac,t.ctr,azP(t,seat).lines,azP(t,seat).floor])!==JSON.stringify([S1.fac,S1.ctr,p1.lines,p1.floor]))return null;
  return{seat,src,c,line}}
 function azSpark(cell){if(RMOTION()||!cell)return;for(let k=0;k<10;k++){const e=document.createElement('i'),a=Math.random()*6.28,d=22+Math.random()*26;e.className='azspk';e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d+'px');cell.appendChild(e);setTimeout(()=>e.remove(),750)}}
 /* ----- Azul background: an original palace hall at dusk (day in light mode), drawn once; only small pieces move ----- */
@@ -1939,24 +1946,32 @@ const AZPEN=[-1,-1,-2,-2,-2,-3,-3];
 const put0=(L,m,k)=>Math.min(k,m.line+1-L.n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wcol=(r,c)=>(c+r)%5;
+// Up to 10 people: partners (sitting opposite) can share a board, so seats and boards are separate. st.of[seat] = board; old games have no st.of (one board per seat).
+const AZBC=['#2f6f9f','#b8434f','#c98a1e','#4f8a3a','#7b4fb3','#1f8f8f','#c2577e','#6b7a32','#a0522d','#4b5bbf'];
+const azK=st=>st.K||5,azCols=st=>azK(st)===6?[0,1,2,3,4,6]:[0,1,2,3,4],azSlot=c=>c===6?5:c;
+const wcolK=(K,r,c)=>(azSlot(c)+r)%K,azColAt=(st,r,j)=>{const K=azK(st);return azCols(st)[((j-r)%K+K)%K]};
+const AZPEN6=[-1,-1,-2,-2,-2,-3,-3,-4],azPen=st=>azK(st)===6?AZPEN6:AZPEN;
+const azB=(st,i)=>st.of?st.of[i]:i,azP=(st,i)=>st.p[azB(st,i)];
+const azSeats=(st,b)=>st.of?st.of.map((x,i)=>x===b?i:-1).filter(i=>i>=0):[b];
+const azBName=(st,b)=>azSeats(st,b).map(i=>st.names?st.names[i]:'Player '+(i+1)).join(' & ');
 function azDraw(st){for(const f of st.fac){f.length=0;for(let k=0;k<4;k++){if(!st.bag.length){if(!st.lid.length)break;st.bag=shuf(st.lid);st.lid=[]}f.push(st.bag.pop())}}st.fp=true}
-function azAdj(w,r,j){let h=1,v=1;for(let x=j-1;x>=0&&w[r][x];x--)h++;for(let x=j+1;x<5&&w[r][x];x++)h++;for(let y=r-1;y>=0&&w[y][j];y--)v++;for(let y=r+1;y<5&&w[y][j];y++)v++;
+function azAdj(w,r,j){const K=w.length;let h=1,v=1;for(let x=j-1;x>=0&&w[r][x];x--)h++;for(let x=j+1;x<K&&w[r][x];x++)h++;for(let y=r-1;y>=0&&w[y][j];y--)v++;for(let y=r+1;y<K&&w[y][j];y++)v++;
  return h===1&&v===1?1:(h>1?h:0)+(v>1?v:0)}
-function azCan(p,line,c){if(line<0)return true;const L=p.lines[line];return(L.n===0||L.c===c)&&L.n<line+1&&!p.wall[line][wcol(line,c)]}
-function azTake(st,a){const p=st.p[st.cur],src=a.src===-1?st.ctr:st.fac[a.src];
+function azCan(p,line,c){if(line<0)return true;const L=p.lines[line];return(L.n===0||L.c===c)&&L.n<line+1&&!p.wall[line][wcolK(p.wall.length,line,c)]}
+function azTake(st,a){const p=azP(st,st.cur),src=a.src===-1?st.ctr:st.fac[a.src];
  if(!src||!src.includes(a.c)||!azCan(p,a.line,a.c))return false;
  const k=src.filter(t=>t===a.c).length,rest=src.filter(t=>t!==a.c);
  if(a.src===-1){st.ctr=rest;if(st.fp){st.fp=false;st.next=st.cur;p.floor.push(5)}}else{st.fac[a.src]=[];st.ctr.push(...rest)}
  let over=k;if(a.line>=0){const L=p.lines[a.line],put=Math.min(k,a.line+1-L.n);L.c=a.c;L.n+=put;over=k-put}
- for(let i=0;i<over;i++){if(p.floor.length<7)p.floor.push(a.c);else st.lid.push(a.c)}
+ for(let i=0;i<over;i++){if(p.floor.length<azPen(st).length)p.floor.push(a.c);else st.lid.push(a.c)}
  st.msg=`${st.names[st.cur]} took ${k} ${AZN[a.c]}${a.line<0?' to the floor':''}.`;return true}
 
 let AZBUSY=false;
 // rank players: highest score first, ties broken by more full rows
 function azRank(st){const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;return st.p.map((p,i)=>i).sort((a,b)=>(st.p[b].score-st.p[a].score)||(rows(st.p[b])-rows(st.p[a]))||a-b)}
-const AZMED=['🥇','🥈','🥉','4th'],AZPLACE=['1st','2nd','3rd','4th'];
+const AZMED=['🥇','🥈','🥉','4th','5th','6th','7th','8th','9th','10th'],AZPLACE=['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
 function azScoreAnim(st){if($('azsc'))return;AZBUSY=true;DEAL_UNTIL=Date.now()+600000;const L=st.rlog,fin=!!L.final,m=document.createElement('div');m.id='azsc';m.className='modal azscm';
- const colAt=(r,j)=>[0,1,2,3,4].find(c=>wcol(r,c)===j),col=i=>Azul.colorOf(i);
+ const K=azK(st),rg=[...Array(K).keys()],colAt=(r,j)=>azColAt(st,r,j),col=i=>AZBC[i];
  m.innerHTML=`<div class="mbox azscb"><div class="azsh"><h3>${fin?'Final scoring':'Round '+L.round+' scoring'}</h3><div class="azsctl">
    <button type="button" class="btn sec" data-azs="back" title="Back to the previous player">↶ Back</button><button type="button" class="btn sec" data-azs="skip" title="Skip to the totals">Skip ⏭</button><button type="button" class="btn sec azsx" data-azs="close" aria-label="Close" title="Close">✕</button></div></div>
   <div class="azsstep"></div><div class="azsbody"></div><div class="azsfoot" hidden><button type="button" class="btn sec" data-azs="again">↻ Replay</button><button type="button" class="btn" data-azs="close">${fin?'See who won 🏆':'Next round ▶'}</button></div></div>`;
@@ -1966,54 +1981,62 @@ function azScoreAnim(st){if($('azsc'))return;AZBUSY=true;DEAL_UNTIL=Date.now()+6
  const ctl=(sum)=>{m.querySelector('[data-azs=skip]').hidden=sum;m.querySelector('[data-azs=back]').hidden=!sum&&cur===0;m.querySelector('.azsfoot').hidden=!sum};
  const summary=()=>{stop();cur=L.pl.length;ctl(true);step.textContent=fin?'Final standings':'Scores after round '+L.round;
   const ord=fin?azRank(st):L.pl.map((_,i)=>i).sort((a,b)=>L.pl[b].after-L.pl[a].after);
-  body.innerHTML=`<div class="azsum">${ord.map((i,n)=>{const P=L.pl[i],d=P.after-P.before;return `<div class="azsr${fin&&n===0?' win':''}" style="--k:${col(i)}"><span class="azsn">${fin?`<em>${AZMED[n]}</em>`:''}<i></i>${esc(st.names[i])}</span><span class="azsd ${d>=0?'up':'down'}">${d>=0?'+':''}${d}</span><b class="azst">${P.after}</b></div>`}).join('')}</div>`;SND.play('ding')};
+  body.innerHTML=`<div class="azsum">${ord.map((i,n)=>{const P=L.pl[i],d=P.after-P.before;return `<div class="azsr${fin&&n===0?' win':''}" style="--k:${col(i)}"><span class="azsn">${fin?`<em>${AZMED[n]}</em>`:''}<i></i>${esc(azBName(st,i))}</span><span class="azsd ${d>=0?'up':'down'}">${d>=0?'+':''}${d}</span><b class="azst">${P.after}</b></div>`}).join('')}</div>`;SND.play('ding')};
  const play=i=>{stop();cur=i;ctl(false);const P=L.pl[i],fw=st.p[i].wall,wall=fw.map(r=>r.slice());P.moves.forEach(mv=>wall[mv.r][mv.j]=0);
-  step.textContent=`Player ${i+1} of ${L.pl.length}`;
-  body.innerHTML=`<div class="azsp" style="--k:${col(i)}"><div class="azspn"><i></i><b>${esc(st.names[i])}</b><span class="azsc0">${P.before}</span></div><div class="azwall">${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTile(colAt(r,j)):`<span class="azghost">${azTile(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTile(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
+  step.textContent=`${st.of?'Board':'Player'} ${i+1} of ${L.pl.length}`;
+  body.innerHTML=`<div class="azsp" style="--k:${col(i)}"><div class="azspn"><i></i><b>${esc(azBName(st,i))}</b><span class="azsc0">${P.before}</span></div><div class="azwall${K===6?' k6':''}">${rg.map(r=>rg.map(j=>`<div class="azwc${wall[r][j]?' on':''}" data-rc="${r}-${j}">${wall[r][j]?azTile(colAt(r,j)):`<span class="azghost">${azTile(colAt(r,j))}</span>`}</div>`).join('')).join('')}</div><div class="azfl">${P.floor.map((f,k)=>`<span class="azft" data-fk="${k}">${azTile(f.t)}<em>${f.pen}</em></span>`).join('')}</div><div class="azsnote"></div></div>`;
   const sc=()=>body.querySelector('.azsc0'),note=t=>{const n=body.querySelector('.azsnote');if(n)n.innerHTML=t},bump=v=>{const e=sc();if(!e)return;e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
   if(!P.moves.length&&!P.floor.length&&!(fin&&P.bonus&&P.bonus.b))note('No tiles to place this round.');
   let t=500,run=P.before;
   P.moves.forEach(mv=>{later(()=>{const c=body.querySelector(`[data-rc="${mv.r}-${mv.j}"]`);if(!c)return;c.className='azwc on pop';c.innerHTML=azTile(mv.c)+`<i class="azplus">+${mv.pts}</i>`;azSpark(c);run+=mv.pts;bump(run);note(`Row ${mv.r+1} tile: <b>+${mv.pts}</b>${mv.pts>1?' (joins its neighbours)':''}`);SND.play('azclack');SND.play('azchime')},t);t+=750});
   P.floor.forEach((f,k)=>{later(()=>{const ft=body.querySelector(`[data-fk="${k}"]`);if(ft)ft.classList.add('hit');run=Math.max(0,run+f.pen);const e=sc();if(e){e.textContent=run;e.classList.add('neg');setTimeout(()=>e.classList.remove('neg'),380)}note(`Floor line: <b>${f.pen}</b>`);SND.play('thud')},t);t+=480});
   if(fin){const hl=(cells,txt,pts)=>{later(()=>{body.querySelectorAll('.azwc.hl').forEach(c=>c.classList.remove('hl'));cells.forEach(([r,j])=>body.querySelector(`[data-rc="${r}-${j}"]`)?.classList.add('hl'));run+=pts;bump(run);note(`${txt}: <b>+${pts}</b>`);SND.play('sparkle')},t);t+=1100};
-   for(let r=0;r<5;r++)if(fw[r].every(Boolean))hl([0,1,2,3,4].map(j=>[r,j]),`Full row ${r+1}`,2);
-   for(let j=0;j<5;j++)if(fw.every(row=>row[j]))hl([0,1,2,3,4].map(r=>[r,j]),`Full column ${j+1}`,7);
-   for(let c=0;c<5;c++)if([0,1,2,3,4].every(r=>fw[r][wcol(r,c)]))hl([0,1,2,3,4].map(r=>[r,wcol(r,c)]),`All five ${AZN[c]}`,10);
+   for(let r=0;r<K;r++)if(fw[r].every(Boolean))hl(rg.map(j=>[r,j]),`Full row ${r+1}`,2);
+   for(let j=0;j<K;j++)if(fw.every(row=>row[j]))hl(rg.map(r=>[r,j]),`Full column ${j+1}`,7);
+   for(const c of azCols(st))if(rg.every(r=>fw[r][wcolK(K,r,c)]))hl(rg.map(r=>[r,wcolK(K,r,c)]),`All ${K===6?'six':'five'} ${AZN[c]}`,10);
    later(()=>{body.querySelectorAll('.azwc.hl').forEach(c=>c.classList.remove('hl'));const b=P.bonus&&P.bonus.b;note(b?`Bonus total <b>+${b}</b> · final score <b>${P.after}</b>`:`No end-of-game bonuses · final score <b>${P.after}</b>`);bump(P.after)},t);t+=900}
   t+=900;later(()=>i+1<L.pl.length?play(i+1):summary(),t)};
  m.addEventListener('click',e=>{const b=e.target.closest('[data-azs]');if(!b)return;const a=b.dataset.azs;
   if(a==='skip')summary();else if(a==='back')play(Math.max(0,cur-1));else if(a==='again')play(0);else close()});
  later(()=>play(0),200)}
-function azEndRound(st){let done=false;const log={id:st.round+':'+Date.now(),round:st.round,at:Date.now(),pl:[]};
- st.p.forEach(p=>{const L0={before:p.score,moves:[],floor:[],bonus:null};for(let r=0;r<5;r++){const L=p.lines[r];if(L.n===r+1){const j=wcol(r,L.c);p.wall[r][j]=1;const pts=azAdj(p.wall,r,j);p.score+=pts;L0.moves.push({r,j,c:L.c,pts});for(let k=0;k<r;k++)st.lid.push(L.c);p.lines[r]={c:-1,n:0}}}
-  p.floor.forEach((t,i)=>{p.score+=AZPEN[i];L0.floor.push({t,pen:AZPEN[i]});if(t<5)st.lid.push(t)});p.floor=[];p.score=Math.max(0,p.score);L0.after=p.score;log.pl.push(L0);if(p.wall.some(row=>row.every(Boolean)))done=true});
+function azEndRound(st){let done=false;const K=azK(st),pen=azPen(st),log={id:st.round+':'+Date.now(),round:st.round,at:Date.now(),pl:[]};
+ st.p.forEach(p=>{const L0={before:p.score,moves:[],floor:[],bonus:null};for(let r=0;r<K;r++){const L=p.lines[r];if(L.n===r+1){const j=wcolK(K,r,L.c);p.wall[r][j]=1;const pts=azAdj(p.wall,r,j);p.score+=pts;L0.moves.push({r,j,c:L.c,pts});for(let k=0;k<r;k++)st.lid.push(L.c);p.lines[r]={c:-1,n:0}}}
+  p.floor.forEach((t,i)=>{p.score+=pen[i];L0.floor.push({t,pen:pen[i]});if(t!==5)st.lid.push(t)});p.floor=[];p.score=Math.max(0,p.score);L0.after=p.score;log.pl.push(L0);if(p.wall.some(row=>row.every(Boolean)))done=true});
  st.rlog=log;
- if(done){st.p.forEach((p,i)=>{let b=0,br={rows:0,cols:0,cols5:0};for(let r=0;r<5;r++)if(p.wall[r].every(Boolean)){b+=2;br.rows++}for(let j=0;j<5;j++)if(p.wall.every(row=>row[j])){b+=7;br.cols++}for(let c=0;c<5;c++)if([0,1,2,3,4].every(r=>p.wall[r][wcol(r,c)])){b+=10;br.cols5++}p.bonus=b;p.score+=b;log.pl[i].bonus={b,...br};log.pl[i].after=p.score});log.final=true;
-  const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;let w=0;st.p.forEach((p,i)=>{const q=st.p[w];if(p.score>q.score||(p.score===q.score&&rows(p)>rows(q)))w=i});st.over={w};st.msg='Game over.';return}
+ if(done){st.p.forEach((p,i)=>{let b=0,br={rows:0,cols:0,cols5:0};for(let r=0;r<K;r++)if(p.wall[r].every(Boolean)){b+=2;br.rows++}for(let j=0;j<K;j++)if(p.wall.every(row=>row[j])){b+=7;br.cols++}for(const c of azCols(st))if(p.wall.every((row,r)=>row[wcolK(K,r,c)])){b+=10;br.cols5++}p.bonus=b;p.score+=b;log.pl[i].bonus={b,...br};log.pl[i].after=p.score});log.final=true;
+  const wb=azRank(st)[0],seats=azSeats(st,wb),bots=st.botSeats||[];st.over={w:seats.find(i=>!bots.includes(i))??seats[0],b:wb};st.msg='Game over.';return}
  st.round++;azDraw(st);st.cur=st.next;st.msg=`Round ${st.round}. ${st.names[st.cur]} starts.`}
 const Azul={
- min:2,max:4,undo:true,botDelay:900,
- seatLabel:i=>'Player '+(i+1),colorOf:i=>['#2f6f9f','#b8434f','#c98a1e','#4f8a3a'][i],
- init(n){const st={n,bag:shuf([].concat(...[0,1,2,3,4].map(c=>Array(20).fill(c)))),lid:[],fac:Array.from({length:[5,7,9][n-2]},()=>[]),ctr:[],fp:true,
-  p:Array.from({length:n},()=>({score:0,lines:Array.from({length:5},()=>({c:-1,n:0})),wall:Array.from({length:5},()=>[0,0,0,0,0]),floor:[]})),cur:0,next:0,round:1,over:null,msg:''};azDraw(st);return st},
+ min:2,max:10,undo:true,botDelay:900,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>AZBC[i%10],
+ // extra choices on the setup screens: own boards or partners (4+ people), classic or grand board (5+ people)
+ setupOpts(m){if(!['bot','pass','room','online','screen'].includes(m))return '';return `<div class="azopts">${opts('azseat','Boards (Partners: 4+ people, opposite seats share a board)',['Own boards','Partners'],'Own boards')}${opts('azboard','Board (Grand 6×6 with a 6th colour: 5+ people)',['Classic','Grand'],'Classic')}</div>`},
+ init(n,lv,o){o=o||{};const pair=o.azseat==='Partners'&&n>=4,grand=o.azboard==='Grand'&&n>=5,K=grand?6:5,nb=pair?Math.ceil(n/2):n,cols=grand?[0,1,2,3,4,6]:[0,1,2,3,4];
+  // enough tiles for about three rounds before the bag is refilled (100 tiles, as always, for up to 4 boards)
+  const per=nb<=4&&!grand?20:Math.max(20,Math.ceil(4*(2*nb+1)*2.8/K));
+  const st={n,bag:shuf([].concat(...cols.map(c=>Array(per).fill(c)))),lid:[],fac:Array.from({length:2*nb+1},()=>[]),ctr:[],fp:true,
+  p:Array.from({length:nb},()=>({score:0,lines:Array.from({length:K},()=>({c:-1,n:0})),wall:Array.from({length:K},()=>Array(K).fill(0)),floor:[]})),cur:0,next:0,round:1,over:null,msg:''};
+  if(pair)st.of=Array.from({length:n},(_,i)=>i%nb);if(grand)st.K=6;azDraw(st);return st},
+ // with partners, everyone on the winning board has won
+ isWinner:(st,i)=>!!st.over&&azB(st,i)===(st.over.b??azB(st,st.over.w)),
  turn:st=>st.cur,
- moves(st){const out=[],p=st.p[st.cur];[...st.fac.map((f,i)=>[i,f]),[-1,st.ctr]].forEach(([src,ts])=>{new Set(ts).forEach(c=>{for(let l=-1;l<5;l++)if(azCan(p,l,c))out.push({t:'take',src,c,line:l})})});return out},
+ moves(st){const out=[],p=azP(st,st.cur);[...st.fac.map((f,i)=>[i,f]),[-1,st.ctr]].forEach(([src,ts])=>{new Set(ts).forEach(c=>{for(let l=-1;l<p.lines.length;l++)if(azCan(p,l,c))out.push({t:'take',src,c,line:l})})});return out},
  apply(st0,a){if(st0.over||a.t!=='take')return null;const st=JSON.parse(JSON.stringify(st0));if(!azTake(st,a))return null;
   if(st.fac.every(f=>!f.length)&&!st.ctr.length)azEndRound(st);else st.cur=(st.cur+1)%st.n;return st},
  auto:()=>null,
  // final results: 1st, 2nd, 3rd… with medals (used by the end-of-game pop-up)
- overTable(st){const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;return `<table class="ov-t azpod">${azRank(st).map((i,n)=>`<tr class="${n===0?'win':''}"><td>${AZMED[n]}</td><td><i style="background:${this.colorOf(i)}"></i>${esc(st.names[i])}<small>${AZPLACE[n]} place${rows(st.p[i])?` · ${rows(st.p[i])} full row${rows(st.p[i])>1?'s':''}`:''}</small></td><td>${st.p[i].score}</td></tr>`).join('')}</table>`},
- bot(st,lvl){const p=st.p[st.cur];let best=-1e9,bm=null;const ms=this.moves(st);
+ overTable(st){const rows=p=>p.wall.filter(r=>r.every(Boolean)).length;return `<table class="ov-t azpod">${azRank(st).map((i,n)=>`<tr class="${n===0?'win':''}"><td>${AZMED[n]}</td><td><i style="background:${AZBC[i]}"></i>${esc(azBName(st,i))}<small>${AZPLACE[n]} place${rows(st.p[i])?` · ${rows(st.p[i])} full row${rows(st.p[i])>1?'s':''}`:''}</small></td><td>${st.p[i].score}</td></tr>`).join('')}</table>`},
+ bot(st,lvl){const p=azP(st,st.cur),K=p.wall.length,FL=azPen(st).length;let best=-1e9,bm=null;const ms=this.moves(st);
   if(lvl==='Easy'){const ok=ms.filter(m=>m.line>=0);const pool=ok.length?ok:ms;return pool[Math.floor(Math.random()*pool.length)]}
   const avail=c=>st.fac.flat().concat(st.ctr).filter(t=>t===c).length;
   for(const m of ms){const src=m.src===-1?st.ctr:st.fac[m.src],k=src.filter(t=>t===m.c).length;let sc=0;
    if(m.line<0)sc=-4*k-6;else{const L=p.lines[m.line],space=m.line+1-L.n,put=Math.min(k,space),of=k-put;
-    sc=put*2-of*3+(put===space?6+azAdj(p.wall.map(r=>r.slice()),m.line,wcol(m.line,m.c)):0)-(space-put)*.8-m.line*.3;
-    if(p.floor.length+of>=7)sc-=2}
+    sc=put*2-of*3+(put===space?6+azAdj(p.wall.map(r=>r.slice()),m.line,wcolK(K,m.line,m.c)):0)-(space-put)*.8-m.line*.3;
+    if(p.floor.length+of>=FL)sc-=2}
    if(m.src===-1&&st.fp)sc-=1.5;
-   if(lvl==='Pro'&&m.line>=0){const L=p.lines[m.line],space=m.line+1-L.n,left=avail(m.c)-k;if(space-k>0&&space-k>left)sc-=4;if(put0(L,m,k)===space)sc+=azAdj(p.wall.map(r=>r.slice()),m.line,wcol(m.line,m.c))}
+   if(lvl==='Pro'&&m.line>=0){const L=p.lines[m.line],space=m.line+1-L.n,left=avail(m.c)-k;if(space-k>0&&space-k>left)sc-=4;if(put0(L,m,k)===space)sc+=azAdj(p.wall.map(r=>r.slice()),m.line,wcolK(K,m.line,m.c))}
    sc+=Math.random()*(lvl==='Medium'?5:.5);if(sc>best){best=sc;bm=m}}return bm},
- status(st,ctx){if(st.over){const w=st.over.w;return ctx.solo?(ctx.mine.has(w)?`You win with ${st.p[w].score}!`:`${st.names[w]} wins with ${st.p[w].score}.`):`${st.names[w]} wins with ${st.p[w].score}!`}
+ status(st,ctx){if(st.over){const b=st.over.b??azB(st,st.over.w),pts=st.p[b].score,two=azSeats(st,b).length>1,nm=azBName(st,b);return ctx.solo?([...ctx.mine].some(i=>azB(st,i)===b)?(two?`You and your partner win with ${pts}!`:`You win with ${pts}!`):`${nm} ${two?'win':'wins'} with ${pts}.`):`${nm} ${two?'win':'wins'} with ${pts}!`}
   return ''},// Azul shows whose turn it is and the last move inside its own board area
  pick:null,pend:null,tray:null,
  view(el,st,ctx){
@@ -2022,7 +2045,7 @@ const Azul={
   const me=ctx.mine.has(st.cur)&&!st.over;if(!me){this.pick=null;this.pend=null;this.tray=null}
   if(this.tray!=null&&!(this.tray===-1?st.ctr.length:(st.fac[this.tray]||[]).length)){this.tray=null;this.pick=null;this.pend=null}
   let sh=st;if(this.pend){const c=JSON.parse(JSON.stringify(st));if(azTake(c,this.pend))sh=c;else this.pend=null}
-  const pk=this.pick,p=st.p[st.cur];
+  const pk=this.pick,p=azP(st,st.cur),cb=azB(st,st.cur),K=azK(st);
   const T=this.tray;
   // tiles stay on their plate while you choose: the colour you're taking shows faded there (it's on your board), the rest dim
   const tcls=(src,c)=>T!==src?'':pk&&pk.c===c?(this.pend?'away':'sel'):'dim';
@@ -2030,32 +2053,32 @@ const Azul={
   const ctrTiles=[...st.ctr].sort(),cn={},fpHere=st.fp&&!(T===-1&&this.pend);
   const ctrH=`<div class="az-cb" aria-label="Centre">${ctrTiles.map(c=>`<button class="az-b" data-src="-1" data-c="${c}" ${me?'':'disabled'}>${azTile(c,tcls(-1,c),`c${c}-${(cn[c]=cn[c]||0,cn[c]++)}`)}</button>`).join('')+(fpHere?azTile(5,'','fp'):'')}</div>`;
   const solo1=ctx.mine.size===1,base=solo1?[...ctx.mine][0]:st.cur;
-  const order=Array.from({length:st.n},(_,k)=>(base+k)%st.n);
+  const order=Array.from({length:st.n},(_,k)=>(base+k)%st.n),bOrder=[...new Set(order.map(i=>azB(st,i)))];
   const nm=i=>esc(st.names[i]);
   // compact choice area, shown in the info strip while you are taking tiles
   let trayH='';if(me&&T!=null){const src=T===-1?st.ctr:st.fac[T],grp={};src.forEach(c=>grp[c]=(grp[c]||0)+1);
    trayH=`<div class="az-tray"><div class="az-tg"><small>${T===-1?'Centre':'Factory '+(T+1)}:</small>${Object.keys(grp).map(c=>{c=+c;const on=pk&&pk.c===c;return `<button type="button" class="az-tc${on?' on':''}" data-tc="${c}" aria-label="${grp[c]} ${AZN[c]}">${azTile(c)}<b>×${grp[c]}</b></button>`}).join('')}</div>
     <div class="az-cfm"><span>${this.pend?`${AZN[this.pend.c]} → <b>${this.pend.line<0?'floor':'row '+(this.pend.line+1)}</b>`:'Pick a colour'}</span><button type="button" class="btn sec az-x" data-tx="1" aria-label="Put back">✕</button><button type="button" class="btn az-ok" data-cf="yes" ${this.pend?'':'disabled'}>✓ Done</button></div></div>`}
-  const board=i=>{const q=sh.p[i],act=i===st.cur&&me&&(pk||this.pend),orig=st.p[i];
+  const board=i=>{const q=sh.p[i],act=i===cb&&me&&(pk||this.pend),orig=st.p[i],ppl=azSeats(st,i);
    const pc=(pk||this.pend||{}).c,nTake=act?(T===-1?st.ctr:(st.fac[T]||[])).filter(x=>x===pc).length:0;
-   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,pc),chosen=this.pend&&i===st.cur&&this.pend.line===r,gh=ok&&!chosen?Math.min(nTake,r+1-L.n):0;
+   const lines=q.lines.map((L,r)=>{const ok=act&&azCan(orig,r,pc),chosen=this.pend&&i===cb&&this.pend.line===r,gh=ok&&!chosen?Math.min(nTake,r+1-L.n):0;
     return `<div class="az-pl${ok?' ok':''}${chosen?' ch':''}" ${ok?`data-line="${r}"`:''}>${Array.from({length:r+1},(_,k)=>k<L.n?azTile(L.c,'',`r${i}-${r}-${k}`):k<L.n+gh?azTile(pc,'azgt'):'<span class="az-s"></span>').reverse().join('')}</div>`}).join('');
-   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=(j-r+5)%5;return v?azTile(c,'',`w${i}-${r}-${j}`):azTile(c,'ghost')}).join('')).join('');
-   const fl=AZPEN.map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTile(q.floor[k],'',`l${i}-${k}`):'<span class="az-s"></span>'}</div>`).join('');
-   const chosenF=this.pend&&i===st.cur&&this.pend.line===-1,mine=solo1&&ctx.mine.has(i);
-   return `<div class="az-pb${i===st.cur&&!st.over?' cur':''}${mine?' me':''}" style="--k:${Azul.colorOf(i)}" data-seat="${i}"><div class="az-h"><b>${nm(i)}</b>${i===st.cur&&!st.over?'<span class="az-now">playing</span>':''}<span class="az-score">${q.score}${q.bonus?` <small>(+${q.bonus})</small>`:''}</span></div>
+   const wall=q.wall.map((row,r)=>row.map((v,j)=>{const c=azColAt(st,r,j);return v?azTile(c,'',`w${i}-${r}-${j}`):azTile(c,'ghost')}).join('')).join('');
+   const fl=azPen(st).map((n,k)=>`<div class="az-fs"><small>${n}</small>${k<q.floor.length?azTile(q.floor[k],'',`l${i}-${k}`):'<span class="az-s"></span>'}</div>`).join('');
+   const chosenF=this.pend&&i===cb&&this.pend.line===-1,mine=solo1&&ppl.some(x=>ctx.mine.has(x)),on=i===cb&&!st.over;
+   return `<div class="az-pb${on?' cur':''}${mine?' me':''}" style="--k:${AZBC[i]}" data-seat="${i}"><div class="az-h"><b>${esc(azBName(st,i))}</b>${on?`<span class="az-now">${ppl.length>1?nm(st.cur)+' playing':'playing'}</span>`:''}<span class="az-score">${q.score}${q.bonus?` <small>(+${q.bonus})</small>`:''}</span></div>
     <div class="az-bd"><div class="az-lines">${lines}</div><div class="az-arrow" aria-hidden="true">›</div><div class="az-wall">${wall}</div></div>
     <div class="az-fl${act?' ok':''}${chosenF?' ch':''}" ${act?'data-line="-1"':''}>${fl}</div></div>`};
   const who=st.over?'Game over':me&&solo1?'Your turn':`${nm(st.cur)}’s turn`;
   const hint=me?(pk||this.pend?'':'Tap a tile in a factory or the centre to take that colour.'):'';
   const last=esc(st.msg||'');
-  const chips=st.names.map((n,i)=>`<div class="az-chip${i===st.cur&&!st.over?' on':''}" style="--k:${Azul.colorOf(i)}"><i></i><span>${esc(n)}</span><b>${st.p[i].score}</b></div>`).join('');
-  el.innerHTML=`<div class="az az-fit az-n${st.n}${me&&T!=null?' azpick':''}"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+  const chips=st.names.map((n,i)=>`<div class="az-chip${i===st.cur&&!st.over?' on':''}${azSeats(st,azB(st,i)).length>1?' mate':''}" style="--k:${AZBC[azB(st,i)]}"><i></i><span>${esc(n)}</span><b>${azP(st,i).score}</b></div>`).join('');
+  el.innerHTML=`<div class="az az-fit az-n${Math.min(st.n,4)} az-k${K}${st.n>4?' az-many':''}${me&&T!=null?' azpick':''}"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="azgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
    <div class="az-top"><div class="az-chips">${chips}</div><button type="button" class="az-rules" data-a="rules" aria-label="Rules" title="Rules">📖<span>Rules</span></button></div>
    <div class="az-table"><div class="az-mk"><div class="az-facs">${facH}</div><div class="az-c${T===-1?' from':''}">${st.ctr.length||st.fp?ctrH:'<span class="az-empty">Centre</span>'}</div></div></div>
-   <div class="az-info" role="status">${trayH||`<div class="az-who" style="--k:${Azul.colorOf(st.cur)}"><span class="az-sq" aria-hidden="true"></span><b>${who}</b><span class="az-tt" data-tt="${st.cur}"></span></div><div class="az-last">${last}</div>${hint?`<div class="az-hint">${hint}</div>`:''}`}</div>
-   <div class="az-boards">${order.map(board).join('')}</div>
-   ${st.n>1?`<div class="az-dots">${order.map((i,k)=>`<button type="button" data-bd="${k}" aria-label="Show ${esc(st.names[i])}’s board" style="--k:${Azul.colorOf(i)}"></button>`).join('')}</div>`:''}</div>`;
+   <div class="az-info" role="status">${trayH||`<div class="az-who" style="--k:${AZBC[cb]}"><span class="az-sq" aria-hidden="true"></span><b>${who}</b><span class="az-tt" data-tt="${st.cur}"></span></div><div class="az-last">${last}</div>${hint?`<div class="az-hint">${hint}</div>`:''}`}</div>
+   <div class="az-boards">${bOrder.map(board).join('')}</div>
+   ${bOrder.length>1?`<div class="az-dots">${bOrder.map((i,k)=>`<button type="button" data-bd="${k}" aria-label="Show ${esc(azBName(st,i))}’s board" style="--k:${AZBC[i]}"></button>`).join('')}</div>`:''}</div>`;
   {clearInterval(this.tick);const fmt=ms=>{const s2=Math.max(0,Math.round(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')},live=st.turnSec>0&&!(S.bots&&S.bots.has(st.cur)),TURN=(st.turnSec||0)*1000;
    const upd=()=>{if(!document.body.contains(el.firstChild)){clearInterval(this.tick);return}const e=el.querySelector('[data-tt]');if(!e||st.over)return;const now=Date.now(),t0=st.tAt||now,used=(st.tUsed&&st.tUsed[st.cur])||0;
     if(live){const left=st.hold?TURN:TURN-(now-t0);e.textContent='⏳ '+fmt(left)+' left';e.classList.toggle('low',left<10000)}else e.textContent=''};
@@ -2076,14 +2099,14 @@ const Azul={
   try{this.anim(el,st,azSn)}catch(e){}
   el.firstChild.onclick=e=>{if(!me)return;const cf=e.target.closest('[data-cf]');
    if(cf){const a=this.pend;this.pend=null;if(cf.dataset.cf==='yes'&&a){this.pick=null;this.tray=null;return ctx.act({t:'take',...a})}return this.view(el,st,ctx)}
-   const best=(src,c)=>{const n=(src===-1?st.ctr:st.fac[src]).filter(x=>x===c).length;let b=-1,bs=1e9;for(let r=0;r<5;r++){if(!azCan(p,r,c))continue;const L=p.lines[r],sp=r+1-L.n,sc=(sp===n?0:sp>n?sp-n:20+(n-sp))-(L.n?.5:0);if(sc<bs){bs=sc;b=r}}return b};
+   const best=(src,c)=>{const n=(src===-1?st.ctr:st.fac[src]).filter(x=>x===c).length;let b=-1,bs=1e9;for(let r=0;r<p.lines.length;r++){if(!azCan(p,r,c))continue;const L=p.lines[r],sp=r+1-L.n,sc=(sp===n?0:sp>n?sp-n:20+(n-sp))-(L.n?.5:0);if(sc<bs){bs=sc;b=r}}return b};
    const ab=e.target.closest('.az-b');if(ab){const src=+ab.dataset.src,c=+ab.dataset.c;this.tray=src;this.pick={src,c};this.pend={src,c,line:best(src,c)};return this.view(el,st,ctx)}
    if(e.target.closest('[data-tx]')){this.tray=null;this.pick=null;this.pend=null;return this.view(el,st,ctx)}
    const tc=e.target.closest('[data-tc]');if(tc&&this.tray!=null){const c=+tc.dataset.tc,src=this.tray;this.pick={src,c};this.pend={src,c,line:best(src,c)};return this.view(el,st,ctx)}
    const l=e.target.closest('[data-line]');if(l&&pk){this.pend={src:pk.src,c:pk.c,line:+l.dataset.line};return this.view(el,st,ctx)}}},
  // tile flights between two draws: your own choices, and every move made by anyone (bots, online players, pass the phone)
  anim(el,st,snap){const P0=this._ps,pp=this._pp,cur=this.pend?{...this.pend}:null;
-  this._ps=JSON.parse(JSON.stringify({fac:st.fac,ctr:st.ctr,fp:st.fp,cur:st.cur,round:st.round,p:st.p.map(q=>({lines:q.lines,floor:q.floor,wall:q.wall}))}));this._pp=cur?{...cur,seat:st.cur}:null;
+  this._ps=JSON.parse(JSON.stringify({fac:st.fac,ctr:st.ctr,fp:st.fp,cur:st.cur,round:st.round,of:st.of,K:st.K,p:st.p.map(q=>({lines:q.lines,floor:q.floor,wall:q.wall}))}));this._pp=cur?{...cur,seat:st.cur}:null;
   if(!snap||!P0||st.over)return;
   const sig=s=>JSON.stringify([s.fac,s.ctr,s.fp,s.cur,s.round,s.p.map(q=>[q.lines,q.floor])]);
   const bx=el.querySelector('.az-boards'),br=bx&&bx.getBoundingClientRect();
@@ -2105,16 +2128,18 @@ const Azul={
   const vh=window.visualViewport?visualViewport.height:innerHeight,top=c.getBoundingClientRect().top+scrollY,H=Math.max(320,Math.floor(vh-top-8)),W=c.clientWidth;
   c.style.height=H+'px';const key=W+'x'+H+'|'+c.className;
   const set=(t,f,g)=>{c.style.setProperty('--t',t+'px');c.style.setProperty('--ft',f+'px');c.style.gap=g+'px'},fits=()=>c.scrollHeight<=H+1;
+  // wide screens show several boards side by side; phones show one and you swipe (set on every draw, also when the sizes are remembered)
+  const KK=c.classList.contains('az-k6')?6:5,U=2*KK+2,nb=c.querySelectorAll('.az-pb').length||1,pv=W>=760?Math.max(1,Math.min(nb,Math.floor((W+10)/(22*U+84)))):1;c.style.setProperty('--pv',pv);
   if(this._fk===key&&this._ft){set(...this._ft);return}
+  const memo=this._fm||(this._fm={});if(memo[key]){this._fk=key;this._ft=memo[key];set(...memo[key]);return}
   // biggest tiles that fit the width and height, then bigger factory tiles if there is room left
-  const tb=c.querySelector('.az-table'),TW=tb?tb.clientWidth:W,nf=c.querySelectorAll('.az-f').length||5,per=nf<=5?nf:Math.ceil(nf/2),fmax=Math.floor(((TW-16-(per-1)*6)/per-15)/2);
-  // wide screens show several boards side by side; phones show one and you swipe
-  const nb=c.querySelectorAll('.az-pb').length||1,pv=W>=760?Math.max(1,Math.min(nb,Math.floor((W+10)/(22*12+84)))):1;c.style.setProperty('--pv',pv);
-  let t=Math.max(12,Math.min(34,Math.floor((Math.min((W-(pv-1)*10)/pv,520)-74)/12)));
-  for(;t>12;t--){set(t,Math.min(Math.round(t*.86),fmax),6);if(fits())break}
-  let f=Math.min(Math.round(t*.86),fmax);for(let x=Math.min(36,Math.round(t*1.3),fmax);x>f;x--){set(t,x,6);if(fits()){f=x;break}}
+  const tb=c.querySelector('.az-table'),TW=tb?tb.clientWidth:W,nf=c.querySelectorAll('.az-f').length||5,per=nf<=5?nf:nf<=9?Math.ceil(nf/2):Math.ceil(nf/3),fmax=Math.floor(((TW-16-(per-1)*6)/per-15)/2);
+  let t=Math.max(12,Math.min(34,Math.floor((Math.min((W-(pv-1)*10)/pv,520)-74)/U)));
+  // largest size that fits, found by halving the range (a few measurements instead of one per size)
+  {let lo=12,hi=t;while(lo<hi){const m=Math.ceil((lo+hi)/2);set(m,Math.min(Math.round(m*.86),fmax),6);if(fits())lo=m;else hi=m-1}t=lo}
+  let f=Math.min(Math.round(t*.86),fmax);{let lo=f,hi=Math.max(f,Math.min(36,Math.round(t*1.3),fmax));while(lo<hi){const m=Math.ceil((lo+hi)/2);set(t,m,6);if(fits())lo=m;else hi=m-1}f=lo}
   set(t,f,6);let g=6;const slack=H-c.scrollHeight;if(slack>0){g=Math.min(16,6+Math.floor(slack/5));set(t,f,g);if(!fits())g=6}
-  set(t,f,g);this._fk=key;this._ft=[t,f,g]}
+  set(t,f,g);this._fk=key;this._ft=[t,f,g];memo[key]=this._ft}
 };
 /* ================= cascadia game module ================= */
 const HAB=[{n:'Mountain',c:'#9097a6'},{n:'Forest',c:'#2e7d4f'},{n:'Prairie',c:'#d9b84a'},{n:'Wetland',c:'#7cb98f'},{n:'River',c:'#3b82c4'}];
@@ -3810,7 +3835,9 @@ const RULES={
   ['Pattern rows','Row 1 holds 1 tile, row 2 holds 2 … row 5 holds 5. A row can only hold one colour, and not a colour already on that row of your wall.'],
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
-  ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.']]},
+  ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.'],
+  ['Bigger games (up to 10)','There are 2 factories per board, plus 1. Choose <b>Partners</b> (4+ people) and the people sitting opposite each other share one board: everyone still takes their own turn in order, and partners may not talk about their moves. With an odd number, one person plays alone. Partners win or lose together.'],
+  ['Grand board (5+ people)','Adds a 6th colour, <b>Amethyst</b>: a 6×6 wall, pattern rows of 1 to 6 tiles and a longer floor line (the last space is −4). Bonuses are the same: +2 per full row, +7 per full column, +10 for all 6 of one colour.']]},
  'seven-wonders':{goal:'Have the most victory points after 3 Ages.',sec:[
   ['Each turn','Everyone picks one card from their hand at the same time, then hands pass to the next player (left in Ages I and III, right in Age II). Each Age has 6 turns.'],
   ['What you can do with a card','<b>Build it</b> by paying its cost, <b>use it to build the next stage of your Wonder</b>, or <b>sell it</b> for 3 coins. Tap a card to see your options, then ✓ Done.'],
@@ -3963,7 +3990,7 @@ renderHome();setScene('home');
 const SCORELINE={
  carcassonne:st=>st.score.map((x,i)=>[st.names[i],x]),
  ludo:st=>st.pl.map((c,i)=>[st.names[i],st.tok[i].filter(x=>x===56).length+'/4 home',LP[c].k]),
- azul:st=>st.p.map((p,i)=>[st.names[i],p.score]),
+ azul:st=>st.names.map((nm,i)=>[nm,azP(st,i).score]),
  cascadia:st=>{const sc=caScore(st);return sc.map((x,i)=>[st.names[i],x.total])},
  'seven-wonders':st=>st.p.map((_,i)=>[i<st.n?st.names[i]:'Bot '+(i-st.n+1),swScore(st,i).total]),
  'phase-10':st=>st.names.map((n,i)=>[n,'Phase '+Math.min(10,st.phase[i])+' · '+st.score[i]+' pts']),
@@ -4005,7 +4032,7 @@ function showToss(T,M){if(!T||TOSSSEEN===T.id||Date.now()-T.at>9000)return;TOSSS
  setTimeout(()=>m.remove(),TOSSMS+500);m.onclick=e=>{if(e.target===m&&Date.now()>+T.at+TOSSMS-900)m.remove()}}
 let OVK='';
 function overPop(k,M,st,ctx){let cheer=null;if(!st.over){OVK='';return}if(AZBUSY)return;const key=k+'|'+JSON.stringify(st.over).slice(0,200)+'|'+(st.names||[]).join();if(key===OVK)return;OVK=key;
- {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0);cheer=()=>setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){if(!M.ownCheer)setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);if(!M.endReel)cheer();try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}try{rateAfterGame(k)}catch(e){}}
+ {const w0=st.over.w;let mine=w0==null||ctx.mine.size>1;if(!mine&&k==='codenames'){mine=[...ctx.mine].some(i=>st.roles&&st.roles[i]&&st.roles[i].team===w0)}else if(!mine)mine=ctx.mine.has(w0)||(!!M.isWinner&&[...ctx.mine].some(i=>M.isWinner(st,i)));cheer=()=>setTimeout(()=>{SND.play(mine?'win':'lose');if(mine){if(!M.ownCheer)setTimeout(()=>SND.play('yay'),700);confettiPop()}},250);if(!M.endReel)cheer();try{if(S&&(S.kind==='bot'||S.net)&&ctx.mine.size===1)statsRecord(k,w0!=null&&mine)}catch(e){}try{rateAfterGame(k)}catch(e){}}
  let title=String(M.status(st,ctx)).replace(/<[^>]+>/g,'');let rows=[];try{rows=SCORELINE[k]?SCORELINE[k](st):[]}catch(e){}
  if(!/win|draw|stalemate|tie/i.test(title)&&rows[st.over.w])title=rows[st.over.w][0]==='You'?'You win!':rows[st.over.w][0]+' wins!';
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
@@ -4369,12 +4396,12 @@ function lvStep(next){const cfg=panelCfg(),size=panel.querySelector('[data-g=siz
 function setupHTMLb(m){const px=false&&G.id==='pictionary'?opts('secs','Time per drawing (seconds):',[30,45,60,90],{Easy:60,Medium:45,Hard:30,Pro:30}[LEVEL]||45)+opts('rounds','Rounds (everyone draws once each round):',[1,2,3,4,5],{Easy:3,Medium:3,Hard:4,Pro:5}[LEVEL]||3):'';const r0=setupHTML0(m);if(!px||!r0.includes('<h3>'))return r0;return r0.replace(/(<\/h3>)/,'$1'+px)}
 function setupHTML0(m){const M=MODS[G.id],L=M.max>2,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),lu=G.id==='ludo';
  if(m==='bot'&&G.id==='codenames')return `<h3>Play with bots</h3>`+opts('role','Your role (bots play everyone else):',['Guesser','Spymaster'],'Guesser')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
- if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
- if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='bot')return `<h3>Play with bot</h3>`+(L?opts('n',lu?'How many bots?':'How many bots?',rng(1,M.max-1),lu?3:1):'<p>You play White against the bot.</p>')+(M.setupOpts?M.setupOpts(m):'')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
+ if(m==='pass')return `<h3>Pass the phone</h3>`+(L?opts('n',M.min===1?'How many players? (1 = solo)':'Everyone shares this device. How many players?',rng(M.min,M.max),lu?4:2):'<p>Two players share this device. White moves first.</p>')+(M.setupOpts?M.setupOpts(m):'')+`<button class="btn" style="margin-top:16px" data-go="local">Start game</button>`;
  if(!online())return setupHelp();
- if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
- if(m==='online'){const mx=MODS[G.id].max;return `<h3>Play online</h3><p>Get matched with people looking for a game right now.</p>${mx>2?opts('size','How many players?',Array.from({length:mx-1},(_,i)=>i+2),2):''}${nameField()}<div class="row"><button class="btn" data-go="match">Find a match</button></div>`}
- if(m==='screen')return `<h3>Main screen + phones</h3><p>This device shows the board for everyone. Friends scan the code or open the link on their phones to play.</p><div class="row"><button class="btn" data-go="screen">Start main screen</button></div>`}
+ if(m==='room')return `<h3>Play in a room</h3><p>Create a room and send the link. Friends who tap it join straight in.</p>${M.setupOpts?M.setupOpts(m):''}${nameField()}<div class="row"><button class="btn" data-go="create">Create room</button><span class="or">or join with a code</span><input class="field code" id="jc" maxlength="5" placeholder="CODE" aria-label="Room code"><button class="btn sec" data-go="join">Join</button></div>`;
+ if(m==='online'){const mx=MODS[G.id].max;return `<h3>Play online</h3><p>Get matched with people looking for a game right now.</p>${mx>2?opts('size','How many players?',Array.from({length:mx-1},(_,i)=>i+2),2):''}${M.setupOpts?M.setupOpts(m):''}${nameField()}<div class="row"><button class="btn" data-go="match">Find a match</button></div>`}
+ if(m==='screen')return `<h3>Main screen + phones</h3><p>This device shows the board for everyone. Friends scan the code or open the link on their phones to play.</p>${M.setupOpts?M.setupOpts(m):''}<div class="row"><button class="btn" data-go="screen">Start main screen</button></div>`}
 function pickMode(m){
  modeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));panel.hidden=false;panel.classList.add('pop');
  if(!G.ready){panel.innerHTML=`<h3>${esc(G.name)} is coming soon</h3><p>This game is being built. Ludo, Azul and Cascadia are ready to play now.</p>`;return}
