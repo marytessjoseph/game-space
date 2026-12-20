@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-20.216">
-<meta name="gs-news" content="Feedback channel: messages are now sorted by game. Tap a game to see just its feedback. 7 Wonders: cards now show the little free-build symbols like the real game, and scoring is easier to read with many players.">
+<meta name="gs-version" content="2026-12-20.217">
+<meta name="gs-news" content="Cascadia: the board now shows you good moves. Gold spots score points right away, a “no spot” tag warns you when an animal has nowhere to go, and hawks show dotted lines to the hawks they can see.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -96,7 +96,12 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-zc{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;flex-direction:column;gap:6px}.ca-zc button{width:40px;height:40px;border-radius:12px;border:2px solid #ffffffcc;background:#1d2433e6;color:#fff;font-size:22px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0007;padding:0;font-family:inherit}.ca-zc button:disabled{opacity:.35;cursor:default}.ca-board:not(.zoomed) .ca-zc [data-zr]{display:none}
 .ca-v2 .ca-disp{gap:6px}.ca-v2 .ca-pair{padding:5px 3px 4px;gap:1px;border-radius:12px}.ca-v2 .ca-mini{width:min(56px,90%)}.ca-v2 .ca-tok svg{width:30px;height:30px}.ca-v2 .ca-tokn{font-size:11.5px}
 .ca-v2 .ca-pair.free{outline:2px dashed #3fae5a;outline-offset:-4px}.ca-v2 .ca-pair em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal;font-weight:800;background:#2e9d5a;color:#fff;padding:1px 5px;border-radius:999px}
-.ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
+.ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}
+.ca-nos{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:900;white-space:nowrap;background:#e5383b;color:#fff;padding:1px 7px;border-radius:999px;box-shadow:0 1px 3px #0006;pointer-events:none}
+.ca-note{flex-basis:100%;margin:2px 0 0;padding:8px 12px;border-radius:12px;background:#e5383b22;border:1.5px solid #e5383b99;font-size:13.5px;line-height:1.35;text-align:center}
+.ca-legend{flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;font-size:12px;color:var(--soft)}
+.ca-lg{display:inline-grid;place-items:center;box-sizing:border-box;min-width:16px;height:14px;max-height:14px;border-radius:7px;font-size:9.5px;font-weight:900;padding:0 3px;flex:none}.ca-lgb{background:#ffd23f;color:#1d2433}.ca-lgg{border:2px dashed #7dff5a;width:16px;padding:0}.ca-lgm{border:2px dashed #ffffff66;background:#0004;width:16px;padding:0}
+.ca-slot.ca-meh polygon{animation:none}.ca-ok.ca-meh{animation:none}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
 .ca-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.ca-car::-webkit-scrollbar{display:none}
 .ca-card{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;border-radius:16px}.ca-card.act .ca-board{box-shadow:inset 0 0 40px #0008,0 0 0 2px #2e9d5a}
 .ca-ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:2px 4px 6px}.ca-ch>b{font-size:14px;color:var(--k)}
@@ -2229,6 +2234,27 @@ function caScore(st){const hs=st.p.map(p=>caHab(p.env)),bonus=st.p.map(()=>[0,0,
  return st.p.map((p,i)=>{const w=caWild(p.env,st.cards||'A'),hab=hs[i].reduce((a,b)=>a+b,0),b=bonus[i].reduce((a,c)=>a+c,0);return{w,hab,hs:hs[i],b,nat:p.nature,total:w.reduce((a,c)=>a+c,0)+hab+b+p.nature}})}
 function caPlace(env,t,q,r,rot){const e={...env};e[hk(q,r)]={...caRot(t,rot),a:null};return e}
 const caTokOk=(env,k,an)=>env[k]&&env[k].a==null&&env[k].w.includes(an);
+// ---- placement hints: which spots help, for this game's scoring cards (A Easy · B Medium · C Hard · D Pro)
+// hawks a spot can "see": first hawk in each of the 6 straight lines, with at least one tile between
+function caSees(env,k){const[q,r]=hp(k),out=[];HD.forEach(([a,b])=>{let cq=q,cr=r,path=[];for(let i=0;i<14;i++){cq+=a;cr+=b;const n=hk(cq,cr),T=env[n];if(!T)break;if(T.a===3){if(path.length)out.push({to:n,path});break}path.push(n)}});return out}
+// does this animal spot build toward its card, even if it scores nothing yet?
+function caSetup(env,k,an,C){const nb=caNb(env,k);
+ if(an===0){const T={A:2,B:3,C:3,D:4}[C]||2;return caGroups(env,0).some(g=>g.length<T&&g.some(x=>nb.includes(x)))}
+ if(an===1||an===2)return nb.some(n=>env[n].a===an);
+ if(an===3)return C==='A'?!nb.some(n=>env[n].a===3):caSees(env,k).length>0;
+ if(an===4)return nb.some(n=>env[n].a!=null&&env[n].a!==4);return false}
+// every legal spot for an animal: points it adds right now (all animals + nature token) and a tier
+function caTokHints(env,an,C){const tot=e=>caWild(e,C).reduce((a,b)=>a+b,0),base=tot(env),out={};
+ for(const k in env){if(!caTokOk(env,k,an))continue;const d=tot({...env,[k]:{...env[k],a:an}})-base+(env[k].k?1:0);
+  out[k]={d,tier:d>0?'best':d<0?'bad':caSetup(env,k,an,C)?'good':'meh'}}return out}
+// every open spot for a tile: best turn of the tile, habitat points it adds, edges that match a neighbour
+function caSlotHints(env,tile){const base=caHab(env).reduce((a,b)=>a+b,0),out={};
+ caSlots(env).forEach(k=>{const[q,r]=hp(k);let best=null;for(const rot of(tile.k?[0]:[0,1,2,3,4,5])){const e2=caPlace(env,tile,q,r,rot),t=e2[k];
+   let m=0;HD.forEach(([a,b],i)=>{const n=env[hk(q+a,r+b)];if(n&&n.e[(i+3)%6]===t.e[i])m++});
+   const d=caHab(e2).reduce((a,b)=>a+b,0)-base,v=d*10+m;if(!best||v>best.v)best={v,d,m,rot}}
+  out[k]={d:best.d,m:best.m,rot:best.rot,tier:best.d>0?'best':best.m>0?'good':'meh'}});return out}
+// can this animal go anywhere on the board (counting the new tile)?
+const caAnyTok=(env,an,tile)=>Object.keys(env).some(k=>caTokOk(env,k,an))||!!(tile&&tile.w.includes(an));
 const caTriple=st=>{for(let a=0;a<5;a++)if(st.dA.filter(x=>x===a).length===3)return a;return -1};
 
 /* ---- Cascadia painted art (shared defs + animals) ---- */
@@ -2426,21 +2452,33 @@ const Cascadia={
  boardSvg(st,i,U,me,an,tile){
   const P=st.p[i],act=me&&i===st.cur;let env=P.env;
   if(act&&U.pos&&tile)env=caPlace(env,tile,U.pos[0],U.pos[1],tile.k?0:U.rot);
+  const envT=env,C=st.cards||'A',TH=act&&U.stage==='token'&&an!=null?caTokHints(envT,an,C):null,SH=act&&U.stage==='place'&&tile?caSlotHints(P.env,tile):null;
   if(act&&U.stage==='token'&&U.pt&&U.pt!=='none'&&env[U.pt])env={...env,[U.pt]:{...env[U.pt],a:an}};
   const s=30,W=Math.sqrt(3)*s,xy=(q,r)=>[W*(q+r/2),1.5*s*r];
   const slots=act&&U.stage==='place'&&tile?caSlots(P.env):[];
   const keys=Object.keys(env).concat(slots);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;keys.forEach(k=>{const[x,y]=xy(...hp(k));x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
   // keep a small board from blowing up: always show at least about 5 tiles across and 4 down
   const pad=s*1.15,mw=W*5,mh=s*6.5;let bw=x1-x0+pad*2,bh=y1-y0+pad*2,bx=x0-pad,by=y0-pad;if(bw<mw){bx-=(mw-bw)/2;bw=mw}if(bh<mh){by-=(mh-bh)/2;bh=mh}const vb=`${bx} ${by} ${bw} ${bh}`;
-  let gh='',g='';const chosen=U.pt&&U.pt!=='none';
+  let gh='',g='',bd='';const chosen=U.pt&&U.pt!=='none';
+  // small "+3" / "−2" points badge above a spot (drawn last so nothing covers it)
+  const badge=(x,y,d)=>{bd+=`<g pointer-events="none"><rect x="${x-12}" y="${y-s*.8-8}" width="24" height="15" rx="7.5" fill="${d>0?'#ffd23f':'#e5383b'}" stroke="#1d2433" stroke-width="1.3"/><text x="${x}" y="${y-s*.8+3.6}" text-anchor="middle" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif" fill="${d>0?'#1d2433':'#fff'}">${d>0?'+':'−'}${Math.abs(d)}</text></g>`};
   for(const k in env){const[x,y]=xy(...hp(k));const ok=act&&U.stage==='token'&&(k===U.pt||caTokOk(env,k,an));const hx=[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-1)*Math.cos(a)},${y+(s-1)*Math.sin(a)}`}).join(' ');
    gh+=this.hexSvg(env[k],x,y,s-1,'','hab');g+=this.hexSvg(env[k],x,y,s-1,ok?`data-tok="${k}"${chosen?'':' class="ca-ok"'}`:'','top');
-   if(ok&&chosen&&k===U.pt)g+=`<circle pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#fff" stroke-width="5.5"/><circle class="ca-done" pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#22c55e" stroke-width="3.2"/>`;
+   if(ok&&chosen&&k===U.pt){g+=`<circle pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#fff" stroke-width="5.5"/><circle class="ca-done" pointer-events="none" cx="${x}" cy="${y}" r="${(s-1)*.6}" fill="none" stroke="#22c55e" stroke-width="3.2"/>`;if(TH&&TH[k]&&TH[k].d)badge(x,y,TH[k].d);
+    // a hawk: dotted lines to every hawk it can see in a straight line
+    if(an===3)caSees(envT,k).forEach(l=>{const[x2,y2]=xy(...hp(l.to));bd+=`<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#3f6fa8" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="${(s-1)*.45}" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-dasharray="4 3"/></g>`})}
    else if(ok&&chosen)g+=`<polygon points="${hx}" fill="#ffffff01" stroke="none" data-tok="${k}" style="cursor:pointer"/>`;
-   else if(ok)g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6.5" stroke-opacity=".95" stroke-linejoin="round"/><polygon points="${hx}" fill="${ANI[an].c}22" stroke="${ANI[an].c}" stroke-width="3" stroke-dasharray="5 4" data-tok="${k}" class="ca-ok"/><g class="ca-ghost" pointer-events="none" opacity=".75">${aniDisc(an,x,y,(s-1)*.34)}</g>`;
+   else if(ok){const t=(TH&&TH[k])||{tier:'good',d:0},gold=t.tier==='best';
+    // gold = scores now · normal = builds toward the card · faded = allowed but no help (still tappable)
+    if(t.tier==='best'||t.tier==='good')g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="${gold?'#ffd23f':'#fff'}" stroke-width="6.5" stroke-opacity=".95" stroke-linejoin="round"/><polygon points="${hx}" fill="${ANI[an].c}22" stroke="${gold?'#b8860b':ANI[an].c}" stroke-width="3" stroke-dasharray="5 4" data-tok="${k}" class="ca-ok"/><g class="ca-ghost" pointer-events="none" opacity=".75">${aniDisc(an,x,y,(s-1)*.34)}</g>`;
+    else g+=`<polygon points="${hx}" fill="#0000004d" stroke="#ffffff73" stroke-width="1.6" stroke-dasharray="3 4" data-tok="${k}" class="ca-ok ca-meh"/>`;
+    if(t.d)badge(x,y,t.d)}
    if(act&&U.pos&&U.stage==='place'&&k===hk(...U.pos))g+=`<polygon pointer-events="none" points="${hx}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polygon class="ca-done" points="${hx}" fill="#ffffff01" stroke="#22c55e" stroke-width="3.2" stroke-linejoin="round" data-unpos="1" style="cursor:pointer"/>`}
-  slots.forEach(k=>{const[x,y]=xy(...hp(k));if(U.pos&&hk(...U.pos)===k)return;g+=`<g data-slot="${k}" class="ca-slot"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="#ffffff08" stroke="#7dff5a99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#7dff5a">+</text></g>`});
-  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g>${gh}</g>${g}</svg>`},
+  slots.forEach(k=>{const[x,y]=xy(...hp(k));if(U.pos&&hk(...U.pos)===k)return;const t=(SH&&SH[k])||{tier:'good',d:0},c=t.tier==='best'?'#ffd23f':t.tier==='good'?'#7dff5a':'#ffffff';
+   // gold = makes a habitat area bigger · green = touches the same habitat · faded = matches nothing
+   g+=`<g data-slot="${k}" class="ca-slot${t.tier==='meh'?' ca-meh':''}"><polygon points="${[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return `${x+(s-3)*Math.cos(a)},${y+(s-3)*Math.sin(a)}`}).join(' ')}" fill="${t.tier==='meh'?'#00000033':c+'14'}" stroke="${c}${t.tier==='meh'?'55':t.tier==='best'?'':'99'}" stroke-width="${t.tier==='best'?2.4:1.5}" stroke-dasharray="4 3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="${c}${t.tier==='meh'?'66':''}">+</text></g>`;
+   if(t.d>0)badge(x,y,t.d)});
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g>${gh}</g>${g}${bd}</svg>`},
  view(el,st,ctx){
   const U=this.ui,me=ctx.mine.has(st.cur)&&!st.over,tk=st.turn+'-'+st.cur;
   if(U.turnKey!==tk||!me){const was=U.turnKey;U.turnKey=tk;U.stage='pick';U.sel=null;U.pos=null;U.rot=0;U.free=false;U.pt=null;U.nmenu=false;if(me&&was!==tk){U.jump=true;// buzz the phone when your turn starts (follows the Vibration setting; skipped when everyone shares one phone)
@@ -2460,12 +2498,20 @@ const Cascadia={
   const freeTok=U.free&&U.sel&&U.sel.ti!=null;
   const disp=[0,1,2,3].map(i=>{const t=st.dT[i],a=st.dA[i];const onT=U.sel&&U.sel.ti===i,onK=U.sel&&U.sel.ki===i;
    const can=me&&(U.stage==='pick'||(U.stage==='place'));
-   return `<button class="ca-pair${onT||onK?' on':''}${U.free?' free':''}" data-pair="${i}" ${can?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44">${aniDisc(a,0,0,20)}</svg>`:''}</span>${a!=null?`<b class="ca-tokn" style="color:color-mix(in srgb,${ANI[a].c} 72%,#000)">${ANI[a].n}</b>`:''}${U.free&&onT?'<em>tile</em>':''}${U.free&&onK&&!onT?'<em>animal</em>':''}${U.free&&onK&&onT?'<em>both</em>':''}</button>`}).join('');
+   // this animal has nowhere to go on your board (counting the tile it comes with, or your nature-token tile)
+   const nos=can&&a!=null&&!caAnyTok(st.p[st.cur].env,a,U.free&&U.sel&&U.sel.ti!=null?st.dT[U.sel.ti]:t);
+   return `<button class="ca-pair${onT||onK?' on':''}${U.free?' free':''}" data-pair="${i}" ${can?'':'disabled'}><svg viewBox="-34 -34 68 68" class="ca-mini">${t?this.hexSvg({...t,a:null},0,0,30):''}</svg><span class="ca-tok">${a!=null?`<svg viewBox="-22 -22 44 44">${aniDisc(a,0,0,20)}</svg>`:''}</span>${a!=null?`<b class="ca-tokn" style="color:color-mix(in srgb,${ANI[a].c} 72%,#000)">${ANI[a].n}</b>`:''}${U.free&&onT?'<em>tile</em>':''}${U.free&&onK&&!onT?'<em>animal</em>':''}${U.free&&onK&&onT?'<em>both</em>':''}${nos?'<i class="ca-nos">no spot</i>':''}</button>`}).join('');
   const trip=caTriple(st);
   let hint='';
   if(me){if(U.stage==='pick')hint=U.free?'🌲 Tap the tile you want, then any animal.':'Tap a tile + animal pair.';
    else if(U.stage==='place')hint=U.free&&an==null?'🌲 Now tap the animal you want from any pair.':!U.pos?'Tap a glowing + next to your tiles.':(tile&&!tile.k?'Rotate if you like, then tap ✓.':'Tap ✓ to place the tile.');
-   else if(U.stage==='token')hint=U.pt==='none'?`Tap ✓ to give back the ${ANI[an].n}.`:U.pt?`Tap ✓ to place the ${ANI[an].n}, or tap another tile.`:`Tap a glowing tile for the ${ANI[an].n}${Object.keys(st.p[st.cur].env).some(k=>caTokOk(st.p[st.cur].env,k,an))?'':' (no tile can hold it)'}.`}
+   else if(U.stage==='token')hint=U.pt==='none'?`Tap ✓ to give back the ${ANI[an].n}.`:U.pt?`Tap ✓ to place the ${ANI[an].n}, or tap another tile.`:`Tap a glowing tile for the ${ANI[an].n}${Object.keys(st.p[st.cur].env).some(k=>caTokOk(st.p[st.cur].env,k,an))?'':' — no tile can hold it, so tap Give back'}.`}
+  // explain a pair whose animal can't go anywhere: you can still take it for the tile
+  let note='',legend='';
+  if(me&&U.stage==='place'&&an!=null&&tile&&!caAnyTok(st.p[st.cur].env,an,tile)){const N=ANI[an].n,nat=st.p[st.cur].nature;
+   note=`🚫 No tile on your board can hold a ${N}. You can still take this pair just for the habitat tile, and the ${N} goes back.${!U.free&&nat>0?' Or tap 🌲 to use a nature token and pick any animal.':''}`}
+  if(me&&U.stage==='place'&&tile&&!U.pos)legend='<span class="ca-lg ca-lgb">+2</span> bigger habitat <span class="ca-lg ca-lgg"></span> same habitat touches <span class="ca-lg ca-lgm"></span> no match';
+  if(me&&U.stage==='token'&&an!=null&&!U.pt)legend='<span class="ca-lg ca-lgb">+2</span> points now <span class="ca-lg ca-lgg"></span> builds toward the card <span class="ca-lg ca-lgm"></span> no help'+(an===3&&(st.cards||'A')!=='A'?' · tap a spot to see which hawks it can see':'');
   const extra=me&&U.stage==='pick'&&trip>=0&&!st.w3?`<button class="btn sec ca-w3" data-ca="wipe3">Replace 3 ${ANI[trip].n}</button>`:'';
   // per-player boards in a swipe carousel
   const card=i=>{const P=st.p[i],act=me&&i===st.cur,W5=sc[i].w,n=P.nature;
@@ -2484,7 +2530,7 @@ const Cascadia={
   const fin=st.over?`<div class="ca-final scroll"><table><thead><tr><th></th>${st.names.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ANI.map((a,i)=>`<tr><td>${a.n}</td>${sc.map(s=>`<td>${s.w[i]}</td>`).join('')}</tr>`).join('')}${HAB.map((h,i)=>`<tr><td>${h.n}</td>${sc.map(s=>`<td>${s.hs[i]}</td>`).join('')}</tr>`).join('')}<tr><td>Habitat bonus</td>${sc.map(s=>`<td>${s.b}</td>`).join('')}</tr><tr><td>Nature tokens</td>${sc.map(s=>`<td>${s.nat}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`:'';
   if(U.gOpen==null)U.gOpen=innerWidth>=1000;
   const prevScroll=el.querySelector('.ca-car')?.scrollLeft;
-  el.innerHTML=`<div class="ca-lay ca-v2${ctx.mine.size===1||ctx.solo?' has-you':''}"><div class="ca">${turnB}${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
+  el.innerHTML=`<div class="ca-lay ca-v2${ctx.mine.size===1||ctx.solo?' has-you':''}"><div class="ca">${turnB}${msg?`<p class="ca-msg">${esc(msg)}</p>`:''}${st.over?'':`<div class="ca-disp">${disp}</div><div class="ca-hintrow">${hint?`<p class="ca-hint">${hint}</p>`:''}${extra}${note?`<p class="ca-note">${note}</p>`:''}${legend?`<p class="ca-legend">${legend}</p>`:''}</div>`}<div class="ca-car">${st.p.map((_,i)=>card(i)).join('')}</div>${fin}
    </div><details class="ca-side" ${U.gOpen?'open':''}><summary><span>Scoring guidelines</span><i class="ca-cv" aria-hidden="true"></i></summary><div class="ca-sbody">${caGuideBody(st.cards||'A')}</div></details></div>`;
   {clearInterval(this.tick);const TURN=(st.turnSec||0)*1000;if(TURN>0&&!isBot&&!st.over){const fmt=ms=>{const s2=Math.max(0,Math.ceil(ms/1000));return Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')};
    const upd=()=>{const e=el.querySelector('.ca-v2 [data-tt]');if(!e||!document.body.contains(e)){clearInterval(this.tick);return}const left=st.hold?TURN:TURN-(Date.now()-(st.tAt||Date.now()));e.textContent='⏳ '+fmt(left);e.classList.toggle('low',left<10000)};
@@ -2529,7 +2575,7 @@ const Cascadia={
      if(U.sel.ki==null||U.stage==='place'){U.sel.ki=i;return this.view(el,st,ctx)}return}
     if(!st.dT[i])return;if(U.sel&&U.sel.ti===i&&U.stage==='place'){U.stage='pick';U.sel=null;U.pos=null;return this.view(el,st,ctx)}
     if(U.stage==='pick'||U.stage==='place'){U.sel={ti:i,ki:i};U.stage='place';U.pos=null;U.rot=0;U.view=st.cur;go(st.cur,true);return this.view(el,st,ctx)}return}
-   if(sl){U.pos=hp(sl.dataset.slot);return this.view(el,st,ctx)}
+   if(sl){U.pos=hp(sl.dataset.slot);if(tile&&!tile.k){const H=caSlotHints(st.p[st.cur].env,tile)[sl.dataset.slot];if(H)U.rot=H.rot}return this.view(el,st,ctx)}
    if(e.target.closest('[data-unpos]')&&U.stage==='place'){U.pos=null;return this.view(el,st,ctx)}
    if(to&&U.stage==='token'){U.pt=to.dataset.tok;return this.view(el,st,ctx)}
    if(!b)return;const c=b.dataset.ca;
