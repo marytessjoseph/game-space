@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-19.212">
+<meta name="gs-version" content="2026-12-20.213">
 <meta name="gs-news" content="Feedback channel: messages are now sorted by game. Tap a game to see just its feedback. 7 Wonders: wars at the end of each age are shown play by play, and you can see everyone’s military tokens.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1103,6 +1103,7 @@ html.swside .sw>.sw-b .swc{width:130px;flex:none;zoom:var(--hz,.45)}
 html.swside .sw>.sw-b .swc.sel{transform:none}
 html.swside .sw .sw-sidectl{display:contents}
 .sw-pass,.sw-rvwi{display:none}
+.swb-ov.out{opacity:0;transition:opacity .35s ease;pointer-events:none}
 .swr{text-align:center}.swr-burst{font-size:40px;line-height:1;animation:swwarh .6s ease}
 .swr-win{margin:2px 0 10px;font:800 19px var(--hd,Nunito),sans-serif;color:#ffd58a}
 .swr-list{list-style:none;margin:0 auto 12px;padding:0;display:grid;gap:6px;max-width:420px;text-align:left}
@@ -3235,8 +3236,8 @@ function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round
  const drop=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=document.createElement('i'),rb=R-1-r;t.style.cssText=`left:${c*100/C}%;top:${r*100/R}%;width:${100/C+.4}%;height:${100/R+.4}%;background-image:url('${url}');background-size:${C*100}% ${R*100}%;background-position:${c/(C-1)*100}% ${r/(R-1)*100}%`;
   if(rb<from)t.className='on';else if(rb<to)drop.push([rb,rb%2?C-1-c:c,t,r,c]);g.appendChild(t)}
  drop.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const tm=[];let fin=false;
- const close=()=>{tm.forEach(clearTimeout);d.remove()};
- const finish=()=>{if(fin)return;fin=true;drop.forEach(x=>x[2].className='on');man.style.opacity='0';btn.textContent='Continue';if(done)d.querySelector('.swb-box').classList.add('glow');try{SND.play(done?'win':'pop')}catch(e){}};
+ const close=()=>{tm.forEach(clearTimeout);if(!d.isConnected)return;d.classList.add('out');setTimeout(()=>d.remove(),350)};
+ const finish=()=>{if(fin)return;fin=true;drop.forEach(x=>x[2].className='on');man.style.opacity='0';btn.textContent='Continue';if(done)d.querySelector('.swb-box').classList.add('glow');try{SND.play(done?'win':'pop')}catch(e){}tm.push(setTimeout(close,done?2500:1500))};
  drop.forEach((x,j)=>tm.push(setTimeout(()=>{x[2].className='drop';man.style.left=(x[4]*100/C)+'%';man.style.top=((x[3]-1)*100/R)+'%';if(j%4===0)try{SND.play('pop')}catch(e){}},500+j*110)));
  tm.push(setTimeout(finish,500+drop.length*110+450));
  btn.onclick=e=>{e.stopPropagation();close()};d.onclick=e=>{if(e.target===d)close()}}
