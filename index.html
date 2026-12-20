@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-20.213">
+<meta name="gs-version" content="2026-12-20.214">
 <meta name="gs-news" content="Feedback channel: messages are now sorted by game. Tap a game to see just its feedback. 7 Wonders: wars at the end of each age are shown play by play, and you can see everyone’s military tokens.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1167,7 +1167,8 @@ html:not(.dark) .sw-ms:not(.me){background:#fffaf0;color:#2b241b}
 @keyframes swwinglow{from{box-shadow:0 0 0 0 #ffd58a00}}
 @keyframes swwarh{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes swfade{from{opacity:0}}
-html.swside .sw-warbox{width:min(520px,100%);padding:8px 10px 10px}html.swside .sw-warbox h3{font-size:19px}html.swside .sw-warsub{margin-bottom:6px}html.swside .sw-wrs{gap:5px;margin-bottom:8px}html.swside .sw-wp{padding:3px 6px}
+html.swside .sw-warov{padding:6px}html.swside .sw-warbox{width:min(780px,100%);max-height:100%;display:flex;flex-direction:column;padding:6px 10px 8px}html.swside .sw-warbox h3{font-size:18px;margin:0}html.swside .sw-warsub{font-size:11.5px;margin:0 0 5px}html.swside .sw-wrs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:5px 10px;margin-bottom:6px;flex:1;min-height:0;overflow:auto;align-content:start}html.swside .sw-wp{padding:2px 6px}html.swside .sw-wp b{font-size:12.5px}html.swside .sw-wsh svg{width:18px;height:18px}html.swside .sw-wsh em{font-size:13.5px}html.swside .swt.big{height:20px;min-width:26px;font-size:12px}html.swside .sw-vs{font-size:16px}html.swside .sw-wargo{flex:none;align-self:center;min-height:36px}
+@media (orientation:landscape) and (max-height:560px){.sw-warov{padding:6px}.sw-warbox{width:min(780px,100%);max-height:100%;display:flex;flex-direction:column;padding:6px 10px 8px}.sw-warbox h3{font-size:18px;margin:0}.sw-warsub{font-size:11.5px;margin:0 0 5px}.sw-wrs{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:5px 10px;margin-bottom:6px;flex:1;min-height:0;overflow:auto;align-content:start}.sw-wp{padding:2px 6px}.sw-wp b{font-size:12.5px}.sw-wsh svg{width:18px;height:18px}.sw-wsh em{font-size:13.5px}.swt.big{height:20px;min-width:26px;font-size:12px}.sw-vs{font-size:16px}.sw-wargo{flex:none;align-self:center;min-height:36px}}
 html.swside .sw-popw{width:min(92vh,440px);max-height:calc(86vw - 30px)}html.swside .sw-popc{width:min(34vh,190px)}
 .sw-sidebtn{display:inline-block;margin-top:6px;border:1.5px solid #c9a86a;background:#fffaf0;color:#6b4a1c;border-radius:999px;padding:6px 14px;font:800 13.5px Nunito,sans-serif;cursor:pointer}
 .sw-sidectl{display:none}html.swside .sw-sidectl{display:inline-flex;gap:6px}
