@@ -10,6 +10,8 @@ Tez keeps one chat per area. A chat's first message says which one it is:
 - **Game Space (main)** — the whole app: home page, settings, accounts, rooms/online play, feedback, ratings, sound, themes, and adding new games.
 - **One chat per game** — Pictionary, Codenames, 7 Wonders, Azul, Cascadia, Carcassonne, Ludo, Phase 10. (Chess was removed in Dec 2026 and is only in git history. Phase 10 is hidden with `hidden:true` in `ALL_GAMES`: its code is still in index.html, but it's off the home page and links.)
 
+Players see new names since Dec 2026: Pictionary → **Doodle**, Codenames → **Word Spies**, 7 Wonders → **Wonders of the World**, Azul → **Tile Palace**, Cascadia → **Wild Trails of PNW**, Carcassonne → **Castle Roads** (Ludo unchanged). Only the `name` in `ALL_GAMES` changed; ids, links, code names and chat names stay the old ones. Never show the old names to players in new text.
+
 In a game chat, change only that game's code unless Tez asks for more. If a request needs shared code (turn bar, rooms, settings, sound engine), say so and keep the change small; tell Tez it affects every game.
 
 ## Several chats edit the same file — avoid clashes

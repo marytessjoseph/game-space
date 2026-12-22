@@ -12,9 +12,9 @@ An installable web app (PWA). It runs in any browser, and on Android or iPhone y
   - **Pass the phone**: everyone on one device
   - **Main screen + phones**: a laptop, TV or tablet shows the board; friends scan the QR code or open the link to play from their phones
 - Rooms: the host can pass host to anyone (in the lobby or mid-game), and must pick a new host when leaving. If the host's connection drops, the earliest-joined player takes over automatically. Anyone who leaves mid-game has their turns played by the bot.
-- Online matchmaking for Ludo and Azul can be 2, 3 or 4 players.
+- Online matchmaking for Ludo and Tile Palace can be 2, 3 or 4 players.
 - Every move waits for a ✓ Done tap, so players can try options before ending their turn.
-- Games: Chess, Ludo, Azul, Cascadia, 7 Wonders, Phase 10, Codenames and Pictionary — all playable, each with Easy / Medium / Hard / Pro levels, rules and a turn-by-turn guide.
+- Games: Ludo, Tile Palace (Azul), Wild Trails of PNW (Cascadia), Wonders of the World (7 Wonders), Castle Roads (Carcassonne), Phase 10, Word Spies (Codenames) and Doodle (Pictionary) — all playable, each with Easy / Medium / Hard / Pro levels, rules and a turn-by-turn guide.
 
 Bot and Pass the phone work with no setup. Sign-in, saving to the cloud and all online modes need Supabase (free), set up once:
 
