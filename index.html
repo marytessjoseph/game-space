@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-22.219">
+<meta name="gs-version" content="2026-12-22.220">
 <meta name="gs-news" content="New names, same games: Pictionary is now Doodle, Codenames is Word Spies, 7 Wonders is Wonders of the World, Azul is Tile Palace, Cascadia is Wild Trails of PNW and Carcassonne is Castle Roads. Tile Palace now plays up to 10 people: share a board with the partner sitting opposite you, or try the new Grand board with a 6th colour. Wild Trails of PNW: the board now shows you good moves, with gold spots that score right away.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -98,7 +98,7 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-v2 .ca-pair.free{outline:2px dashed #3fae5a;outline-offset:-4px}.ca-v2 .ca-pair em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal;font-weight:800;background:#2e9d5a;color:#fff;padding:1px 5px;border-radius:999px}
 .ca-hintrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:22px}.ca-hint{margin:0;font-weight:700;font-size:14px;text-align:center}
 .ca-nos{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:900;white-space:nowrap;background:#e5383b;color:#fff;padding:1px 7px;border-radius:999px;box-shadow:0 1px 3px #0006;pointer-events:none}
-.ca-note{flex-basis:100%;margin:2px 0 0;padding:8px 12px;border-radius:12px;background:#e5383b22;border:1.5px solid #e5383b99;font-size:13.5px;line-height:1.35;text-align:center}
+.ca-note{flex-basis:100%;margin:0;padding:3px 10px;border-radius:10px;background:#e5383b22;border:1.5px solid #e5383b99;font-size:12.5px;line-height:1.3;text-align:center}
 .ca-legend{flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;font-size:12px;color:var(--soft)}
 .ca-lg{display:inline-grid;place-items:center;box-sizing:border-box;min-width:16px;height:14px;max-height:14px;border-radius:7px;font-size:9.5px;font-weight:900;padding:0 3px;flex:none}.ca-lgb{background:#ffd23f;color:#1d2433}.ca-lgg{border:2px dashed #7dff5a;width:16px;padding:0}.ca-lgm{border:2px dashed #ffffff66;background:#0004;width:16px;padding:0}
 .ca-slot.ca-meh polygon{animation:none}.ca-ok.ca-meh{animation:none}.ca-w3{min-height:34px;font-size:13px;padding:0 12px}
@@ -2534,9 +2534,10 @@ const Cascadia={
   // explain a pair whose animal can't go anywhere: you can still take it for the tile
   let note='',legend='';
   if(me&&U.stage==='place'&&an!=null&&tile&&!caAnyTok(st.p[st.cur].env,an,tile)){const N=ANI[an].n,nat=st.p[st.cur].nature;
-   note=`🚫 No tile on your board can hold a ${N}. You can still take this pair just for the habitat tile, and the ${N} goes back.${!U.free&&nat>0?' Or tap 🌲 to use a nature token and pick any animal.':''}`}
-  if(me&&U.stage==='place'&&tile&&!U.pos)legend='<span class="ca-lg ca-lgb">+2</span> bigger habitat <span class="ca-lg ca-lgg"></span> same habitat touches <span class="ca-lg ca-lgm"></span> no match';
-  if(me&&U.stage==='token'&&an!=null&&!U.pt)legend='<span class="ca-lg ca-lgb">+2</span> points now <span class="ca-lg ca-lgg"></span> builds toward the card <span class="ca-lg ca-lgm"></span> no help'+(an===3&&(st.cards||'A')!=='A'?' · tap a spot to see which hawks it can see':'');
+   note=`🚫 No spot for a ${N}: you can take it just for the tile (the ${N} goes back)${!U.free&&nat>0?', or tap 🌲 to pick any animal':''}.`}
+  const learn=st.turn<st.n*3;
+  if(learn&&me&&U.stage==='place'&&tile&&!U.pos)legend='<span class="ca-lg ca-lgb">+2</span> bigger habitat <span class="ca-lg ca-lgg"></span> same habitat touches <span class="ca-lg ca-lgm"></span> no match';
+  if(learn&&me&&U.stage==='token'&&an!=null&&!U.pt)legend='<span class="ca-lg ca-lgb">+2</span> points now <span class="ca-lg ca-lgg"></span> builds toward the card <span class="ca-lg ca-lgm"></span> no help'+(an===3&&(st.cards||'A')!=='A'?' · tap a spot to see which hawks it can see':'');
   const extra=me&&U.stage==='pick'&&trip>=0&&!st.w3?`<button class="btn sec ca-w3" data-ca="wipe3">Replace 3 ${ANI[trip].n}</button>`:'';
   // per-player boards in a swipe carousel
   const card=i=>{const P=st.p[i],act=me&&i===st.cur,W5=sc[i].w,n=P.nature;
@@ -2568,7 +2569,9 @@ const Cascadia={
   car.onscroll=()=>{clearTimeout(U.sct);U.sct=setTimeout(()=>{const w=car.clientWidth||1,i=Math.round(car.scrollLeft/w);if(i!==U.view&&i>=0&&i<st.n)U.view=i},90)};
   {const fit=()=>{const bs=el.querySelectorAll('.ca-v2 .ca-board');if(!bs.length)return;if(innerWidth>=900){bs.forEach(b=>b.style.height='');return}
     let y=bs[0].getBoundingClientRect().top;for(let q=bs[0].parentElement;q;q=q.parentElement)y+=q.scrollTop||0;
-    const h=Math.round(Math.max(240,Math.min(innerHeight-y-(st.over?12:58),bs[0].clientWidth*1.35)));bs.forEach(b=>b.style.height=h+'px')};
+    const h=Math.round(Math.max(200,Math.min(innerHeight-y-(st.over?12:58),bs[0].clientWidth*1.35)));bs.forEach(b=>b.style.height=h+'px');
+    // then measure: if the page still runs past the bottom of the screen, take that much off the board so everything fits on one screen
+    const se=document.scrollingElement,over=se.scrollHeight-innerHeight;if(over>0&&!st.over){const h2=Math.max(200,h-over);if(h2<h)bs.forEach(b=>b.style.height=h2+'px')}};
    fit();if(!this._fitOn){this._fitOn=1;addEventListener('resize',()=>{const e=document.querySelector('.ca-v2');if(e)fit()})}}
   // pinch to zoom (and drag to move when zoomed) on each board; double-tap resets
   const apply=(zb)=>{const i=+zb.dataset.zb,z=U.z[i]||{s:1,x:0,y:0},w=zb.querySelector('.ca-zw');w.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`;zb.classList.toggle('zoomed',z.s>1.05);
