@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-23.222">
+<meta name="gs-version" content="2026-12-24.223">
 <meta name="gs-news" content="New names, same games: Pictionary is now Doodle, Codenames is Word Spies, 7 Wonders is Wonders of the World, Azul is Tile Palace, Cascadia is Wild Trails of PNW and Carcassonne is Castle Roads. Tile Palace now plays up to 10 people: share a board with the partner sitting opposite you, or try the new Grand board with a 6th colour. Wild Trails of PNW: the board now shows you good moves, with gold spots that score right away.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,6 +78,7 @@ html.ingame #gp .bar #hdUndo~.roomb,html.ingame #gp .bar #hdMenu:not([hidden])~.
 .ca-v2 .ca-card .ca-bar,.ca-v2 .ca-card:not(.act) .ca-bar{border:5px solid var(--k);border-bottom:0;background:color-mix(in srgb,var(--k) 14%,var(--p1))}.ca-v2 .ca-card .ca-bar.bot{border:5px solid var(--k);border-top:0}.ca-v2 .ca-card .ca-board,.ca-v2 .ca-card.act .ca-board{border:0;box-shadow:inset 0 0 0 5px var(--k),inset 0 0 40px #0008}/* other players' boards: cool slate background in their colour, so your warm wooden board stands out */.ca-v2.has-you .ca-card:not(.you) .ca-board{background:radial-gradient(120% 100% at 50% 30%,color-mix(in srgb,var(--k) 32%,#2b3242),#141925)}.ca-v2.has-you .ca-card:not(.you) .ca-bar{background:color-mix(in srgb,var(--k) 28%,#1a2030)}.ca-ownrow{display:flex;padding:0 14px}.ca-own{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 4px 11px;border-radius:12px 12px 0 0;background:var(--k);color:#fff;font-weight:900;font-size:14.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ca-own i{width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
 .ca-bar .ca-cb{width:40px;height:40px;font-size:19px}.ca-bar .ca-ctl{gap:5px}
 .ca-v2 .ca-side summary{padding:7px 14px;font-size:14.5px}.ca-v2 .ca-side{border-radius:12px}
+.ov-tie{margin:8px 2px 0;font-size:13.5px;line-height:1.4;text-align:center;opacity:.9}
 .ca-bar .ca-nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:5;min-width:220px}
 .ca-v2 .ca-card .ca-board{border-top-left-radius:0;border-top-right-radius:0}
 .ca-pager{display:flex;align-items:center;gap:8px;margin-top:2px}.ca-swipe{flex:0 0 auto;font-size:11.5px;font-weight:700;opacity:.6;white-space:nowrap}
@@ -2414,7 +2415,7 @@ const Cascadia={
     v-=bt.env[k].w.length*.15;if(v>tv){tv=v;tk=k}}
    const total=bt.v+tv+(tk?0:-.3);if(total>best){best=total;bm={t:'play',ti,ki:ti,free:false,q:bt.q,r:bt.r,rot:bt.rot,tq:tk?hp(tk)[0]:null,tr:tk?hp(tk)[1]:null}}}
   return bm},
- status(st,ctx){if(st.over){const w=st.over.w,s=st.over.sc[w].total;return ctx.solo?(st.n===1?`Final score: ${s}`:ctx.mine.has(w)?`You win with ${s}!`:`${st.names[w]} wins with ${s}.`):`${st.names[w]} wins with ${s}!`}
+ status(st,ctx){if(st.over){const w=st.over.w,s=st.over.sc[w].total,tb=this.tieInfo(st);if(tb){const you=ctx.solo&&ctx.mine.has(w);if(tb.shared)return `It's a tie at ${s} points!`;return you?`You win the tiebreak at ${s}!`:`${st.names[w]} wins the tiebreak at ${s}.`}return ctx.solo?(st.n===1?`Final score: ${s}`:ctx.mine.has(w)?`You win with ${s}!`:`${st.names[w]} wins with ${s}.`):`${st.names[w]} wins with ${s}!`}
   const left=Math.ceil((st.total-st.turn)/st.n),me=ctx.mine.has(st.cur);return `${st.msg?st.msg+' ':''}${me?(ctx.solo?'Your turn':st.names[st.cur]+'’s turn'):st.names[st.cur]+'’s turn'} · ${left} turn${left>1?'s':''} left`},
  ui:{stage:'pick',sel:null,pos:null,rot:0,free:false,view:null,turnKey:'',pt:null},
  hexSvg(t,cx,cy,s,extra='',layer='both'){const pts=i=>{const a=Math.PI/180*(-60*i-30),b=Math.PI/180*(-60*i+30);return `${cx},${cy} ${cx+s*Math.cos(a)},${cy+s*Math.sin(a)} ${cx+s*Math.cos(b)},${cy+s*Math.sin(b)}`};
@@ -2431,6 +2432,11 @@ const Cascadia={
   if(layer==='hab')return `<g ${extra}>${hab}</g>`;if(layer==='top')return `<g ${extra} pointer-events="${extra?'auto':'none'}">${top}</g>`;
   return `<g ${extra}><g>${hab}</g>${top}</g>`},
  gameExit:true,
+ tieInfo(st){if(!st.over||!st.over.sc||st.n<2)return null;const sc=st.over.sc,w=st.over.w,top=sc[w].total,tied=sc.map((x,i)=>i).filter(i=>sc[i].total===top);if(tied.length<2)return null;
+  return{tied,shared:tied.filter(i=>sc[i].nat===sc[w].nat).length>1}},
+ endNote(st,ctx){const tb=this.tieInfo(st);if(!tb)return'';const sc=st.over.sc,nm=i=>ctx.mine.has(i)&&ctx.mine.size===1?'You':st.names[i],top=sc[st.over.w].total;
+  const list=tb.tied.map(i=>`${esc(nm(i))} ${sc[i].nat}`).join(' · ');
+  return `<p class="ov-tie">${tb.shared?`Tied on ${top} points and on nature tokens 🌲 (${list}), so the win is shared.`:`Tied on ${top} points. Tiebreak: whoever has more nature tokens 🌲 left wins (${list}).`}</p>`},
  endReel(st,ctx,done){const sc=st.over.sc,n=st.n,M=this,C=st.cards||'A';let i=-1,tm=null,live=true;
   document.getElementById('careel')?.remove();const m=document.createElement('div');m.id='careel';m.className='modal careel';document.body.appendChild(m);
   const who=j=>st.names[j]==='You'||(ctx.mine.has(j)&&ctx.mine.size===1)?'Your board':st.names[j]+'’s board';
@@ -4044,11 +4050,11 @@ function overPop(k,M,st,ctx){let cheer=null;if(!st.over){OVK='';return}if(AZBUSY
  const num=v=>{const m=String(v).match(/-?\d+/);return m?+m[0]:0},w=st.over.w;
  const order=rows.map((r,i)=>({r,i})),lowWins=k==='phase-10';if(k!=='chess'&&k!=='codenames'&&k!=='ludo')order.sort((a,b)=>(lowWins?0:num(b.r[1])-num(a.r[1]))||(a.i===w?-1:b.i===w?1:0));
  if(k==='ludo'||k==='phase-10')order.sort((a,b)=>(a.i===w?-1:b.i===w?1:0));
- const table=M.overTable?M.overTable(st):order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${M.gameExit?['🥇 1st','🥈 2nd','🥉 3rd','4th','5th'][n]:i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
+ const table=M.overTable?M.overTable(st):order.length&&k!=='chess'?`<table class="ov-t">${order.map(({r,i},n)=>`<tr class="${i===w||(k==='codenames'&&i===w)?'win':''}"><td>${M.gameExit?['🥇 1st','🥈 2nd','🥉 3rd','4th','5th'][M.tieInfo&&M.tieInfo(st)?.shared&&M.tieInfo(st).tied.includes(i)?0:n]:i===w?'🏆':n+1}</td><td><i style="background:${r[2]||(M.colorOf?M.colorOf(i):'#888')}"></i>${esc(String(r[0]))}</td><td>${esc(String(r[1]))}</td></tr>`).join('')}</table>`:'';
  const galItems=k==='pictionary'&&M.gal?Object.keys(M.gal).sort((a,b)=>a-b).map(x=>M.gal[x]):[];
  const LV=['Easy','Medium','Hard','Pro'],li=LV.indexOf(LEVEL||st.level),nextLv=li>=0&&li<3?LV[li+1]:null;
  const pop=()=>{if(cheer&&M.endReel){cheer();cheer=null}$('ovpop')?.remove();const m=document.createElement('div');m.id='ovpop';m.className='modal ovm';
-  m.innerHTML=`<div class="mbox ovbox"><div class="ov-burst">🎉</div><h3>${esc(title)}</h3>${table}<div class="ov-acts">${(!S.net||S.host)?`<button class="btn ov-main" data-ov="again">↻ Play again${k==='codenames'&&S.cfg&&S.cfg.role?' (swap roles)':''}</button>`:'<p class="muted">Waiting for the host to start a new game…</p>'}
+  m.innerHTML=`<div class="mbox ovbox"><div class="ov-burst">🎉</div><h3>${esc(title)}</h3>${table}${M.endNote?M.endNote(st,ctx):''}<div class="ov-acts">${(!S.net||S.host)?`<button class="btn ov-main" data-ov="again">↻ Play again${k==='codenames'&&S.cfg&&S.cfg.role?' (swap roles)':''}</button>`:'<p class="muted">Waiting for the host to start a new game…</p>'}
    ${nextLv&&!S.net?`<button class="btn sec" data-ov="next">Next level: ${nextLv} →</button>`:''}
    ${!S.net&&!M.gameExit?'<button class="btn sec" data-ov="modes">Change players or mode</button>':''}
    ${galItems.length?'<button class="btn sec" data-ov="reel">🎬 Watch drawings</button>':''}
