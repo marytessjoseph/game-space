@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-25.227">
-<meta name="gs-news" content="Doodle: hundreds of new words so they repeat far less, and you now pick the drawing time (1 minute by default) separately from the difficulty. Offline play fixed: Game Space now opens in airplane mode. Open it once while online after this update, then bots and pass-the-phone work with no internet.">
+<meta name="gs-version" content="2026-12-25.228">
+<meta name="gs-news" content="Wonders of the World: 5 new wonders (Great Wall, Petra, Colosseum, Taj Mahal, Machu Picchu), 5 new guilds, extra cards in every Age, and new teal power cards with one-time special moves!">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -810,6 +810,8 @@ html.dark .ltag.ok{color:#5fe08f}.inv-row{display:flex;flex-wrap:wrap;align-item
 .sw-me span{display:flex;align-items:center;gap:4px}.sw-me svg.swi{height:22px;width:auto}
 .sw-pop{position:fixed;inset:0;z-index:9999;background:#000b;display:grid;place-items:center;padding:20px}.sw-popc{width:min(72vw,250px);text-align:center}.sw-popc .swc{width:100%}.sw-popc p{color:#fff;font-weight:700;margin-top:12px}
 html.dark .sw-tb{background:#2a2f3a;color:#ece6da}html.dark .sw-tb[aria-pressed=true]{background:var(--k);color:#fff}
+.sw-pwb{display:inline-flex;align-items:center;gap:2px;font:800 10.5px Nunito,sans-serif;color:#0b4f52;background:#d9f3f2;border:1px solid #0f8a8f66;border-radius:999px;padding:1px 6px;white-space:nowrap}.sw-pwb svg.swi{height:14px!important;width:auto}
+.swc.c-power .swc-ban{background:linear-gradient(#dff6f5,#b9e7e5)}.swc.c-power .swc-nm::before{content:'⚡ '}
 #bd:has(>.sw)>.sline{display:none}
 .sw-tabs:has(.sw-tb:nth-child(6)) .sw-tb{padding:6px 10px;font-size:13px;border-width:1.5px}.sw-tabs:has(.sw-tb:nth-child(6)){gap:5px;flex-wrap:wrap;justify-content:center;overflow:visible}
 .sw-car{overflow-y:hidden;transition:height .25s ease}
@@ -3110,7 +3112,7 @@ const Pictionary={
 };
 /* ================= 7 wonders game module ================= */
 const SWR={W:'Wood',S:'Stone',C:'Clay',O:'Ore',G:'Glass',P:'Papyrus',L:'Cloth'},SWRAW='WSCO',SWMAN='GPL';
-const SWCOL={brown:'#9a6a3c',grey:'#8e96a8',blue:'#2f74de',yellow:'#e8a90f',red:'#d9483b',green:'#169a4c',purple:'#8d5bd6'};
+const SWCOL={brown:'#9a6a3c',grey:'#8e96a8',blue:'#2f74de',yellow:'#e8a90f',red:'#d9483b',green:'#169a4c',purple:'#8d5bd6',power:'#0f8a8f'};
 const SWSCI={compass:'⊙',gear:'⚙',tablet:'▭'};
 // name, colour, cost, effect, players-it-appears-at, chain(free if you own)
 const SWCARDS=[[ // Age I
@@ -3135,10 +3137,30 @@ const SWCARDS=[[ // Age I
  ['Lodge','green','CCLP',{sci:'compass'},[3,6],'Dispensary'],['Observatory','green','OOGL',{sci:'gear'},[3,7],'Laboratory'],['University','green','WWGP',{sci:'tablet'},[3,4],'Library'],['Academy','green','SSSG',{sci:'compass'},[3,7],'School'],['Study','green','WPL',{sci:'gear'},[3,5],'School']]];
 const SWGUILDS=[['Workers Guild','OOCSW',{guild:'brown',vp:1}],['Craftsmen Guild','OOSS',{guild:'grey',vp:2}],['Traders Guild','LPG',{guild:'yellow',vp:1}],['Philosophers Guild','CCCLP',{guild:'green',vp:1}],['Spies Guild','CCCG',{guild:'red',vp:1}],
  ['Magistrates Guild','WWWSL',{guild:'blue',vp:1}],['Builders Guild','SSCCG',{guild:'wonder',vp:1,self:1}],['Shipowners Guild','WWWGP',{ship:1}],['Scientists Guild','WWOOP',{sci:'any'}],['Strategists Guild','OOSL',{guild:'defeat',vp:1}]];
+// Extra guilds (new ways to score)
+SWGUILDS.push(['Bankers Guild','SSOL',{gcoin:1}],['Heroes Guild','OOSG',{gwins:2}],['Architects Guild','WWSSP',{guild:'wonder',vp:2,own:1}],['Collectors Guild','WCGL',{gcols:1}],['Diplomats Guild','CCOPL',{gpeace:1}]);
+// Alternative cards: each game swaps some standard cards for one of these (same colour, same age) for variety
+const SWALT=[[ // Age I
+ ['Fountain','blue','C',{vp:3}],['Shrine','blue','',{vp:2}],['Caravan Stop','yellow','',{coins:4}],['Toll Road','yellow','',{per:'brown',who:'all',coins:1}],
+ ['Watchtower','red','S',{sh:1}],['Militia','red','W',{sh:1}],['Herbalist','green','C',{sci:'compass'}],['Abacus School','green','W',{sci:'gear'}],['Archive','green','S',{sci:'tablet'}]],
+[ // Age II
+ ['Amphitheater','blue','SSW',{vp:4}],['Hall of Muses','blue','CLP',{vp:4}],['Oracle','blue','WWG',{vp:4}],['Customs House','yellow','',{per:'red',who:'all',coins:1}],['Moneylender','yellow','O',{coins:6}],
+ ['War Camp','red','WWS',{sh:2}],['Watch Post','red','CCO',{sh:2}],['Medicine Hall','green','WLG',{sci:'compass'}],['Mill Works','green','SSP',{sci:'gear'}],['Record Hall','green','COP',{sci:'tablet'}]],
+[ // Age III
+ ['Opera House','blue','WWCGL',{vp:6}],['Royal Garden','blue','CCCWP',{vp:6}],['Grand Temple','blue','SSCCGP',{vp:7}],['Exchange','yellow','OOL',{per:'blue',who:'self',coins:1,vpper:1}],['Treasury','yellow','SSG',{per:'red',who:'self',coins:2,vpper:1}],
+ ['Castle','red','SSSOW',{sh:3}],['War Machines','red','WWOOC',{sh:3}],['Planetarium','green','OOGP',{sci:'gear'}],['Great Library','green','WWLP',{sci:'tablet'}],['Medical School','green','CCSG',{sci:'compass'}]]];
+// Power cards (teal): one-time special moves. name, cost, effect, photo, ages
+const SWPOWER=[['Raiders','',{steal:2},'Red cards',[1]],['Architect','W',{freeBuild:1},'Purple cards',[1]],['Battle Standard','O',{sh:1,tiewin:1},'Red cards',[1]],['Peace Treaty','',{peace:1},'Blue cards',[1]],
+ ['Raiding Party','WO',{steal:3},'Red cards',[2]],['Master Builder','SC',{freeStage:1},'Pyramids of Egypt',[2]],['Royal Architect','LG',{freeBuild:1},'Purple cards',[2]],['Peace Accord','CC',{peace:1},'Blue cards',[2]],['War Banner','OO',{sh:1,tiewin:1},'Red cards',[2]],['Gold Rush','SW',{coins:6},'Yellow cards',[2]],
+ ['Plunder','OOW',{steal:4},'Red cards',[3]],['Grand Architect','WGP',{freeBuild:1},'Purple cards',[3]],['Master Mason','SSO',{freeStage:1},'Pyramids of Egypt',[3]],['Peace Summit','CCL',{peace:1},'Blue cards',[3]],['Gold Hoard','SG',{coins:9},'Yellow cards',[3]]];
+const SWPGUIDE=[['steal','Take 2 / 3 / 4 coins (Age I / II / III) from each neighbour right away.'],['freeBuild','Your next card that has a cost is built free. One use.'],['freeStage','Your next wonder stage is built free. One use.'],['peace','You can’t lose a war at the end of this Age (no −1 tokens).'],['tiewin','+1 shield, and from now on you win every tied war.'],['coins','Gold: 6 coins (Age II) or 9 coins (Age III) right away.']];
 const SWWON=[{n:'Colossus of Rhodes',r:'O',st:[['WW',{vp:3}],['CCC',{sh:2}],['OOOO',{vp:7}]],stB:[['SSS',{sh:1,vp:3,coins:3}],['OOOO',{sh:1,vp:4,coins:4}]]},{n:'Lighthouse of Alexandria',r:'G',st:[['SS',{vp:3}],['OO',{prodw:['W','S','O','C']}],['GG',{vp:7}]],stB:[['CC',{prodw:['W','S','O','C']}],['WW',{prodw:['G','P','L']}],['SSS',{vp:7}]]},
  {n:'Temple of Artemis',r:'P',st:[['SS',{vp:3}],['WW',{coins:9}],['PP',{vp:7}]],stB:[['SS',{vp:2,coins:4}],['WW',{vp:3,coins:4}],['PLG',{vp:5,coins:4}]]},{n:'Hanging Gardens',r:'C',st:[['CC',{vp:3}],['WWW',{sci:'any'}],['CCCC',{vp:7}]],stB:[['CL',{vp:3}],['WWG',{vp:4}],['CCCP',{sci:'any'}]]},
  {n:'Statue of Zeus',r:'W',st:[['WW',{vp:3}],['SS',{coins:5,vp:2}],['OO',{vp:7}]],stB:[['WW',{coins:3,vp:1}],['SS',{vp:5}],['OOL',{vp:6}]]},{n:'Mausoleum',r:'L',st:[['CC',{vp:3}],['OOO',{coins:6,vp:1}],['LL',{vp:7}]],stB:[['OO',{vp:2,coins:4}],['CCC',{vp:1,coins:5}],['GPL',{vp:3,coins:4}]]},{n:'Pyramids of Giza',r:'S',st:[['SS',{vp:3}],['WWW',{vp:5}],['SSSS',{vp:7}]],stB:[['WW',{vp:3}],['SSS',{vp:5}],['CCC',{vp:5}],['SSSSP',{vp:7}]]}];
 function swDeck(age,n){const P=Math.max(3,n);let d=[];SWCARDS[age-1].forEach(([name,col,cost,eff,ps,chain])=>ps.forEach(p=>{if(p<=P)d.push({name,col,cost,eff,chain})}));
+ {const alts=shuf(SWALT[age-1].slice()),used=new Set(d.map(c=>c.name)),ok=c=>['blue','yellow','red','green'].includes(c.col)&&!c.eff.flex&&!c.eff.trade;
+  d=d.map(c=>{if(!ok(c)||Math.random()>.35)return c;const k=alts.findIndex(a=>a[1]===c.col&&!used.has(a[0]));if(k<0)return c;const a=alts.splice(k,1)[0];used.add(a[0]);return{name:a[0],col:a[1],cost:a[2],eff:a[3]}});
+  const np=P<=4?2:3,pw=shuf(SWPOWER.filter(x=>x[4].includes(age)));for(let k=0;k<np&&k<pw.length;k++){const x=pw[k],card={name:x[0],col:'power',cost:x[1],eff:x[2],ph:x[3]},slots=shuf(d.map((c,j)=>j).filter(j=>(d[j].col==='blue'||d[j].col==='yellow')&&ok(d[j])));if(slots.length)d[slots[0]]=card;else d.push(card)}}
  if(age===3)shuf(SWGUILDS.slice()).slice(0,P+2).forEach(([name,cost,eff])=>d.push({name,col:'purple',cost,eff}));
  shuf(d);const need=7*P;while(d.length<need)d.push({...d[Math.floor(Math.random()*d.length)]});return d.slice(0,need).map((c,i)=>({...c,id:age*1000+i}))}
 const swLand=()=>document.documentElement.classList.contains('swside')||matchMedia('(orientation:landscape) and (max-height:560px)').matches;
@@ -3175,6 +3197,14 @@ function swWarShow(st,nm,col,me){const D=st.warD;if(!D)return;$('swwar')?.remove
  document.body.insertAdjacentHTML('beforeend',`<div class="sw-warov" id="swwar"><div class="sw-warbox"><h3>⚔ War! End of Age ${A}</h3><p class="sw-warsub">Neighbours compare shields. More shields wins <b>+${D.win}</b>, fewer loses <b>−1</b>, a tie gives nothing.</p><div class="sw-wrs">${D.pr.map(([a,b,w],k)=>`<div class="sw-wr${a===me||b===me?' mine':''}" style="--d:${(k*gap).toFixed(2)}s">${side(a,w,b)}<span class="sw-vs">⚔</span>${side(b,w,a)}</div>`).join('')}</div><button class="btn sw-wargo">Continue</button></div></div>`);
  const ov=$('swwar');ov.onclick=e=>{if(e.target===ov||e.target.closest('.sw-wargo'))ov.remove()};
  D.pr.forEach(([a,b,w],k)=>{setTimeout(()=>{try{SND.play('thud')}catch(e){}},k*gap*1000+250);if(w>=0)setTimeout(()=>{try{SND.play(w===me?'ding':'pop')}catch(e){}},k*gap*1000+650)})}
+SWWON.push({n:'Great Wall of China',r:'S',st:[['WW',{sh:1,vp:2}],['SSS',{sh:2}],['OOOO',{vp:7}]],stB:[['SS',{sh:1,coins:2}],['WWW',{sh:2,vp:2}],['SSSL',{sh:1,vp:4}]]},
+ {n:'Petra',r:'C',st:[['CC',{vp:3}],['WWW',{coins:7}],['CCCC',{vp:7}]],stB:[['SC',{coins:4,vp:1}],['CCO',{prodw:['G','P','L']}],['CCCG',{coins:5,vp:5}]]},
+ {n:'Colosseum',r:'O',st:[['SS',{vp:3}],['OOO',{sh:2,vp:1}],['SSSS',{vp:7}]],stB:[['OO',{sh:1,vp:2}],['WWO',{sh:1,vp:2}],['SSSL',{sh:1,vp:5}]]},
+ {n:'Taj Mahal',r:'G',st:[['SS',{vp:3}],['GL',{coins:4,vp:2}],['SSSP',{vp:7}]],stB:[['WG',{vp:3,coins:2}],['SSL',{sci:'any'}],['CCGP',{vp:7}]]},
+ {n:'Machu Picchu',r:'W',st:[['WW',{vp:3}],['SSS',{prodw:['W','S','O','C']}],['WWWL',{vp:7}]],stB:[['SS',{coins:3,vp:2}],['WWO',{prodw:['G','P','L']}],['SSSG',{vp:5,sh:1}]]});
+// Wonder pictures: photo when we have one, otherwise a simple titled placeholder (until real photos are added)
+const SWWEMO={'Great Wall of China':'🧱','Petra':'🏜️','Colosseum':'🏟️','Taj Mahal':'🕌','Machu Picchu':'⛰️'};
+function swWUrl(n){const f=phUrl(SWWPH[n]||n);if(f)return f;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a4"/><stop offset="1" stop-color="#b98a4e"/></linearGradient></defs><rect width="600" height="300" fill="url(#g)"/><text x="300" y="165" text-anchor="middle" font-size="120">${SWWEMO[n]||'🏛'}</text><text x="300" y="250" text-anchor="middle" font-size="40" font-family="Georgia,serif" font-weight="700" fill="#3a2a14">${n}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 const swW=p=>{const W=SWWON[p.won];return p.side==='B'?{...W,st:W.stB}:W};
 const swN=(st,i,dir)=>(i+(dir==='L'?st.P-1:1))%st.P;
 function swProd(st,i,forTrade){const p=st.p[i],out=[[swW(p).r]];p.cards.forEach(c=>{if(c.eff.prod)c.eff.prod.forEach(o=>out.push(o));if(!forTrade&&c.eff.flex)out.push(c.eff.flex)});
@@ -3189,15 +3219,16 @@ function swPay(st,i,cost){ // cheapest way to pay; returns {coins,L,R} or null
   for(const[dir,arr,u]of[['L',nb.L,uL],['R',nb.R,uR]])for(let j=0;j<arr.length;j++)if(!u[j]&&arr[j].includes(r)){u[j]=true;const c=price(dir,r);dfs(k+1,L+(dir==='L'?c:0),R+(dir==='R'?c:0));u[j]=false;break}};
  dfs(0,0,0);if(!best||coin+best.L+best.R>p.coins)return null;return{coins:coin,L:best.L,R:best.R}}
 const swOwns=(p,name)=>p.cards.some(c=>c.name===name);
-function swOptions(st,i,card){const p=st.p[i],o={disc:true};if(!swOwns(p,card.name)){if(card.chain&&card.chain.split('|').some(n=>swOwns(p,n)))o.build={coins:0,L:0,R:0,free:true};else{const pay=swPay(st,i,card.cost);if(pay)o.build=pay}}
- const k=p.stages.length;if(k<swW(p).st.length){const pay=swPay(st,i,swW(p).st[k][0]);if(pay)o.wonder=pay}return o}
+function swOptions(st,i,card){const p=st.p[i],o={disc:true};if(!swOwns(p,card.name)){if(card.chain&&card.chain.split('|').some(n=>swOwns(p,n)))o.build={coins:0,L:0,R:0,free:true};else if(p.fb&&card.cost)o.build={coins:0,L:0,R:0,via:'fb'};else{const pay=swPay(st,i,card.cost);if(pay)o.build=pay}}
+ const k=p.stages.length;if(k<swW(p).st.length){if(p.fs)o.wonder={coins:0,L:0,R:0,via:'fs'};else{const pay=swPay(st,i,swW(p).st[k][0]);if(pay)o.wonder=pay}}return o}
 function swCount(st,i,what){const p=st.p[i];if(what==='wonder')return p.stages.length;if(what==='defeat')return p.mil.filter(x=>x<0).length;return p.cards.filter(c=>c.col===what).length}
 function swSci(p,wonderSt){const c={compass:0,gear:0,tablet:0};let wild=0;p.cards.forEach(x=>{if(x.eff.sci==='any')wild++;else if(x.eff.sci)c[x.eff.sci]++});p.stages.forEach((_,k)=>{if(swW(p).st[k][1].sci)wild++});
  const score=(a,b,d)=>a*a+b*b+d*d+7*Math.min(a,b,d);let best=0;const rec=(w,a,b,d)=>{if(!w){best=Math.max(best,score(a,b,d));return}rec(w-1,a+1,b,d);rec(w-1,a,b+1,d);rec(w-1,a,b,d+1)};rec(wild,c.compass,c.gear,c.tablet);return best}
+function swGX(st,i,e){const p=st.p[i];if(e.gcoin)return Math.floor(p.coins/4);if(e.gwins)return e.gwins*p.mil.filter(x=>x>0).length;if(e.gcols)return new Set(p.cards.map(c=>c.col)).size;if(e.gpeace)return Math.max(0,2*(st.over||st.age>3?3:st.age-1)-p.mil.filter(x=>x<0).length);return 0}
 function swScore(st,i){const p=st.p[i],L=swN(st,i,'L'),R=swN(st,i,'R'),s={mil:p.mil.reduce((a,b)=>a+b,0),coin:Math.floor(p.coins/3),won:0,civ:0,com:0,guild:0,sci:swSci(p)};
  p.stages.forEach((_,k)=>s.won+=swW(p).st[k][1].vp||0);
  p.cards.forEach(c=>{const e=c.eff;if(c.col==='blue')s.civ+=e.vp||0;if(e.vpper)s.com+=e.vpper*swCount(st,i,e.per);
-  if(e.guild){s.guild+=e.vp*((e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild))}if(e.ship)s.guild+=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple')});
+  if(e.guild){s.guild+=e.vp*(e.own?swCount(st,i,e.guild):(e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild))}s.guild+=swGX(st,i,e);if(e.ship)s.guild+=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple')});
  s.total=s.mil+s.coin+s.won+s.civ+s.com+s.guild+s.sci;return s}
 const swShields=(st,i)=>{const p=st.p[i];let s=0;p.cards.forEach(c=>s+=c.eff.sh||0);p.stages.forEach((_,k)=>s+=swW(p).st[k][1].sh||0);return s};
 function swResolve(st){ // everyone has picked
@@ -3205,15 +3236,20 @@ function swResolve(st){ // everyone has picked
  picks.forEach((a,i)=>{const p=st.p[i],h=st.hands[i],card=h.find(c=>c.id===a.id);st.hands[i]=h.filter(c=>c.id!==a.id);
   if(a.as==='disc'){coinsGain[i]+=3;st.discard.push(card);p.last=`sold a card (+3 coins)`;return}
   const pay=a.pay||{coins:0,L:0,R:0};p.coins-=pay.coins+pay.L+pay.R;coinsGain[swN(st,i,'L')]+=pay.L;coinsGain[swN(st,i,'R')]+=pay.R;
+  if(pay.via==='fb')p.fb=0;if(pay.via==='fs')p.fs=0;
   if(a.as==='wonder'){const k=p.stages.length;p.stages.push(card.id);const e=swW(p).st[k][1];if(e.coins)coinsGain[i]+=e.coins;p.last=`built Wonder stage ${k+1}`;return}
   p.cards.push(card);const e=card.eff;if(e.coins&&!e.per)coinsGain[i]+=e.coins;
   if(e.per){const L=swN(st,i,'L'),R=swN(st,i,'R');const n=e.who==='all'?swCount(st,i,e.per)+swCount(st,L,e.per)+swCount(st,R,e.per):swCount(st,i,e.per);coinsGain[i]+=e.coins*n}
-  p.last=`built ${card.name}`});
- coinsGain.forEach((g,i)=>st.p[i].coins+=g);st.pick=Array(P).fill(null);st.turn++;
+  if(e.freeBuild)p.fb=1;if(e.freeStage)p.fs=1;if(e.peace)p.peace=st.age;if(e.tiewin)p.tiewin=1;if(e.steal)(st._steal=st._steal||[]).push([i,e.steal]);
+  p.last=`built ${card.name}${pay.via==='fb'?' for free (Architect)':''}`});
+ coinsGain.forEach((g,i)=>st.p[i].coins+=g);
+ if(st._steal){st._steal.forEach(([i,n])=>{let got=0;[swN(st,i,'L'),swN(st,i,'R')].forEach(j=>{const t=Math.min(n,st.p[j].coins);st.p[j].coins-=t;got+=t});st.p[i].coins+=got;st.p[i].last+=` and took ${got} coin${got===1?'':'s'} from neighbours`});delete st._steal}
+ st.pick=Array(P).fill(null);st.turn++;
  if(st.turn<6){const dir=st.age===2?'R':'L',old=st.hands.slice();st.hands=old.map((_,i)=>old[dir==='L'?(i+1)%P:(i+P-1)%P]);st.msg=`Age ${st.age} · turn ${st.turn+1} of 6`;return}
  st.hands.forEach(h=>st.discard.push(...h));
  const win=[0,1,3,5][st.age],sh=st.p.map((_,i)=>swShields(st,i));const log=[],prs=[];
- for(let i=0;i<P;i++){const R=swN(st,i,'R');prs.push([i,R,sh[i]>sh[R]?i:sh[R]>sh[i]?R:-1]);if(sh[i]>sh[R]){st.p[i].mil.push(win);st.p[R].mil.push(-1);log.push(`${st.pnames[i]} beat ${st.pnames[R]}`)}else if(sh[R]>sh[i]){st.p[R].mil.push(win);st.p[i].mil.push(-1);log.push(`${st.pnames[R]} beat ${st.pnames[i]}`)}}
+ for(let i=0;i<P;i++){const R=swN(st,i,'R'),ti=!!st.p[i].tiewin,tr=!!st.p[R].tiewin;let w=sh[i]>sh[R]?i:sh[R]>sh[i]?R:ti&&!tr?i:tr&&!ti?R:-1;prs.push([i,R,w]);
+  if(w>=0){const l=w===i?R:i;st.p[w].mil.push(win);if(st.p[l].peace===st.age)log.push(`${st.pnames[w]} beat ${st.pnames[l]} (no loss: Peace)`);else{st.p[l].mil.push(-1);log.push(`${st.pnames[w]} beat ${st.pnames[l]}${sh[i]===sh[R]?' (tie won by Battle Standard)':''}`)}}}
  st.war=log;st.warD={age:st.age,win,sh,pr:prs};if(st.age===3){const sc=st.p.map((_,i)=>swScore(st,i));let w=0;sc.forEach((s,i)=>{if(s.total>sc[w].total||(s.total===sc[w].total&&st.p[i].coins>st.p[w].coins))w=i});st.over={w,sc};st.msg='Game over!';return}
  st.age++;st.turn=0;const d=swDeck(st.age,P);st.hands=Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7));st.msg=`Age ${st.age} begins! Wars: ${log.join(', ')||'all peaceful'}.`}
 function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];
@@ -3228,7 +3264,9 @@ function swBotPick(st,i,lvl){const h=st.hands[i],p=st.p[i];
    if(e.prod)v+=(4-st.age)*1.6*e.prod.length;if(e.flex)v+=2.5;if(e.vp&&c.col==='blue')v+=e.vp;if(e.coins&&!e.per)v+=e.coins/3+(p.coins<3?1:0);if(e.per)v+=2+(e.vpper?2:0);if(e.trade)v+=st.age===1?1.5:.5;
    if(e.sh){const diff=mySh+e.sh-nbSh;v+=(diff>=0&&mySh<=nbSh?[0,1.5,3,5][st.age]:.5)*(lvl==='Pro'?1.4:1)}
    if(e.sci){const fake={...p,cards:p.cards.concat([c])};v+=(swSci(fake)-sciNow)*(lvl==='Pro'?.9:.7)}
-   if(e.guild){v+=e.vp*(swCount(st,L,e.guild)+swCount(st,R,e.guild)+(e.self?swCount(st,i,e.guild):0))}if(e.ship)v+=swCount(st,i,'brown')+swCount(st,i,'grey');
+   if(e.guild){v+=e.vp*(e.own?swCount(st,i,e.guild)+1:swCount(st,L,e.guild)+swCount(st,R,e.guild)+(e.self?swCount(st,i,e.guild):0))}if(e.ship)v+=swCount(st,i,'brown')+swCount(st,i,'grey');
+   if(e.gcoin)v+=p.coins/4+1;if(e.gwins)v+=e.gwins*p.mil.filter(x=>x>0).length+1;if(e.gcols)v+=new Set(p.cards.map(x=>x.col)).size+1;if(e.gpeace)v+=Math.max(0,6-p.mil.filter(x=>x<0).length-1);
+   if(e.steal)v+=e.steal*.55+.5;if(e.freeBuild)v+=p.fb?0:st.age<3?4:2.5;if(e.freeStage)v+=!p.fs&&p.stages.length<swW(p).st.length?4:0;if(e.peace)v+=mySh<nbSh?[0,1.5,3,5][st.age]*.8:.4;if(e.tiewin)v+=p.tiewin?0:1;
    consider({t:'pick',id:c.id,as:'build',pay:o.build},v)}
   if(o.wonder){const e=swW(p).st[p.stages.length][1],cost=o.wonder.coins+o.wonder.L+o.wonder.R;consider({t:'pick',id:c.id,as:'wonder',pay:o.wonder},(e.vp||0)+(e.coins||0)/3+(e.sh||0)*1.5+(e.sci?4:0)+(e.prodw?3:0)-cost*.4+(st.age===3?1:0))}
   consider({t:'pick',id:c.id,as:'disc'},1+(p.coins<2?1.5:0)-(lvl==='Pro'&&h.length<=2?0:0))});
@@ -3261,6 +3299,10 @@ const swArr=d=>swSv(9,18,d==='L'?'<path d="M10 5L2 12l8 7z" fill="#4a3a26"/>':'<
 const swChip=(col,s=18)=>col==='wonder'?swSv(s,s,'<path d="M2 20L12 4l10 16z" fill="#d6b56d" stroke="#7a5e26" stroke-width="1.1"/><path d="M6 14h12M8.5 10h7" stroke="#7a5e26" stroke-width="1"/>'):col==='defeat'?swSv(s,s,'<circle cx="12" cy="12" r="10.5" fill="#3a2a22" stroke="#c8362b" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" fill="#f3d7a8">-1</text>'):swSv(s*.7,s,`<rect x="2.5" y="1.5" width="11" height="21" rx="2" fill="${SWCOL[col]}" stroke="#0007" stroke-width="1.2"/><rect x="4.5" y="4" width="7" height="4" rx="1" fill="#fff6"/>`,'0 0 16 24');
 const SWSL='<i class="sw-sl">/</i>';
 function swEff(e){
+ const tb=t=>`<span class="sw-pwb">${t}</span>`;
+ if(e.steal)return tb(`${swArr('L')}−${e.steal}${swCoin('',14)}${swArr('R')} steal`);if(e.freeBuild)return tb('⚡ next card free');if(e.freeStage)return tb('⚡ next stage free');if(e.peace)return tb('🕊️ no war losses');
+ if(e.tiewin)return swShield()+tb('wins ties');if(e.gcoin)return tb(`${swVP(1,16)} per 4 ${swCoin('',14)}`);if(e.gwins)return tb(`${swVP(e.gwins,16)} per war win`);if(e.gcols)return tb(`${swVP(1,16)} per colour`);if(e.gpeace)return tb(`${swVP(1,16)} per war not lost`);
+ if(e.guild&&e.own)return swChip(e.guild)+swVP(e.vp);
  if(e.prod)return e.prod.map(o=>o.map(r=>swR(r)).join(SWSL)).join('');
  if(e.prodw)return e.prodw.map(r=>swR(r)).join(SWSL);
  if(e.flex)return e.flex.map(r=>swR(r)).join(SWSL);
@@ -3274,7 +3316,7 @@ const swHash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const SWGROUND='<path d="M0 54Q30 48 60 52T100 52V70H0z" fill="#c9a86a"/><path d="M0 60Q40 56 100 60" stroke="#b08e52" stroke-width="1.5" fill="none"/>';
 const SWPH={brown:{W:'Wood',S:'Stone',C:'Clay / brick',O:'Ore'},grey:{G:'Glass',P:'Papyrus',L:'Cloth'},blue:'Blue cards',yellow:'Yellow cards',red:'Red cards',green:'Green cards',purple:'Purple cards'};
 const SWWPH={'Colossus of Rhodes':'Colossus of Rhodes','Lighthouse of Alexandria':'Lighthouse of Alexandria','Temple of Artemis':'Temple of Artemis','Hanging Gardens':'Walls of Babylon','Statue of Zeus':'Statue of Zeus','Mausoleum':'Mausoleum at Halicarnassus','Pyramids of Giza':'Pyramids of Egypt'};
-function swArt(c){const e=c.eff,m=SWPH[c.col];let item=typeof m==='string'?m:null,badge='';
+function swArt(c){const e=c.eff,m=SWPH[c.col];let item=c.ph||(typeof m==='string'?m:null),badge='';
  if(!item&&m){const res=(e.prod?e.prod.flat():e.flex||[]);item=m[res[0]];}
  const sci=c.col==='green'?`<circle cx="50" cy="16" r="12" fill="#fbf3dfee" stroke="#2e7d4f" stroke-width="1.2"/><g transform="translate(40 6) scale(.83)">${SWSCIICO[e.sci==='any'?'compass':e.sci]}</g>`:'';
  const draw=swArtDraw(c).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
@@ -3297,7 +3339,7 @@ function swArtDraw(c){const h=swHash(c.name),e=c.eff,col=c.col,r=(e.prod&&e.prod
  else s=`${SWGROUND}<rect x="18" y="26" width="64" height="28" fill="#d8c8a8" stroke="#7a6a4a" stroke-width=".8"/><path d="M14 26L50 8l36 18z" fill="#6a3f8f" stroke="#3a1f52" stroke-width=".8"/>${[28,44,56,72].map((x,i)=>`<path d="M${x-5} 30h10v14l-5-4-5 4z" fill="${i%2?'#8d5bd6':'#6a3f8f'}" stroke="#3a1f52" stroke-width=".6"/><circle cx="${x}" cy="35" r="2" fill="#e8b324"/>`).join('')}<path d="M45 54V46a5 5 0 0110 0v8z" fill="#3a2a1a"/>`;
  return `<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><rect width="100" height="70" fill="url(#swSky)"/>${s}</svg>`}
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="swVig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2b1a0a" stop-opacity=".45"/></radialGradient><linearGradient id="swSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset=".6" stop-color="#f9ead0"/><stop offset="1" stop-color="#efe0c2"/></linearGradient></defs></svg>');
-const SWCOLN={brown:'brown (raw material)',grey:'grey (goods)',yellow:'yellow (trade)',red:'red (military)',blue:'blue (points)',green:'green (science)',purple:'purple (guild)'};
+const SWCOLN={brown:'brown (raw material)',grey:'grey (goods)',yellow:'yellow (trade)',red:'red (military)',blue:'blue (points)',green:'green (science)',purple:'purple (guild)',power:'teal (power)'};
 function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-1).join(', ')+' or '+a[a.length-1]:a[0]},pl=(n,w)=>n+' '+w+(n>1?'s':''),t=[];
  const what=k=>k==='wonder'?'wonder stage':k==='defeat'?'war defeat (−1 token)':SWCOLN[k]+' card';
  if(e.prod){const m={};e.prod.filter(o=>o.length===1).forEach(o=>m[o[0]]=(m[o[0]]||0)+1);if(Object.keys(m).length)t.push('Gives you '+Object.entries(m).map(([r,n])=>n+' '+SWR[r]).join(' and ')+' every turn to build with.');
@@ -3307,7 +3349,16 @@ function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-
  if(e.sh)t.push(`Adds ${pl(e.sh,'military shield')}. At the end of each age you compare shields with each neighbour: more shields wins you points (1 in Age I, 3 in Age II, 5 in Age III), fewer loses you 1 point.`);
  if(e.per){const w=what(e.per);t.push(`Gives you ${pl(e.coins,'coin')} right away for each ${w} ${e.who==='all'?'you and your two neighbours have':'you have'}.`+(e.vpper?` At the end it is also worth ${pl(e.vpper,'point')} for each ${w} you have.`:''))}
  else if(e.coins)t.push(`Gives you ${e.coins} coins right away.`);
- if(e.guild)t.push(`At the end of the game, worth ${pl(e.vp,'point')} for each ${what(e.guild)} ${e.self?'you and your two neighbours have':'your two neighbours have'}.`);
+ if(e.guild)t.push(`At the end of the game, worth ${pl(e.vp,'point')} for each ${what(e.guild)} ${e.own?'you have built':e.self?'you and your two neighbours have':'your two neighbours have'}.`);
+ if(e.gcoin)t.push('At the end of the game, worth 1 extra point for every 4 coins you have (on top of the normal coin points).');
+ if(e.gwins)t.push(`At the end of the game, worth ${e.gwins} points for each war you won.`);
+ if(e.gcols)t.push('At the end of the game, worth 1 point for each different card colour you have (this purple card counts too).');
+ if(e.gpeace)t.push('At the end of the game, worth 1 point for each war you did not lose (wins and ties both count). There are 6 wars in a game.');
+ if(e.steal)t.push(`Power card: right away, takes up to ${e.steal} coins from each of your two neighbours and gives them to you.`);
+ if(e.freeBuild)t.push('Power card: the next card you build that has a cost is free (no resources or coins). One use.');
+ if(e.freeStage)t.push('Power card: your next wonder stage is free (no resources or coins). One use.');
+ if(e.peace)t.push('Power card: peace for this age. At the end of this age you can’t lose a war, so you get no −1 tokens. You can still win.');
+ if(e.tiewin)t.push('Power card: from now on you win every war that ends in a tie on shields.');
  if(e.ship)t.push('At the end of the game, worth 1 point for each brown, grey and purple card you have (this card counts too).');
  if(e.sci)t.push(e.sci==='any'?'Counts as any one science symbol (compass, gear or tablet). At the end it becomes whichever one scores you the most.':`A science symbol (${e.sci}). At the end, each kind of symbol scores its count times itself (2 = 4 points, 3 = 9), plus 7 points for every full set of compass + gear + tablet.`);
  if(e.vp&&!e.guild)t.push(`Worth ${pl(e.vp,'point')} at the end of the game.`);
@@ -3316,7 +3367,7 @@ function swDesc(e){const or=a=>{a=a.map(r=>SWR[r]);return a.length>1?a.slice(0,-
 const SWSYM=['💧','🌙','🎭','📖','🐎','🎯','⚖️','🐫','☀️','🌿','📜','⚓','🔦','⚙️','🪖','🧱','🎓','🔭','⚕️','🦉','🍇','🏺','🪔','🗝️','🪶','🕯️'];
 const SWLINK=(()=>{const m={};let k=0;SWCARDS.flat().forEach(x=>{if(!x[5])return;const src=x[5].split('|'),have=src.map(n=>m[n]).find(Boolean),sy=have||SWSYM[k++%SWSYM.length];src.forEach(n=>{if(!m[n])m[n]=sy})});return m})();
 function swCardDesc(c){let t=swDesc(c.eff);if(c.chain)t+=` Free to build if you already have ${c.chain.split('|').join(' or ')}.`;const nx=SWCARDS.flat().filter(x=>x[5]&&x[5].split('|').includes(c.name)).map(x=>x[0]);if(nx.length)t+=` Later, it lets you build ${[...new Set(nx)].join(' and ')} for free.`;return t}
-const SWTYPES=[['brown','Raw materials','Make Wood, Stone, Clay or Ore every turn, so you can build without buying.'],['grey','Goods','Make Glass, Papyrus or Cloth every turn.'],['yellow','Trade','Coins, cheaper buying from neighbours, or bonus coins and points.'],['red','Military','Shields. You fight both neighbours at the end of every age.'],['blue','Points','Simply worth points at the end.'],['green','Science','Symbols that score more the more you collect.'],['purple','Guilds','Age III only. Score points for what your neighbours (or you) have built.']];
+const SWTYPES=[['brown','Raw materials','Make Wood, Stone, Clay or Ore every turn, so you can build without buying.'],['grey','Goods','Make Glass, Papyrus or Cloth every turn.'],['yellow','Trade','Coins, cheaper buying from neighbours, or bonus coins and points.'],['red','Military','Shields. You fight both neighbours at the end of every age.'],['blue','Points','Simply worth points at the end.'],['green','Science','Symbols that score more the more you collect.'],['purple','Guilds','Age III only. Score points for what your neighbours (or you) have built.'],['power','Power cards','Teal cards with a one-time special move: steal coins, build your next card or wonder stage free, avoid war losses, or win tied wars.']];
 function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),sc=swScore(st,i),AG={1:'Age I',3:'Age II',5:'Age III'};
  const what=k=>k==='wonder'?'stages':k==='defeat'?'defeats':k;
  const secs=[];
@@ -3327,8 +3378,9 @@ function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),
  p.cards.forEach(c=>{const e=c.eff;
   if(c.col==='blue')civ.push({v:e.vp||0,lbl:c.name});
   if(e.vpper){const n=swCount(st,i,e.per);com.push({v:e.vpper*n,lbl:`${c.name} (${e.vpper}×${n} ${what(e.per)})`})}
-  if(e.guild){const n=(e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild);gu.push({v:e.vp*n,lbl:`${c.name} (${e.vp}×${n} ${what(e.guild)})`})}
-  if(e.ship){const n=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple');gu.push({v:n,lbl:`${c.name} (1×${n})`})}});
+  if(e.guild){const n=e.own?swCount(st,i,e.guild):(e.self?swCount(st,i,e.guild):0)+swCount(st,L,e.guild)+swCount(st,R,e.guild);gu.push({v:e.vp*n,lbl:`${c.name} (${e.vp}×${n} ${what(e.guild)})`})}
+  if(e.ship){const n=swCount(st,i,'brown')+swCount(st,i,'grey')+swCount(st,i,'purple');gu.push({v:n,lbl:`${c.name} (1×${n})`})}
+  const gx=swGX(st,i,e);if(e.gcoin||e.gwins||e.gcols||e.gpeace)gu.push({v:gx,lbl:`${c.name} (${e.gcoin?p.coins+' coins ÷ 4':e.gwins?e.gwins+'×'+(gx/e.gwins)+' war wins':e.gcols?gx+' colours':gx+' wars not lost'})`})});
  secs.push({k:'civ',items:civ},{k:'com',items:com},{k:'guild',items:gu});
  const cnt={compass:0,gear:0,tablet:0};let wild=0;
  p.cards.forEach(x=>{if(x.eff.sci==='any')wild++;else if(x.eff.sci)cnt[x.eff.sci]++});p.stages.forEach((_,k)=>{if(W.st[k][1].sci)wild++});
@@ -3337,7 +3389,7 @@ function swBreak(st,i){const p=st.p[i],W=swW(p),L=swN(st,i,'L'),R=swN(st,i,'R'),
  secs.push({k:'sci',items:sci});
  secs.forEach(x=>{x.total=sc[x.k];const sum=x.items.reduce((a,b)=>a+b.v,0);if(sum!==x.total)x.items=[{v:x.total,lbl:'total'}]});
  return secs}
-function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round(R*(k-1)/T),to=Math.round(R*k/T),done=k>=T,url=phUrl(SWWPH[W.n],700);
+function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round(R*(k-1)/T),to=Math.round(R*k/T),done=k>=T,url=swWUrl(W.n);
  const d=document.createElement('div');d.id='swbuild';d.className='swb-ov';
  d.innerHTML=`<div class="swb-box"><b class="swb-t">${done?'🎉 '+W.n+' is complete!':'🏛 Stage '+k+' of '+T+' built!'}</b><div class="swb-art"><div class="swb-ghost" style="background-image:url('${url}')"></div><div class="swb-grid"></div><span class="swb-man" aria-hidden="true">👷</span></div><p class="swb-s">${done?'Every stage is finished. Your wonder stands complete!':'Builders are laying the '+(k===1?'foundation':'next level')+' of '+W.n+'…'}</p><button class="btn swb-skip">Skip</button></div>`;
  document.body.appendChild(d);const g=d.querySelector('.swb-grid'),man=d.querySelector('.swb-man'),art=d.querySelector('.swb-art'),btn=d.querySelector('.swb-skip');
@@ -3350,12 +3402,12 @@ function swBuildAnim(W,k,T){$('swbuild')?.remove();const R=6,C=8,from=Math.round
  drop.forEach((x,j)=>tm.push(setTimeout(()=>{x[2].className='drop';man.style.left=(x[4]*100/C)+'%';man.style.top=((x[3]-1)*100/R)+'%';if(j%4===0)try{SND.play('pop')}catch(e){}},500+j*110)));
  tm.push(setTimeout(finish,500+drop.length*110+450));
  btn.onclick=e=>{e.stopPropagation();close()};d.onclick=e=>{if(e.target===d)close()}}
-const SWGRP=[['brown','Raw materials'],['grey','Goods'],['yellow','Trade'],['red','Military'],['blue','Points'],['green','Science'],['purple','Guilds']];
+const SWGRP=[['brown','Raw materials'],['grey','Goods'],['yellow','Trade'],['red','Military'],['blue','Points'],['green','Science'],['purple','Guilds'],['power','Power']];
 const swCostLbl=cost=>{const m={};cost.split('').forEach(r=>m[r]=(m[r]||0)+1);return Object.entries(m).map(([r,n])=>`<span class="sw-ci" aria-label="${n} ${r==='$'?'coins':SWR[r]}">${r==='$'?swCoin(n,22):swR(r,22).repeat(n)}</span>`).join('')};
 const Wonders={
  min:2,max:7,undo:false,botDelay:900,hidden:true,
  seatLabel:i=>'Player '+(i+1),colorOf:i=>['#c98a1e','#2f6f9f','#b8434f','#4f8a3a','#7a5aa8','#c8582b','#2f7f8f'][i],
- init(n,lv,o){const P=Math.max(3,n),pool=shuf([0,1,2,3,4,5,6]);let last=-1;try{last=+(localStorage.getItem('gs-sw-last')??-1)}catch(e){}if(pool[0]===last)pool.push(pool.shift());const won=pool.slice(0,P),d=swDeck(1,P),side='A';try{localStorage.setItem('gs-sw-last',won[0])}catch(e){}
+ init(n,lv,o){const P=Math.max(3,n),pool=shuf(SWWON.map((_,k)=>k));let last=-1;try{last=+(localStorage.getItem('gs-sw-last')??-1)}catch(e){}if(pool[0]===last)pool.push(pool.shift());const won=pool.slice(0,P),d=swDeck(1,P),side='A';try{localStorage.setItem('gs-sw-last',won[0])}catch(e){}
   return{n,P,level:lv||'Medium',age:1,turn:0,p:won.map(w=>({won:w,side,coins:3,cards:[],stages:[],mil:[],last:''})),hands:Array.from({length:P},(_,i)=>d.slice(i*7,i*7+7)),pick:Array(P).fill(null),ready:Array(P).fill(false),discard:[],war:[],over:null,msg:'Choose your wonder board side'}},
  turn:()=>-1,
  anyTurn:(st,a)=>a.t==='pick'||a.t==='flip'||a.t==='sideok',
@@ -3415,14 +3467,14 @@ const Wonders={
  swPop(html){$('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popw">${html}</div></div>`);$('swpop').onclick=()=>$('swpop').remove()},
  sidePrev(st,i){const p=st.p[i],W=swW(p);
   return `<div class="sw-tab sw-spv"><div class="sw-spv-h"><b>${W.n}</b><span class="sw-resc">${swR(W.r,20)}<span><small>starts with</small> ${SWR[W.r]}</span></span></div>
-   <div class="sw-wimg" style="background-image:url('${phUrl(SWWPH[W.n],500)}')"></div>
+   <div class="sw-wimg" style="background-image:url('${swWUrl(W.n)}')"></div>
    <div class="sw-stages" style="grid-template-columns:repeat(${W.st.length},1fr)">${W.st.map((sg,k)=>`<div class="sw-stg"><em>Stage ${k+1}</em><span class="sw-sc">${swCostLbl(sg[0])}</span><span class="sw-se"><small>gives</small>${swEff(sg[1])}</span></div>`).join('')}</div></div>`},
  tableau(st,i){const p=st.p[i],W=swW(p),res={};swProd(st,i,false).forEach(o=>{const k=o.join('/');res[k]=(res[k]||0)+1});const sc=swScore(st,i).total,sh=swShields(st,i);
   const groups=SWGRP.map(([col,lbl])=>[col,lbl,p.cards.map((c,j)=>[c,j]).filter(([c])=>c.col===col)]).filter(g=>g[2].length);
   const lite=this.ui&&this.ui.vw!=null&&i!==this.ui.vw;
   return `<div class="sw-tab${lite?' lite':''}"><div class="sw-wtop"><span class="sw-sidec">${p.side==='B'?'☾ Night side':'☀ Day side'}</span><span class="sw-resc">${swR(W.r,22)}<span><small>starts with</small> ${SWR[W.r]}</span></span></div><div class="sw-won"><b>${W.n}</b></div>
    <div class="sw-stat3"><span>${swCoin(p.coins,24)}<b>${p.coins}</b><small>coins</small></span><span>${swShield(24)}<b>${sh}</b><small>military</small></span><span>${swVP('★',24)}<b>${sc}</b><small>points</small></span></div>
-   <div class="sw-wimg" style="background-image:url('${phUrl(SWWPH[W.n],500)}')"></div><div class="sw-stages" style="grid-template-columns:repeat(${W.st.length},1fr)">${W.st.map((sg,k)=>{const on=k<p.stages.length;return `<button class="sw-stg${on?' on':''}" data-stg="${i}:${k}" aria-label="Stage ${k+1}: what it does"><em>${on?'✓ Stage '+(k+1):'Stage '+(k+1)}</em>${on?'':`<span class="sw-sc">${swCostLbl(sg[0])}</span>`}<span class="sw-se"><small>${on?'gave':'gives'}</small>${swEff(sg[1])}</span></button>`}).join('')}</div>
+   <div class="sw-wimg" style="background-image:url('${swWUrl(W.n)}')"></div><div class="sw-stages" style="grid-template-columns:repeat(${W.st.length},1fr)">${W.st.map((sg,k)=>{const on=k<p.stages.length;return `<button class="sw-stg${on?' on':''}" data-stg="${i}:${k}" aria-label="Stage ${k+1}: what it does"><em>${on?'✓ Stage '+(k+1):'Stage '+(k+1)}</em>${on?'':`<span class="sw-sc">${swCostLbl(sg[0])}</span>`}<span class="sw-se"><small>${on?'gave':'gives'}</small>${swEff(sg[1])}</span></button>`}).join('')}</div>
    <h5 class="sw-h">Makes every turn</h5><div class="sw-res">${Object.entries(res).map(([k,n])=>`<i>${k.split('/').map(r=>swR(r,18)).join(SWSL)}<span>${k.split('/').map(r=>SWR[r]).join(' or ')}${n>1?' <b>×'+n+'</b>':''}</span></i>`).join('')}</div>
    <h5 class="sw-h">Cards built <b>${p.cards.length}</b>${p.stages.length?` · Wonder stages <b>${p.stages.length}/${W.st.length}</b>`:''}</h5>
    ${groups.length?`<div class="sw-stacks">${groups.map(([col,lbl,cs])=>`<div class="sw-grp" style="--c:${SWCOL[col]}"><div class="sw-gh">${lbl}<b>${cs.length}</b></div>${cs.map(([c,j])=>`<button class="swm" style="--c:${SWCOL[col]}" data-pc="${i}:${j}" aria-label="${c.name}"><span class="swm-e">${swEff(c.eff)}</span><span class="swm-n">${c.name}</span>${SWLINK[c.name]?`<span class="swm-lo" title="Lets you build a card with this symbol for free">→${SWLINK[c.name]}</span>`:''}</button>`).join('')}</div>`).join('')}</div>`:'<p class="sw-none">No cards built yet.</p>'}
@@ -3443,7 +3495,7 @@ const Wonders={
   const lab=i=>i===Ln&&i!==vw?'◀ '+esc(nm(i)):i===Rn&&i!==vw?esc(nm(i))+' ▶':esc(nm(i));
   const top=`<div class="sw-tabs">${order.map(i=>`<button class="sw-tb" data-sv="${i}" aria-pressed="${i===U.view}" style="--k:${this.colorOf(i)}">${lab(i)}</button>`).join('')}<button class="sw-tb sw-gb" data-guide="1" aria-label="What do the cards do?" title="Guide">ⓘ<span class="sw-gbt"> Guide</span></button><span class="sw-sidectl"><button class="sw-tb" data-sside="flip" aria-label="Turn the other way" title="Turn the other way">⇅</button><button class="sw-tb" data-sside="" aria-label="Back to upright" title="Back to upright">↺<span class="sw-gbt"> Upright</span></button></span></div>`;
   const andJ=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
-  const payTxt=p=>p.free?'free ✓ matching symbol':[p.coins?p.coins+'¢ to bank':'',p.L?p.L+'¢ to '+esc(nm(swN(st,me,'L'))):'',p.R?p.R+'¢ to '+esc(nm(swN(st,me,'R'))):''].filter(Boolean).join(', ')||'free';
+  const payTxt=p=>p.via==='fb'?'free ⚡ Architect':p.via==='fs'?'free ⚡ Master Builder':p.free?'free ✓ matching symbol':[p.coins?p.coins+'¢ to bank':'',p.L?p.L+'¢ to '+esc(nm(swN(st,me,'L'))):'',p.R?p.R+'¢ to '+esc(nm(swN(st,me,'R'))):''].filter(Boolean).join(', ')||'free';
   let handH='',ctl='',strip='';
   const hs=me!=null?me:vw,locked=!st.over&&(me==null||!!st.pick[me]),myPick=st.pick[hs];
   if(st.over){const sc=st.over.sc;handH=`<div class="sw-resb"><button class="btn" data-res="1">🏆 Show results</button></div><div class="ca-final scroll"><table><thead><tr><th></th>${st.p.map((_,i)=>`<th>${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${[['Military','mil'],['Coins','coin'],['Wonder','won'],['Civilian','civ'],['Commerce','com'],['Guilds','guild'],['Science','sci']].map(([l,k])=>`<tr><td>${l}</td>${sc.map(s=>`<td>${s[k]}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total</td>${sc.map(s=>`<td>${s.total}</td>`).join('')}</tr></tbody></table></div>`}
@@ -3491,7 +3543,7 @@ const Wonders={
     $('swpop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="sw-pop" id="swpop"><div class="sw-popc">${this.cardHTML(c,'tabindex="-1"')}<div class="sw-info" style="--c:${SWCOL[c.col]}"><b>${c.name}</b> ${swCardDesc(c)}<small>${by}tap anywhere to close</small></div></div></div>`);$('swpop').onclick=()=>$('swpop').remove();return}
    if(b.dataset.stg){const[si,k]=b.dataset.stg.split(':').map(Number),p=st.p[si],W=swW(p),sg=W.st[k];if(!sg)return;const cm={};sg[0].split('').forEach(r=>cm[r]=(cm[r]||0)+1);const done=k<p.stages.length;
     this.swPop(`<div class="sw-info sw-infow"><b>${W.n} · Stage ${k+1}${done?' ✓ built':''}</b><span class="sw-sc">${swCostLbl(sg[0])}</span>${done?'':`To build it: pay ${Object.entries(cm).map(([r,n])=>n+' '+SWR[r]).join(', ')}, and tuck any card from your hand under the wonder (the card itself is used up). Stages are built in order.`} ${swDesc(sg[1])}<small>tap anywhere to close</small></div>`);return}
-   if(b.dataset.guide){this.swPop(`<div class="sw-info sw-guide"><b>What the cards do</b><small>Tap any card in your hand or on a board to see exactly what it does.</small>${SWTYPES.map(([col,lbl,d])=>`<p style="--c:${SWCOL[col]}"><i></i><span><b>${lbl}</b> ${d}</span></p>`).join('')}<b class="sw-gh2">The guilds (purple)</b>${SWGUILDS.map(g=>`<p style="--c:${SWCOL.purple}"><i></i><span><b>${g[0]}</b> ${swDesc(g[2])}</span></p>`).join('')}<b class="sw-gh2">Good to know</b><p><span>Every 3 coins you have at the end = 1 point. If you can’t use a card, sell it for 3 coins.</span></p><small>tap anywhere to close</small></div>`);return}
+   if(b.dataset.guide){this.swPop(`<div class="sw-info sw-guide"><b>What the cards do</b><small>Tap any card in your hand or on a board to see exactly what it does.</small>${SWTYPES.map(([col,lbl,d])=>`<p style="--c:${SWCOL[col]}"><i></i><span><b>${lbl}</b> ${d}</span></p>`).join('')}<b class="sw-gh2">The guilds (purple)</b>${SWGUILDS.map(g=>`<p style="--c:${SWCOL.purple}"><i></i><span><b>${g[0]}</b> ${swDesc(g[2])}</span></p>`).join('')}<b class="sw-gh2">Power cards (teal)</b>${SWPGUIDE.map(([k,t])=>`<p style="--c:${SWCOL.power}"><i></i><span><b>${SWPOWER.filter(x=>x[2][k]).map(x=>x[0]).join(' · ')}</b> ${t}</span></p>`).join('')}<b class="sw-gh2">Good to know</b><p><span>Every 3 coins you have at the end = 1 point. If you can’t use a card, sell it for 3 coins.</span></p><small>tap anywhere to close</small></div>`);return}
    if(b.dataset.res){return this.endShow(st,ctx,'pod')}
    if(b.dataset.rev!=null){U.shown=key+'-'+b.dataset.rev;U.view=+b.dataset.rev;U.goTo=true;return this.view(el,st,ctx)}
    if(me==null||needReveal||locked)return;
@@ -3859,6 +3911,7 @@ const RULES={
   ['Paying costs','Resources come from your brown/grey buildings and your Wonder. Missing ones are bought from your two neighbours for 2 coins each (1 with trading posts). The app finds the cheapest way automatically. Some buildings are free if you own the building named on them.'],
   ['Card colours','<b>Brown/grey</b>: resources · <b>Blue</b>: points · <b>Yellow</b>: coins and trade · <b>Red</b>: shields · <b>Green</b>: science · <b>Purple</b> (Age III guilds): points for what you and your neighbours built.'],
   ['War','At the end of each Age, compare shields with each neighbour: win +1 / +3 / +5 (Age I / II / III), lose −1.'],
+  ['Extra content','12 wonder boards (5 new: Great Wall, Petra, Colosseum, Taj Mahal, Machu Picchu), 15 guilds to draw from, and extra card choices so no two games are the same. <b>Teal power cards</b> give a one-time special move: steal coins from both neighbours, build your next card or wonder stage free, lose no wars this Age, or win tied wars.'],
   ['Scoring','Military + 1 per 3 coins + Wonder stages + blue cards + yellow and purple bonuses + science (each symbol count squared, plus 7 for every set of all three).']]},
  pictionary:{goal:'Score the most points by drawing well and guessing fast.',sec:[
   ['Taking turns','Each round one player is the artist. They pick one of 3 secret words and draw it. Everyone else guesses.'],
