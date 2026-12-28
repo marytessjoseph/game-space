@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-27.231">
-<meta name="gs-news" content="Wonders of the World: 5 new wonders (Great Wall, Petra, Colosseum, Taj Mahal, Machu Picchu), 5 new guilds, extra cards in every Age, and new teal power cards with one-time special moves!. Also: offline play fixed, so Game Space opens in airplane mode (open it once online first).">
+<meta name="gs-version" content="2026-12-27.232">
+<meta name="gs-news" content="Tile Palace: now up to 12 players, same rules — more factories and tiles so everyone gets a fair turn.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1727,7 +1727,7 @@ const ALL_GAMES=[
  {id:'pictionary',name:'Doodle',desc:'Draw the secret word while everyone races to guess it.',pl:'2–8 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
  {id:'codenames',name:'Word Spies',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
  {id:'seven-wonders',name:'Wonders of the World',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players (a bot joins if only 2 of you play)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
- {id:'azul',name:'Tile Palace',desc:'Draft coloured tiles and complete your wall.',pl:'2–10 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
+ {id:'azul',name:'Tile Palace',desc:'Draft coloured tiles and complete your wall.',pl:'2–12 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Wild Trails of PNW',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
  {id:'carcassonne',name:'Castle Roads',desc:'Lay tiles to build cities, roads and monasteries, and claim them with your meeples.',pl:'2–5 players',a:'#c98a3a',ready:true,tm:'30–45 min'},
  {id:'ludo',name:'Ludo',desc:'Race all four tokens home before everyone else.',pl:'2–4 players',a:'#c8382b',ready:true,tm:'30–60 min'},
@@ -1957,7 +1957,7 @@ const put0=(L,m,k)=>Math.min(k,m.line+1-L.n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wcol=(r,c)=>(c+r)%5;
 // Up to 10 people: partners (sitting opposite) can share a board, so seats and boards are separate. st.of[seat] = board; old games have no st.of (one board per seat).
-const AZBC=['#2f6f9f','#b8434f','#c98a1e','#4f8a3a','#7b4fb3','#1f8f8f','#c2577e','#6b7a32','#a0522d','#4b5bbf'];
+const AZBC=['#2f6f9f','#b8434f','#c98a1e','#4f8a3a','#7b4fb3','#1f8f8f','#c2577e','#6b7a32','#a0522d','#4b5bbf','#d0662b','#3a8f6a'];
 const azK=st=>st.K||5,azCols=st=>azK(st)===6?[0,1,2,3,4,6]:[0,1,2,3,4],azSlot=c=>c===6?5:c;
 const wcolK=(K,r,c)=>(azSlot(c)+r)%K,azColAt=(st,r,j)=>{const K=azK(st);return azCols(st)[((j-r)%K+K)%K]};
 const AZPEN6=[-1,-1,-2,-2,-2,-3,-3,-4],azPen=st=>azK(st)===6?AZPEN6:AZPEN;
@@ -2017,8 +2017,8 @@ function azEndRound(st){let done=false;const K=azK(st),pen=azPen(st),log={id:st.
   const wb=azRank(st)[0],seats=azSeats(st,wb),bots=st.botSeats||[];st.over={w:seats.find(i=>!bots.includes(i))??seats[0],b:wb};st.msg='Game over.';return}
  st.round++;azDraw(st);st.cur=st.next;st.msg=`Round ${st.round}. ${st.names[st.cur]} starts.`}
 const Azul={
- min:2,max:10,undo:true,botDelay:900,
- seatLabel:i=>'Player '+(i+1),colorOf:i=>AZBC[i%10],
+ min:2,max:12,undo:true,botDelay:900,
+ seatLabel:i=>'Player '+(i+1),colorOf:i=>AZBC[i%12],
  // extra choices on the setup screens: own boards or partners (4+ people), classic or grand board (5+ people)
  setupOpts(m){if(!['bot','pass','room','online','screen'].includes(m))return '';return `<div class="azopts">${opts('azseat','Boards (Partners: 4+ people, opposite seats share a board)',['Own boards','Partners'],'Own boards')}${opts('azboard','Board (Grand 6×6 with a 6th colour: 5+ people)',['Classic','Grand'],'Classic')}</div>`},
  init(n,lv,o){o=o||{};const pair=o.azseat==='Partners'&&n>=4,grand=o.azboard==='Grand'&&n>=5,K=grand?6:5,nb=pair?Math.ceil(n/2):n,cols=grand?[0,1,2,3,4,6]:[0,1,2,3,4];
@@ -2143,7 +2143,7 @@ const Azul={
   if(this._fk===key&&this._ft){set(...this._ft);return}
   const memo=this._fm||(this._fm={});if(memo[key]){this._fk=key;this._ft=memo[key];set(...memo[key]);return}
   // biggest tiles that fit the width and height, then bigger factory tiles if there is room left
-  const tb=c.querySelector('.az-table'),TW=tb?tb.clientWidth:W,nf=c.querySelectorAll('.az-f').length||5,per=nf<=5?nf:nf<=9?Math.ceil(nf/2):Math.ceil(nf/3),fmax=Math.floor(((TW-16-(per-1)*6)/per-15)/2);
+  const tb=c.querySelector('.az-table'),TW=tb?tb.clientWidth:W,nf=c.querySelectorAll('.az-f').length||5,per=nf<=5?nf:nf<=9?Math.ceil(nf/2):nf<=21?Math.ceil(nf/3):Math.ceil(nf/4),fmax=Math.floor(((TW-16-(per-1)*6)/per-15)/2);
   let t=Math.max(12,Math.min(34,Math.floor((Math.min((W-(pv-1)*10)/pv,520)-74)/U)));
   // largest size that fits, found by halving the range (a few measurements instead of one per size)
   {let lo=12,hi=t;while(lo<hi){const m=Math.ceil((lo+hi)/2);set(m,Math.min(Math.round(m*.86),fmax),6);if(fits())lo=m;else hi=m-1}t=lo}
@@ -3905,7 +3905,7 @@ const RULES={
   ['Floor line','Tiles that don’t fit fall to the floor line and cost −1, −1, −2, −2, −2, −3, −3 points.'],
   ['End of round','When all tiles are taken, each full row moves one tile to your wall. A new tile scores 1, or 1 point for each tile it touches in a line across plus each tile in a line down.'],
   ['End of game','The game ends after a round where someone completes a full horizontal wall row. Bonus: +2 per full row, +7 per full column, +10 for all 5 of one colour.'],
-  ['Bigger games (up to 10)','There are 2 factories per board, plus 1. Choose <b>Partners</b> (4+ people) and the people sitting opposite each other share one board: everyone still takes their own turn in order, and partners may not talk about their moves. With an odd number, one person plays alone. Partners win or lose together.'],
+  ['Bigger games (up to 12)','There are 2 factories per board, plus 1. Choose <b>Partners</b> (4+ people) and the people sitting opposite each other share one board: everyone still takes their own turn in order, and partners may not talk about their moves. With an odd number, one person plays alone. Partners win or lose together.'],
   ['Grand board (5+ people)','Adds a 6th colour, <b>Amethyst</b>: a 6×6 wall, pattern rows of 1 to 6 tiles and a longer floor line (the last space is −4). Bonuses are the same: +2 per full row, +7 per full column, +10 for all 6 of one colour.']]},
  'seven-wonders':{goal:'Have the most victory points after 3 Ages.',sec:[
   ['Each turn','Everyone picks one card from their hand at the same time, then hands pass to the next player (left in Ages I and III, right in Age II). Each Age has 6 turns.'],
