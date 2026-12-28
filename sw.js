@@ -1,5 +1,5 @@
 // Game Space offline cache: keeps the app working without a connection once installed.
-const CACHE = 'game-space-v13';
+const CACHE = 'game-space-v14';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './config.js', './vendor/supabase.js', './vendor/qrcode.js'];
 // Every game picture, so all games look right offline (on a plane), not just the ones already opened.
 // When you add or rename a file in img/, add it here too (and bump CACHE).
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-    if ((res.ok || res.type === 'opaque') && (new URL(e.request.url).origin === location.origin || e.request.url.includes('fonts.g'))) {
+    if ((res.ok || res.type === 'opaque') && (new URL(e.request.url).origin === location.origin || e.request.url.includes('fonts.g') || e.request.url.includes('upload.wikimedia.org'))) {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy));
     }
     return res;
