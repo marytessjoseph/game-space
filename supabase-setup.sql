@@ -139,7 +139,8 @@ begin
          'last_seen', greatest(u.last_sign_in_at, case when (u.raw_user_meta_data->>'last_seen') ~ '^\d{4}-\d{2}-\d{2}$' then (u.raw_user_meta_data->>'last_seen')::date::timestamptz end),
          'plays', (select coalesce(sum(case when jsonb_typeof(g.value->'p')='number' then (g.value->>'p')::numeric else 0 end),0) from jsonb_each(case when jsonb_typeof(u.raw_user_meta_data->'stats'->'g')='object' then u.raw_user_meta_data->'stats'->'g' else '{}'::jsonb end) g),
          'admin', exists (select 1 from public.admins a where a.user_id = u.id),
-         'rated', (select jsonb_object_agg(q.game, q.stars) from (select distinct on (r.game) r.game, r.stars from public.ratings r where r.user_id = u.id order by r.game, r.created_at desc) q)
+         'rated', (select jsonb_object_agg(q.game, q.stars) from (select distinct on (r.game) r.game, r.stars from public.ratings r where r.user_id = u.id order by r.game, r.created_at desc) q),
+         'stats', case when jsonb_typeof(u.raw_user_meta_data->'stats')='object' then u.raw_user_meta_data->'stats' else null end
        ) x from auth.users u order by u.created_at desc limit 1000) t), '[]'::jsonb)
   ) into res;
   return res;
