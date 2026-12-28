@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-28.242">
+<meta name="gs-version" content="2026-12-28.243">
 <meta name="gs-news" content="New: awards for every game, 🪙 tokens for playing and winning, and your level and tokens show on your picture! Doodle: trickier words are worth more points, tapping “Someone guessed it!” stops the clock and the seconds left become bonus points, every word in a level is shown once before any comes back, and up to 15 players. Tile Palace: now up to 12 players. Wonders of the World: wonders have special powers (play your last card, build from the discard pile, a free card every Age and more) shown as symbols, and tapping any card or wonder stage now tells you how it helps you in this game! Also: offline play fixed, so Game Space opens in airplane mode (open it once online first).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -154,7 +154,8 @@ button.admt{border:1.5px solid transparent;color:var(--ink);font:inherit;text-al
 .admtab th:first-child,.admtab td:first-child{position:sticky;left:0;z-index:1;background:var(--p1);box-shadow:2px 0 0 var(--line)}.admtab th:first-child{z-index:2}.admtab tr.new td:first-child{background:color-mix(in srgb,#2e9d5a 10%,var(--p1))}.admtab td:first-child{max-width:46vw;white-space:normal}
 #admlist{z-index:95}.admlb .admtw{max-height:70vh}
 .mode.soon{opacity:.45;filter:grayscale(.8);position:relative}.mode.soon::after{content:'Coming soon';position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#0006;color:#fff}html.offline .mode.soon[data-m=online]::after{content:'Coming soon'}
-.avlv{position:relative;overflow:visible!important}.avl{position:absolute;right:-6px;bottom:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f5b301;color:#1d2433;font:800 10.5px/18px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--p1)}
+.avlv{position:relative;overflow:visible!important}.avl{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#f5b301;color:#1d2433;font:800 10px/17px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--p1)}
+.hsub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}.home-top .hsub p{margin:0}.home-top .acct .avb{border:1.5px solid color-mix(in srgb,#fbf3e4 35%,transparent);box-shadow:none}.home-top .acct .avl{right:-2px;bottom:-3px;box-shadow:0 0 0 2px #16243f}.home-top .acct{margin-right:4px!important}@media(max-width:370px){.home-top .brand h1{font-size:18px}}.home-top .hstat{display:inline-flex;gap:10px;align-items:center;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#f5b301 40%,transparent);background:color-mix(in srgb,#f5b301 12%,transparent);color:inherit;font:600 13.5px/1.2 inherit;cursor:pointer;white-space:nowrap}.home-top .hstat b{font-weight:800;color:#f5c542}
 .avt{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font:800 10px/1 system-ui,sans-serif;font-style:normal;color:var(--ink);background:var(--p1);padding:2px 5px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
 .av.big .avl{min-width:24px;height:24px;font-size:13px;line-height:24px;border-radius:12px}.lav .avl{right:-4px;bottom:-4px;z-index:2}.lav{overflow:visible!important}.lav img{border-radius:50%}.lvtok{font-size:11.5px;font-weight:800;color:#e0a200;margin-left:-4px}
 .acsum{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:4px 10px;width:100%;margin:2px 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid color-mix(in srgb,#f5b301 45%,transparent);background:color-mix(in srgb,#f5b301 10%,var(--p2));color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -248,7 +249,7 @@ button.admt{border:1.5px solid transparent;color:var(--ink);font:inherit;text-al
         <button class="gear" type="button" data-settings aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
         <div class="acct" id="acct"></div>
       </div>
-      <p>Pick a game to play.</p>
+      <div class="hsub"><p>Pick a game to play.</p><button type="button" class="hstat" id="hstat" hidden></button></div>
     </header>
     <div class="list" id="list"></div>
     <p class="credl"><button class="lnk" id="credBtn" type="button">Photo credits</button></p><div class="install" id="inst"><span class="inst-t"><b>Play it like an app</b><small>Put Game Space on your home screen: it opens full screen, with no browser bar.</small></span><button class="inst-b" id="instBtn" type="button">＋ Add to Home Screen</button></div>
@@ -4816,8 +4817,8 @@ async function showContinue(){const el=$('cont');el.innerHTML='';if(!G||!G.ready
 function resumeGame(sv){newSession({kind:sv.kind,cfg:sv.cfg||{},net:false,lvl:sv.lvl||sv.st.level,level:sv.st.level});S.mine=new Set(sv.mine);S.bots=new Set(sv.bots);S.st=sv.st;stage.innerHTML='';draw();loop();window.scrollTo(0,0);rulesOnStart()}
 
 function acctChip(){const n=displayName(),el=$('acct');
- const st0=statsGet(),Lx=lvlOf(st0.xp),tk=tokensOf(st0);el.innerHTML=`<button type="button" class="av avb avlv" id="avBtn" aria-label="Account: ${esc(n)}, level ${Lx.lv}, ${tk} tokens" title="${esc(n)} · Level ${Lx.lv} · ${tk} tokens">${esc((n[0]||'G').toUpperCase())}<i class="avl">${Lx.lv}</i><i class="avt">🪙${tk>999?Math.floor(tk/1000)+'k':tk}</i></button>`;
- $('avBtn').onclick=acctPop}
+ const st0=statsGet(),Lx=lvlOf(st0.xp),tk=tokensOf(st0);el.innerHTML=`<button type="button" class="av avb avlv" id="avBtn" aria-label="Account: ${esc(n)}, level ${Lx.lv}, ${tk} tokens" title="${esc(n)} · Level ${Lx.lv} · ${tk} tokens">${esc((n[0]||'G').toUpperCase())}<i class="avl">${Lx.lv}</i></button>`;
+ $('avBtn').onclick=acctPop;const hs=$('hstat');if(hs){const A=allAwards(st0),na=A.app.length+A.game.length;hs.hidden=false;hs.innerHTML=`<span>🪙 <b>${tk.toLocaleString()}</b></span><span>🏆 <b>${na}</b></span>`;hs.setAttribute('aria-label',`${tk} tokens, ${na} awards. Open achievements`);hs.onclick=()=>achPage()}}
 /* ================= profile: stats, levels, badges, account ================= */
 const GCAT={carcassonne:'board',pictionary:'party',codenames:'party',ludo:'board',azul:'board',cascadia:'board','phase-10':'card','seven-wonders':'card'};
 function statsGet(){try{const s=JSON.parse(store.get('gs-stats','{}'));s.g=s.g||{};s.xp=s.xp||0;return s}catch(e){return{g:{},xp:0}}}
