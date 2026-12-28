@@ -147,3 +147,26 @@ begin
 end $$;
 revoke all on function public.admin_overview(timestamptz) from public, anon;
 grant execute on function public.admin_overview(timestamptz) to authenticated;
+
+-- ===== Doodle: shared word rotation (added Dec 2026) =====
+-- Every Doodle game, on any phone, takes the next words from one shared list per level,
+-- so no word comes back in a level until every word in that level has been shown once.
+create table if not exists public.doodle_rotation(
+  level text primary key,
+  pos   bigint not null default 0
+);
+alter table public.doodle_rotation enable row level security;
+create or replace function public.doodle_take(p_level text, p_n int)
+returns bigint language plpgsql security definer set search_path = public as $$
+declare v bigint;
+begin
+  if p_level not in ('Easy','Medium','Hard','Pro') or p_n < 1 or p_n > 30 then
+    raise exception 'bad request';
+  end if;
+  insert into public.doodle_rotation(level, pos) values (p_level, p_n)
+  on conflict (level) do update set pos = public.doodle_rotation.pos + p_n
+  returning pos into v;
+  return v - p_n;
+end $$;
+revoke all on function public.doodle_take(text,int) from public;
+grant execute on function public.doodle_take(text,int) to anon, authenticated;
