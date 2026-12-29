@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-29.247">
+<meta name="gs-version" content="2026-12-29.248">
 <meta name="gs-news" content="The home page is now sorted into groups: Board games and Word &amp; party games.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -158,6 +158,17 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .ppnp{border:0;border-radius:999px;padding:6px 9px;background:color-mix(in srgb,#8e5bd6 30%,transparent);color:inherit;font:700 13px/1 inherit;cursor:pointer;white-space:nowrap}.ppdeck.team{gap:8px}.ppdeck.team .ppcol{border:2px solid var(--pc);border-radius:14px;padding:4px 4px 6px;min-width:58px}.pptag{font:800 11px/1 system-ui,sans-serif;color:#fff;background:var(--pc);border-radius:999px;padding:3px 8px}.ppteam{background:color-mix(in srgb,#8e5bd6 16%,transparent);border-radius:12px;padding:8px 10px}
 .pphow{margin-top:14px;font-size:14px;line-height:1.6}.pphow summary{cursor:pointer;font-weight:700}
 .gcat{grid-column:1/-1;margin:14px 2px -2px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}.gcat:first-child{margin-top:0}
+#list.list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 8px;padding:12px 0 24px}
+@media(min-width:560px){#list.list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
+#list .g{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 4px 8px;text-align:center;border-radius:16px;min-width:0}
+#list .g>span:nth-child(2){min-width:0;width:100%}
+#list .g .ic{width:58px;height:58px;border-radius:16px}#list .g .ic svg,#list .g .ic::after{border-radius:16px}
+#list .g h2{font-size:13.5px;line-height:1.2;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:3px}
+#list .g small,#list .g .go{display:none}
+#list .g h2 .chip{margin:0;font-size:0;padding:2px 6px}#list .g h2 .chip::before{content:"🔒 Only you";font-size:9.5px}
+#list .gcat{margin:6px 2px -2px;font-size:12px}#list .gcat:first-child{margin-top:0}
+@media(max-height:760px) and (max-width:559px){#list.list{gap:6px;padding-top:4px}#list .g{padding:7px 3px 6px;gap:4px}#list .g .ic{width:48px;height:48px;border-radius:13px}#list .g .ic svg,#list .g .ic::after{border-radius:13px}#list .g h2{font-size:12.5px}#list .gcat{margin:0 2px -3px}}
+@media(min-width:560px){#list .g .ic{width:76px;height:76px}#list .g h2{font-size:15px}#list .g small.gtm{display:inline-block}}
 .cttubes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,58px));gap:14px 10px;justify-content:center;padding:22px 6px 10px}
 .cttube{position:relative;width:100%;max-width:52px;height:196px;margin:0 auto;border:3px solid color-mix(in srgb,currentColor 45%,transparent);border-top-width:0;border-radius:0 0 26px 26px;background:color-mix(in srgb,currentColor 6%,transparent);display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding:6px 0;cursor:pointer;color:inherit;transition:transform .15s,box-shadow .15s}
 .cttube.sel{transform:translateY(-12px);box-shadow:0 0 0 3px #f6d03c}.cttube.full{border-color:#5cbf4a;background:color-mix(in srgb,#5cbf4a 14%,transparent)}
