@@ -38,7 +38,7 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 | Pictionary | `/* ===== pictionary game module` (word list, bot drawings) |
 | 7 Wonders | `/* ===== 7 wonders game module`; images `img/sw-*.webp` |
 | Carcassonne | `/* ===== Carcassonne game module` (`CCT` tiles) |
-| Admin-only puzzles (Pixel Parade, Colour Tubes, Arrow Escape) | `/* ===== pixel parade`, `/* ===== puzzle corner` (`PUZ`, `puzOpen`, `ctLevel`, `aeLevel`). Shown only to admins, like Fugadoro |
+| Hidden puzzle drafts (Pixel Parade, Colour Tubes, Arrow Escape) | `/* ===== pixel parade`, `/* ===== puzzle corner`. Off the home page and links since 29 Dec 2026 (Tez didn't like them); code kept for a redo |
 | Home page groups | `GCATS` + `cat:` in `ALL_GAMES` (board / party / puzzle) |
 | Rules and guides | `/* ===== rules + guide` (`RULES`, `guideFor`) |
 | Logos, backgrounds | `/* ===== game logos + painted scenes` (`LOGO`, `ARCI`) |

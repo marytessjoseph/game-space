@@ -6,7 +6,7 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-29.248">
+<meta name="gs-version" content="2026-12-29.249">
 <meta name="gs-news" content="The home page is now sorted into groups: Board games and Word &amp; party games.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1801,7 +1801,7 @@ const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},
 const MYID=(()=>{let v=store.get('gs-id','');if(!v){v=Math.random().toString(36).slice(2,10);store.set('gs-id',v)}return v})();
 
 const GCATS=[['board','🎲 Board games'],['party','🎉 Word & party games'],['puzzle','🧩 Puzzles']];
-function renderHome(){const tile=g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`;const A=window.GS_ADMIN,extra={board:A?[fugaTile()]:[],puzzle:A?[ppTile(),puzTile(PUZ.tubes,GAMES.length+2),puzTile(PUZ.arrows,GAMES.length+3)]:[]};
+function renderHome(){const tile=g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`;const A=window.GS_ADMIN,extra={board:A?[fugaTile()]:[],puzzle:[] /* Pixel Parade, Colour Tubes, Arrow Escape hidden 29 Dec 2026 (Tez didn't like them); code kept for a redo */};
  $('list').innerHTML=GCATS.map(([k,t])=>{const it=GAMES.filter(g=>(g.cat||'board')===k).map(tile).concat(extra[k]||[]);return it.length?`<h3 class="gcat">${t}</h3>`+it.join(''):''}).join('')}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)location.hash=b.dataset.id});
 
@@ -4996,9 +4996,6 @@ function route(){
  const rFirst=!ROUTED;ROUTED=true;$('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();$('rvpop')?.remove();$('ratepop')?.remove();$('roompop')?.remove();try{closePanel()}catch(e){}leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
  $('fugaPg')?.remove();ppStop();$('ppPg')?.remove();$('puzPg')?.remove();$('modeSec').querySelector('.hero').hidden=false;
  if(gid==='fugadoro'&&window.GS_ADMIN)return fugaPage();
- if(gid==='pixel'&&window.GS_ADMIN)return ppPage();
- if(gid==='tubes'&&window.GS_ADMIN)return tubesPage();
- if(gid==='arrows'&&window.GS_ADMIN)return arrowsPage();
  if(!g){fugaAdmin();G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
