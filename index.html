@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2026-12-29.246">
-<meta name="gs-news" content="New: awards for every game, 🪙 tokens for playing and winning, and your level and tokens show on your picture! Doodle: trickier words are worth more points, tapping “Someone guessed it!” stops the clock and the seconds left become bonus points, every word in a level is shown once before any comes back, and up to 15 players. Tile Palace: now up to 12 players. Wonders of the World: wonders have special powers (play your last card, build from the discard pile, a free card every Age and more) shown as symbols, and tapping any card or wonder stage now tells you how it helps you in this game! Also: offline play fixed, so Game Space opens in airplane mode (open it once online first).">
+<meta name="gs-version" content="2026-12-29.247">
+<meta name="gs-news" content="The home page is now sorted into groups: Board games and Word &amp; party games.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -157,6 +157,17 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .ppsh b{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;font:800 calc(var(--s)*.36)/1 system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .ppnp{border:0;border-radius:999px;padding:6px 9px;background:color-mix(in srgb,#8e5bd6 30%,transparent);color:inherit;font:700 13px/1 inherit;cursor:pointer;white-space:nowrap}.ppdeck.team{gap:8px}.ppdeck.team .ppcol{border:2px solid var(--pc);border-radius:14px;padding:4px 4px 6px;min-width:58px}.pptag{font:800 11px/1 system-ui,sans-serif;color:#fff;background:var(--pc);border-radius:999px;padding:3px 8px}.ppteam{background:color-mix(in srgb,#8e5bd6 16%,transparent);border-radius:12px;padding:8px 10px}
 .pphow{margin-top:14px;font-size:14px;line-height:1.6}.pphow summary{cursor:pointer;font-weight:700}
+.gcat{grid-column:1/-1;margin:14px 2px -2px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}.gcat:first-child{margin-top:0}
+.cttubes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,58px));gap:14px 10px;justify-content:center;padding:22px 6px 10px}
+.cttube{position:relative;width:100%;max-width:52px;height:196px;margin:0 auto;border:3px solid color-mix(in srgb,currentColor 45%,transparent);border-top-width:0;border-radius:0 0 26px 26px;background:color-mix(in srgb,currentColor 6%,transparent);display:flex;flex-direction:column-reverse;align-items:center;gap:4px;padding:6px 0;cursor:pointer;color:inherit;transition:transform .15s,box-shadow .15s}
+.cttube.sel{transform:translateY(-12px);box-shadow:0 0 0 3px #f6d03c}.cttube.full{border-color:#5cbf4a;background:color-mix(in srgb,#5cbf4a 14%,transparent)}
+.cttube i{display:block;width:38px;height:38px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 38%),var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .15s}.cttube i.up{transform:translateY(-6px)}
+@media(max-width:400px){.cttubes{gap:12px 6px}.cttube{height:170px}.cttube i{width:32px;height:32px}}
+.aegrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(100%,440px);margin:6px auto;padding:10px;border-radius:18px;background:color-mix(in srgb,currentColor 6%,transparent);overflow:hidden}
+.aecell{aspect-ratio:1;display:grid}.aearr{width:100%;height:100%;border:0;border-radius:22%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);padding:14%;cursor:pointer;transform:rotate(var(--rot));transition:transform .45s ease-in,opacity .45s}
+.aearr svg{width:100%;height:100%;display:block}.aearr.gone{opacity:0;pointer-events:none}.aearr.bump{animation:aeBump .32s ease}.aearr.hit{animation:aeHit .35s}
+@keyframes aeBump{40%{transform:translate(var(--bx),var(--by)) rotate(var(--rot))}}@keyframes aeHit{30%{filter:brightness(1.6)}50%{transform:rotate(var(--rot)) scale(.9)}}
+.aelives{font-size:14px;letter-spacing:1px;white-space:nowrap}
 .admname{border:0;background:none;padding:0;font:inherit;color:var(--a);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}#admprof{z-index:96}.admtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#f5b30133;color:#e0a200}.admtag.nw{background:#2e9d5a33;color:#2e9d5a}.admid{font-family:ui-monospace,monospace;font-size:12px}.admfoot{font-size:12px;margin-top:6px}
 .setadm{border:1.5px solid color-mix(in srgb,#f5b301 50%,transparent)}.admdot{min-width:22px;height:22px;border-radius:11px;background:#e5383b;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-right:4px}
 .shmsg{text-align:left;font-size:14px;background:var(--p2);padding:10px 12px;border-radius:12px;word-break:break-word}
@@ -1761,8 +1772,8 @@ const IC={
  azul:'<svg viewBox="0 0 40 40" fill="currentColor"><rect x="5" y="5" width="13" height="13" rx="2"/><rect x="22" y="5" width="13" height="13" rx="2" opacity=".55"/><rect x="5" y="22" width="13" height="13" rx="2" opacity=".55"/><rect x="22" y="22" width="13" height="13" rx="2"/><circle cx="28.5" cy="28.5" r="3" fill="#07080f"/></svg>'
 };
 const ALL_GAMES=[
- {id:'pictionary',name:'Doodle',desc:'Draw the secret word while everyone races to guess it.',pl:'2–15 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
- {id:'codenames',name:'Word Spies',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
+ {id:'pictionary',cat:'party',name:'Doodle',desc:'Draw the secret word while everyone races to guess it.',pl:'2–15 players (bots can draw and guess)',a:'#c2453a',ready:true,ic:'pict',tm:'10–20 min'},
+ {id:'codenames',cat:'party',name:'Word Spies',desc:'Give one-word clues so your team finds its secret words.',pl:'1–8 players (bots fill roles)',a:'#2f5f9a',ready:true,ic:'codes',tm:'15 min'},
  {id:'seven-wonders',name:'Wonders of the World',desc:'Draft cards and grow a civilisation over three ages.',pl:'3–7 players (a bot joins if only 2 of you play)',a:'#b8862b',ready:true,ic:'wonders',tm:'30 min'},
  {id:'azul',name:'Tile Palace',desc:'Draft coloured tiles and complete your wall.',pl:'2–12 players',a:'#1f56b8',ready:true,tm:'30–45 min'},
  {id:'cascadia',name:'Wild Trails of PNW',desc:'Build a landscape of habitat tiles and wildlife.',pl:'1–4 players',a:'#3f7d4e',ready:true,ic:'cascadia',tm:'30–45 min'},
@@ -1778,7 +1789,9 @@ const icon=g=>IC[g.ic||g.id];
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const MYID=(()=>{let v=store.get('gs-id','');if(!v){v=Math.random().toString(36).slice(2,10);store.set('gs-id',v)}return v})();
 
-function renderHome(){$('list').innerHTML=GAMES.map(g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`).join('')+(window.GS_ADMIN?fugaTile()+ppTile():'')}
+const GCATS=[['board','🎲 Board games'],['party','🎉 Word & party games'],['puzzle','🧩 Puzzles']];
+function renderHome(){const tile=g=>`<button class="g" style="--a:${g.a};--i:${GAMES.indexOf(g)}" data-id="${g.id}"><span class="ic">${LOGO[g.id]?LOGO[g.id]():icon(g)}</span><span><h2>${esc(g.name)}${g.ready?'':'<span class="chip">Coming soon</span>'}</h2><small>${esc(g.pl)}</small>${g.tm?`<small class="gtm">⏱ ${esc(g.tm)}</small>`:''}</span><span class="go" aria-hidden="true">›</span></button>`;const A=window.GS_ADMIN,extra={board:A?[fugaTile()]:[],puzzle:A?[ppTile(),puzTile(PUZ.tubes,GAMES.length+2),puzTile(PUZ.arrows,GAMES.length+3)]:[]};
+ $('list').innerHTML=GCATS.map(([k,t])=>{const it=GAMES.filter(g=>(g.cat||'board')===k).map(tile).concat(extra[k]||[]);return it.length?`<h3 class="gcat">${t}</h3>`+it.join(''):''}).join('')}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.g');if(b)location.hash=b.dataset.id});
 
 let G=null,timers=[];
@@ -4744,7 +4757,7 @@ $('backBtn').onclick=goBack;
 window.GS_ADMIN=false;
 const FUGA={id:'fugadoro',name:'Fugadoro',pl:'2–15 players',a:'#f5c04a',tm:'15–25 min'};
 function fugaTile(){return `<button class="g" style="--a:${FUGA.a};--i:${GAMES.length}" data-id="fugadoro"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="28" cy="11" r="6" fill="#f3e7c4"/><rect x="7" y="20" width="22" height="14" rx="2" fill="#8a5a2b"/><path d="M7 21 Q18 9 29 21 Z" fill="#b07a3e"/><rect x="7" y="20" width="22" height="3" fill="#f5c04a"/><rect x="16" y="23" width="4" height="5" rx="1" fill="#f5c04a"/></svg></span><span><h2>Fugadoro<span class="chip">Only you · in progress</span></h2><small>${esc(FUGA.pl)}</small><small class="gtm">⏱ ${esc(FUGA.tm)}</small></span><span class="go" aria-hidden="true">›</span></button>`}
-async function fugaAdmin(){let v=false;try{if(online()&&USER&&!isGuest()){const c=await sb();v=!!(await fbAdminCheck(c))}}catch(e){}if(v)setTimeout(admCheck,800);if(window.GS_ADMIN===v)return;window.GS_ADMIN=v;renderHome();if(['fugadoro','pixel'].includes(location.hash.slice(1)))route()}
+async function fugaAdmin(){let v=false;try{if(online()&&USER&&!isGuest()){const c=await sb();v=!!(await fbAdminCheck(c))}}catch(e){}if(v)setTimeout(admCheck,800);if(window.GS_ADMIN===v)return;window.GS_ADMIN=v;renderHome();if(['fugadoro','pixel','tubes','arrows'].includes(location.hash.slice(1)))route()}
 function fugaSay(){try{const u=new SpeechSynthesisUtterance('Fugadoro');u.lang='it-IT';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 const FG_ART={
@@ -4799,7 +4812,7 @@ function fugaPage(){G=null;$('home').hidden=true;$('gp').hidden=false;$('stage')
  <section class="fg-todo"><h3>Still to decide</h3><p>Bigger boards for more players · Other cities and their goals</p></section>`;
  $('modeSec').appendChild(d);d.querySelector('.fg-say').addEventListener('click',fugaSay);window.scrollTo(0,0);fbBell()}
 /* ===== pixel parade (admin-only preview: colour-matching puzzle, in development. Only accounts in the Supabase `admins` table see it.) */
-const PIXP={id:'pixel',name:'Pixel Parade',pl:'1–4 players · team puzzle',a:'#8e5bd6',tm:'2–5 min'};
+const PIXP={id:'pixel',name:'Pixel Parade',pl:'1 player · puzzle levels',a:'#8e5bd6',tm:'2–5 min'};
 const PPC={r:'#e8443a',p:'#f58bb0',o:'#f39a2b',y:'#f6d03c',g:'#5cbf4a',d:'#2f8a3e',l:'#8fd3f4',b:'#3b7de0',v:'#8e5bd6',w:'#f4efe6',k:'#3a3f4b',n:'#9a6236',s:'#d8b27a'};
 const PPICS=[{"n":"Heart","e":"❤️","m":["............",".rrr....rrr.","rrrrr..rrrrr","rwprrrrrrrrr","rpprrrrrrrrr","rrrrrrrrrrrr",".rrrrrrrrrr.","..rrrrrrrr..","...rrrrrr...","....rrrr....",".....rr.....","............"]},{"n":"Flower","e":"🌷","m":["llllllllllll","llllppplllll","lllpppppllll","lllppyypplll","lllppyypplll","lllpppppllll","llllpgplllll","lllllgllggll","lllgglggllll","lllllgllllll","dddddddddddd","dddddddddddd"]},{"n":"Cat","e":"🐱","m":["llllllllllll","lkllllllllkl","lkkllllllkkl","lkkkkkkkkkkl","lkkkkkkkkkkl","lkkykkkkykkl","lkkykkkkykkl","lkkkkkpkkkkl","lkwkkkkkkwkl","lkkkwwwwkkkl","llkkkkkkkkll","llllllllllll"]},{"n":"House","e":"🏠","m":["llllllllllll","lllllrrlllll","llllrrrrllll","lllrrrrrrlll","llrrrrrrrrll","lrrrrrrrrrrl","llwwwwwwwwll","llwbbwwbbwll","llwbbwwbbwll","llwwwnnwwwll","ggwwwnnwwwgg","gggggggggggg"]},{"n":"Apple tree","e":"🌳","m":["llllllllllll","lllllgglllll","llllggggllll","lllggrggglll","llgggggggrll","lggrggggggll","lgggggggrggl","llggggggglll","lllllnnlllll","lllllnnlllll","llllnnnnllll","dddddddddddd"]},{"n":"Fish","e":"🐟","m":["bbbbbbbbbbbb","bbbbbbbbblbb","bbbbbbbbbbbb","bbbbooooobbb","bbooooooobbo","bookoooooboo","booooooooooo","bbooooooobbo","bbbbooooobbb","bbbbbbbbbbbb","gbbbbbbbbbbg","ggbbbbbbbbgg"]},{"n":"Ice cream","e":"🍦","m":["wwwwwwwwwwww","wwwwwrwwwwww","wwwwppppwwww","wwwppppppwww","wwpppwppppww","wwppppppppww","wwppppppppww","wwssssssssww","wwwssnssswww","wwwwsssswwww","wwwwwsswwwww","wwwwwwwwwwww"]},{"n":"Sailboat","e":"⛵","m":["llllllllllyy","llllllklllyy","lllllwklllll","llllwwkwllll","lllwwwkwwlll","llwwwwkwwwll","lwwwwwkwwwwl","llllllklllll","lnnnnnnnnnnl","llnnnnnnnnll","bbbbbbbbbbbb","bbbbbbbbbbbb"]},{"n":"Rainbow","e":"🌈","m":["llllllllllll","lllrrrrrrlll","llrroooorrll","lrooyyyyoorl","lroyyggyyorl","royggbbggyor","roygbllbgyor","roygbllbgyor","wwwgbllbgwww","wwwwwllwwwww","llllllllllll","llllllllllll"]},{"n":"Apple","e":"🍎","m":["llllllllllll","lllllnglllll","llllnlggllll","llrrrnrrrlll","lrrwrrrrrrll","lrwrrrrrrrll","lrrrrrrrrrll","lrrrrrrrrrll","llrrrrrrrlll","lllrrlrrllll","llllllllllll","llllllllllll"]}];
 function ppTile(){return `<button class="g" style="--a:${PIXP.a};--i:${GAMES.length+1}" data-id="pixel"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true">${[[0,0,'#e8443a'],[1,0,'#f6d03c'],[2,0,'#5cbf4a'],[0,1,'#3b7de0'],[1,1,'#f58bb0'],[2,1,'#f39a2b'],[0,2,'#5cbf4a'],[1,2,'#8e5bd6'],[2,2,'#e8443a']].map(([x,y,c])=>`<rect x="${6+x*10}" y="${6+y*10}" width="9" height="9" rx="2" fill="${c}"/>`).join('')}</svg></span><span><h2>${PIXP.name}<span class="chip">Only you · in progress</span></h2><small>${esc(PIXP.pl)}</small><small class="gtm">⏱ ${esc(PIXP.tm)}</small></span><span class="go" aria-hidden="true">›</span></button>`}
@@ -4902,11 +4915,79 @@ function ppStart(L){ppStop();const max=+store.get('gs-pp-max','1')||1;L=Math.max
   draw(now);S.raf=requestAnimationFrame(loop)}
  ui();S.raf=requestAnimationFrame(loop)}
 
+/* ===== puzzle corner (admin-only previews): Colour Tubes + Arrow Escape. Shared page helpers; Pixel Parade has its own page above. */
+const PUZ={
+ tubes:{id:'tubes',name:'Colour Tubes',pl:'1 player · endless levels',a:'#2fb3b3',tm:'1–3 min',ic:'<svg viewBox="0 0 40 40" aria-hidden="true">'+[[8,'#e8443a','#3b7de0','#f6d03c'],[18,'#3b7de0','#3b7de0','#e8443a'],[28,'#f6d03c','#e8443a','#3b7de0']].map(([x,a,b,c])=>`<rect x="${x-1}" y="6" width="8" height="29" rx="4" fill="none" stroke="#cfe7f2" stroke-width="1.6"/><circle cx="${x+3}" cy="30" r="3" fill="${a}"/><circle cx="${x+3}" cy="23.5" r="3" fill="${b}"/><circle cx="${x+3}" cy="17" r="3" fill="${c}"/>`).join('')+'</svg>'},
+ arrows:{id:'arrows',name:'Arrow Escape',pl:'1 player · endless levels',a:'#e8873a',tm:'1–3 min',ic:'<svg viewBox="0 0 40 40" aria-hidden="true">'+[[6,6,0,'#e8873a'],[21,6,90,'#3b7de0'],[6,21,270,'#5cbf4a'],[21,21,180,'#8e5bd6']].map(([x,y,r,c])=>`<g transform="translate(${x+6.5} ${y+6.5}) rotate(${r})"><rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="${c}"/><path d="M-3.5 0h6M0-3l3 3-3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')+'</svg>'}};
+function puzTile(m,i){return `<button class="g" style="--a:${m.a};--i:${i}" data-id="${m.id}"><span class="ic">${m.ic}</span><span><h2>${m.name}<span class="chip">Only you · in progress</span></h2><small>${esc(m.pl)}</small><small class="gtm">⏱ ${esc(m.tm)}</small></span><span class="go" aria-hidden="true">›</span></button>`}
+function puzOpen(m){G=null;$('home').hidden=true;$('gp').hidden=false;$('stage').hidden=true;$('modeSec').hidden=false;document.documentElement.style.setProperty('--a',m.a);setScene('home');
+ $('gpTitle').textContent=m.name;document.title=m.name+' · Game Space';$('modeSec').querySelector('.hero').hidden=true;$('cont').innerHTML='';$('levels').hidden=true;$('modeWrap').hidden=true;{const r=$('gpReviews');if(r){r.hidden=true;r.innerHTML=''}}
+ const d=document.createElement('div');d.id='puzPg';d.className='pp pz';$('modeSec').appendChild(d);window.scrollTo(0,0);fbBell();setTimeout(()=>awShow('g:'+m.id),700);return d}
+function puzLv(id){return Math.max(1,+store.get('gs-'+id+'-lv','1')||1)}
+function puzMax(id){return Math.max(1,+store.get('gs-'+id+'-max','1')||1)}
+function puzBar(id,L,extra){const mx=puzMax(id);return `<div class="ppbar"><button type="button" class="ppnav" data-z="prev" ${L<=1?'disabled':''} aria-label="Previous level">‹</button><b>Level ${L}</b><button type="button" class="ppnav" data-z="next" ${L>=mx?'disabled':''} aria-label="Next level">›</button><span class="ppprog"><i></i></span>${extra||''}<button type="button" class="ppnav" data-z="redo" aria-label="Start this level again" title="Start again">↻</button></div>`}
+function puzEnd(d,id,L,win,msg,again){if(d.querySelector('.ppend:not([hidden])'))return;try{statsRecord(id,win)}catch(x){}if(win&&L+1>puzMax(id))store.set('gs-'+id+'-max',String(L+1));
+ const e=d.querySelector('.ppend');setTimeout(()=>{if(!e.isConnected)return;try{SND.play(win?'win':'sting')}catch(x){}
+  e.innerHTML=`<div class="ppcard"><div class="ppbig">${win?'🎉':'😵'}</div><h3>${win?`Level ${L} done!`:'Oh no!'}</h3><p>${msg}</p><button type="button" class="btn" data-z="${win?'go':'redo'}">${win?'Next level ›':'Try again ↻'}</button></div>`;e.hidden=false},win?450:300)}
+function puzNav(d,id,L,start){d.onclickNav=e=>{const b=e.target.closest('[data-z]');if(!b)return false;const k=b.dataset.z,n=k==='prev'?L-1:k==='redo'?L:L+1;store.set('gs-'+id+'-lv',String(Math.max(1,Math.min(n,puzMax(id)))));start();return true}}
+
+/* --- Colour Tubes: pour balls between tubes until every tube holds one colour --- */
+const CTC=['#e8443a','#3b7de0','#f6d03c','#5cbf4a','#8e5bd6','#f39a2b','#f58bb0','#2fb3b3','#9a6236','#cfd3dc'];
+const CTCAP=4;
+function ctTop(t){const c=t[t.length-1];let n=0;for(let i=t.length-1;i>=0&&t[i]===c;i--)n++;return[c,n]}
+function ctCan(T,a,b){if(a===b||!T[a].length||T[b].length>=CTCAP)return 0;const[c,n]=ctTop(T[a]);if(T[b].length&&T[b][T[b].length-1]!==c)return 0;return Math.min(n,CTCAP-T[b].length)}
+function ctDone(T){return T.every(t=>!t.length||(t.length===CTCAP&&t.every(x=>x===t[0])))}
+function ctSolvable(T0){const seen=new Set(),st=[T0.map(t=>t.slice())];let n=0;
+ while(st.length&&n++<60000){const T=st.pop();if(ctDone(T))return true;const k=T.map(t=>t.join('')).sort().join('|');if(seen.has(k))continue;seen.add(k);
+  for(let a=0;a<T.length;a++)for(let b=0;b<T.length;b++){const m=ctCan(T,a,b);if(!m)continue;const[c,n2]=ctTop(T[a]);if(!T[b].length&&n2===T[a].length)continue;const U=T.map(t=>t.slice());for(let i=0;i<m;i++)U[b].push(U[a].pop());st.push(U)}}return false}
+function ctLevel(L){const k=Math.min(3+Math.floor((L-1)/2),10);for(let at=0;at<40;at++){const R=ppRng(L*977+at),balls=[];for(let c=0;c<k;c++)for(let i=0;i<CTCAP;i++)balls.push(c);
+  for(let i=balls.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[balls[i],balls[j]]=[balls[j],balls[i]]}
+  const T=[];for(let c=0;c<k;c++)T.push(balls.slice(c*CTCAP,c*CTCAP+CTCAP));T.push([],[]);if(T.some(t=>t.length&&t.every(x=>x===t[0])))continue;if(ctSolvable(T))return T}
+ const T=[];for(let c=0;c<k;c++)T.push([c,(c+1)%k,(c+2)%k,c]);T.push([],[],[]);return T}
+function tubesPage(){puzOpen(PUZ.tubes);ctStart()}
+function ctStart(){const d=$('puzPg');if(!d)return;const L=puzLv('tubes'),T=ctLevel(L),hist=[];let sel=-1,moves=0;
+ d.innerHTML=puzBar('tubes',L,'<button type="button" class="ppnav" data-z="undo" aria-label="Undo" title="Undo">↶</button>')+`<div class="ppboard"><div class="cttubes"></div><div class="ppend" hidden></div></div><details class="pphow"><summary>How to play</summary><p>👆 Tap a tube, then tap another to pour the top balls into it.<br>🎨 You can only pour onto the same colour, or into an empty tube. A tube holds 4 balls.<br>🏆 Finish when every tube holds just one colour. Stuck? Use ↶ to undo.</p></details>`;
+ puzNav(d,'tubes',L,ctStart);
+ const draw=()=>{const box=d.querySelector('.cttubes');box.style.setProperty('--n',Math.ceil(T.length/(T.length>7?2:1)));
+  box.innerHTML=T.map((t,i)=>`<button type="button" class="cttube${i===sel?' sel':''}${t.length===CTCAP&&t.every(x=>x===t[0])?' full':''}" data-t="${i}" aria-label="Tube ${i+1}: ${t.length} balls">${t.map((c,j)=>`<i style="--c:${CTC[c]}"${i===sel&&j>=t.length-ctTop(t)[1]?' class="up"':''}></i>`).join('')}</button>`).join('');
+  const done=T.filter(t=>t.length===CTCAP&&t.every(x=>x===t[0])).length,k=T.filter(t=>t.length).length||1;d.querySelector('.ppprog i').style.width=Math.round(100*done/Math.max(1,T.length-2))+'%'};
+ d.onclick=e=>{if(d.onclickNav(e)){return}const u=e.target.closest('[data-z=undo]');if(u){if(hist.length){const h=hist.pop();T.splice(0,T.length,...h);sel=-1;draw();try{SND.play('blip')}catch(x){}}return}
+  if(!d.querySelector('.ppend').hidden)return;const b=e.target.closest('[data-t]');if(!b)return;const i=+b.dataset.t;
+  if(sel<0){if(T[i].length){sel=i;try{SND.play('tick')}catch(x){}}draw();return}
+  if(sel===i){sel=-1;draw();return}const m=ctCan(T,sel,i);
+  if(!m){if(T[i].length){sel=i;try{SND.play('tick')}catch(x){}}else sel=-1;draw();return}
+  hist.push(T.map(t=>t.slice()));for(let x=0;x<m;x++)T[i].push(T[sel].pop());sel=-1;moves++;try{SND.play(T[i].length===CTCAP&&T[i].every(x=>x===T[i][0])?'ding':'place')}catch(x){}draw();
+  if(ctDone(T))puzEnd(d,'tubes',L,true,`Sorted in ${moves} moves.`)};
+ draw()}
+
+/* --- Arrow Escape: tap an arrow to slide it off the board; it bumps if something is in the way --- */
+const AED=[[-1,0,0],[0,1,90],[1,0,180],[0,-1,270]],AEC=['#e8873a','#3b7de0','#5cbf4a','#8e5bd6'];
+function aeClear(g,n,r,c,d){const[dr,dc]=AED[d];r+=dr;c+=dc;while(r>=0&&c>=0&&r<n&&c<n){if(g[r][c]!=null)return[r,c];r+=dr;c+=dc}return null}
+function aeLevel(L){const n=Math.min(4+Math.floor((L+1)/3),9),R=ppRng(L*4241+3),g=Array.from({length:n},()=>Array(n).fill(null)),target=Math.round(n*n*Math.min(.82,.55+L*.015));let cnt=0;
+ for(let t=0;t<n*n*40&&cnt<target;t++){const r=Math.floor(R()*n),c=Math.floor(R()*n);if(g[r][c]!=null)continue;const ds=[0,1,2,3].sort(()=>R()-.5);for(const d of ds){if(!aeClear(g,n,r,c,d)){g[r][c]=d;cnt++;break}}}
+ return{n,g}}
+function arrowsPage(){puzOpen(PUZ.arrows);aeStart()}
+function aeStart(){const d=$('puzPg');if(!d)return;const L=puzLv('arrows'),{n,g}=aeLevel(L),tot=g.flat().filter(x=>x!=null).length;let lives=3,left=tot,busy=0;
+ d.innerHTML=puzBar('arrows',L,'<span class="aelives" aria-live="polite"></span>')+`<div class="ppboard"><div class="aegrid" style="--n:${n}"></div><div class="ppend" hidden></div></div><details class="pphow"><summary>How to play</summary><p>👆 Tap an arrow and it slides off the board the way it points.<br>💥 If another arrow is in the way it bumps, and you lose a ❤️.<br>🏆 Clear every arrow to win. You have 3 ❤️ per level.</p></details>`;
+ puzNav(d,'arrows',L,aeStart);const box=d.querySelector('.aegrid');
+ box.innerHTML=g.flatMap((row,r)=>row.map((v,c)=>v==null?`<span class="aecell"></span>`:`<span class="aecell"><button type="button" class="aearr" data-r="${r}" data-c="${c}" style="--c:${AEC[v]};--rot:${AED[v][2]}deg" aria-label="Arrow pointing ${['up','right','down','left'][v]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>`)).join('');
+ const hud=()=>{d.querySelector('.aelives').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives);d.querySelector('.ppprog i').style.width=Math.round(100*(tot-left)/tot)+'%'};hud();
+ d.onclick=e=>{if(d.onclickNav(e))return;if(!d.querySelector('.ppend').hidden)return;const b=e.target.closest('.aearr');if(!b||b.classList.contains('gone'))return;const r=+b.dataset.r,c=+b.dataset.c,v=g[r][c];if(v==null)return;
+  const blk=aeClear(g,n,r,c,v),[dr,dc]=AED[v],cell=b.parentElement.offsetWidth;
+  if(!blk){g[r][c]=null;left--;b.classList.add('gone');b.style.transform=`translate(${dc*cell*(n+1)}px,${dr*cell*(n+1)}px) rotate(var(--rot))`;try{SND.play('whoosh')}catch(x){}try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}hud();
+   if(!left)puzEnd(d,'arrows',L,true,lives===3?'Perfect, no bumps! ⭐⭐⭐':`Cleared with ${lives} ❤️ left.`);return}
+  const dist=Math.abs(blk[0]-r)+Math.abs(blk[1]-c)-1;b.style.setProperty('--bx',`${dc*(dist*cell+cell*.35)}px`);b.style.setProperty('--by',`${dr*(dist*cell+cell*.35)}px`);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+  const ob=box.querySelector(`.aearr[data-r="${blk[0]}"][data-c="${blk[1]}"]`);ob&&(ob.classList.remove('hit'),void ob.offsetWidth,ob.classList.add('hit'));
+  lives--;try{SND.play('thud')}catch(x){}try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(x){}hud();if(lives<=0)puzEnd(d,'arrows',L,false,'Out of hearts. Look where each arrow is pointing before you tap!')};
+}
+
 function route(){
  const rFirst=!ROUTED;ROUTED=true;$('tdock')?.remove();document.body.classList.remove('hasdock');clearInterval(DOCKTK);$('ovpop')?.remove();$('modal')?.remove();$('setpop')?.remove();$('acctpop')?.remove();$('rvpop')?.remove();$('ratepop')?.remove();$('roompop')?.remove();try{closePanel()}catch(e){}leave();const h=location.hash.slice(1),jm=h.match(/^join-([a-z0-9-]+?)-([A-Z0-9]{5})$/i),gid=jm?jm[1]:h,g=GAMES.find(x=>x.id===gid);
- $('fugaPg')?.remove();ppStop();$('ppPg')?.remove();$('modeSec').querySelector('.hero').hidden=false;
+ $('fugaPg')?.remove();ppStop();$('ppPg')?.remove();$('puzPg')?.remove();$('modeSec').querySelector('.hero').hidden=false;
  if(gid==='fugadoro'&&window.GS_ADMIN)return fugaPage();
  if(gid==='pixel'&&window.GS_ADMIN)return ppPage();
+ if(gid==='tubes'&&window.GS_ADMIN)return tubesPage();
+ if(gid==='arrows'&&window.GS_ADMIN)return arrowsPage();
  if(!g){fugaAdmin();G=null;setScene('home');$('home').hidden=false;$('gp').hidden=true;document.title='Game Space';document.documentElement.style.removeProperty('--a');window.scrollTo(0,0);fbBell();return}
  G=g;$('home').hidden=true;$('gp').hidden=false;document.documentElement.style.setProperty('--a',g.a);
  $('gpTitle').textContent=g.name;$('gpName').textContent=g.name;$('gpDesc').textContent=g.desc+' '+g.pl+'.';$('gpIcon').innerHTML=LOGO[g.id]?LOGO[g.id]():icon(g);setScene(g.id);
@@ -4963,9 +5044,9 @@ function lvlOf(xp){const lv=Math.floor(Math.sqrt(xp/40))+1,lo=40*(lv-1)**2,hi=40
    Every game has its own award ladder that keeps going as you win (1, 3, 5, 10, 20, 35, 50, 75, 100 wins, then every 50).
    Game Space awards are for the whole app. Tokens 🪙: 2 per game finished, 10 per win, 25 per award, 50 per birthday.
    Everything is worked out from the saved stats, so it is the same on every device and on the admin page. */
-const GICON={pictionary:'🎨',codenames:'🕵️','seven-wonders':'🏛️',azul:'💠',cascadia:'🦌',carcassonne:'🏰',ludo:'🎲','phase-10':'🃏',fugadoro:'🗝️',pixel:'🧩'};
+const GICON={pictionary:'🎨',codenames:'🕵️','seven-wonders':'🏛️',azul:'💠',cascadia:'🦌',carcassonne:'🏰',ludo:'🎲','phase-10':'🃏',fugadoro:'🗝️',pixel:'🧩',tubes:'🧪',arrows:'➡️'};
 const AWT=[[1,'First win','⭐'],[3,'Bronze','🥉'],[5,'Silver','🥈'],[10,'Gold','🥇'],[20,'Platinum','💠'],[35,'Diamond','💎'],[50,'Master','🏅'],[75,'Grandmaster','👑'],[100,'Legend','🌟']];
-const gameName=k=>k==='pixel'?'Pixel Parade':((typeof ALL_GAMES!=='undefined'?ALL_GAMES:GAMES).find(g=>g.id===k)||{}).name||k;
+const gameName=k=>k==='pixel'?'Pixel Parade':k==='tubes'?'Colour Tubes':k==='arrows'?'Arrow Escape':((typeof ALL_GAMES!=='undefined'?ALL_GAMES:GAMES).find(g=>g.id===k)||{}).name||k;
 function gameAwards(k,w){const out=[];AWT.forEach(([n,t,ic])=>out.push({id:k+':'+n,k,ic,tier:t,name:`${gameName(k)} · ${t}`,need:n,got:w>=n}));
  for(let n=150,i=2;n<=Math.max(150,w+50);n+=50,i++)out.push({id:k+':'+n,k,ic:'🌟',tier:`Legend ×${i}`,name:`${gameName(k)} · Legend ×${i}`,need:n,got:w>=n});
  const next=out.find(a=>!a.got);return out.filter(a=>a.got).concat(next?[next]:[])}
