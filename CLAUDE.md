@@ -38,6 +38,8 @@ Everything is in one file, `index.html`, and other chats may push at any time.
 | Pictionary | `/* ===== pictionary game module` (word list, bot drawings) |
 | 7 Wonders | `/* ===== 7 wonders game module`; images `img/sw-*.webp` |
 | Carcassonne | `/* ===== Carcassonne game module` (`CCT` tiles) |
+| Admin-only puzzles (Pixel Parade, Colour Tubes, Arrow Escape) | `/* ===== pixel parade`, `/* ===== puzzle corner` (`PUZ`, `puzOpen`, `ctLevel`, `aeLevel`). Shown only to admins, like Fugadoro |
+| Home page groups | `GCATS` + `cat:` in `ALL_GAMES` (board / party / puzzle) |
 | Rules and guides | `/* ===== rules + guide` (`RULES`, `guideFor`) |
 | Logos, backgrounds | `/* ===== game logos + painted scenes` (`LOGO`, `ARCI`) |
 | Sessions, game loop | `/* ===== session` (`hostApply`, `loop`) |
