@@ -6,8 +6,8 @@
 <title>Game Space</title>
 <meta name="claude:search" content="A dark, neon-accented board game hub that installs like a phone app. The home screen lists games; each game page has a back-to-home button and five ways to play: with a bot, in a private room shared by link, online with anyone, pass the phone, or one main screen with phones joining. Chess and Ludo are playable, similar to a console game launcher or esports lobby.">
 <meta name="theme-color" content="#efe4d2">
-<meta name="gs-version" content="2027-01-01.251">
-<meta name="gs-news" content="Forgot your password or username? There’s now a “Forgot password or username?” link on the sign-in screen.">
+<meta name="gs-version" content="2027-01-01.252">
+<meta name="gs-news" content="Forgot your password or username? There’s now a link on the sign-in screen. Guests can also create an account or sign in again without losing their progress.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -182,7 +182,7 @@ html.offline .mode[data-m=room],html.offline .mode[data-m=online],html.offline .
 .fgt{display:block;margin:-4px 0 8px auto;font-size:13.5px}.fgh{margin:0 0 6px}.fgl{margin:0 0 8px;font-size:14px}.fgc{display:grid;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--p1) 80%,transparent);margin:0 0 10px}.fgc>small{color:var(--soft);font-size:13px;line-height:1.4}.fgc label{font-size:13.5px;margin-top:2px}
 .admhn{font-size:13.5px;opacity:.8;margin:0 0 8px}.admhb{border:2px solid #e5383b;border-radius:14px;padding:10px 12px;margin-bottom:12px;background:color-mix(in srgb,#e5383b 8%,transparent)}.admhb h4{margin:0 0 8px}.admhq{display:grid;gap:3px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.admhq:first-of-type{border-top:0}.admhm{margin:4px 0}.admhmr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .btn.sm{padding:6px 12px;font-size:13px;min-height:0}.admpw{margin-top:10px}.admpwf{display:grid;gap:6px;margin:6px 0;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--p1) 85%,transparent);border:1px solid var(--line)}.admpwr{display:flex;gap:6px}.admpwr .field{flex:1;margin:0}.admcopy{font-family:ui-monospace,monospace;font-size:13px;padding:8px;border-radius:8px;background:color-mix(in srgb,currentColor 7%,transparent);margin:4px 0}
-.admname{border:0;background:none;padding:0;font:inherit;color:var(--a);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}#admprof{z-index:96}.admtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#f5b30133;color:#e0a200}.admtag.nw{background:#2e9d5a33;color:#2e9d5a}.admid{font-family:ui-monospace,monospace;font-size:12px}.admfoot{font-size:12px;margin-top:6px}
+.upin{margin:10px 0 0;text-align:center;font-size:14px}.admname{border:0;background:none;padding:0;font:inherit;color:var(--a);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}#admprof{z-index:96}.admtag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:#f5b30133;color:#e0a200}.admtag.nw{background:#2e9d5a33;color:#2e9d5a}.admid{font-family:ui-monospace,monospace;font-size:12px}.admfoot{font-size:12px;margin-top:6px}
 .setadm{border:1.5px solid color-mix(in srgb,#f5b301 50%,transparent)}.admdot{min-width:22px;height:22px;border-radius:11px;background:#e5383b;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-right:4px}
 .shmsg{text-align:left;font-size:14px;background:var(--p2);padding:10px 12px;border-radius:12px;word-break:break-word}
 .admst{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#f5b301 18%,var(--p2));margin:1px 2px}.admst.gs{background:#f5b301;color:#1d2433}.admst small{font-weight:600;opacity:.75}
@@ -5126,7 +5126,7 @@ function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=
  M.innerHTML=`<div class="mbox accbox">${fromMenu?backBtn:''}<button type="button" class="pclose" data-x="1" aria-label="Close">✕</button>
  <div class="achead${fromMenu?' hasback':''}"><span class="av big">${esc((n[0]||'G').toUpperCase())}</span><div><h3>${esc(n)}</h3><small class="muted">${g?'Playing as a guest':'Signed in'}</small></div></div>
  ${msg?`<p class="acmsg">${esc(msg)}</p>`:''}
- ${g||!USER?`<h4>Save your progress</h4><p class="muted">You’re playing as a guest. Create a free account to keep your name, stats and badges on every device.</p><button type="button" class="btn" data-ac2="create">Create account</button><h4>Birthday <small class="muted">(optional)</small></h4><p class="muted">Add it and we’ll wish you and send a small gift on the day.</p>${bdayHTML('gsBd',store.get('gs-bday',''))}<button type="button" class="btn sec" data-ac2="gbd" style="margin-top:8px">Save birthday</button>`
+ ${g||!USER?`<h4>Save your progress</h4><p class="muted">You’re playing as a guest. Create a free account to keep your name, stats and badges on every device.</p><button type="button" class="btn" data-ac2="create">Create account</button><button type="button" class="btn sec" data-ac2="signin">I already have an account</button><h4>Birthday <small class="muted">(optional)</small></h4><p class="muted">Add it and we’ll wish you and send a small gift on the day.</p>${bdayHTML('gsBd',store.get('gs-bday',''))}<button type="button" class="btn sec" data-ac2="gbd" style="margin-top:8px">Save birthday</button>`
  :`<h4>Your details</h4><div class="acform">
   <label>Display name<input class="field" id="acName" maxlength="24" value="${esc(m.name||n)}"></label>
   <label>Username or email <small>(what you sign in with)</small><input class="field" id="acId" maxlength="80" value="${esc(em)}"></label>
@@ -5138,6 +5138,7 @@ function accountPage(msg,fromMenu){$('modal')?.remove();const n=displayName(),g=
  document.body.appendChild(M);
  M.addEventListener('click',async e=>{if(e.target===M||e.target.closest('[data-x]'))return M.remove();if(e.target.closest('[data-back]')){M.remove();return acctPop()}const b=e.target.closest('[data-ac2],[data-link]');if(!b)return;
   if(b.dataset.ac2==='create'){M.remove();return showAuth('create',true)}
+  if(b.dataset.ac2==='signin'){M.remove();showAuth('in');$('guestBtn').hidden=true;return amsg('Sign in and your guest progress on this phone comes with you.',true)}
   if(b.dataset.ac2==='gbd'){store.set('gs-bday',bdayRead('gsBd'));return accountPage('Saved!',fromMenu)}
   try{const au=(await sb()).auth;
    if(b.dataset.link){const r=await au.linkIdentity({provider:b.dataset.link,options:{redirectTo:location.href.split('#')[0]}});if(r.error)throw r.error;return}
@@ -5433,7 +5434,7 @@ function renderAuth(){const b=$('authBody');$('guestBtn').hidden=upgrade;
   <button type="button" class="lnk" data-x="tosignin">‹ Back to sign in</button>`}
  else if(authTab==='phone')f=phoneStep?`<label for="pc">Enter the 6-digit code sent to ${esc(phoneNo)}</label><input class="field" id="pc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" data-x="pverify">Verify and sign in</button>`
    :`<label for="ph">Phone number with country code</label><input class="field" id="ph" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"><button class="btn" data-x="psend">Send code</button>`;
- else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label>Birthday <small class="muted">(optional)</small></label>${bdayHTML('suBd',authBd)}<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password">${upgrade?'':REM()}<button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<button class="lnk" data-x="back">Not now</button>':''}`;
+ else if(authTab==='create')f=`${upgrade?'<h3>Save your progress to an account</h3><p class="muted">Your guest games carry over.</p>':''}<label for="an">Display name</label><input class="field" id="an" maxlength="16" autocomplete="nickname" value="${upgrade?'':''}"><label>Birthday <small class="muted">(optional)</small></label>${bdayHTML('suBd',authBd)}<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off"><label for="ap">Password (at least 6 characters)</label><input class="field" id="ap" type="password" autocomplete="new-password">${upgrade?'':REM()}<button class="btn" data-x="create">${upgrade?'Save account':'Create account'}</button>${upgrade?'<p class="upin">Already have an account? <button type="button" class="lnk" data-x="upsignin">Sign in</button></p><button class="lnk" data-x="back">Not now</button>':''}`;
  else f=`<label for="ai">Email or username</label><input class="field" id="ai" autocomplete="username" autocapitalize="off">${authNew?'<label for="an">Display name <small class="muted">(new players)</small></label><input class="field" id="an" maxlength="16" autocomplete="nickname">':''}<label for="ap">Password</label><input class="field" id="ap" type="password" autocomplete="current-password"><button type="button" class="lnk fgt" data-x="forgot">Forgot password or username?</button>${REM()}${authNew?'<div class="arow"><button class="btn" data-x="create" id="newbtn" disabled>Create account</button><button class="btn sec" data-x="signin">Try sign in again</button></div>':'<button class="btn" data-x="signin">Sign in</button>'}`;
  b.innerHTML=`${tabs}<form class="af" id="af">${f}<p class="amsg" id="amsg" role="status"></p></form>${upgrade?'':`${CFG.google||CFG.phone?`<div class="div">or</div><div class="af">${CFG.google?`<button class="gbtn" data-x="google">${GSVG}Continue with Google</button>`:''}${CFG.phone?`<button class="lnk" data-x="${authTab==='phone'?'email':'phone'}">${authTab==='phone'?'Use email or username instead':'Use phone number instead'}</button>`:''}</div>`:''}`}`;keepAuth()}
 const amsg=(t,ok,html)=>{const m=$('amsg');if(m){if(html)m.innerHTML=t;else m.textContent=t;m.className='amsg'+(ok?' ok':'')}};
@@ -5447,6 +5448,7 @@ $('authBody').addEventListener('click',async e=>{
  const x=e.target.closest('[data-x]');if(!x)return;e.preventDefault();const a=x.dataset.x,v=id=>($(id)?.value||'').trim();
  if(a==='phone'||a==='email'){authTab=a==='phone'?'phone':'in';phoneStep=0;renderAuth();return}
  if(a==='back'){upgrade=false;showApp();return}
+ if(a==='upsignin'){upgrade=false;authTab='in';authNew=false;renderAuth();$('guestBtn').hidden=true;amsg('Sign in and your guest progress on this phone comes with you.',true);return}
  if(a==='forgot'){authTab='forgot';authNew=false;renderAuth();return}
  if(a==='tosignin'){authTab='in';renderAuth();return}
  if(a==='tocreate'){authTab='create';renderAuth();amsg('Your details are filled in. Add a display name and tap Create account.',true);return}
@@ -5455,11 +5457,11 @@ $('authBody').addEventListener('click',async e=>{
   if(a==='google'){r=await au.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
   else if(a==='signin'){if(!v('ai')||!v('ap'))return amsg('Enter your email or username and password.'),done();r=await au.signInWithPassword({email:toEmail(v('ai')),password:$('ap').value})}
   else if(a==='create'){const id=v('ai'),pw=$('ap').value,name=v('an')||id.split('@')[0];if(!id||pw.length<6)return amsg('Enter an email or username and a password of 6+ characters.'),done();
-   const bd=bdayRead('suBd');r=upgrade?await au.updateUser({email:toEmail(id),password:pw,data:{name,birthday:bd}}):await au.signUp({email:toEmail(id),password:pw,options:{data:{name,birthday:bd}}});
-   if(!r.error&&!r.data.session&&!upgrade){const r2=await au.signInWithPassword({email:toEmail(id),password:pw});if(!r2.error)return done();
+   const up=upgrade&&!!(USER&&USER.is_anonymous);const bd=bdayRead('suBd');r=up?await au.updateUser({email:toEmail(id),password:pw,data:{name,birthday:bd}}):await au.signUp({email:toEmail(id),password:pw,options:{data:{name,birthday:bd}}});
+   if(!r.error&&!r.data.session&&!up){const r2=await au.signInWithPassword({email:toEmail(id),password:pw});if(!r2.error)return done();
     amsg('Account created, but Supabase is set to require email confirmation. Turn off “Confirm email” in Supabase so players go straight in.');return done()}
-   if(!r.error&&upgrade){USER=r.data.user;upgrade=false;store.set('gs-name',name);showApp();return}
-   if(!r.error)store.set('gs-name',name)}
+   if(!r.error&&up){USER=r.data.user;upgrade=false;store.set('gs-name',name);showApp();return}
+   if(!r.error){store.set('gs-name',name);upgrade=false}}
   else if(a==='freset'){const em=v('fe');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return amsg('Type the email you signed up with.'),done();r=await au.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});
    if(!r.error){amsg('📬 If that email has a Game Space account, a reset link is on its way. Check your spam folder too. Nothing after a few minutes? Use “Ask the team for help”.',true);return done()}
    amsg('We couldn’t send the email right now. Please use “Ask the team for help” below instead.');return done()}
@@ -5487,7 +5489,7 @@ function newPassword(){$('modal')?.remove();const m=document.createElement('div'
 async function boot(){
  if(online()){try{await sb();const {data}=await sbClient.auth.getSession();USER=data.session?.user||null;
    if(USER&&!USER.is_anonymous){if(!remember&&!ssGet('gs-live')){try{await sbClient.auth.signOut()}catch(e){}USER=null}else ssSet('gs-live','1')}
-   sbClient.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,300);const was=USER;USER=sess?.user||null;if(USER&&(!was||was.id!==USER.id)){LOCALGUEST=false;if(!USER.is_anonymous){ssSet('gs-live','1');if(remember&&pendId)store.set('gs-lastid',pendId)}showApp()}});
+   sbClient.auth.onAuthStateChange((ev,sess)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,300);const was=USER;USER=sess?.user||null;if(USER&&(!was||was.id!==USER.id)){LOCALGUEST=false;if(!USER.is_anonymous){store.set('gs-localguest','');setTimeout(()=>{try{statsSync();statsSave(statsGet())}catch(e){}},1500);ssSet('gs-live','1');if(remember&&pendId)store.set('gs-lastid',pendId)}showApp()}});
   }catch(e){}}
  if(!USER&&store.get('gs-localguest','')==='1')LOCALGUEST=true;
  if(USER||LOCALGUEST)showApp();else showAuth('in');
