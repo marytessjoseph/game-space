@@ -170,3 +170,45 @@ begin
 end $$;
 revoke all on function public.doodle_take(text,int) from public;
 grant execute on function public.doodle_take(text,int) to anon, authenticated;
+
+-- ===== Account help (added Jan 2027) =====
+-- "Forgot password or username?" on the sign-in screen sends requests here. Only admins can read them.
+-- Admins can also set a new password for a player from the Admin page.
+create table if not exists public.help_requests (
+  id         uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  kind       text not null default 'password' check (kind in ('password','username')),
+  login      text check (char_length(login) <= 120),
+  name       text check (char_length(name) <= 60),
+  contact    text not null check (char_length(contact) between 3 and 160),
+  note       text check (char_length(note) <= 500),
+  done       boolean not null default false
+);
+alter table public.help_requests enable row level security;
+drop policy if exists "Anyone can ask for help" on public.help_requests;
+create policy "Anyone can ask for help" on public.help_requests for insert with check (done = false);
+drop policy if exists "Admins read help" on public.help_requests;
+create policy "Admins read help" on public.help_requests for select
+  using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
+drop policy if exists "Admins update help" on public.help_requests;
+create policy "Admins update help" on public.help_requests for update
+  using (exists (select 1 from public.admins a where a.user_id = auth.uid()))
+  with check (exists (select 1 from public.admins a where a.user_id = auth.uid()));
+grant insert on public.help_requests to anon, authenticated;
+grant select, update on public.help_requests to authenticated;
+
+create or replace function public.admin_set_password(p_user uuid, p_password text)
+returns void language plpgsql security definer set search_path = public, auth, extensions as $$
+begin
+  if not exists (select 1 from public.admins a where a.user_id = auth.uid()) then
+    raise exception 'Admins only';
+  end if;
+  if char_length(coalesce(p_password,'')) < 6 then
+    raise exception 'Password must be at least 6 characters';
+  end if;
+  update auth.users set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')), updated_at = now()
+   where id = p_user;
+  if not found then raise exception 'No such player'; end if;
+end $$;
+revoke all on function public.admin_set_password(uuid, text) from public, anon;
+grant execute on function public.admin_set_password(uuid, text) to authenticated;
